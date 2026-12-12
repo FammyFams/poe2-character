@@ -41,4 +41,7 @@ body text), mobile-friendly, plain words a casual player understands. Sections, 
 9. **Since last time** (only if `previous/` exists).
 10. **Sources**: links to the pages you used, with the patch each is for.
 
+Watch attributes: support gems have Str/Dex/Int requirements (the gem panel header shows capacity, e.g. "Str (2/2)").
+When you suggest a new support or a gear swap, check it won't push them under a requirement, and say how to cover it.
+
 Be specific and honest. If something couldn't be read (blurry, empty slot, missing tooltip), say so instead of guessing.

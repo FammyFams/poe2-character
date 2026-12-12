@@ -29,4 +29,7 @@ Rules for "stats":
 - For "Adds # to # ... damage" stats, "min" is compared with the AVERAGE of the two numbers (1 to 21 counts as 11), so set it
   a little above the average of what they have now, not above the top number.
 - 2 to 4 stats per search, with realistic minimums for items they can equip at maxLevel (their level plus about 3).
+- Don't break attribute requirements. Support gems need Str/Dex/Int, and the gem panel header shows the capacity in use. If
+  the item being replaced gives an attribute they're short on or barely meet (Strength is usually the tight one for Dex
+  characters), add that attribute to the search ("+# total to Strength" etc.).
 - For a unique item, set "uniqueName" to its name, "rarity": "unique", and give no stats.
