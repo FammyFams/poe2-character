@@ -1,0 +1,498 @@
+{
+ "_about": "What the wiki can't know: read from the game on 2026-12-12 (character sheet and item tooltips), plus the plan from the guides. build.py merges this with ..\\wiki-data\\*.json. Gem levels added 2026-12-12 from the coach tool's capture (coach\\last-run).",
+ "name": "Fammerman",
+ "level": 30,
+ "ascendancy": "Deadeye",
+ "act": "Act 2",
+ "stats": {
+  "Life": 485,
+  "Energy shield": 100,
+  "Mana": 360,
+  "Dexterity": 148,
+  "Intelligence": 38
+ },
+ "spirit": {
+  "used": 0,
+  "total": 30
+ },
+ "resistances": [
+  [
+   "Fire",
+   29
+  ],
+  [
+   "Cold",
+   0
+  ],
+  [
+   "Lightning",
+   -3
+  ],
+  [
+   "Chaos",
+   0
+  ]
+ ],
+ "res_cap": 75,
+ "skill_bar": [
+  {
+   "key": "LMB",
+   "skill": "Lightning Arrow",
+   "mana": 16,
+   "main": true,
+   "gem_level": 8,
+   "supports_socketed": 3
+  },
+  {
+   "key": "RMB",
+   "skill": "Barrage",
+   "mana": 31,
+   "gem_level": 7,
+   "supports_socketed": 2
+  },
+  {
+   "key": "Q",
+   "skill": "Lightning Rod",
+   "mana": 10,
+   "gem_level": 7,
+   "supports_socketed": 2
+  },
+  {
+   "key": "E",
+   "skill": "Spark",
+   "mana": 5,
+   "gem_level": 1,
+   "supports_socketed": 0
+  },
+  {
+   "key": "R",
+   "skill": "Orb of Storms",
+   "mana": 26,
+   "gem_level": 6,
+   "supports_socketed": 2
+  }
+ ],
+ "support_plan": [
+  {
+   "skill": "Lightning Arrow",
+   "tag": "Main attack · gets Jeweller's Orbs first",
+   "supports": [
+    {
+     "gem": "Rapid Attacks"
+    },
+    {
+     "gem": "Lightning Attunement"
+    },
+    {
+     "gem": "Chain",
+     "pill": "swap out for bosses",
+     "boss": true
+    },
+    {
+     "gem": "Elemental Armament",
+     "pill": "4th socket"
+    }
+   ]
+  },
+  {
+   "skill": "Lightning Rod",
+   "tag": "Area damage on Q",
+   "supports": [
+    {
+     "gem": "Concentrated Area"
+    },
+    {
+     "gem": "Elemental Armament"
+    },
+    {
+     "buff": "Lightning Infusion",
+     "pill": "bosses",
+     "boss": true,
+     "note": "A buff, not a support gem: Orb of Storms drops it when the orb expires. Pick it up before boss fights."
+    }
+   ]
+  },
+  {
+   "skill": "Herald of Thunder",
+   "tag": "Socketed (level 5, 3 supports) but switched off",
+   "supports": [
+    {
+     "gem": "Lightning Attunement"
+    }
+   ]
+  }
+ ],
+ "jeweller_tip": "Jeweller's Orbs go to Lightning Arrow first.",
+ "upgrades": [
+  {
+   "icons": [
+    "Two-Point Quiver"
+   ],
+   "title": "All-lightning, attack-speed quiver",
+   "text": "Widowhail multiplies the quiver's bonuses (yours rolled 225%), so every lightning and attack-speed line counts about three times. Drop the fire damage."
+  },
+  {
+   "icons": [
+    "Ruby Ring",
+    "Embossed Boots"
+   ],
+   "title": "Cold and lightning resistance on rings and boots",
+   "text": "Cold is 0% and lightning −3%, far below the 75% cap."
+  },
+  {
+   "icons": [
+    "Gauze Wraps"
+   ],
+   "title": "Replace the gloves",
+   "text": "Corpse Touch's \"+1 to level of all melee skills\" does nothing for a bow build."
+  },
+  {
+   "icons": [
+    "skill:Herald of Thunder"
+   ],
+   "title": "Switch on Herald of Thunder",
+   "text": "It's already socketed (level 5, 3 supports), but Spirit shows 0 of 30 used, so it isn't on. Turning it on uses the 30 Spirit."
+  },
+  {
+   "icons": [
+    "Lesser Storm Rune"
+   ],
+   "title": "More Storm Runes in Widowhail",
+   "text": "Widowhail has 1 rune socket and your Lesser Storm Rune already fills it, so another rune needs another socket first."
+  }
+ ],
+ "gear": [
+  {
+   "slot": "Bow",
+   "name": "Widowhail",
+   "rarity": "unique",
+   "wiki": "Widowhail",
+   "rolls": [
+    [
+     "225% increased bonuses gained from equipped quiver",
+     "key"
+    ],
+    [
+     "Adds 1 to 10 lightning damage (from the rune)",
+     ""
+    ]
+   ]
+  },
+  {
+   "slot": "Rune in the bow",
+   "name": "Lesser Storm Rune",
+   "rarity": "magic",
+   "wiki": "Lesser Storm Rune",
+   "rolls": [
+    [
+     "Martial weapon: adds 1 to 10 lightning damage",
+     ""
+    ]
+   ]
+  },
+  {
+   "slot": "Quiver",
+   "name": "Skull Skewer",
+   "rarity": "rare",
+   "wiki": "Two-Point Quiver",
+   "rolls": [
+    [
+     "21% increased accuracy rating",
+     ""
+    ],
+    [
+     "Adds 7 to 13 fire damage to attacks",
+     "bad"
+    ],
+    [
+     "Adds 1 to 21 lightning damage to attacks",
+     "key"
+    ],
+    [
+     "+91 to accuracy rating",
+     ""
+    ],
+    [
+     "9% increased attack speed",
+     "key"
+    ],
+    [
+     "+16 to dexterity",
+     ""
+    ],
+    [
+     "Gain 3 mana per enemy killed",
+     ""
+    ]
+   ]
+  },
+  {
+   "slot": "Chest",
+   "name": "Bitterbloom",
+   "rarity": "unique",
+   "wiki": "Bitterbloom",
+   "rolls": [
+    [
+     "63 energy shield",
+     ""
+    ],
+    [
+     "81% increased energy shield",
+     ""
+    ],
+    [
+     "+62 to maximum mana",
+     ""
+    ]
+   ]
+  },
+  {
+   "slot": "Helmet",
+   "name": "Blood Visor",
+   "rarity": "rare",
+   "wiki": "Wicker Tiara",
+   "rolls": [
+    [
+     "31 energy shield, 7% increased",
+     ""
+    ],
+    [
+     "+8 to maximum mana",
+     ""
+    ],
+    [
+     "8% increased rarity of items found",
+     ""
+    ],
+    [
+     "11% increased critical hit chance",
+     ""
+    ],
+    [
+     "+10 to intelligence",
+     ""
+    ]
+   ]
+  },
+  {
+   "slot": "Amulet",
+   "name": "Apocalypse Collar",
+   "rarity": "rare",
+   "wiki": "Crimson Amulet",
+   "rolls": [
+    [
+     "3 life regeneration per second",
+     ""
+    ],
+    [
+     "+23 to maximum mana",
+     ""
+    ],
+    [
+     "+6 to strength",
+     ""
+    ],
+    [
+     "10% increased mana regeneration rate",
+     ""
+    ]
+   ]
+  },
+  {
+   "slot": "Left ring",
+   "name": "Damnation Spiral",
+   "rarity": "rare",
+   "wiki": "Lazuli Ring",
+   "rolls": [
+    [
+     "+24 to maximum mana",
+     ""
+    ],
+    [
+     "+26 to maximum life",
+     ""
+    ],
+    [
+     "+17 to maximum mana",
+     ""
+    ],
+    [
+     "9% increased rarity of items found",
+     ""
+    ],
+    [
+     "2.2 life regeneration per second",
+     ""
+    ]
+   ]
+  },
+  {
+   "slot": "Right ring",
+   "name": "Brimstone Spiral",
+   "rarity": "rare",
+   "wiki": "Ruby Ring",
+   "rolls": [
+    [
+     "+29% to fire resistance",
+     ""
+    ],
+    [
+     "Adds 3 to 8 fire damage to attacks",
+     "bad"
+    ],
+    [
+     "11% increased fire damage",
+     "bad"
+    ],
+    [
+     "+24 to maximum life",
+     ""
+    ],
+    [
+     "7% increased rarity of items found",
+     ""
+    ],
+    [
+     "+11 to intelligence",
+     ""
+    ],
+    [
+     "+10% to fire resistance",
+     ""
+    ]
+   ]
+  },
+  {
+   "slot": "Gloves",
+   "name": "Corpse Touch",
+   "rarity": "rare",
+   "wiki": "Gauze Wraps",
+   "rolls": [
+    [
+     "9 evasion, 6 energy shield",
+     ""
+    ],
+    [
+     "Adds 3 to 4 physical damage to attacks",
+     ""
+    ],
+    [
+     "Adds 1 to 3 fire damage to attacks",
+     "bad"
+    ],
+    [
+     "Adds 1 to 14 lightning damage to attacks",
+     "key"
+    ],
+    [
+     "+1 to level of all melee skills (wasted on a bow)",
+     "bad"
+    ]
+   ]
+  },
+  {
+   "slot": "Boots",
+   "name": "Kraken Sole",
+   "rarity": "rare",
+   "wiki": "Embossed Boots",
+   "rolls": [
+    [
+     "63 evasion",
+     ""
+    ],
+    [
+     "+13 to maximum life",
+     ""
+    ],
+    [
+     "7% increased rarity of items found",
+     ""
+    ],
+    [
+     "+11 to dexterity",
+     ""
+    ],
+    [
+     "1.4 life regeneration per second",
+     ""
+    ]
+   ]
+  },
+  {
+   "slot": "Belt",
+   "name": "Cataclysm Trap",
+   "rarity": "rare",
+   "wiki": "Rawhide Belt",
+   "rolls": [
+    [
+     "Has 1 charm slot",
+     ""
+    ],
+    [
+     "40% increased life recovery from flasks",
+     ""
+    ],
+    [
+     "+14 to armour",
+     ""
+    ],
+    [
+     "+7% to lightning resistance",
+     "key"
+    ],
+    [
+     "2.7 life regeneration per second",
+     ""
+    ],
+    [
+     "+13 to stun threshold",
+     ""
+    ]
+   ]
+  },
+  {
+   "slot": "Charm",
+   "name": "Ruby Charm",
+   "rarity": "magic",
+   "wiki": "Ruby Charm",
+   "rolls": [
+    [
+     "+25% to fire resistance for 4 seconds",
+     ""
+    ],
+    [
+     "Uses 20 of 40 charges",
+     ""
+    ]
+   ]
+  }
+ ],
+ "ideas": [
+  {
+   "kind": "Curse",
+   "skill": "Conductivity",
+   "note": "conductivity"
+  },
+  {
+   "kind": "Deadeye ascendancy · take first",
+   "passive": "Gathering Winds"
+  },
+  {
+   "kind": "Support for Barrage",
+   "gem": "Premeditation"
+  },
+  {
+   "kind": "Support for Barrage",
+   "gem": "Murderous Intent"
+  },
+  {
+   "kind": "Unique belt",
+   "item": "Ingenuity"
+  }
+ ],
+ "credits": [
+  "Maxroll",
+  "Poe-Vault"
+ ],
+ "gems_note": "Gem levels and socketed supports from the game's Skills panel (G), read by the coach tool on 2026-12-12 03:11. Herald of Thunder is socketed (level 5, 3 supports) but Spirit is 0/30 used, so it is switched off. Spark has 2 empty support sockets."
+}

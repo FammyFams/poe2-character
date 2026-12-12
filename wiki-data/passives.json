@@ -1,0 +1,19 @@
+{
+ "passives": {
+  "Gathering Winds": {
+   "page": "Passive Skill:AscendancyRanger1Notable3",
+   "id": "AscendancyRanger1Notable3",
+   "name": "Gathering Winds",
+   "stat_text": "Gain [[Tailwind]] on Skill use",
+   "icon": "File:DeadeyeTailwind (DeadEye) passive skill icon.png",
+   "ascendancy_class": "Deadeye",
+   "is_notable": "1",
+   "reminder_text": null,
+   "flavour_text": null,
+   "icon_file": "gathering_winds.png"
+  }
+ },
+ "extra_icons": {
+  "deadeye": "deadeye.png"
+ }
+}

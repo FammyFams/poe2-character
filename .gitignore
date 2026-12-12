@@ -1,0 +1,6 @@
+# big local screenshots and per-run captures (only the finished reports are published)
+screenshots/
+coach/last-run/
+coach/runs/
+coach/cache/
+__pycache__/

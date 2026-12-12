@@ -1,0 +1,961 @@
+{
+ "Chain": {
+  "asked": "Chain",
+  "tiers": [
+   {
+    "name": "Chain I",
+    "page": "Chain I",
+    "item": {
+     "page": "Chain I",
+     "name": "Chain I",
+     "class": "Support Gem",
+     "class_id": "Support Skill Gem",
+     "rarity": "Normal",
+     "base_item": null,
+     "required_level": "1",
+     "required_strength": null,
+     "required_dexterity": null,
+     "required_intelligence": null,
+     "implicit_stat_text": null,
+     "explicit_stat_text": null,
+     "stat_text": "Supported Skills [[Chain]] +1 times<br>Supported Skills deal 30% less Damage with [[Hit]]s",
+     "flavour_text": null,
+     "description": null,
+     "help_text": "Place into a Skill's Support Gem socket in the Skills Panel to apply its effects to that Skill. You cannot have multiple Support Gems of the same Category socketed within one Skill.",
+     "inventory_icon": "File:Chain (support gem) inventory icon.png",
+     "tags": "support_gem,gem,default"
+    },
+    "gem": {
+     "page": "Chain I",
+     "gem_description": "Supports [[Projectile]] skills and any other skills that [[Chain]], causing them to [[Chain]] additional times.",
+     "gem_tags": "Support,Projectile,Chaining",
+     "gem_tier": "1",
+     "primary_attribute": "dexterity"
+    },
+    "skills": [
+     {
+      "page": "Chain I",
+      "skill_id": "SupportChainPlayer",
+      "active_skill_name": null,
+      "description": "Supports [[Projectile]] skills and any other skills that [[Chain]], causing them to [[Chain]] additional times.",
+      "cast_time": null,
+      "stat_text": "Supported Skills [[Chain]] +1 times<br>Supported Skills deal 30% less Damage with [[Hit]]s",
+      "skill_icon": null,
+      "item_class_restriction": null
+     }
+    ],
+    "levels": [
+     {
+      "page": "Chain I",
+      "level": "0",
+      "level_requirement": null,
+      "dexterity_requirement": null,
+      "intelligence_requirement": null,
+      "strength_requirement": null,
+      "cost_amounts": null,
+      "cost_types": null,
+      "cost_multiplier": "100",
+      "attack_time": null,
+      "attack_speed_multiplier": "100",
+      "cooldown": null,
+      "stored_uses": null,
+      "spirit_reservation_flat": null,
+      "damage_effectiveness": null,
+      "critical_strike_chance": null,
+      "duration": null
+     },
+     {
+      "page": "Chain I",
+      "level": "1",
+      "level_requirement": null,
+      "dexterity_requirement": null,
+      "intelligence_requirement": null,
+      "strength_requirement": null,
+      "cost_amounts": null,
+      "cost_types": null,
+      "cost_multiplier": null,
+      "attack_time": null,
+      "attack_speed_multiplier": null,
+      "cooldown": null,
+      "stored_uses": null,
+      "spirit_reservation_flat": null,
+      "damage_effectiveness": null,
+      "critical_strike_chance": null,
+      "duration": null
+     }
+    ],
+    "icon": "chain_i.png"
+   },
+   {
+    "name": "Chain II",
+    "page": "Chain II",
+    "item": {
+     "page": "Chain II",
+     "name": "Chain II",
+     "class": "Support Gem",
+     "class_id": "Support Skill Gem",
+     "rarity": "Normal",
+     "base_item": null,
+     "required_level": "1",
+     "required_strength": null,
+     "required_dexterity": null,
+     "required_intelligence": null,
+     "implicit_stat_text": null,
+     "explicit_stat_text": null,
+     "stat_text": "Supported Skills [[Chain]] +2 times<br>Supported Skills deal 50% less Damage with [[Hit]]s",
+     "flavour_text": null,
+     "description": null,
+     "help_text": "Place into a Skill's Support Gem socket in the Skills Panel to apply its effects to that Skill. You cannot have multiple Support Gems of the same Category socketed within one Skill.",
+     "inventory_icon": "File:Chain I inventory icon.png",
+     "tags": "support_gem,gem,default"
+    },
+    "gem": {
+     "page": "Chain II",
+     "gem_description": "Supports [[Projectile]] skills and any other skills that [[Chain]], causing them to [[Chain]] additional times.",
+     "gem_tags": "Support,Projectile,Chaining",
+     "gem_tier": "2",
+     "primary_attribute": "dexterity"
+    },
+    "skills": [
+     {
+      "page": "Chain II",
+      "skill_id": "SupportChainPlayerTwo",
+      "active_skill_name": null,
+      "description": "Supports [[Projectile]] skills and any other skills that [[Chain]], causing them to [[Chain]] additional times.",
+      "cast_time": null,
+      "stat_text": "Supported Skills [[Chain]] +2 times<br>Supported Skills deal 50% less Damage with [[Hit]]s",
+      "skill_icon": null,
+      "item_class_restriction": null
+     }
+    ],
+    "levels": [
+     {
+      "page": "Chain II",
+      "level": "0",
+      "level_requirement": null,
+      "dexterity_requirement": null,
+      "intelligence_requirement": null,
+      "strength_requirement": null,
+      "cost_amounts": null,
+      "cost_types": null,
+      "cost_multiplier": "100",
+      "attack_time": null,
+      "attack_speed_multiplier": "100",
+      "cooldown": null,
+      "stored_uses": null,
+      "spirit_reservation_flat": null,
+      "damage_effectiveness": null,
+      "critical_strike_chance": null,
+      "duration": null
+     },
+     {
+      "page": "Chain II",
+      "level": "1",
+      "level_requirement": null,
+      "dexterity_requirement": null,
+      "intelligence_requirement": null,
+      "strength_requirement": null,
+      "cost_amounts": null,
+      "cost_types": null,
+      "cost_multiplier": null,
+      "attack_time": null,
+      "attack_speed_multiplier": null,
+      "cooldown": null,
+      "stored_uses": null,
+      "spirit_reservation_flat": null,
+      "damage_effectiveness": null,
+      "critical_strike_chance": null,
+      "duration": null
+     }
+    ],
+    "icon": "chain_ii.png"
+   },
+   {
+    "name": "Chain III",
+    "page": "Chain III",
+    "item": {
+     "page": "Chain III",
+     "name": "Chain III",
+     "class": "Support Gem",
+     "class_id": "Support Skill Gem",
+     "rarity": "Normal",
+     "base_item": null,
+     "required_level": "1",
+     "required_strength": null,
+     "required_dexterity": null,
+     "required_intelligence": null,
+     "implicit_stat_text": null,
+     "explicit_stat_text": null,
+     "stat_text": "Supported Skills [[Chain]] +2 times<br>Supported Skills deal 40% less Damage with [[Hit]]s",
+     "flavour_text": null,
+     "description": null,
+     "help_text": "Place into a Skill's Support Gem socket in the Skills Panel to apply its effects to that Skill. You cannot have multiple Support Gems of the same Category socketed within one Skill.",
+     "inventory_icon": "File:Chain I inventory icon.png",
+     "tags": "support_gem,gem,default"
+    },
+    "gem": {
+     "page": "Chain III",
+     "gem_description": "Supports [[Projectile]] skills and any other skills that [[Chain]], causing them to [[Chain]] additional times.",
+     "gem_tags": "Support,Projectile,Chaining",
+     "gem_tier": "5",
+     "primary_attribute": "dexterity"
+    },
+    "skills": [
+     {
+      "page": "Chain III",
+      "skill_id": "SupportChainPlayerThree",
+      "active_skill_name": null,
+      "description": "Supports [[Projectile]] skills and any other skills that [[Chain]], causing them to [[Chain]] additional times.",
+      "cast_time": null,
+      "stat_text": "Supported Skills [[Chain]] +2 times<br>Supported Skills deal 40% less Damage with [[Hit]]s",
+      "skill_icon": null,
+      "item_class_restriction": null
+     }
+    ],
+    "levels": [
+     {
+      "page": "Chain III",
+      "level": "0",
+      "level_requirement": null,
+      "dexterity_requirement": null,
+      "intelligence_requirement": null,
+      "strength_requirement": null,
+      "cost_amounts": null,
+      "cost_types": null,
+      "cost_multiplier": "100",
+      "attack_time": null,
+      "attack_speed_multiplier": "100",
+      "cooldown": null,
+      "stored_uses": null,
+      "spirit_reservation_flat": null,
+      "damage_effectiveness": null,
+      "critical_strike_chance": null,
+      "duration": null
+     },
+     {
+      "page": "Chain III",
+      "level": "1",
+      "level_requirement": null,
+      "dexterity_requirement": null,
+      "intelligence_requirement": null,
+      "strength_requirement": null,
+      "cost_amounts": null,
+      "cost_types": null,
+      "cost_multiplier": null,
+      "attack_time": null,
+      "attack_speed_multiplier": null,
+      "cooldown": null,
+      "stored_uses": null,
+      "spirit_reservation_flat": null,
+      "damage_effectiveness": null,
+      "critical_strike_chance": null,
+      "duration": null
+     }
+    ],
+    "icon": "chain_iii.png"
+   }
+  ]
+ },
+ "Concentrated Area": {
+  "asked": "Concentrated Area",
+  "tiers": [
+   {
+    "name": "Concentrated Area",
+    "page": "Concentrated Area",
+    "item": {
+     "page": "Concentrated Area",
+     "name": "Concentrated Area",
+     "class": "Support Gem",
+     "class_id": "Support Skill Gem",
+     "rarity": "Normal",
+     "base_item": null,
+     "required_level": "1",
+     "required_strength": null,
+     "required_dexterity": null,
+     "required_intelligence": null,
+     "implicit_stat_text": null,
+     "explicit_stat_text": null,
+     "stat_text": "Supported Skills deal 30% more Area Damage<br>Supported Skills have 50% less Area of Effect",
+     "flavour_text": null,
+     "description": null,
+     "help_text": "Place into a Skill's Support Gem socket in the Skills Panel to apply its effects to that Skill. You cannot have multiple Support Gems of the same Category socketed within one Skill.",
+     "inventory_icon": "File:Concentrated Area inventory icon.png",
+     "tags": "support_gem,gem,default"
+    },
+    "gem": {
+     "page": "Concentrated Area",
+     "gem_description": "Supports any skill with an area of effect, causing that area to be smaller but any area damage it deals to be higher.",
+     "gem_tags": "Support,AoE",
+     "gem_tier": "1",
+     "primary_attribute": "intelligence"
+    },
+    "skills": [
+     {
+      "page": "Concentrated Area",
+      "skill_id": "SupportConcentratedAreaPlayer",
+      "active_skill_name": null,
+      "description": "Supports any skill with an area of effect, causing that area to be smaller but any area damage it deals to be higher.",
+      "cast_time": null,
+      "stat_text": "Supported Skills deal 30% more Area Damage<br>Supported Skills have 50% less Area of Effect",
+      "skill_icon": null,
+      "item_class_restriction": null
+     }
+    ],
+    "levels": [
+     {
+      "page": "Concentrated Area",
+      "level": "0",
+      "level_requirement": null,
+      "dexterity_requirement": null,
+      "intelligence_requirement": null,
+      "strength_requirement": null,
+      "cost_amounts": null,
+      "cost_types": null,
+      "cost_multiplier": "100",
+      "attack_time": null,
+      "attack_speed_multiplier": "100",
+      "cooldown": null,
+      "stored_uses": null,
+      "spirit_reservation_flat": null,
+      "damage_effectiveness": null,
+      "critical_strike_chance": null,
+      "duration": null
+     },
+     {
+      "page": "Concentrated Area",
+      "level": "1",
+      "level_requirement": null,
+      "dexterity_requirement": null,
+      "intelligence_requirement": null,
+      "strength_requirement": null,
+      "cost_amounts": null,
+      "cost_types": null,
+      "cost_multiplier": null,
+      "attack_time": null,
+      "attack_speed_multiplier": null,
+      "cooldown": null,
+      "stored_uses": null,
+      "spirit_reservation_flat": null,
+      "damage_effectiveness": null,
+      "critical_strike_chance": null,
+      "duration": null
+     }
+    ],
+    "icon": "concentrated_area.png"
+   }
+  ]
+ },
+ "Elemental Armament": {
+  "asked": "Elemental Armament",
+  "tiers": [
+   {
+    "name": "Elemental Armament I",
+    "page": "Elemental Armament I",
+    "item": {
+     "page": "Elemental Armament I",
+     "name": "Elemental Armament I",
+     "class": "Support Gem",
+     "class_id": "Support Skill Gem",
+     "rarity": "Normal",
+     "base_item": null,
+     "required_level": "1",
+     "required_strength": null,
+     "required_dexterity": null,
+     "required_intelligence": null,
+     "implicit_stat_text": null,
+     "explicit_stat_text": null,
+     "stat_text": "Supported Skills deal 20% more [[Elemental]] [[Attack]] damage",
+     "flavour_text": null,
+     "description": null,
+     "help_text": "Place into a Skill's Support Gem socket in the Skills Panel to apply its effects to that Skill. You cannot have multiple Support Gems of the same Category socketed within one Skill.",
+     "inventory_icon": "File:Elemental Armament I inventory icon.png",
+     "tags": "support_gem,gem,default"
+    },
+    "gem": {
+     "page": "Elemental Armament I",
+     "gem_description": "Supports [[Attack]]s, causing them to deal more [[Elemental]] damage.",
+     "gem_tags": "Support,Attack",
+     "gem_tier": "1",
+     "primary_attribute": "strength"
+    },
+    "skills": [
+     {
+      "page": "Elemental Armament I",
+      "skill_id": "SupportElementalArmamentPlayer",
+      "active_skill_name": null,
+      "description": "Supports [[Attack]]s, causing them to deal more [[Elemental]] damage.",
+      "cast_time": null,
+      "stat_text": "Supported Skills deal 20% more [[Elemental]] [[Attack]] damage",
+      "skill_icon": null,
+      "item_class_restriction": null
+     }
+    ],
+    "levels": [
+     {
+      "page": "Elemental Armament I",
+      "level": "0",
+      "level_requirement": null,
+      "dexterity_requirement": null,
+      "intelligence_requirement": null,
+      "strength_requirement": null,
+      "cost_amounts": null,
+      "cost_types": null,
+      "cost_multiplier": "120",
+      "attack_time": null,
+      "attack_speed_multiplier": "100",
+      "cooldown": null,
+      "stored_uses": null,
+      "spirit_reservation_flat": null,
+      "damage_effectiveness": null,
+      "critical_strike_chance": null,
+      "duration": null
+     },
+     {
+      "page": "Elemental Armament I",
+      "level": "1",
+      "level_requirement": null,
+      "dexterity_requirement": null,
+      "intelligence_requirement": null,
+      "strength_requirement": null,
+      "cost_amounts": null,
+      "cost_types": null,
+      "cost_multiplier": null,
+      "attack_time": null,
+      "attack_speed_multiplier": null,
+      "cooldown": null,
+      "stored_uses": null,
+      "spirit_reservation_flat": null,
+      "damage_effectiveness": null,
+      "critical_strike_chance": null,
+      "duration": null
+     }
+    ],
+    "icon": "elemental_armament_i.png"
+   },
+   {
+    "name": "Elemental Armament II",
+    "page": "Elemental Armament II",
+    "item": {
+     "page": "Elemental Armament II",
+     "name": "Elemental Armament II",
+     "class": "Support Gem",
+     "class_id": "Support Skill Gem",
+     "rarity": "Normal",
+     "base_item": null,
+     "required_level": "1",
+     "required_strength": null,
+     "required_dexterity": null,
+     "required_intelligence": null,
+     "implicit_stat_text": null,
+     "explicit_stat_text": null,
+     "stat_text": "Supported Skills deal 25% more [[Elemental]] [[Attack]] damage",
+     "flavour_text": null,
+     "description": null,
+     "help_text": "Place into a Skill's Support Gem socket in the Skills Panel to apply its effects to that Skill. You cannot have multiple Support Gems of the same Category socketed within one Skill.",
+     "inventory_icon": "File:Elemental Armament I inventory icon.png",
+     "tags": "support_gem,gem,default"
+    },
+    "gem": {
+     "page": "Elemental Armament II",
+     "gem_description": "Supports [[Attack]]s, causing them to deal more [[Elemental]] damage.",
+     "gem_tags": "Support,Attack",
+     "gem_tier": "2",
+     "primary_attribute": "strength"
+    },
+    "skills": [
+     {
+      "page": "Elemental Armament II",
+      "skill_id": "SupportElementalArmamentPlayerTwo",
+      "active_skill_name": null,
+      "description": "Supports [[Attack]]s, causing them to deal more [[Elemental]] damage.",
+      "cast_time": null,
+      "stat_text": "Supported Skills deal 25% more [[Elemental]] [[Attack]] damage",
+      "skill_icon": null,
+      "item_class_restriction": null
+     }
+    ],
+    "levels": [
+     {
+      "page": "Elemental Armament II",
+      "level": "0",
+      "level_requirement": null,
+      "dexterity_requirement": null,
+      "intelligence_requirement": null,
+      "strength_requirement": null,
+      "cost_amounts": null,
+      "cost_types": null,
+      "cost_multiplier": "120",
+      "attack_time": null,
+      "attack_speed_multiplier": "100",
+      "cooldown": null,
+      "stored_uses": null,
+      "spirit_reservation_flat": null,
+      "damage_effectiveness": null,
+      "critical_strike_chance": null,
+      "duration": null
+     },
+     {
+      "page": "Elemental Armament II",
+      "level": "1",
+      "level_requirement": null,
+      "dexterity_requirement": null,
+      "intelligence_requirement": null,
+      "strength_requirement": null,
+      "cost_amounts": null,
+      "cost_types": null,
+      "cost_multiplier": null,
+      "attack_time": null,
+      "attack_speed_multiplier": null,
+      "cooldown": null,
+      "stored_uses": null,
+      "spirit_reservation_flat": null,
+      "damage_effectiveness": null,
+      "critical_strike_chance": null,
+      "duration": null
+     }
+    ],
+    "icon": "elemental_armament_ii.png"
+   }
+  ]
+ },
+ "Lightning Attunement": {
+  "asked": "Lightning Attunement",
+  "tiers": [
+   {
+    "name": "Lightning Attunement",
+    "page": "Lightning Attunement",
+    "item": {
+     "page": "Lightning Attunement",
+     "name": "Lightning Attunement",
+     "class": "Support Gem",
+     "class_id": "Support Skill Gem",
+     "rarity": "Normal",
+     "base_item": null,
+     "required_level": "1",
+     "required_strength": null,
+     "required_dexterity": null,
+     "required_intelligence": null,
+     "implicit_stat_text": null,
+     "explicit_stat_text": null,
+     "stat_text": "[[Gain]] 25% of Damage as extra [[Lightning]] Damage<br>Supported [[Skill]]s deal 50% less [[Cold]] and [[Fire]] Damage",
+     "flavour_text": null,
+     "description": null,
+     "help_text": "Place into a Skill's Support Gem socket in the Skills Panel to apply its effects to that Skill. You cannot have multiple Support Gems of the same Category socketed within one Skill.",
+     "inventory_icon": "File:Lightning Attunement inventory icon.png",
+     "tags": "support_gem,gem,default"
+    },
+    "gem": {
+     "page": "Lightning Attunement",
+     "gem_description": "Supports any skill that deals damage, causing them to [[Gain]] [[Lightning]] Damage but deal less [[Cold]] and [[Fire]] Damage.",
+     "gem_tags": "Support,Lightning",
+     "gem_tier": "1",
+     "primary_attribute": "dexterity"
+    },
+    "skills": [
+     {
+      "page": "Lightning Attunement",
+      "skill_id": "SupportAddedLightningDamagePlayer",
+      "active_skill_name": null,
+      "description": "Supports any skill that deals damage, causing them to [[Gain]] [[Lightning]] Damage but deal less [[Cold]] and [[Fire]] Damage.",
+      "cast_time": null,
+      "stat_text": "[[Gain]] 25% of Damage as extra [[Lightning]] Damage<br>Supported [[Skill]]s deal 50% less [[Cold]] and [[Fire]] Damage",
+      "skill_icon": null,
+      "item_class_restriction": null
+     }
+    ],
+    "levels": [
+     {
+      "page": "Lightning Attunement",
+      "level": "0",
+      "level_requirement": null,
+      "dexterity_requirement": null,
+      "intelligence_requirement": null,
+      "strength_requirement": null,
+      "cost_amounts": null,
+      "cost_types": null,
+      "cost_multiplier": "100",
+      "attack_time": null,
+      "attack_speed_multiplier": "100",
+      "cooldown": null,
+      "stored_uses": null,
+      "spirit_reservation_flat": null,
+      "damage_effectiveness": null,
+      "critical_strike_chance": null,
+      "duration": null
+     },
+     {
+      "page": "Lightning Attunement",
+      "level": "1",
+      "level_requirement": null,
+      "dexterity_requirement": null,
+      "intelligence_requirement": null,
+      "strength_requirement": null,
+      "cost_amounts": null,
+      "cost_types": null,
+      "cost_multiplier": null,
+      "attack_time": null,
+      "attack_speed_multiplier": null,
+      "cooldown": null,
+      "stored_uses": null,
+      "spirit_reservation_flat": null,
+      "damage_effectiveness": null,
+      "critical_strike_chance": null,
+      "duration": null
+     }
+    ],
+    "icon": "lightning_attunement.png"
+   }
+  ]
+ },
+ "Murderous Intent": {
+  "asked": "Murderous Intent",
+  "tiers": [
+   {
+    "name": "Murderous Intent",
+    "page": "Murderous Intent",
+    "item": {
+     "page": "Murderous Intent",
+     "name": "Murderous Intent",
+     "class": "Support Gem",
+     "class_id": "Support Skill Gem",
+     "rarity": "Normal",
+     "base_item": null,
+     "required_level": "1",
+     "required_strength": null,
+     "required_dexterity": null,
+     "required_intelligence": null,
+     "implicit_stat_text": null,
+     "explicit_stat_text": null,
+     "stat_text": "Skills [[Empowered]] by Supported Skills have [[Culling Strike]]",
+     "flavour_text": null,
+     "description": null,
+     "help_text": "Place into a Skill's Support Gem socket in the Skills Panel to apply its effects to that Skill. You cannot have multiple Support Gems of the same Category socketed within one Skill.",
+     "inventory_icon": "File:Murderous Intent inventory icon.png",
+     "tags": "support_gem,gem,default"
+    },
+    "gem": {
+     "page": "Murderous Intent",
+     "gem_description": "Supports skills that can [[Empower]] skills other than themselves, causing skills they [[Empower]] to [[Cull]] enemies.",
+     "gem_tags": "Support",
+     "gem_tier": "0",
+     "primary_attribute": "dexterity"
+    },
+    "skills": [
+     {
+      "page": "Murderous Intent",
+      "skill_id": "SupportEmpoweredCullPlayer",
+      "active_skill_name": null,
+      "description": "Supports skills that can [[Empower]] skills other than themselves, causing skills they [[Empower]] to [[Cull]] enemies.",
+      "cast_time": null,
+      "stat_text": "Skills [[Empowered]] by Supported Skills have [[Culling Strike]]",
+      "skill_icon": null,
+      "item_class_restriction": null
+     }
+    ],
+    "levels": [
+     {
+      "page": "Murderous Intent",
+      "level": "0",
+      "level_requirement": null,
+      "dexterity_requirement": null,
+      "intelligence_requirement": null,
+      "strength_requirement": null,
+      "cost_amounts": null,
+      "cost_types": null,
+      "cost_multiplier": "120",
+      "attack_time": null,
+      "attack_speed_multiplier": "100",
+      "cooldown": null,
+      "stored_uses": null,
+      "spirit_reservation_flat": null,
+      "damage_effectiveness": null,
+      "critical_strike_chance": null,
+      "duration": null
+     },
+     {
+      "page": "Murderous Intent",
+      "level": "1",
+      "level_requirement": null,
+      "dexterity_requirement": null,
+      "intelligence_requirement": null,
+      "strength_requirement": null,
+      "cost_amounts": null,
+      "cost_types": null,
+      "cost_multiplier": null,
+      "attack_time": null,
+      "attack_speed_multiplier": null,
+      "cooldown": null,
+      "stored_uses": null,
+      "spirit_reservation_flat": null,
+      "damage_effectiveness": null,
+      "critical_strike_chance": null,
+      "duration": null
+     }
+    ],
+    "icon": "murderous_intent.png"
+   }
+  ]
+ },
+ "Premeditation": {
+  "asked": "Premeditation",
+  "tiers": [
+   {
+    "name": "Premeditation",
+    "page": "Premeditation",
+    "item": {
+     "page": "Premeditation",
+     "name": "Premeditation",
+     "class": "Support Gem",
+     "class_id": "Support Skill Gem",
+     "rarity": "Normal",
+     "base_item": null,
+     "required_level": "1",
+     "required_strength": null,
+     "required_dexterity": null,
+     "required_intelligence": null,
+     "implicit_stat_text": null,
+     "explicit_stat_text": null,
+     "stat_text": "Skills [[Empowered]] by Supported Skills deal 15% more Damage",
+     "flavour_text": null,
+     "description": null,
+     "help_text": "Place into a Skill's Support Gem socket in the Skills Panel to apply its effects to that Skill. You cannot have multiple Support Gems of the same Category socketed within one Skill.",
+     "inventory_icon": "File:Premeditation inventory icon.png",
+     "tags": "support_gem,gem,default"
+    },
+    "gem": {
+     "page": "Premeditation",
+     "gem_description": "Supports skills that can [[Empower]] skills other than themselves, causing skills they [[Empower]] to deal more damage.",
+     "gem_tags": "Support",
+     "gem_tier": "0",
+     "primary_attribute": "strength"
+    },
+    "skills": [
+     {
+      "page": "Premeditation",
+      "skill_id": "SupportEmpoweredDamagePlayer",
+      "active_skill_name": null,
+      "description": "Supports skills that can [[Empower]] skills other than themselves, causing skills they [[Empower]] to deal more damage.",
+      "cast_time": null,
+      "stat_text": "Skills [[Empowered]] by Supported Skills deal 15% more Damage",
+      "skill_icon": null,
+      "item_class_restriction": null
+     }
+    ],
+    "levels": [
+     {
+      "page": "Premeditation",
+      "level": "0",
+      "level_requirement": null,
+      "dexterity_requirement": null,
+      "intelligence_requirement": null,
+      "strength_requirement": null,
+      "cost_amounts": null,
+      "cost_types": null,
+      "cost_multiplier": "130",
+      "attack_time": null,
+      "attack_speed_multiplier": "100",
+      "cooldown": null,
+      "stored_uses": null,
+      "spirit_reservation_flat": null,
+      "damage_effectiveness": null,
+      "critical_strike_chance": null,
+      "duration": null
+     },
+     {
+      "page": "Premeditation",
+      "level": "1",
+      "level_requirement": null,
+      "dexterity_requirement": null,
+      "intelligence_requirement": null,
+      "strength_requirement": null,
+      "cost_amounts": null,
+      "cost_types": null,
+      "cost_multiplier": null,
+      "attack_time": null,
+      "attack_speed_multiplier": null,
+      "cooldown": null,
+      "stored_uses": null,
+      "spirit_reservation_flat": null,
+      "damage_effectiveness": null,
+      "critical_strike_chance": null,
+      "duration": null
+     }
+    ],
+    "icon": "premeditation.png"
+   }
+  ]
+ },
+ "Rapid Attacks": {
+  "asked": "Rapid Attacks",
+  "tiers": [
+   {
+    "name": "Rapid Attacks I",
+    "page": "Rapid Attacks I",
+    "item": {
+     "page": "Rapid Attacks I",
+     "name": "Rapid Attacks I",
+     "class": "Support Gem",
+     "class_id": "Support Skill Gem",
+     "rarity": "Normal",
+     "base_item": null,
+     "required_level": "1",
+     "required_strength": null,
+     "required_dexterity": null,
+     "required_intelligence": null,
+     "implicit_stat_text": null,
+     "explicit_stat_text": null,
+     "stat_text": "Supported Skills have 15% increased [[Attack]] Speed",
+     "flavour_text": null,
+     "description": null,
+     "help_text": "Place into a Skill's Support Gem socket in the Skills Panel to apply its effects to that Skill. You cannot have multiple Support Gems of the same Category socketed within one Skill.",
+     "inventory_icon": "File:Rapid Attacks I inventory icon.png",
+     "tags": "support_gem,gem,default"
+    },
+    "gem": {
+     "page": "Rapid Attacks I",
+     "gem_description": "Supports [[Attack]]s, causing them to [[Attack]] faster.",
+     "gem_tags": "Support,Attack",
+     "gem_tier": "1",
+     "primary_attribute": "dexterity"
+    },
+    "skills": [
+     {
+      "page": "Rapid Attacks I",
+      "skill_id": "SupportRapidAttacksPlayer",
+      "active_skill_name": null,
+      "description": "Supports [[Attack]]s, causing them to [[Attack]] faster.",
+      "cast_time": null,
+      "stat_text": "Supported Skills have 15% increased [[Attack]] Speed",
+      "skill_icon": null,
+      "item_class_restriction": null
+     }
+    ],
+    "levels": [
+     {
+      "page": "Rapid Attacks I",
+      "level": "0",
+      "level_requirement": null,
+      "dexterity_requirement": null,
+      "intelligence_requirement": null,
+      "strength_requirement": null,
+      "cost_amounts": null,
+      "cost_types": null,
+      "cost_multiplier": "100",
+      "attack_time": null,
+      "attack_speed_multiplier": "100",
+      "cooldown": null,
+      "stored_uses": null,
+      "spirit_reservation_flat": null,
+      "damage_effectiveness": null,
+      "critical_strike_chance": null,
+      "duration": null
+     },
+     {
+      "page": "Rapid Attacks I",
+      "level": "1",
+      "level_requirement": null,
+      "dexterity_requirement": null,
+      "intelligence_requirement": null,
+      "strength_requirement": null,
+      "cost_amounts": null,
+      "cost_types": null,
+      "cost_multiplier": null,
+      "attack_time": null,
+      "attack_speed_multiplier": null,
+      "cooldown": null,
+      "stored_uses": null,
+      "spirit_reservation_flat": null,
+      "damage_effectiveness": null,
+      "critical_strike_chance": null,
+      "duration": null
+     }
+    ],
+    "icon": "rapid_attacks_i.png"
+   },
+   {
+    "name": "Rapid Attacks II",
+    "page": "Rapid Attacks II",
+    "item": {
+     "page": "Rapid Attacks II",
+     "name": "Rapid Attacks II",
+     "class": "Support Gem",
+     "class_id": "Support Skill Gem",
+     "rarity": "Normal",
+     "base_item": null,
+     "required_level": "1",
+     "required_strength": null,
+     "required_dexterity": null,
+     "required_intelligence": null,
+     "implicit_stat_text": null,
+     "explicit_stat_text": null,
+     "stat_text": "Supported Skills have 25% increased [[Attack]] Speed",
+     "flavour_text": null,
+     "description": null,
+     "help_text": "Place into a Skill's Support Gem socket in the Skills Panel to apply its effects to that Skill. You cannot have multiple Support Gems of the same Category socketed within one Skill.",
+     "inventory_icon": "File:Rapid Attacks I inventory icon.png",
+     "tags": "support_gem,gem,default"
+    },
+    "gem": {
+     "page": "Rapid Attacks II",
+     "gem_description": "Supports [[Attack]]s, causing them to [[Attack]] faster.",
+     "gem_tags": "Support,Attack",
+     "gem_tier": "4",
+     "primary_attribute": "dexterity"
+    },
+    "skills": [
+     {
+      "page": "Rapid Attacks II",
+      "skill_id": "SupportRapidAttacksPlayerTwo",
+      "active_skill_name": null,
+      "description": "Supports [[Attack]]s, causing them to [[Attack]] faster.",
+      "cast_time": null,
+      "stat_text": "Supported Skills have 25% increased [[Attack]] Speed",
+      "skill_icon": null,
+      "item_class_restriction": null
+     }
+    ],
+    "levels": [
+     {
+      "page": "Rapid Attacks II",
+      "level": "0",
+      "level_requirement": null,
+      "dexterity_requirement": null,
+      "intelligence_requirement": null,
+      "strength_requirement": null,
+      "cost_amounts": null,
+      "cost_types": null,
+      "cost_multiplier": "100",
+      "attack_time": null,
+      "attack_speed_multiplier": "100",
+      "cooldown": null,
+      "stored_uses": null,
+      "spirit_reservation_flat": null,
+      "damage_effectiveness": null,
+      "critical_strike_chance": null,
+      "duration": null
+     },
+     {
+      "page": "Rapid Attacks II",
+      "level": "1",
+      "level_requirement": null,
+      "dexterity_requirement": null,
+      "intelligence_requirement": null,
+      "strength_requirement": null,
+      "cost_amounts": null,
+      "cost_types": null,
+      "cost_multiplier": null,
+      "attack_time": null,
+      "attack_speed_multiplier": null,
+      "cooldown": null,
+      "stored_uses": null,
+      "spirit_reservation_flat": null,
+      "damage_effectiveness": null,
+      "critical_strike_chance": null,
+      "duration": null
+     }
+    ],
+    "icon": "rapid_attacks_ii.png"
+   }
+  ]
+ }
+}

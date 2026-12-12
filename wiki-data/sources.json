@@ -1,0 +1,159 @@
+{
+ "api": "https://www.poe2wiki.net/api.php",
+ "fetched": "2026-12-12 02:58",
+ "icons": {
+  "barrage.png": {
+   "file": "File:Barrage inventory icon.png",
+   "url": "https://www.poe2wiki.net/images/7/7c/Barrage_inventory_icon.png"
+  },
+  "conductivity.png": {
+   "file": "File:Conductivity inventory icon.png",
+   "url": "https://www.poe2wiki.net/images/3/36/Conductivity_inventory_icon.png"
+  },
+  "herald_of_thunder.png": {
+   "file": "File:Herald of Thunder inventory icon.png",
+   "url": "https://www.poe2wiki.net/images/7/7b/Herald_of_Thunder_inventory_icon.png"
+  },
+  "lightning_arrow.png": {
+   "file": "File:Lightning Arrow inventory icon.png",
+   "url": "https://www.poe2wiki.net/images/9/9e/Lightning_Arrow_inventory_icon.png"
+  },
+  "lightning_rod.png": {
+   "file": "File:Lightning Rod inventory icon.png",
+   "url": "https://www.poe2wiki.net/images/2/28/Lightning_Rod_inventory_icon.png"
+  },
+  "orb_of_storms.png": {
+   "file": "File:Orb of Storms inventory icon.png",
+   "url": "https://www.poe2wiki.net/images/8/84/Orb_of_Storms_inventory_icon.png"
+  },
+  "spark.png": {
+   "file": "File:Spark inventory icon.png",
+   "url": "https://www.poe2wiki.net/images/4/4b/Spark_inventory_icon.png"
+  },
+  "chain_i.png": {
+   "file": "File:Chain (support gem) inventory icon.png",
+   "url": "https://www.poe2wiki.net/images/a/a5/Chain_I_inventory_icon.png"
+  },
+  "chain_ii.png": {
+   "file": "File:Chain I inventory icon.png",
+   "url": "https://www.poe2wiki.net/images/a/a5/Chain_I_inventory_icon.png"
+  },
+  "chain_iii.png": {
+   "file": "File:Chain I inventory icon.png",
+   "url": "https://www.poe2wiki.net/images/a/a5/Chain_I_inventory_icon.png"
+  },
+  "concentrated_area.png": {
+   "file": "File:Concentrated Area inventory icon.png",
+   "url": "https://www.poe2wiki.net/images/9/94/Concentrated_Area_inventory_icon.png"
+  },
+  "elemental_armament_i.png": {
+   "file": "File:Elemental Armament I inventory icon.png",
+   "url": "https://www.poe2wiki.net/images/b/bb/Elemental_Armament_I_inventory_icon.png"
+  },
+  "elemental_armament_ii.png": {
+   "file": "File:Elemental Armament I inventory icon.png",
+   "url": "https://www.poe2wiki.net/images/b/bb/Elemental_Armament_I_inventory_icon.png"
+  },
+  "lightning_attunement.png": {
+   "file": "File:Lightning Attunement inventory icon.png",
+   "url": "https://www.poe2wiki.net/images/5/56/Lightning_Attunement_inventory_icon.png"
+  },
+  "murderous_intent.png": {
+   "file": "File:Murderous Intent inventory icon.png",
+   "url": "https://www.poe2wiki.net/images/c/c0/Murderous_Intent_inventory_icon.png"
+  },
+  "premeditation.png": {
+   "file": "File:Premeditation inventory icon.png",
+   "url": "https://www.poe2wiki.net/images/5/5a/Premeditation_inventory_icon.png"
+  },
+  "rapid_attacks_i.png": {
+   "file": "File:Rapid Attacks I inventory icon.png",
+   "url": "https://www.poe2wiki.net/images/6/63/Rapid_Attacks_I_inventory_icon.png"
+  },
+  "rapid_attacks_ii.png": {
+   "file": "File:Rapid Attacks I inventory icon.png",
+   "url": "https://www.poe2wiki.net/images/6/63/Rapid_Attacks_I_inventory_icon.png"
+  },
+  "bitterbloom.png": {
+   "file": "File:Bitterbloom inventory icon.png",
+   "url": "https://www.poe2wiki.net/images/b/b6/Bitterbloom_inventory_icon.png"
+  },
+  "crimson_amulet.png": {
+   "file": "File:Crimson Amulet inventory icon.png",
+   "url": "https://www.poe2wiki.net/images/b/b8/Crimson_Amulet_inventory_icon.png"
+  },
+  "crude_bow.png": {
+   "file": "File:Crude Bow inventory icon.png",
+   "url": "https://www.poe2wiki.net/images/c/cd/Crude_Bow_inventory_icon.png"
+  },
+  "embossed_boots.png": {
+   "file": "File:Embossed Boots inventory icon.png",
+   "url": "https://www.poe2wiki.net/images/6/6c/Embossed_Boots_inventory_icon.png"
+  },
+  "feathered_robe.png": {
+   "file": "File:Feathered Robe inventory icon.png",
+   "url": "https://www.poe2wiki.net/images/5/5c/Feathered_Robe_inventory_icon.png"
+  },
+  "gauze_wraps.png": {
+   "file": "File:Gauze Wraps inventory icon.png",
+   "url": "https://www.poe2wiki.net/images/8/8a/Gauze_Wraps_inventory_icon.png"
+  },
+  "ingenuity.png": {
+   "file": "File:Ingenuity (belt) inventory icon.png",
+   "url": "https://www.poe2wiki.net/images/e/e9/Ingenuity_%28belt%29_inventory_icon.png"
+  },
+  "lazuli_ring.png": {
+   "file": "File:Lazuli Ring inventory icon.png",
+   "url": "https://www.poe2wiki.net/images/2/2d/Lazuli_Ring_inventory_icon.png"
+  },
+  "lesser_jeweller_039_s_orb.png": {
+   "file": "File:Lesser Jeweller's Orb inventory icon.png",
+   "url": "https://www.poe2wiki.net/images/1/18/Lesser_Jeweller%27s_Orb_inventory_icon.png"
+  },
+  "lesser_storm_rune.png": {
+   "file": "File:Lesser Storm Rune inventory icon.png",
+   "url": "https://www.poe2wiki.net/images/7/7e/Lesser_Storm_Rune_inventory_icon.png"
+  },
+  "rawhide_belt.png": {
+   "file": "File:Rawhide Belt inventory icon.png",
+   "url": "https://www.poe2wiki.net/images/0/0f/Rawhide_Belt_inventory_icon.png"
+  },
+  "ruby_charm.png": {
+   "file": "File:Ruby Charm inventory icon.png",
+   "url": "https://www.poe2wiki.net/images/7/70/Ruby_Charm_inventory_icon.png"
+  },
+  "ruby_ring.png": {
+   "file": "File:Ruby Ring inventory icon.png",
+   "url": "https://www.poe2wiki.net/images/9/9b/Ruby_Ring_inventory_icon.png"
+  },
+  "two_point_quiver.png": {
+   "file": "File:Two-Point Quiver inventory icon.png",
+   "url": "https://www.poe2wiki.net/images/9/94/Two-Point_Quiver_inventory_icon.png"
+  },
+  "utility_belt.png": {
+   "file": "File:Utility Belt inventory icon.png",
+   "url": "https://www.poe2wiki.net/images/d/d3/Utility_Belt_inventory_icon.png"
+  },
+  "wicker_tiara.png": {
+   "file": "File:Wicker Tiara inventory icon.png",
+   "url": "https://www.poe2wiki.net/images/3/3d/Wicker_Tiara_inventory_icon.png"
+  },
+  "widowhail.png": {
+   "file": "File:Widowhail inventory icon.png",
+   "url": "https://www.poe2wiki.net/images/b/b4/Widowhail_inventory_icon.png"
+  },
+  "gathering_winds.png": {
+   "file": "File:DeadeyeTailwind (DeadEye) passive skill icon.png",
+   "url": "https://www.poe2wiki.net/images/1/1b/DeadeyeTailwind_%28DeadEye%29_passive_skill_icon.png"
+  },
+  "deadeye.png": {
+   "file": "File:Deadeye portrait.png",
+   "url": "https://www.poe2wiki.net/images/d/d4/Deadeye_portrait.png"
+  },
+  "lightning_infusion.webp": {
+   "file": "LightningInfusionBuff.webp",
+   "url": "https://cdn.poe2db.tw/image/Art/2DArt/BuffIcons/LightningInfusionBuff.webp",
+   "site": "PoE2DB (Lightning Infusion is a buff with no icon on poe2wiki)"
+  }
+ }
+}
