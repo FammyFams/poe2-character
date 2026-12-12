@@ -170,7 +170,8 @@ function Invoke-Search($q) {
 }
 
 # ---------- run: every search twice (a "double check"), a minute or more apart ----------
-$list = @([IO.File]::ReadAllText($Searches) | ConvertFrom-Json)
+# (ForEach-Object unrolls the JSON list: in PowerShell 5.1, @(... | ConvertFrom-Json) would wrap the whole list as one item)
+$list = @(([IO.File]::ReadAllText($Searches) | ConvertFrom-Json) | ForEach-Object { $_ })
 $results = @{}
 foreach ($pass in 1..$Passes) {
   if ($pass -gt 1) { Write-Host "Double-checking prices (pass $pass of $Passes)..." }

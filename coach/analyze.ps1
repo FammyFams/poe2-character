@@ -8,7 +8,7 @@
 
     powershell -File analyze.ps1 [-NoTrade] [-NoOpen]
 #>
-param([switch]$NoTrade, [switch]$NoOpen)
+param([switch]$NoTrade, [switch]$NoOpen, [switch]$KeepSearches)   # -KeepSearches: reuse last-run\searches.json instead of planning new ones
 $ErrorActionPreference = 'Stop'
 $Here    = Split-Path -Parent $MyInvocation.MyCommand.Path
 $Run     = Join-Path $Here 'last-run'
@@ -32,7 +32,8 @@ if (Test-Path $notes) { Copy-Item $notes (Join-Path $Run 'player-notes.md') -For
 
 # give Claude the previous run of the same character to compare with
 Remove-Item -Recurse -Force (Join-Path $Run 'previous') -ErrorAction SilentlyContinue
-Remove-Item -Force (Join-Path $Run 'trade.md'), (Join-Path $Run 'searches.json') -ErrorAction SilentlyContinue
+Remove-Item -Force (Join-Path $Run 'trade.md') -ErrorAction SilentlyContinue
+if (-not $KeepSearches) { Remove-Item -Force (Join-Path $Run 'searches.json') -ErrorAction SilentlyContinue }
 $prev = Get-ChildItem $Runs -Directory | Sort-Object Name -Descending |
         Where-Object { (Get-Content -Raw (Join-Path $_.FullName 'log.txt') -ErrorAction SilentlyContinue) -match "Character: $([regex]::Escape($name)) " } |
         Select-Object -First 1
@@ -44,13 +45,15 @@ if ($prev) {
 
 # ---------- market check ----------
 if (-not $NoTrade) {
-  Write-Host "Planning trade searches for $name..."
-  $plan = Invoke-Claude 'trade-plan-prompt.md' @('Read', 'Glob')
-  $a = $plan.IndexOf('['); $b = $plan.LastIndexOf(']')
   try {
-    if ($a -lt 0 -or $b -lt $a) { throw "no JSON list in the reply" }
-    $json = $plan.Substring($a, $b - $a + 1); [void]($json | ConvertFrom-Json)
-    [IO.File]::WriteAllText((Join-Path $Run 'searches.json'), $json, (New-Object Text.UTF8Encoding $false))
+    if (-not (Test-Path (Join-Path $Run 'searches.json'))) {
+      Write-Host "Planning trade searches for $name..."
+      $plan = Invoke-Claude 'trade-plan-prompt.md' @('Read', 'Glob')
+      $a = $plan.IndexOf('['); $b = $plan.LastIndexOf(']')
+      if ($a -lt 0 -or $b -lt $a) { throw "no JSON list in the reply" }
+      $json = $plan.Substring($a, $b - $a + 1); [void]($json | ConvertFrom-Json)
+      [IO.File]::WriteAllText((Join-Path $Run 'searches.json'), $json, (New-Object Text.UTF8Encoding $false))
+    } else { Write-Host "Reusing the planned trade searches in searches.json" }
     & (Join-Path $Here 'trade.ps1') -Searches (Join-Path $Run 'searches.json')
   } catch {
     Write-Warning "Market check skipped: $($_.Exception.Message)"
