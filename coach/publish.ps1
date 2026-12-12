@@ -23,7 +23,7 @@ function Get-Label($f) { $f.BaseName -replace '^(.*)-(\d{4}-\d\d-\d\d)_(\d\d)(\d
 $gold = 'color:#e0b85a'
 
 # latest.html = newest report with a bar back home
-$html = [IO.File]::ReadAllText($latest.FullName)
+$html = [IO.File]::ReadAllText($latest.FullName) -replace '(src|href)="assets/', '$1="reports/assets/'
 $bar = "<div style=""position:sticky;top:0;z-index:99;background:#0b0907;border-bottom:1px solid #5a4520;padding:8px 14px;font:14px system-ui,sans-serif;color:#c8b48a""><a style=""$gold"" href=""index.html"">&larr; PoE2 home</a> &middot; latest coach report</div>"
 $m = [regex]::Match($html, '<body[^>]*>', 'IgnoreCase')
 $html = if ($m.Success) { $html.Insert($m.Index + $m.Length, $bar) } else { $bar + $html }

@@ -26,6 +26,10 @@ function Invoke-Claude([string]$promptFile, [string[]]$tools) {
   finally { Pop-Location }
 }
 
+# the player's own goals and preferences (e.g. keeping item rarity)
+$notes = Join-Path $Here 'player-notes.md'
+if (Test-Path $notes) { Copy-Item $notes (Join-Path $Run 'player-notes.md') -Force }
+
 # give Claude the previous run of the same character to compare with
 Remove-Item -Recurse -Force (Join-Path $Run 'previous') -ErrorAction SilentlyContinue
 Remove-Item -Force (Join-Path $Run 'trade.md'), (Join-Path $Run 'searches.json') -ErrorAction SilentlyContinue
@@ -65,6 +69,15 @@ if ($start -lt 0 -or $end -lt 0) {
   throw "Claude didn't return a page. Its reply is in $bad"
 }
 $html = $html.Substring($start, $end + 7 - $start)
+
+# icons: copy the cropped game pictures next to the report and point the page at them
+$iconSrc = Join-Path $Run 'icons'
+if (Test-Path $iconSrc) {
+  $assetDir = Join-Path $Reports "assets\$name-$stamp"
+  New-Item -ItemType Directory -Force -Path $assetDir | Out-Null
+  Copy-Item (Join-Path $iconSrc '*') $assetDir
+  $html = $html -replace '(src|href)="(\./)?icons/', "`$1=""assets/$name-$stamp/"
+}
 $report = Join-Path $Reports "$name-$stamp.html"
 [IO.File]::WriteAllText($report, $html, (New-Object Text.UTF8Encoding $false))
 
