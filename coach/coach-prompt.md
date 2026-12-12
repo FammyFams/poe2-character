@@ -8,6 +8,10 @@ Everything captured from their game is in the current folder:
 - `log.txt`: name, class/ascendancy, level, current area code, recent level-ups and deaths (with the area code of each death)
 - `gear.txt`: the exact in-game text of every equipped item (copied with Ctrl+Alt+C, so it includes mod tiers when the game gave them)
 - `character-sheet.png`: the character sheet (life, ES, mana, attributes, resistances, spirit, etc.). Read it with the Read tool.
+- `gems.txt`: the exact in-game text of every skill gem (level, sockets, what it does), and for each support socket either
+  "empty" or the file `icons/support-<skill>-<n>.png`, which is a picture of that support gem's tooltip. Read every support
+  picture: they give the exact support names and effects. Use these instead of guessing from icon colours, and show each
+  skill's supports by name in the Damage section.
 - `skill-gems.png`, `skill-gems-2.png`, `skill-gems-3.png`: the skill gems panel scrolled down in steps; together they show
   every skill gem, its level, its DPS, and its support gems (as icons; name a support only if you can tell which it is).
   The header shows support-gem capacity per attribute. Read all three.

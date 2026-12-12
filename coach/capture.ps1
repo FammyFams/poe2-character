@@ -8,7 +8,8 @@
        (the game's own "copy item text, advanced"), so gear is exact text, not a picture.
     4. Hovers each skill on the skill bar and screenshots its tooltip.
     5. Opens the character sheet (C), screenshots it, closes it again.
-  6. Opens the skill gems panel (G), screenshots it (shows the support gems), closes it again.
+  6. Skill gems panel (G, only pressed if it isn't open already): copies each skill gem's text (Ctrl+C) and cuts out the
+     tooltip of each support gem it holds (hover only), at three scroll positions.
   7. Opens the passive tree (P), screenshots it at normal zoom and zoomed out (mouse wheel), zooms back, closes it.
   It never clicks and never types text. Your mouse position and clipboard are put back afterwards.
   Slot positions are for a 1920x1080 main monitor at the game's default UI scale.
@@ -35,8 +36,27 @@ public static class W {
   public struct POINT { public int X, Y; }
   public static void Down(byte sc) { keybd_event(0, sc, 0x8, UIntPtr.Zero); }
   public static void Up(byte sc)   { keybd_event(0, sc, 0xA, UIntPtr.Zero); }
+
+  // Box around what changed between two screenshots (inside x0..x1, y0..y1): used to find a tooltip.
+  public static System.Drawing.Rectangle DiffBox(System.Drawing.Bitmap a, System.Drawing.Bitmap b, int x0, int y0, int x1, int y1, int thr) {
+    var r = new System.Drawing.Rectangle(0, 0, a.Width, a.Height);
+    var fmt = System.Drawing.Imaging.PixelFormat.Format32bppArgb;
+    var da = a.LockBits(r, System.Drawing.Imaging.ImageLockMode.ReadOnly, fmt);
+    var db = b.LockBits(r, System.Drawing.Imaging.ImageLockMode.ReadOnly, fmt);
+    int stride = da.Stride; byte[] pa = new byte[stride * a.Height]; byte[] pb = new byte[stride * a.Height];
+    Marshal.Copy(da.Scan0, pa, 0, pa.Length); Marshal.Copy(db.Scan0, pb, 0, pb.Length);
+    a.UnlockBits(da); b.UnlockBits(db);
+    int minx = int.MaxValue, miny = int.MaxValue, maxx = -1, maxy = -1, count = 0;
+    for (int y = y0; y < y1; y += 2) for (int x = x0; x < x1; x += 2) {
+      int i = y * stride + x * 4;
+      int d = Math.Abs(pa[i] - pb[i]) + Math.Abs(pa[i + 1] - pb[i + 1]) + Math.Abs(pa[i + 2] - pb[i + 2]);
+      if (d > thr) { count++; if (x < minx) minx = x; if (x > maxx) maxx = x; if (y < miny) miny = y; if (y > maxy) maxy = y; }
+    }
+    if (count < 4000) return System.Drawing.Rectangle.Empty;
+    return System.Drawing.Rectangle.FromLTRB(Math.Max(0, minx - 6), Math.Max(0, miny - 6), Math.Min(a.Width, maxx + 8), Math.Min(a.Height, maxy + 8));
+  }
 }
-"@
+"@ -ReferencedAssemblies System.Drawing
 [void][W]::SetProcessDPIAware()
 
 $Here    = Split-Path -Parent $MyInvocation.MyCommand.Path
@@ -215,17 +235,74 @@ try {
   Save-Screen (Join-Path $Out 'character-sheet.png')
   Send-Combo @($SC.C); Start-Sleep -Milliseconds 500
 
-  # ---------- 6. skill gems panel (supports) ----------
-  Send-Combo @($SC.G); Start-Sleep -Milliseconds 1300
-  Save-Screen (Join-Path $Out 'skill-gems.png')
-  Move-To @(330, 600); Start-Sleep -Milliseconds 300            # scroll the gem list (mouse wheel only, no clicks)
-  for ($p = 2; $p -le 3; $p++) {
-    for ($n = 0; $n -lt 8; $n++) { Assert-Front; [W]::Wheel(-1); Start-Sleep -Milliseconds 60 }
-    Start-Sleep -Milliseconds 500
-    Save-Screen (Join-Path $Out "skill-gems-$p.png")
+  # ---------- 6. skill gems panel: every skill (exact text) and each support gem (tooltip picture) ----------
+  # Skill gems copy with Ctrl+C; support gems don't, so each support's tooltip is cut out of the screen instead
+  # (found by comparing the screen before and after hovering). The copied gem text says how many sockets it has.
+  $GemX = 122; $SupX = @(213, 293, 373, 453, 533, 613)
+  $Off = @(900, 540)                                             # a spot off the panel, so no tooltip shows
+  function Read-GemAt([int]$y) {
+    Move-To @($GemX, $y); Start-Sleep -Milliseconds 550
+    [System.Windows.Forms.Clipboard]::Clear(); Send-Combo @($SC.Ctrl, $SC.C)
+    for ($i = 0; $i -lt 6; $i++) {
+      Start-Sleep -Milliseconds 100
+      if ([System.Windows.Forms.Clipboard]::ContainsText()) { $t = [System.Windows.Forms.Clipboard]::GetText(); if ($t -match 'Item Class: Skill Gems') { return $t } else { return $null } }
+    }
+    $null
   }
-  for ($n = 0; $n -lt 16; $n++) { Assert-Front; [W]::Wheel(1); Start-Sleep -Milliseconds 30 }   # put the list back at the top
-  Send-Combo @($SC.G); Start-Sleep -Milliseconds 500
+  # is the panel already open? (pressing G would close it) - a skill gem only copies when the panel is showing
+  # (the first row is usually the weapon's own attack, e.g. Bow Shot, which isn't a gem and doesn't copy, so try 3 rows)
+  function Test-GemPanel { foreach ($y in 417, 566, 268) { if (Read-GemAt $y) { return $true } }; $false }
+  $openedGems = $false
+  if (-not (Test-GemPanel)) {
+    Send-Combo @($SC.G); $openedGems = $true; Start-Sleep -Milliseconds 1300
+    if (-not (Test-GemPanel)) { Write-Warning "Couldn't read the skills panel; skipping gems."; Send-Combo @($SC.G); $openedGems = $false; $skipGems = $true }
+  }
+  if (-not $skipGems) {
+    $gemText = New-Object System.Text.StringBuilder; $seen = @{}
+    # the list scrolls; skill rows (y of their socket line) at the top, after 8 wheel notches, and at the very bottom
+    $views = @(
+      @{ file = 'skill-gems.png';   notches = 0;  rows = @(268, 417, 566, 714) },
+      @{ file = 'skill-gems-2.png'; notches = 8;  rows = @(284, 432, 581, 729) },
+      @{ file = 'skill-gems-3.png'; notches = 16; rows = @(790, 642, 493, 345, 196) }
+    )
+    foreach ($v in $views) {
+      if ($v.notches) { Move-To @(330, 600); Start-Sleep -Milliseconds 200; for ($n = 0; $n -lt $v.notches; $n++) { Assert-Front; [W]::Wheel(-1); Start-Sleep -Milliseconds 60 } }
+      Move-To $Off; Start-Sleep -Milliseconds 600
+      Save-Screen (Join-Path $Out $v.file)
+      $base = Get-ScreenBitmap
+      foreach ($y in $v.rows) {
+        $t = Read-GemAt $y
+        if (-not $t) { continue }
+        $gem = (($t -split "`r?`n") | Where-Object { $_ -match '\S' })[2].Trim()
+        if ($seen.ContainsKey($gem)) { continue }
+        $seen[$gem] = $true
+        $sockets = if ($t -match 'Sockets:\s*([^\r\n]*)') { @($Matches[1] -split '\s+' | Where-Object { $_ }).Count } else { 0 }
+        [void]$gemText.AppendLine("===== $gem =====").AppendLine($t.Trim())
+        $slug = $gem.ToLower() -replace '[^a-z0-9]+', '-'
+        for ($k = 0; $k -lt [Math]::Min($sockets, $SupX.Count); $k++) {
+          Move-To @($SupX[$k], $y); Start-Sleep -Milliseconds 750
+          Assert-Front
+          $shot = Get-ScreenBitmap
+          $box = [W]::DiffBox($base, $shot, 0, 60, 690, 860, 60)
+          if ($box.IsEmpty -or $box.Width -lt 200) { [void]$gemText.AppendLine("Support socket $($k + 1): empty") }
+          else {
+            Save-Crop $shot $box.X $box.Y $box.Width $box.Height (Join-Path $Icons "support-$slug-$($k + 1).png")
+            [void]$gemText.AppendLine("Support socket $($k + 1): see icons/support-$slug-$($k + 1).png")
+          }
+          $shot.Dispose()
+        }
+        [void]$gemText.AppendLine()
+        Move-To $Off; Start-Sleep -Milliseconds 300
+        Write-Host ("  gem: {0} ({1} support sockets)" -f $gem, $sockets)
+      }
+      $base.Dispose()
+    }
+    Set-Content -LiteralPath (Join-Path $Out 'gems.txt') -Value $gemText.ToString() -Encoding UTF8
+    Move-To @(330, 600); for ($n = 0; $n -lt 30; $n++) { Assert-Front; [W]::Wheel(1); Start-Sleep -Milliseconds 30 }   # list back to the top
+    Move-To $Off
+    if ($openedGems) { Send-Combo @($SC.G) }                       # close it only if we opened it
+    Start-Sleep -Milliseconds 500
+  }
 
   # ---------- 7. passive tree (skill points) ----------
   Move-To @(960, 540)
@@ -253,7 +330,12 @@ foreach ($f in 'skill-gems.png', 'skill-gems-2.png', 'skill-gems-3.png') {
 }
 foreach ($f in 'passives', 'passives-zoomed') {          # the passive tree, full screen, as JPEG for the website
   $p = Join-Path $Out "$f.png"
-  if (Test-Path $p) { $bmp = [System.Drawing.Bitmap]::FromFile($p); Save-Crop $bmp 0 0 $bmp.Width $bmp.Height (Join-Path $Out "icons\$f.jpg") -Jpeg; $bmp.Dispose() }
+  if (Test-Path $p) {
+    $bmp = New-Object System.Drawing.Bitmap ([System.Drawing.Bitmap]::FromFile($p))
+    $g = [System.Drawing.Graphics]::FromImage($bmp)                 # hide the chat box (other players' messages) before publishing
+    $g.FillRectangle([System.Drawing.Brushes]::Black, 0, 600, 760, 215); $g.Dispose()
+    Save-Crop $bmp 0 0 $bmp.Width $bmp.Height (Join-Path $Out "icons\$f.jpg") -Jpeg; $bmp.Dispose()
+  }
 }
 
 # ---------- log summary ----------
