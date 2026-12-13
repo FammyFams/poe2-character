@@ -1,6 +1,6 @@
 {
  "api": "https://www.poe2wiki.net/api.php",
- "fetched": "2026-12-12 20:32",
+ "fetched": "2026-12-13 01:18",
  "icons": {
   "barrage.png": {
    "file": "File:Barrage inventory icon.png",
@@ -66,6 +66,10 @@
    "file": "File:Rapid Attacks I inventory icon.png",
    "url": "https://www.poe2wiki.net/images/6/63/Rapid_Attacks_I_inventory_icon.png"
   },
+  "azure_amulet.png": {
+   "file": "File:Azure Amulet inventory icon.png",
+   "url": "https://www.poe2wiki.net/images/0/0b/Azure_Amulet_inventory_icon.png"
+  },
   "bitterbloom.png": {
    "file": "File:Bitterbloom inventory icon.png",
    "url": "https://www.poe2wiki.net/images/b/b6/Bitterbloom_inventory_icon.png"
@@ -126,6 +130,10 @@
    "file": "File:Lizardscale Boots inventory icon.png",
    "url": "https://www.poe2wiki.net/images/a/a2/Lizardscale_Boots_inventory_icon.png"
   },
+  "ornate_belt.png": {
+   "file": "File:Ornate Belt inventory icon.png",
+   "url": "https://www.poe2wiki.net/images/0/00/Ornate_Belt_inventory_icon.png"
+  },
   "rawhide_belt.png": {
    "file": "File:Rawhide Belt inventory icon.png",
    "url": "https://www.poe2wiki.net/images/0/0f/Rawhide_Belt_inventory_icon.png"
@@ -161,6 +169,10 @@
   "thunderstep.png": {
    "file": "File:Thunderstep inventory icon.png",
    "url": "https://www.poe2wiki.net/images/9/9e/Thunderstep_inventory_icon.png"
+  },
+  "toxic_quiver.png": {
+   "file": "File:Toxic Quiver inventory icon.png",
+   "url": "https://www.poe2wiki.net/images/f/f3/Toxic_Quiver_inventory_icon.png"
   },
   "two_point_quiver.png": {
    "file": "File:Two-Point Quiver inventory icon.png",

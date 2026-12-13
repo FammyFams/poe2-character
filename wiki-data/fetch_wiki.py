@@ -22,7 +22,8 @@ ITEMS = ["Widowhail", "Bitterbloom", "Ingenuity",                               
          "Ruby Ring", "Gauze Wraps", "Embossed Boots", "Rawhide Belt", "Utility Belt", "Ruby Charm",
          "Lesser Storm Rune", "Lesser Jeweller's Orb",
          "Enfolding Dawn", "Swathed Cap", "Iron Ring", "Stitched Gloves", "Thawing Charm", "Stone Charm",   # gear at level 40
-         "Blunt Quiver", "Lizardscale Boots", "Safrin's Resolve", "Thunderstep", "Byrnabas", "Yoke of Suffering"]  # upgrades
+         "Blunt Quiver", "Lizardscale Boots", "Safrin's Resolve", "Thunderstep", "Byrnabas", "Yoke of Suffering",
+         "Toxic Quiver", "Azure Amulet", "Ornate Belt"]  # upgrades
 PASSIVES = ["Gathering Winds"]
 EXTRA_FILES = {"deadeye": "File:Deadeye portrait.png"}                              # icons with no table row
 

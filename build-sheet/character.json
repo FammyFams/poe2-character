@@ -1,19 +1,19 @@
 {
- "_about": "What the wiki can't know: read from the game (character sheet, item text, skill tooltips) by the coach tool's capture on 2026-12-12 19:49 at level 40, plus the plan from the guides. build.py merges this with ..\\wiki-data\\*.json.",
+ "_about": "What the wiki can't know: read from the game (character sheet, item text, skill tooltips) by the coach tool's capture on 2026-12-13 01:18 at level 45, plus the plan from the guides. build.py merges this with ..\\wiki-data\\*.json.",
  "name": "Fammerman",
- "level": 40,
+ "level": 45,
  "ascendancy": "Deadeye",
- "act": "Act 3",
+ "act": "Act 4",
  "stats": {
-  "Life": 685,
+  "Life": 720,
   "Energy shield": 44,
-  "Mana": 289,
-  "Strength": 29,
-  "Dexterity": 203,
+  "Mana": 286,
+  "Strength": 23,
+  "Dexterity": 144,
   "Intelligence": 28
  },
  "spirit": {
-  "used": 100,
+  "used": 160,
   "total": 160
  },
  "resistances": [
@@ -23,11 +23,11 @@
   ],
   [
    "Cold",
-   7
+   39
   ],
   [
    "Lightning",
-   -3
+   6
   ],
   [
    "Chaos",
@@ -39,29 +39,29 @@
   {
    "key": "LMB",
    "skill": "Lightning Arrow",
-   "mana": 20,
+   "mana": 19,
    "main": true,
-   "gem_level": 10,
+   "gem_level": 11,
    "supports_socketed": 3
   },
   {
    "key": "RMB",
    "skill": "Barrage",
-   "mana": 31,
-   "gem_level": 7,
+   "mana": 27,
+   "gem_level": 10,
    "supports_socketed": 2
   },
   {
    "key": "Q",
    "skill": "Lightning Rod",
-   "mana": 13,
-   "gem_level": 10,
+   "mana": 14,
+   "gem_level": 11,
    "supports_socketed": 2
   },
   {
    "key": "E",
    "skill": "Voltaic Mark",
-   "mana": 46,
+   "mana": 39,
    "gem_level": 9,
    "supports_socketed": 1
   }
@@ -120,35 +120,26 @@
  "upgrades": [
   {
    "icons": [
-    "Blunt Quiver"
+    "Ornate Belt",
+    "Byrnabas"
    ],
-   "title": "Quiver: Rapture Barb (Blunt Quiver, level 36)",
-   "text": "1–31 lightning, 9–14 fire, 26% increased bow damage and 11% attack speed. Widowhail makes every quiver line 3.25× as strong, so that's about +85% bow damage and roughly +50–80% damage overall. You lose the old quiver's accuracy, which you don't mind."
-  },
-  {
-   "icons": [
-    "Lizardscale Boots",
-    "Thunderstep"
-   ],
-   "title": "Boots with movement speed, life and lightning resistance",
-   "text": "Kraken Sole has no movement speed, 13 life and no resistances. Best listing: Domination Pace (15% movement speed, +96 life, 14% rarity, +17% lightning) for 1 exalted. Or the unique Thunderstep for +30–50% lightning and +3–5% maximum lightning."
+   "title": "Belt: lightning and cold resistance (next buy)",
+   "text": "Lightning is only 6%. The belt still has thorns and stun threshold. Dire Girdle (Ornate Belt, level 38, about 1 ex) keeps 2 charm slots and adds +24% cold and +25% lightning. Search: total cold res 20+, total lightning res 20+, level 45 or lower."
   },
   {
    "icons": [
     "Safrin's Resolve",
-    "Byrnabas",
-    "Yoke of Suffering"
+    "Ruby Ring"
    ],
-   "title": "Cold and lightning resistance",
-   "text": "Fire is 90% before the 75% cap, but cold is 7% and lightning −3%. Safrin's Resolve (ring) adds 5–10% cold and lightning resistance for each item with a fire resistance mod and keeps rarity. Byrnabas (belt) has a cold or a lightning version and Cannot be Shocked. Yoke of Suffering (amulet) has 10–15% to all elemental resistances."
+   "title": "Swap the fire ring for lightning resistance",
+   "text": "Fire is 80% before the 75% cap, so Brimstone Spiral's fire is partly wasted. A ring with lightning and cold resistance plus rarity fixes the rest. Safrin's Resolve gives 5–10% cold and lightning per item with fire resistance and keeps rarity."
   },
   {
    "icons": [
-    "Crimson Amulet",
-    "Rawhide Belt"
+    "Thunderstep"
    ],
-   "title": "Replace the amulet and belt",
-   "text": "The amulet is item level 8 with only mana and Str. The belt's thorns and stun threshold do nothing for you. Look for life plus cold and lightning resistance on both, and keep 2 charm slots on the belt."
+   "title": "More life",
+   "text": "720 life is low for Act 4. Look for life on the belt and ring when you replace them; the helmet has none either."
   }
  ],
  "gear": [
@@ -190,37 +181,37 @@
   },
   {
    "slot": "Quiver",
-   "name": "Skull Skewer",
+   "name": "Brood Flight",
    "rarity": "rare",
-   "wiki": "Two-Point Quiver",
+   "wiki": "Toxic Quiver",
    "rolls": [
     [
-     "21% increased accuracy rating",
+     "15% increased magnitude of poison (implicit)",
      ""
     ],
     [
-     "Adds 1 to 21 lightning damage to attacks",
+     "Adds 1 to 32 lightning damage to attacks",
      "key"
     ],
     [
-     "Adds 7 to 13 fire damage to attacks",
-     ""
-    ],
-    [
-     "+91 to accuracy rating",
-     ""
-    ],
-    [
-     "+16 to dexterity",
-     ""
-    ],
-    [
-     "Gain 3 mana per enemy killed",
-     ""
-    ],
-    [
-     "9% increased attack speed",
+     "27% increased damage with bow skills",
      "key"
+    ],
+    [
+     "13% increased attack speed",
+     "key"
+    ],
+    [
+     "23% increased critical hit chance for attacks",
+     ""
+    ],
+    [
+     "+192 to accuracy rating",
+     ""
+    ],
+    [
+     "Gain 7 mana per enemy killed",
+     ""
     ]
    ]
   },
@@ -278,28 +269,32 @@
   },
   {
    "slot": "Amulet",
-   "name": "Apocalypse Collar",
+   "name": "Gloom Charm",
    "rarity": "rare",
-   "wiki": "Crimson Amulet",
+   "wiki": "Azure Amulet",
    "rolls": [
     [
-     "3 life regeneration per second",
+     "22% increased mana regeneration rate (implicit)",
      ""
     ],
     [
-     "+23 to maximum mana",
+     "22% increased armour",
      ""
     ],
     [
-     "10% increased mana regeneration rate",
-     ""
+     "14% increased rarity of items found",
+     "key"
     ],
     [
-     "+6 to strength",
-     ""
+     "+28% to cold resistance",
+     "key"
     ],
     [
-     "Item level 8: no life or resistances",
+     "+19% to lightning resistance",
+     "key"
+    ],
+    [
+     "No life",
      "bad"
     ]
    ]
@@ -402,32 +397,32 @@
   },
   {
    "slot": "Boots",
-   "name": "Kraken Sole",
+   "name": "Pandemonium Sole",
    "rarity": "rare",
-   "wiki": "Embossed Boots",
+   "wiki": "Lizardscale Boots",
    "rolls": [
     [
-     "63 evasion",
+     "182 evasion (54% increased)",
      ""
     ],
     [
-     "+13 to maximum life",
-     ""
-    ],
-    [
-     "+11 to dexterity",
-     ""
-    ],
-    [
-     "1.4 life regeneration per second",
-     ""
-    ],
-    [
-     "7% increased rarity of items found",
+     "20% increased movement speed",
      "key"
     ],
     [
-     "No movement speed and no resistances",
+     "15% increased rarity of items found",
+     "key"
+    ],
+    [
+     "+10 to dexterity",
+     ""
+    ],
+    [
+     "+40 to stun threshold",
+     ""
+    ],
+    [
+     "No life or resistances",
      "bad"
     ]
    ]
@@ -536,5 +531,5 @@
   "Maxroll",
   "Poe-Vault"
  ],
- "gems_note": "Gem levels and socketed supports from the game's Skills panel (G), read by the coach tool on 2026-12-12 19:49. Spirit: Herald of Thunder, Ghost Dance and Wind Dancer are reserved (100 of 160). Spark (level 1) and Projected Mirage (level 10) are socketed but not on the bar. R, T and F are empty."
+ "gems_note": "Gem levels from the game's Skills panel (G), read by the coach tool on 2026-12-13 01:18. Spirit: 160 of 160 reserved (Herald of Thunder, Ghost Dance, Wind Dancer). Spark (level 1) is socketed but not on the bar. R, T and F are empty."
 }

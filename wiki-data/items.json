@@ -1,4 +1,31 @@
 {
+ "Azure Amulet": {
+  "name": "Azure Amulet",
+  "page": "Azure Amulet",
+  "item": {
+   "page": "Azure Amulet",
+   "name": "Azure Amulet",
+   "class": "Amulet",
+   "class_id": "Amulet",
+   "rarity": "Normal",
+   "base_item": null,
+   "required_level": "1",
+   "required_strength": null,
+   "required_dexterity": null,
+   "required_intelligence": null,
+   "implicit_stat_text": "(20-30)% increased Mana Regeneration Rate",
+   "explicit_stat_text": null,
+   "stat_text": "(20-30)% increased Mana Regeneration Rate",
+   "flavour_text": null,
+   "description": null,
+   "help_text": null,
+   "inventory_icon": "File:Azure Amulet inventory icon.png",
+   "tags": "amulet,default"
+  },
+  "weapon": null,
+  "armour": null,
+  "icon": "azure_amulet.png"
+ },
  "Bitterbloom": {
   "name": "Bitterbloom",
   "page": "Bitterbloom",
@@ -467,6 +494,33 @@
   },
   "icon": "lizardscale_boots.png"
  },
+ "Ornate Belt": {
+  "name": "Ornate Belt",
+  "page": "Ornate Belt",
+  "item": {
+   "page": "Ornate Belt",
+   "name": "Ornate Belt",
+   "class": "Belt",
+   "class_id": "Belt",
+   "rarity": "Normal",
+   "base_item": null,
+   "required_level": "31",
+   "required_strength": null,
+   "required_dexterity": null,
+   "required_intelligence": null,
+   "implicit_stat_text": "Has (1-2) [[Charm]] Slots<br>(15-10)% reduced [[Charm]] Charges used",
+   "explicit_stat_text": null,
+   "stat_text": "Has (1-2) [[Charm]] Slots<br>(15-10)% reduced [[Charm]] Charges used",
+   "flavour_text": null,
+   "description": null,
+   "help_text": null,
+   "inventory_icon": "File:Ornate Belt inventory icon.png",
+   "tags": "belt,default"
+  },
+  "weapon": null,
+  "armour": null,
+  "icon": "ornate_belt.png"
+ },
  "Rawhide Belt": {
   "name": "Rawhide Belt",
   "page": "Rawhide Belt",
@@ -736,6 +790,33 @@
    "movement_speed": "0"
   },
   "icon": "thunderstep.png"
+ },
+ "Toxic Quiver": {
+  "name": "Toxic Quiver",
+  "page": "Toxic Quiver",
+  "item": {
+   "page": "Toxic Quiver",
+   "name": "Toxic Quiver",
+   "class": "Quiver",
+   "class_id": "Quiver",
+   "rarity": "Normal",
+   "base_item": null,
+   "required_level": "39",
+   "required_strength": null,
+   "required_dexterity": null,
+   "required_intelligence": null,
+   "implicit_stat_text": "(20-30)% chance to Poison on Hit with [[Attack]]s",
+   "explicit_stat_text": null,
+   "stat_text": "(20-30)% chance to Poison on Hit with [[Attack]]s",
+   "flavour_text": null,
+   "description": null,
+   "help_text": "Can only be equipped if you are wielding a Bow.",
+   "inventory_icon": "File:Toxic Quiver inventory icon.png",
+   "tags": "quiver,default"
+  },
+  "weapon": null,
+  "armour": null,
+  "icon": "toxic_quiver.png"
  },
  "Two-Point Quiver": {
   "name": "Two-Point Quiver",
