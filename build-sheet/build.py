@@ -45,8 +45,8 @@ def first(text):
 
 
 def img(file, cls="ic", alt=""):
-    if not file:
-        return f'<span class="{cls} noicon"></span>'
+    if not file or not os.path.isfile(os.path.join(DATA, "icons", file)):
+        return ""
     return f'<img class="{cls}" src="{ICON_DIR}{esc(file)}" alt="{esc(alt)}">'
 
 
@@ -73,6 +73,8 @@ def support(name):
 
 
 def item(name):
+    if name not in ITEMS:
+        return dict(name=name, icon=None, base=[], implicit=[], req=[])
     e = ITEMS[name]
     it = e["item"]
     base = []
@@ -121,30 +123,40 @@ def header():
 
 def supports_section():
     cards = []
+    tiers = {t["name"]: t for entry in SUPPORTS.values() for t in entry["tiers"]}
     for plan in ME["support_plan"]:
-        s = skill(plan["skill"])
+        name = plan["skill"]
+        s = skill(name) if name in SKILLS else {}
+        title = wiki_link(s["page"], name) if s else esc(name)
+        info = [f'Level {plan["gem_level"]}', f'{len(plan["supports"])}/{plan["sockets"]} filled']
+        if plan.get("metric"):
+            info.append(plan["metric"])
         rows = []
         for sup in plan["supports"]:
-            pill = ""
-            if sup.get("pill"):
-                pill = f'<span class="pill{" boss" if sup.get("boss") else ""}">{esc(sup["pill"])}</span>'
-            if "gem" in sup:
-                g = support(sup["gem"])
-                tiers = f' <span class="tiers">{esc(" / ".join(g["tiers"]))}</span>' if len(g["tiers"]) > 1 else ""
-                rows.append(f'<div class="sup">{img(g["icon"], "ic sm")}<div><span class="name">{wiki_link(g["page"], g["name"])}</span>{pill}{tiers}'
-                            f'<div class="note">{esc(g["desc"])}</div></div></div>')
-            else:
-                rows.append(f'<div class="sup">{img("lightning_infusion.webp", "ic sm")}<div><span class="name">{esc(sup["buff"])}</span>{pill}'
-                            f'<div class="note">{esc(sup["note"])}</div></div></div>')
-        extra = f' · reserves {s["spirit"]} Spirit' if s["spirit"] else ""
+            gem = sup["gem"]
+            t = tiers.get(gem, {})
+            label = wiki_link(t["page"], gem) if t else esc(gem)
+            rows.append(f'<div class="sup">{img(t.get("icon"), "ic sm")}<span class="name">{label}</span></div>')
         cards.append(f"""<div class="card">
-    <div class="skill-head">{img(s['icon'], 'ic lg')}<div><h3>{wiki_link(s['page'], s['name'])}</h3><div class="tag">{esc(plan['tag'])}{extra}</div></div></div>
+    <div class="skill-head">{img(s.get('icon'), 'ic lg')}<div><h3>{title}</h3><div class="tag">{esc(' · '.join(info))}</div></div></div>
     {''.join(rows)}
+    <p class="muted small">{esc(plan['tag'])}</p>
   </div>""")
-    jo = item("Lesser Jeweller's Orb")
-    return f"""<h2><span class="n">2</span>Support gems</h2>
+    capacity = " · ".join(f"{k} {used}/{total}" for k, (used, total) in ME["support_capacity"].items())
+    return f"""<h2><span class="n">1</span>Skills and socketed gems</h2>
+<p class="muted small">Support capacity used · {esc(capacity)}</p>
 <div class="grid3">{''.join(cards)}</div>
-<div class="tip">{img(jo['icon'])}<div><b>{esc(ME['jeweller_tip'])}</b> <span class="muted">{esc(jo['desc'])} ({esc(jo['name'])}).</span></div></div>"""
+<div class="tip"><div>{esc(ME['jeweller_tip'])}</div></div>"""
+
+
+def tree_section():
+    tree = ME["passives"]
+    src = esc(tree["image"])
+    sets = esc(" · II ".join(tree["weapon_sets"]))
+    return f"""<h2><span class="n">2</span>Passive tree and Deadeye</h2>
+<p>Unspent points · {tree['skill_points_free']} passive · {tree['ascendancy_points_free']} ascendancy · Weapon sets I {sets}</p>
+<a href="{src}"><img src="{src}" style="width:100%;height:auto" loading="lazy" alt="Level 51 allocated paths in gold. Open full size"></a>
+{ideas_section([i for i in ME["ideas"] if i.get("section") == "tree"])}"""
 
 
 def upgrades_section():
@@ -159,6 +171,8 @@ def resist_section():
     data = json.dumps(ME["resistances"])
     return f"""<h2><span class="n">4</span>Resistances</h2>
 <div class="card"><div class="res" id="res"></div></div>
+<p class="muted small">{esc(ME['resistance_note'])}</p>
+<p><b>Recent deaths</b> · {esc(ME['deaths'])}</p>
 <script>
   const RES = {data}, CAP = {ME['res_cap']}, LO = -25, HI = 100;
   const COL = {{Fire: "#ff8a4c", Cold: "#7fc8ff", Lightning: "#49d9ff", Chaos: "#c47cff"}};
@@ -188,15 +202,12 @@ def skillbar_section():
     slots = []
     for b in ME["skill_bar"]:
         s = skill(b["skill"])
-        stats = "".join(f"<li>{esc(x)}</li>" for x in s["stats"][:3])
-        cost = ""
-        if s["cost"]:
-            (l1, c1), (l2, c2) = s["cost"]
-            cost = f'<div class="ds">Wiki cost: {c1} mana at gem level {l1}, {c2} at {l2}. Yours now: {b["mana"]}.</div>'
+        stats = "".join(f"<li>{esc(x)}</li>" for x in b["stats"])
+        cost = f'<div class="ds">{b["mana"]} mana · {esc(b["timing"])}</div>'
         lvl = ""
         if b.get("gem_level"):
             n = b.get("supports_socketed", 0)
-            lvl = f'<div class="lv">Gem level {b["gem_level"]} · {n} support{"s" if n != 1 else ""} socketed</div>'
+            lvl = f'<div class="lv">Level {b["gem_level"]} · {n} support{"s" if n != 1 else ""} socketed</div>'
         slots.append(f"""<div class="slot{' main' if b.get('main') else ''}"><span class="k">{esc(b['key'])}</span>{img(s['icon'])}
       <div class="nm">{wiki_link(s['page'], s['name'])}</div>{lvl}<div class="ds">{esc(s['desc'])}</div>{cost}
       <div class="tg">{esc(s['tags'])}</div>{'<ul class="sk">' + stats + '</ul>' if stats else ''}</div>""")
@@ -238,9 +249,12 @@ def conductivity_note(s):
     return out + "."
 
 
-def ideas_section():
+def ideas_section(ideas):
     cards = []
-    for idea in ME["ideas"]:
+    for idea in ideas:
+        if "text" in idea:
+            cards.append(f'<div class="idea"><div><div class="kind">{esc(idea["kind"])}</div><h3>{esc(idea["title"])}</h3><p>{esc(idea["text"])}</p></div></div>')
+            continue
         if "skill" in idea:
             s = skill(idea["skill"])
             icon, title, page, text = s["icon"], s["name"], s["page"], conductivity_note(s) if idea.get("note") == "conductivity" else s["desc"]
@@ -255,15 +269,15 @@ def ideas_section():
             icon, title, page = it["icon"], it["name"], it["page"]
             text = f"{it['base_item']}: " + "; ".join(it["explicit"])
         cards.append(f'<div class="idea">{img(icon, "ic lg")}<div><div class="kind">{esc(idea["kind"])}</div><h3>{wiki_link(page, title)}</h3><p>{esc(text)}</p></div></div>')
-    return f'<h2><span class="n">7</span>Ideas from the guides</h2>\n<div class="ideas">{"".join(cards)}</div>'
+    return f'<div class="ideas">{"".join(cards)}</div>'
 
 
 def footer():
     return f"""<footer>
   Build plan and guide ideas from community guides by <b>{'</b> and <b>'.join(map(esc, ME['credits']))}</b>.
   Skill, gem and item data and icons from the <a href="https://www.poe2wiki.net">poe2wiki.net</a> data API (Cargo tables),
-  fetched {esc(SOURCES['fetched'])} into <code>wiki-data\\</code>; the Lightning Infusion buff icon is from <a href="https://poe2db.tw">PoE2DB</a>.
-  Character stats and item rolls read from the game on 12 December 2026. Path of Exile 2 is a game by Grinding Gear Games.
+  fetched {esc(SOURCES['fetched'])} into <code>wiki-data\\</code>.
+  Character stats and item rolls captured {esc(ME['captured'])}. Path of Exile 2 is a game by Grinding Gear Games.
 </footer>"""
 
 
@@ -280,11 +294,13 @@ def main():
 <div class="wrap">
 {header()}
 {supports_section()}
+{tree_section()}
 {upgrades_section()}
 {resist_section()}
 {skillbar_section()}
 {gear_section()}
-{ideas_section()}
+<h2><span class="n">7</span>Optional gem swaps</h2>
+{ideas_section([i for i in ME["ideas"] if i.get("section") != "tree"])}
 {footer()}
 </div>
 </body>

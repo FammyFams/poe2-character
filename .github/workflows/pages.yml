@@ -1,4 +1,5 @@
-# Publishes the repo root (index.html, latest.html, reports/, build-sheet/, wiki-data/) to GitHub Pages on every push to main.
+# Builds the Astro site in site/ (which copies in reports/, build-sheet/ and the currency data) and publishes it to
+# GitHub Pages on every push to main.
 name: Deploy site to GitHub Pages
 
 on:
@@ -16,16 +17,21 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: withastro/action@v6
         with:
-          path: .
+          path: site
+          node-version: 22
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v4

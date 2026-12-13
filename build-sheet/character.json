@@ -1,16 +1,20 @@
 {
- "_about": "What the wiki can't know: read from the game (character sheet, item text, skill tooltips) by the coach tool's capture on 2026-12-13 01:18 at level 45, plus the plan from the guides. build.py merges this with ..\\wiki-data\\*.json.",
+ "_about": "Kingsmarch, Act 4 (G4_town). Stats and equipped rolls from the coach capture. Levels include global bonuses. Hotbar costs include supports. Socket order follows the Skills panel.",
  "name": "Fammerman",
- "level": 45,
+ "level": 51,
  "ascendancy": "Deadeye",
  "act": "Act 4",
  "stats": {
-  "Life": 720,
+  "Life": 986,
   "Energy shield": 44,
-  "Mana": 286,
-  "Strength": 23,
-  "Dexterity": 144,
-  "Intelligence": 28
+  "Mana": 326,
+  "Strength": 33,
+  "Dexterity": 149,
+  "Intelligence": 33,
+  "Armour": "16%",
+  "Evasion": "15%",
+  "Block": "0%",
+  "Item rarity": "75%"
  },
  "spirit": {
   "used": 160,
@@ -27,7 +31,7 @@
   ],
   [
    "Lightning",
-   6
+   21
   ],
   [
    "Chaos",
@@ -39,107 +43,236 @@
   {
    "key": "LMB",
    "skill": "Lightning Arrow",
-   "mana": 19,
+   "mana": 30,
    "main": true,
-   "gem_level": 11,
-   "supports_socketed": 3
+   "gem_level": 13,
+   "supports_socketed": 4,
+   "timing": "0.45 s attack",
+   "base_level": 11,
+   "stats": [
+    "The projectile converts 80% of physical damage to lightning and cannot chain.",
+    "Beams convert 100% and chain twice before supports.",
+    "Up to three extra targets within 3.2 metres."
+   ]
   },
   {
    "key": "RMB",
    "skill": "Barrage",
-   "mana": 27,
+   "mana": 40,
    "gem_level": 10,
-   "supports_socketed": 2
+   "supports_socketed": 2,
+   "timing": "0.67 s cast · 2 s cooldown",
+   "stats": [
+    "Two repeats plus one per Frenzy Charge spent.",
+    "Repeats deal 50% less damage.",
+    "Adds 510% of the empowered attack time to cooldown, capped at 30 seconds."
+   ]
   },
   {
    "key": "Q",
    "skill": "Lightning Rod",
-   "mana": 14,
-   "gem_level": 11,
-   "supports_socketed": 2
+   "mana": 20,
+   "gem_level": 13,
+   "supports_socketed": 3,
+   "timing": "0.41 s attack",
+   "base_level": 11,
+   "stats": [
+    "Converts all physical damage to lightning.",
+    "Up to 10 rods with a 2 metre burst radius.",
+    "Each lasts 20 seconds or eight chains."
+   ]
   },
   {
    "key": "E",
    "skill": "Voltaic Mark",
-   "mana": 39,
+   "mana": 46,
    "gem_level": 9,
-   "supports_socketed": 1
+   "supports_socketed": 1,
+   "timing": "0.50 s use · 0.50 s cooldown",
+   "stats": [
+    "Mark lasts 8 seconds and increases Electrocute buildup by 29%.",
+    "Hit the primed target to Electrocute it.",
+    "Gain 30% extra lightning damage for 10 seconds."
+   ]
   }
  ],
  "support_plan": [
   {
    "skill": "Lightning Arrow",
-   "tag": "Main attack · gets Jeweller's Orbs first",
+   "gem_level": 13,
+   "sockets": 4,
    "supports": [
     {
-     "gem": "Rapid Attacks"
+     "gem": "Chain II"
     },
     {
-     "gem": "Lightning Attunement"
+     "gem": "Rapid Attacks I"
     },
     {
-     "gem": "Chain",
-     "pill": "swap out for bosses",
-     "boss": true
+     "gem": "Elemental Armament II"
     },
     {
-     "gem": "Elemental Armament",
-     "pill": "4th socket"
+     "gem": "Fork"
     }
-   ]
+   ],
+   "tag": "Keep Fork for packs. Against a lone boss, try a spare Lightning Attunement in its place. Keep Chain II for the beams that hit rods.",
+   "metric": "2,742 DPS",
+   "base_level": 11
   },
   {
    "skill": "Lightning Rod",
-   "tag": "Area damage on Q",
+   "gem_level": 13,
+   "sockets": 3,
    "supports": [
     {
-     "gem": "Concentrated Area"
+     "gem": "Elemental Armament II"
     },
     {
-     "gem": "Elemental Armament"
+     "gem": "Elemental Focus"
     },
     {
-     "buff": "Lightning Infusion",
-     "pill": "bosses",
-     "boss": true,
-     "note": "A buff, not a support gem: Orb of Storms drops it when the orb expires. Pick it up before boss fights."
+     "gem": "Deliberation"
     }
-   ]
+   ],
+   "tag": "Plant rods before firing. Elemental Focus gives 25% more elemental damage but prevents ailments. Deliberation adds 20% more damage and slows movement while firing. Place rods between boss attacks.",
+   "metric": "1,568 DPS",
+   "base_level": 11
   },
   {
    "skill": "Herald of Thunder",
-   "tag": "Level 10, 3 supports, switched on in combat",
+   "gem_level": 11,
+   "sockets": 3,
    "supports": [
     {
      "gem": "Lightning Attunement"
+    },
+    {
+     "gem": "Shock"
+    },
+    {
+     "gem": "Elemental Armament II"
     }
-   ]
+   ],
+   "tag": "Active in combat. Kill a shocked enemy with a non-Herald attack to trigger bolts on the next three attack hits.",
+   "metric": "320 damage"
+  },
+  {
+   "skill": "Barrage",
+   "gem_level": 10,
+   "sockets": 2,
+   "supports": [
+    {
+     "gem": "Perpetual Charge"
+    },
+    {
+     "gem": "Heightened Charges"
+    }
+   ],
+   "tag": "Both links rely on spending Frenzy Charges. If you rarely have charges, test Premeditation and Murderous Intent instead. Barrage still grants two repeats without charges."
+  },
+  {
+   "skill": "Voltaic Mark",
+   "gem_level": 9,
+   "sockets": 2,
+   "supports": [
+    {
+     "gem": "Mark of Siphoning I"
+    }
+   ],
+   "tag": "The mark grants 30% extra lightning damage on Electrocution. Wait for the buff to expire before marking again. Siphoning leeches only physical attack damage, so try removing it to save mana."
+  },
+  {
+   "skill": "Projected Mirage",
+   "gem_level": 10,
+   "sockets": 3,
+   "supports": [
+    {
+     "gem": "Lightning Arrow"
+    },
+    {
+     "gem": "Unidentified green support"
+    },
+    {
+     "gem": "Elemental Armament (tier unclear)"
+    }
+   ],
+   "tag": "All three sockets are occupied. The first looks like Lightning Arrow and the last matches Elemental Armament. These are visual matches only.",
+   "metric": "1,691 DPS"
+  },
+  {
+   "skill": "Wind Dancer",
+   "gem_level": 6,
+   "sockets": 2,
+   "supports": [
+    {
+     "gem": "Maim"
+    },
+    {
+     "gem": "Living Lightning I"
+    }
+   ],
+   "tag": "Each stage grants 10% more evasion. Move away after a hit to rebuild all three stages over 4.2 seconds."
+  },
+  {
+   "skill": "Ghost Dance",
+   "gem_level": 6,
+   "sockets": 2,
+   "supports": [
+    {
+     "gem": "Precision I"
+    }
+   ],
+   "tag": "Precision I adds 10 Spirit to the base 30. With only 44 energy shield, prioritise life and resistances before investing in more shield recovery."
+  },
+  {
+   "skill": "Spark",
+   "gem_level": 3,
+   "sockets": 2,
+   "supports": [
+    {
+     "gem": "Shock Conduction I"
+    },
+    {
+     "gem": "Innervate"
+    }
+   ],
+   "tag": "Off the bar. If unused, remove its supports first when you need capacity.",
+   "metric": "41 DPS",
+   "base_level": 1
+  },
+  {
+   "skill": "Bow Shot",
+   "gem_level": 14,
+   "sockets": 3,
+   "supports": [],
+   "tag": "Basic attack. Leave these sockets open while Lightning Arrow is your main attack.",
+   "metric": "2,628 DPS"
   }
  ],
- "jeweller_tip": "Jeweller's Orbs go to Lightning Arrow first.",
+ "jeweller_tip": "Lightning Arrow already has four supports, up from three at level 40. Save your currency for defences. For bosses, use Voltaic Mark → Lightning Rod → Barrage → Lightning Arrow. One of each costs 136 of 326 mana before recovery.",
  "upgrades": [
   {
    "icons": [
-    "Ornate Belt",
-    "Byrnabas"
+    "Ruby Charm",
+    "Thawing Charm"
    ],
-   "title": "Belt: lightning and cold resistance (next buy)",
-   "text": "Lightning is only 6%. The belt still has thorns and stun threshold. Dire Girdle (Ornate Belt, level 38, about 1 ex) keeps 2 charm slots and adds +24% cold and +25% lightning. Search: total cold res 20+, total lightning res 20+, level 45 or lower."
+   "title": "Replace the Ruby Charm first",
+   "text": "Fire already reaches 75% without the charm. Check the stash for a lightning resistance charm to use on lightning hits. Keep freeze protection. Temporary resistance still leaves a gap between triggers."
   },
   {
    "icons": [
-    "Safrin's Resolve",
+    "Lizardscale Boots"
+   ],
+   "title": "Add permanent lightning resistance on boots",
+   "text": "Pandemonium Sole has no life or resistances. Look for level 51 or lower, 20%+ movement speed, 15%+ rarity and 25%+ lightning resistance. That takes lightning from 21% to 46%. Prefer life or cold if cheap. Check Dexterity requirements before losing 10 Dex."
+  },
+  {
+   "icons": [
+    "Swathed Cap",
     "Ruby Ring"
    ],
-   "title": "Swap the fire ring for lightning resistance",
-   "text": "Fire is 80% before the 75% cap, so Brimstone Spiral's fire is partly wasted. A ring with lightning and cold resistance plus rarity fixes the rest. Safrin's Resolve gives 5–10% cold and lightning per item with fire resistance and keeps rarity."
-  },
-  {
-   "icons": [
-    "Thunderstep"
-   ],
-   "title": "More life",
-   "text": "720 life is low for Act 4. Look for life on the belt and ring when you replace them; the helmet has none either."
+   "title": "Add cold resistance and life on a helmet",
+   "text": "Aim for 13%+ rarity, 15%+ fire and 20%+ cold. That keeps fire capped and brings cold to 59%. Prefer life if affordable. Check the loss of 62 mana and 9 Dex. Keep Brimstone Spiral for now. Its Intelligence helps support five Int links that need 25 Int total. Removing it leaves 41% fire with the current helmet and costs 11 Int and 7% rarity."
   }
  ],
  "gear": [
@@ -150,32 +283,36 @@
    "wiki": "Widowhail",
    "rolls": [
     [
-     "225% increased bonuses gained from equipped quiver",
+     "Physical Damage: 6-9",
+     ""
+    ],
+    [
+     "Lightning Damage: 2-50 (lightning)",
      "key"
     ],
     [
-     "Adds 1 to 10 lightning damage (rune)",
+     "Critical Hit Chance: 5.00%",
      ""
     ],
     [
-     "Gain 15 life per enemy killed (rune)",
-     ""
-    ]
-   ]
-  },
-  {
-   "slot": "Rune in the bow",
-   "name": "Lesser Storm Rune",
-   "rarity": "magic",
-   "wiki": "Lesser Storm Rune",
-   "rolls": [
-    [
-     "Martial weapon: adds 1 to 10 lightning damage",
+     "Attacks per Second: 1.20",
      ""
     ],
     [
-     "The second rune socket holds a life-on-kill rune",
+     "Requires: Level 30",
      ""
+    ],
+    [
+     "2 rune sockets",
+     ""
+    ],
+    [
+     "Adds 2 to 50 Lightning Damage (rune)",
+     "key"
+    ],
+    [
+     "225% increased bonuses gained from Equipped Quiver",
+     "key"
     ]
    ]
   },
@@ -186,55 +323,35 @@
    "wiki": "Toxic Quiver",
    "rolls": [
     [
-     "15% increased magnitude of poison (implicit)",
+     "Requires: Level 39",
      ""
     ],
     [
-     "Adds 1 to 32 lightning damage to attacks",
-     "key"
-    ],
-    [
-     "27% increased damage with bow skills",
-     "key"
-    ],
-    [
-     "13% increased attack speed",
-     "key"
-    ],
-    [
-     "23% increased critical hit chance for attacks",
+     "15% increased Magnitude of Poison you inflict",
      ""
     ],
     [
-     "+192 to accuracy rating",
-     ""
-    ],
-    [
-     "Gain 7 mana per enemy killed",
-     ""
-    ]
-   ]
-  },
-  {
-   "slot": "Chest",
-   "name": "Enfolding Dawn",
-   "rarity": "unique",
-   "wiki": "Enfolding Dawn",
-   "rolls": [
-    [
-     "41 armour, 26 energy shield (62% increased)",
-     ""
-    ],
-    [
-     "+100 to Spirit",
+     "Adds 1 to 32 Lightning damage to Attacks",
      "key"
     ],
     [
-     "+13% to all elemental resistances",
+     "+192 to Accuracy Rating",
+     ""
+    ],
+    [
+     "27% increased Damage with Bow Skills",
      "key"
     ],
     [
-     "Gain no inherent bonus from Intelligence",
+     "Gain 7 Mana per enemy killed",
+     ""
+    ],
+    [
+     "13% increased Attack Speed",
+     "key"
+    ],
+    [
+     "23% increased Critical Hit Chance for Attacks",
      ""
     ]
    ]
@@ -246,23 +363,83 @@
    "wiki": "Swathed Cap",
    "rolls": [
     [
-     "171 evasion (35% increased)",
+     "Evasion Rating: 171",
      ""
     ],
     [
-     "+62 to maximum mana",
+     "Requires: Level 26, 38 Dex",
      ""
     ],
     [
-     "+20% to fire resistance",
+     "+53 to maximum Mana",
      ""
     ],
     [
-     "13% increased rarity of items found",
+     "19% increased Evasion Rating",
+     ""
+    ],
+    [
+     "+9 to maximum Mana",
+     ""
+    ],
+    [
+     "16% increased Evasion Rating",
+     ""
+    ],
+    [
+     "+20% to Fire Resistance",
      "key"
     ],
     [
-     "+9 to dexterity",
+     "13% increased Rarity of Items found",
+     "key"
+    ],
+    [
+     "+9 to Dexterity",
+     ""
+    ]
+   ]
+  },
+  {
+   "slot": "Chest",
+   "name": "Enfolding Dawn",
+   "rarity": "unique",
+   "wiki": "Enfolding Dawn",
+   "rolls": [
+    [
+     "Armour: 41",
+     ""
+    ],
+    [
+     "Energy Shield: 26",
+     ""
+    ],
+    [
+     "Requires: Level 15",
+     ""
+    ],
+    [
+     "1 rune socket",
+     ""
+    ],
+    [
+     "+14% to Cold Resistance (rune)",
+     "key"
+    ],
+    [
+     "62% increased Armour and Energy Shield",
+     ""
+    ],
+    [
+     "+100 to Spirit",
+     "key"
+    ],
+    [
+     "+13% to all Elemental Resistances",
+     "key"
+    ],
+    [
+     "Gain no inherent bonus from Intelligence — Unscalable Value",
      ""
     ]
    ]
@@ -274,28 +451,36 @@
    "wiki": "Azure Amulet",
    "rolls": [
     [
-     "22% increased mana regeneration rate (implicit)",
+     "Requires: Level 40",
      ""
     ],
     [
-     "22% increased armour",
+     "22% increased Mana Regeneration Rate",
      ""
     ],
     [
-     "14% increased rarity of items found",
+     "22% increased Armour",
+     ""
+    ],
+    [
+     "14% increased Rarity of Items found",
      "key"
     ],
     [
-     "+28% to cold resistance",
+     "+56 to maximum Life",
      "key"
     ],
     [
-     "+19% to lightning resistance",
+     "+19% to Lightning Resistance",
      "key"
     ],
     [
-     "No life",
-     "bad"
+     "+28% to Cold Resistance",
+     "key"
+    ],
+    [
+     "+2 to Level of all Projectile Skills",
+     "key"
     ]
    ]
   },
@@ -306,28 +491,36 @@
    "wiki": "Iron Ring",
    "rolls": [
     [
-     "Adds 1 to 4 physical damage to attacks",
+     "Requires: Level 17",
      ""
     ],
     [
-     "18% increased rarity of items found (two mods)",
+     "Adds 1 to 4 Physical Damage to Attacks",
+     ""
+    ],
+    [
+     "11% increased Rarity of Items found",
      "key"
     ],
     [
-     "+14 to maximum mana",
+     "+14 to maximum Mana",
      ""
     ],
     [
-     "Adds 1 to 5 lightning damage to attacks",
+     "Adds 1 to 5 Lightning damage to Attacks",
      "key"
     ],
     [
-     "+4% to all elemental resistances",
+     "+4% to all Elemental Resistances",
+     "key"
+    ],
+    [
+     "+16 to Strength",
      ""
     ],
     [
-     "+16 to strength",
-     ""
+     "7% increased Rarity of Items found",
+     "key"
     ]
    ]
   },
@@ -338,32 +531,36 @@
    "wiki": "Ruby Ring",
    "rolls": [
     [
-     "+29% to fire resistance",
+     "Requires: Level 8",
      ""
     ],
     [
-     "+10% to fire resistance (fire is already over the cap)",
-     "bad"
-    ],
-    [
-     "11% increased fire damage",
-     ""
-    ],
-    [
-     "Adds 3 to 8 fire damage to attacks",
-     ""
-    ],
-    [
-     "+24 to maximum life",
-     ""
-    ],
-    [
-     "7% increased rarity of items found",
+     "+29% to Fire Resistance",
      "key"
     ],
     [
-     "+11 to intelligence",
+     "11% increased Fire Damage",
      ""
+    ],
+    [
+     "+24 to maximum Life",
+     "key"
+    ],
+    [
+     "Adds 3 to 8 Fire damage to Attacks",
+     ""
+    ],
+    [
+     "+11 to Intelligence",
+     ""
+    ],
+    [
+     "7% increased Rarity of Items found",
+     "key"
+    ],
+    [
+     "+10% to Fire Resistance",
+     "key"
     ]
    ]
   },
@@ -374,24 +571,28 @@
    "wiki": "Stitched Gloves",
    "rolls": [
     [
-     "18 energy shield",
+     "Energy Shield: 18",
      ""
     ],
     [
-     "+74 to maximum life",
-     "key"
-    ],
-    [
-     "Adds 1 to 22 lightning damage to attacks",
-     "key"
-    ],
-    [
-     "8% increased rarity of items found",
-     "key"
-    ],
-    [
-     "+24% to fire resistance",
+     "Requires: Level 28, 22 Int",
      ""
+    ],
+    [
+     "+74 to maximum Life",
+     "key"
+    ],
+    [
+     "Adds 1 to 22 Lightning damage to Attacks",
+     "key"
+    ],
+    [
+     "8% increased Rarity of Items found",
+     "key"
+    ],
+    [
+     "+24% to Fire Resistance",
+     "key"
     ]
    ]
   },
@@ -402,103 +603,227 @@
    "wiki": "Lizardscale Boots",
    "rolls": [
     [
-     "182 evasion (54% increased)",
+     "Evasion Rating: 182",
      ""
     ],
     [
-     "20% increased movement speed",
+     "Requires: Level 33, 45 Dex",
+     ""
+    ],
+    [
+     "23% increased Evasion Rating",
+     ""
+    ],
+    [
+     "+40 to Stun Threshold",
+     ""
+    ],
+    [
+     "31% increased Evasion Rating",
+     ""
+    ],
+    [
+     "20% increased Movement Speed",
      "key"
     ],
     [
-     "15% increased rarity of items found",
+     "+10 to Dexterity",
+     ""
+    ],
+    [
+     "15% increased Rarity of Items found",
      "key"
-    ],
-    [
-     "+10 to dexterity",
-     ""
-    ],
-    [
-     "+40 to stun threshold",
-     ""
-    ],
-    [
-     "No life or resistances",
-     "bad"
     ]
    ]
   },
   {
    "slot": "Belt",
-   "name": "Skull Lock",
+   "name": "Horror Harness",
    "rarity": "rare",
-   "wiki": "Rawhide Belt",
+   "wiki": "Plate Belt",
    "rolls": [
     [
-     "Has 2 charm slots",
+     "Requires: Level 36",
      ""
     ],
     [
-     "35% increased life recovery from flasks",
+     "+173 to Armour",
      ""
     ],
     [
-     "16 to 22 physical thorns damage",
-     "bad"
-    ],
-    [
-     "21% increased flask mana recovery rate",
+     "Has 2 Charm Slots",
      ""
     ],
     [
-     "3.3 life regeneration per second",
+     "+118 to maximum Life",
+     "key"
+    ],
+    [
+     "+15% to Lightning Resistance",
+     "key"
+    ],
+    [
+     "+5 to Strength",
      ""
     ],
     [
-     "+7 to stun threshold",
-     "bad"
+     "7% increased Flask Charges gained",
+     ""
     ]
    ]
   },
   {
-   "slot": "Charm",
+   "slot": "Life Flask",
+   "name": "Compact Transcendent Life Flask of the Copious",
+   "rarity": "magic",
+   "wiki": "Transcendent Life Flask",
+   "rolls": [
+    [
+     "Recovers 1243 Life over 4 Seconds",
+     ""
+    ],
+    [
+     "Consumes 10 of 98 Charges on use",
+     ""
+    ],
+    [
+     "Requires: Level 50",
+     ""
+    ],
+    [
+     "48% increased Amount Recovered",
+     ""
+    ],
+    [
+     "31% increased maximum Charges",
+     ""
+    ]
+   ]
+  },
+  {
+   "slot": "Mana Flask",
+   "name": "Full-bodied Gargantuan Mana Flask of the Copious",
+   "rarity": "magic",
+   "wiki": "Gargantuan Mana Flask",
+   "rolls": [
+    [
+     "Recovers 281 Mana over 2 Seconds",
+     ""
+    ],
+    [
+     "Consumes 10 of 102 Charges on use",
+     ""
+    ],
+    [
+     "Requires: Level 40",
+     ""
+    ],
+    [
+     "52% increased Amount Recovered",
+     ""
+    ],
+    [
+     "37% increased maximum Charges",
+     ""
+    ]
+   ]
+  },
+  {
+   "slot": "Charm 1",
    "name": "Investigator's Ruby Charm of the Medic",
    "rarity": "magic",
    "wiki": "Ruby Charm",
    "rolls": [
     [
-     "+25% to fire resistance for 4.6 seconds, when you take fire damage",
+     "Lasts 4.60 Seconds",
+     ""
+    ],
+    [
+     "Consumes 20 of 40 Charges on use",
+     ""
+    ],
+    [
+     "+25% to Fire Resistance",
+     "key"
+    ],
+    [
+     "Requires: Level 6",
+     ""
+    ],
+    [
+     "Used when you take Fire damage from a Hit",
+     ""
+    ],
+    [
+     "16% increased Duration",
+     ""
+    ],
+    [
+     "22% Chance to gain a charge when you kill an enemy",
      ""
     ]
    ]
   },
   {
-   "slot": "Charm",
+   "slot": "Charm 2",
    "name": "Soaked Thawing Charm of the Copious",
    "rarity": "magic",
    "wiki": "Thawing Charm",
    "rolls": [
     [
-     "Immune to freeze for 3 seconds, when you're frozen",
+     "Lasts 3 Seconds",
      ""
     ],
     [
-     "Recover 43 mana when used",
+     "Consumes 40 of 54 Charges on use",
+     ""
+    ],
+    [
+     "Grants Immunity to Freeze",
+     ""
+    ],
+    [
+     "Requires: Level 12",
+     ""
+    ],
+    [
+     "Used when you become Frozen",
+     ""
+    ],
+    [
+     "Recover 43 Mana when Used",
+     ""
+    ],
+    [
+     "37% increased maximum Charges",
      ""
     ]
    ]
   },
   {
-   "slot": "Charm",
-   "name": "Dawnlit Stone Charm of the Foliage",
-   "rarity": "magic",
-   "wiki": "Stone Charm",
+   "slot": "Charm 3",
+   "name": "Silver Charm",
+   "rarity": "normal",
+   "wiki": "Silver Charm",
    "rolls": [
     [
-     "Cannot be stunned for 3 seconds, when you're stunned",
+     "Lasts 3 Seconds",
      ""
     ],
     [
-     "Also grants 97 guard",
+     "Consumes 20 of 40 Charges on use",
+     ""
+    ],
+    [
+     "Your speed is unaffected by Slows",
+     ""
+    ],
+    [
+     "Requires: Level 10",
+     ""
+    ],
+    [
+     "Used when you are affected by a Slow",
      ""
     ]
    ]
@@ -506,13 +831,22 @@
  ],
  "ideas": [
   {
-   "kind": "Curse",
-   "skill": "Conductivity",
-   "note": "conductivity"
+   "kind": "Allocated paths",
+   "title": "Ranger to the eastern clusters",
+   "text": "The gold path runs southeast, loops around the lower tree and reaches the far-right green cluster. Several lightning clusters are lit. Two Deadeye branches each have a small node and a notable. Neither view labels the nodes.",
+   "section": "tree"
   },
   {
-   "kind": "Deadeye ascendancy · take first",
-   "passive": "Gathering Winds"
+   "kind": "Next 5 points",
+   "title": "Start with nearby evasion",
+   "text": "Search for evasion along the existing path. Spend two or three points on the nearest useful cluster for Wind Dancer and Ghost Dance. Use the remaining points for nearby elemental resistance if available, otherwise take bow attack speed.",
+   "section": "tree"
+  },
+  {
+   "kind": "Deadeye · next trial",
+   "title": "Check the two lit notables",
+   "text": "Hover both before spending. If Gathering Winds is missing, take it for Tailwind on skill use. If already taken, look for Wind Ward to reduce incoming damage. If both are allocated, consider Far Shot for ranged fights.",
+   "section": "tree"
   },
   {
    "kind": "Support for Barrage",
@@ -523,13 +857,40 @@
    "gem": "Murderous Intent"
   },
   {
-   "kind": "Unique belt",
-   "item": "Ingenuity"
+   "kind": "Curse",
+   "skill": "Conductivity",
+   "note": "conductivity"
   }
  ],
  "credits": [
   "Maxroll",
   "Poe-Vault"
  ],
- "gems_note": "Gem levels from the game's Skills panel (G), read by the coach tool on 2026-12-13 01:18. Spirit: 160 of 160 reserved (Herald of Thunder, Ghost Dance, Wind Dancer). Spark (level 1) is socketed but not on the bar. R, T and F are empty."
+ "gems_note": "R, T and F are empty. Gloom Charm adds two projectile levels to Lightning Arrow, Lightning Rod and Spark. The bar shows supported mana costs. The HUD shows 0 of 160 Spirit free.",
+ "captured": "2026-12-13 05:25",
+ "resistance_note": "Fire is 80% uncapped, just five points over 75%. Lightning needs 54 points and cold needs 36. Keep Gloom Charm (+28 cold, +19 lightning), Enfolding Dawn (+13 to all elements and a +14 cold rune) and Horror Harness (+15 lightning). After the boot and helmet targets, you still need 29 lightning and 16 cold. Keep at least 75% item rarity across gear. Keep Brood Flight and Widowhail. The bow multiplies the quiver’s 1–32 lightning, 27% bow damage and 13% attack speed by 3.25.",
+ "deaths": "Of the last 25, 20 were in Act 3, four in Act 4 and one in Conquerors_GoblinCamp. Seven were in G3_14, including six in under five minutes. Early Act 4 had two in G4_1_2 and one in G4_1_1. The log records locations only, so the damage types are unknown.",
+ "support_capacity": {
+  "Str": [
+   4,
+   6
+  ],
+  "Dex": [
+   11,
+   29
+  ],
+  "Int": [
+   5,
+   6
+  ]
+ },
+ "passives": {
+  "skill_points_free": 0,
+  "ascendancy_points_free": 0,
+  "weapon_sets": [
+   "16 (16)",
+   "16 (16)"
+  ],
+  "image": "tree-51.jpg"
+ }
 }

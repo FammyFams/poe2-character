@@ -74,7 +74,9 @@ foreach ($c in $Currencies) {
   if ($script:stopped) { break }     # don't record a half-read currency
   $ask = @($buy | Where-Object { $_.get -gt 0 } | ForEach-Object { [ordered]@{ r = [Math]::Round($_.pay / $_.get, 4); s = [Math]::Floor($_.stock) } } | Sort-Object { $_.r } | Select-Object -First 8)
   $bid = @($sell | Where-Object { $_.pay -gt 0 } | ForEach-Object { $r = $_.get / $_.pay; [ordered]@{ r = [Math]::Round($r, 4); s = [Math]::Floor($_.stock / $r) } } | Sort-Object { - $_.r } | Select-Object -First 8)
-  [void]$readings.Add([ordered]@{ t = (Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ'); src = 'trade'; scan = $scanId; cur = $c; ask = $ask; bid = $bid })
+  # re-read the file first so readings added meanwhile (add-ingame.ps1) are kept
+  $readings = [Collections.ArrayList]@(); if (Test-Path $File) { $old = [IO.File]::ReadAllText($File) | ConvertFrom-Json; foreach ($x in $old) { [void]$readings.Add($x) } }
+  [void]$readings.Add([ordered]@{ t =(Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ'); src = 'trade'; scan = $scanId; cur = $c; ask = $ask; bid = $bid })
   $n++
   Write-Host ("  {0,-24} buy {1,-8} sell {2}" -f $c, $(if ($ask.Count) { "$($ask[0].r) ex" } else { '-' }), $(if ($bid.Count) { "$($bid[0].r) ex" } else { '-' }))
   [IO.File]::WriteAllText($File, (ConvertTo-Json @($readings) -Depth 6 -Compress), $utf8)

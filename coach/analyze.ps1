@@ -8,7 +8,9 @@
 
     powershell -File analyze.ps1 [-NoTrade] [-NoOpen]
 #>
-param([switch]$NoTrade, [switch]$NoOpen, [switch]$KeepSearches)   # -KeepSearches: reuse last-run\searches.json instead of planning new ones
+param([switch]$NoTrade, [switch]$NoOpen, [switch]$KeepSearches,   # -KeepSearches: reuse last-run\searches.json instead of planning new ones
+      [ValidateSet('claude', 'codex')][string]$Worker = 'claude',  # -Worker codex: the user's ChatGPT plan (Codex CLI) does the planning and the report
+      [string]$Model = 'gpt-6.3-astra')
 $ErrorActionPreference = 'Stop'
 $Here    = Split-Path -Parent $MyInvocation.MyCommand.Path
 $Run     = Join-Path $Here 'last-run'
@@ -21,6 +23,33 @@ $logText = Get-Content -Raw (Join-Path $Run 'log.txt')
 $name = if ($logText -match 'Character: (\S+)') { $Matches[1] } else { 'character' }
 
 function Invoke-Claude([string]$promptFile, [string[]]$tools) {
+  if ($Worker -eq 'codex') {
+    # Codex gets the same prompt plus everything Claude would have: the vault, Claude's memory notes and skills.
+    $ctx = @"
+You are working for Claude (the lead) on the user's Path of Exile 2 coach. Before you start, read what Claude knows:
+- The run's files are in this folder: $Run (gear.txt, log.txt, player-notes.md, trade.md, previous\, and the screenshots;
+  the character sheet, passive tree and skill tooltip screenshots are attached as images).
+- The user's Obsidian vault: A:\Users\matth\Desktop\obsidian brain (read "1 - Projects\PoE2 Character Coach.md",
+  "1 - Projects\Path of Exile 2 Build.md" and "1 - Projects\PoE2 Currency Exchange.md").
+- Claude's memory notes: C:\Users\matth\.claude\projects\a--Users-matth-Desktop-gaming\memory\ (start with MEMORY.md).
+- The current build sheet data: A:\Users\matth\Desktop\gaming\Path of Exile 2\build-sheet\character.json and ..\wiki-data\.
+- Claude's skills (for page design rules): C:\Users\matth\.claude\skills\ (taste-skill\references\app-screens.md).
+Never message, whisper or contact anyone. Then do this task:
+
+"@
+    $prompt = $ctx + (Get-Content -Raw (Join-Path $Here $promptFile))
+    $outFile = Join-Path $Run ("codex-" + [IO.Path]::GetFileNameWithoutExtension($promptFile) + '.txt')
+    $cx = @()
+    if ($tools -contains 'WebSearch') { $cx += '--search' }
+    $cx += @('exec', '--skip-git-repo-check', '--sandbox', 'read-only', '-m', $Model, '-C', $Run, '-o', $outFile)
+    foreach ($img in 'character-sheet.png', 'passives.png', 'skill-LMB.png', 'skill-RMB.png') {
+      $p = Join-Path $Run $img; if (Test-Path $p) { $cx += @('-i', $p) }
+    }
+    $cx += '-'
+    $prompt | & codex @cx | Out-Null
+    if (-not (Test-Path $outFile)) { throw "Codex returned nothing for $promptFile" }
+    return [IO.File]::ReadAllText($outFile)
+  }
   Push-Location $Run
   try { return (Get-Content -Raw (Join-Path $Here $promptFile) | & claude -p --allowedTools @tools --add-dir $Run | Out-String) }
   finally { Pop-Location }

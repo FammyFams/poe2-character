@@ -1,0 +1,62 @@
+---
+import Site from '../layouts/Site.astro';
+import reportFiles from '../data/reports.json';
+import { quote, trades, name, fx, signed, ratio, LEAGUE, history } from '../lib/market';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
+const reports = (reportFiles as string[]).map((f) => {
+  const m = f.match(/^(.*)-(\d{4})-(\d\d)-(\d\d)_(\d\d)(\d\d)\.html$/);
+  const when = m ? new Date(Date.UTC(+m[2], +m[3] - 1, +m[4], +m[5], +m[6])) : null;
+  return { file: f, who: m ? m[1] : f.replace(/\.html$/, ''),
+    date: when ? when.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }) : '',
+    time: m ? `${m[5]}:${m[6]}` : '' };
+});
+const latest = reports[0];
+const cow = history.leagues.find((l: any) => l.id === 'cow');
+const dayNo = Math.max(1, Math.ceil((Date.now() - +new Date(cow.start)) / 864e5));
+const div = quote('divine');
+const best = trades.find((x) => x.sure === 'ok');
+---
+<Site title="Fammerman's PoE2" current="home">
+  <div class="title">
+    <div>
+      <h1>Fammerman's PoE2</h1>
+      <p>Lightning Arrow Deadeye in {LEAGUE}, day {dayNo}. {latest ? <>Latest coach report: <b>{latest.date}, {latest.time}</b>.</> : 'No coach reports yet.'}</p>
+    </div>
+  </div>
+
+  <div class="grid">
+    <section class="card c8" aria-labelledby="rp-h">
+      <div class="ch"><h2 id="rp-h">Coach reports</h2><span class="meta">read straight from the game, with advice and live trade prices</span></div>
+      <div class="tw"><table>
+        <thead><tr><th>Report</th><th>Character</th><th class="n">Date</th><th class="n">Time</th></tr></thead>
+        <tbody>{reports.map((r, i) => (
+          <tr><td><a href={`${base}reports/${r.file}`}>{i === 0 ? 'Latest report' : 'Report'}</a></td><td>{r.who}</td><td class="n">{r.date}</td><td class="n">{r.time}</td></tr>
+        ))}</tbody>
+      </table></div>
+    </section>
+
+    <div class="col c4">
+      <section class="card" aria-labelledby="cu-h">
+        <div class="ch"><h2 id="cu-h"><a href={`${base}currency/`}>Currency</a></h2><span class="meta">two markets, trades, what to hold</span></div>
+        <dl class="kv">
+          <div><dt>Divine in-game</dt><dd>{div.gm != null ? ratio(div.gm) : '–'}</dd></div>
+          <div><dt>Divine on the trade site</dt><dd>{fx(div.buy)} <span class="muted">typical</span></dd></div>
+          {best && <div><dt>Best trade</dt><dd class="pos">{name(best.id)} {signed(best.per)} ex each</dd></div>}
+        </dl>
+      </section>
+      <section class="card" aria-labelledby="bs-h">
+        <div class="ch"><h2 id="bs-h"><a href={`${base}build-sheet/`}>Build sheet</a></h2></div>
+        <p class="blurb">Skills, supports, gear and the upgrade plan for Fammerman, with wiki data.</p>
+      </section>
+    </div>
+  </div>
+</Site>
+
+<style>
+  .kv { margin: 0; padding: 0 0 6px; }
+  .kv div { display: flex; justify-content: space-between; gap: 16px; padding: 10px 20px; border-top: 1px solid var(--rule); }
+  .kv dt { color: var(--muted); } .kv dd { margin: 0; font-weight: 500; }
+  .blurb { margin: 0; padding: 0 20px 18px; color: var(--muted); }
+  h2 a { text-decoration: none; } h2 a:hover { text-decoration: underline; text-decoration-color: var(--accent); }
+</style>
