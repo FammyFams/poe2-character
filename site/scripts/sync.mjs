@@ -34,6 +34,10 @@ if (reports[0]) {
 
 const data = join(site, 'src', 'data');
 mkdirSync(data, { recursive: true });
+const strategies = join(repo, 'currency', 'strategies');
+for (const file of readdirSync(strategies)) {
+  if (file.endsWith('.md')) cpSync(join(strategies, file), join(data, file));
+}
 for (const f of ['readings.json', 'static.json', 'history.json']) {
   const from = join(repo, 'currency', 'data', f);
   if (existsSync(from)) cpSync(from, join(data, f));
@@ -64,5 +68,9 @@ const meta = {
   skill: character.skill_bar?.find((entry) => entry.main)?.skill,
   ascendancy: character.ascendancy,
 };
-writeFileSync(join(data, 'meta.json'), JSON.stringify(meta, null, 2));
+const metaFile = join(data, 'meta.json');
+const serialized = JSON.stringify(meta, null, 2);
+if (!existsSync(metaFile) || readFileSync(metaFile, 'utf8') !== serialized) {
+  writeFileSync(metaFile, serialized);
+}
 console.log(`sync: ${reports.length} reports, build sheet, icons and currency data copied`);

@@ -26,20 +26,139 @@ const maxStock = (q: ReturnType<typeof quote>) => Math.max(1, ...(q.t?.ask.slice
 
 // ---------- past leagues chart ----------
 const dvR = readings.filter((r) => r.cur === 'divine'), useGame = dvR.some((r) => r.src === 'ingame');
-const cowPts = dvR.filter((r) => !useGame || r.src === 'ingame').map((r) => ({ x: Math.max(0.05, (+r.time - +leagueStart) / DAY), y: (r.src === 'ingame' ? gameMid(r) : typical(r.ask)) ?? 0 })).filter((p) => p.y > 0).sort((a, b) => a.x - b.x);
+const cowPts = dvR.filter((r) => !useGame || r.src === 'ingame').map((r) => ({ x: Math.max(0, (+r.time - +leagueStart) / DAY), y: (r.src === 'ingame' ? gameMid(r) : typical(r.ask)) ?? 0 })).filter((p) => p.y > 0).sort((a, b) => a.x - b.x);
 const S = [
   { id: 'cow', name: 'This league', color: 'var(--accent)', w: 2.5, dash: '', pts: cowPts },
   { id: 'fr', name: 'Forbidden Rites', color: 'var(--chart-1)', w: 1.5, dash: '', pts: fr.divine.map((p: any) => ({ x: p.day, y: p.ex })) },
   { id: 'ra', name: 'Runes of Aldur', color: 'var(--chart-2)', w: 1.5, dash: '4 3', pts: history.leagues.find((l: any) => l.id === 'ra').divine.map((p: any) => ({ x: p.day, y: p.ex })) },
 ];
-const W = 620, Ht = 300, L = 36, Rm = 14, T = 12, B = 24, xMax = 180, yMin = 30, yMax = 1000;
-const X = (d: number) => L + d / xMax * (W - L - Rm);
-const Y = (v: number) => T + (1 - (Math.log(v) - Math.log(yMin)) / (Math.log(yMax) - Math.log(yMin))) * (Ht - T - B);
+const chartData = { series: S, today: (+builtAt - +leagueStart) / DAY, days: 14, limit: 180, left: 38, right: 10 };
+type Point = { x: number; y: number };
+
+// Self-contained so the initial SVG and browser redraws use the same scale and labels.
+function drawDivine(data: typeof chartData, start: number, days: number, width: number) {
+  const { series, today, left } = data;
+  const end = start + days, right = width - data.right, top = 24, bottom = 244;
+  const visible = (day: number) => day >= start && day <= end;
+  const X = (day: number) => left + (day - start) / days * (right - left);
+  const time = (day: number) => {
+    const minutes = Math.round(day * 1440);
+    const pad = (n: number) => String(n).padStart(2, '0');
+    return `day ${Math.floor(minutes / 1440)} ${pad(Math.floor(minutes / 60) % 24)}:${pad(minutes % 60)}`;
+  };
+
+  // Interpolate in log space at the boundaries. These endpoints affect the
+  // scale and line only, never the markers or tooltips for actual readings.
+  const lines = series.map(s => {
+    const pts: Point[] = s.pts;
+    const markers = pts.filter(p => visible(p.x));
+    const path = [...markers];
+    for (const edge of [start, end]) {
+      const i = pts.findIndex(p => p.x >= edge);
+      if (i <= 0 || pts[i].x === edge) continue;
+      const a = pts[i - 1], b = pts[i];
+      const y = a.y * (b.y / a.y) ** ((edge - a.x) / (b.x - a.x));
+      if (edge === start) path.unshift({ x: edge, y });
+      else path.push({ x: edge, y });
+    }
+    return { ...s, markers, path };
+  });
+  const values = lines.flatMap(s => s.path.map(p => p.y));
+  const min = values.length ? Math.min(...values) : 30;
+  const max = values.length ? Math.max(...values) : 900;
+  const target = Math.max(max - min, max * .1) / 4;
+  const unit = 10 ** Math.floor(Math.log10(target));
+  const step = unit * [1, 2, 2.5, 5, 10].find(n => n * unit >= target)!;
+  const ticks: number[] = [];
+  if (max / min > 4) {
+    for (let base = 10 ** Math.floor(Math.log10(min)); base <= max * 10; base *= 10) {
+      for (const n of [1, 2, 5]) {
+        const v = base * n;
+        if (v <= min) ticks.length = 0;
+        if (!ticks.length || ticks[ticks.length - 1] <= max) ticks.push(v);
+      }
+    }
+  } else {
+    const first = Math.max(1, Math.floor(min / step) - (max - min < step * 2 ? 1 : 0));
+    const last = Math.max(first + 4, Math.floor(max / step) + 1);
+    for (let i = first; i <= last; i++) ticks.push(i * step);
+  }
+  const Y = (v: number) => bottom - Math.log(v / ticks[0]) / Math.log(ticks[ticks.length - 1] / ticks[0]) * (bottom - top);
+  const text = (x: number, y: number, label: string, anchor = 'middle', cls = '') =>
+    `<text x="${x}" y="${y}" text-anchor="${anchor}" class="${cls}">${label}</text>`;
+  let svg = '';
+  for (const v of ticks) {
+    svg += `<line x1="${left}" x2="${right}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--grid)"/>`;
+    svg += text(left - 7, Y(v) + 4, String(+v.toPrecision(6)), 'end');
+  }
+  const hourly = days < 3;
+  const spacing = hourly ? 94 : 40;
+  const count = Math.max(1, Math.min(7, Math.floor((right - left) / spacing)));
+  const steps = hourly ? [3, 4, 6, 8, 12, 24, 36].map(h => h / 24) : [1, 2, 3, 5, 7, 10, 15, 20, 30, 45, 60, 90, 180];
+  const interval = hourly ? steps.filter(n => n <= days / count).at(-1) ?? steps[0]
+    : steps.find(n => n >= days / count) ?? days;
+  const firstTick = Math.ceil(start / interval);
+  let previous = -Infinity;
+  for (let i = firstTick; i * interval <= end; i++) {
+    const day = i * interval, x = X(day);
+    const label = hourly ? time(day) : (i === firstTick ? 'day ' : '') + day;
+    const half = label.length * 3.5;
+    const center = Math.max(left + half - 10, Math.min(right - half, x));
+    if (center - half < previous + 5) continue;
+    svg += text(center, bottom + 20, label);
+    previous = center + half;
+  }
+  if (visible(today)) {
+    const x = X(today);
+    svg += `<line x1="${x}" x2="${x}" y1="${top}" y2="${bottom}" stroke="var(--accent)" stroke-dasharray="3 3"/>`;
+    svg += text(Math.min(right - 18, Math.max(left + 18, x)), 14, 'today', 'middle', 'lab');
+  }
+
+  // Check each candidate label against the portion of each segment under it.
+  function crossesLine(x: number, y: number, half: number) {
+    return lines.some(s => s.path.some((b, i) => {
+      if (!i) return false;
+      const a = s.path[i - 1], ax = X(a.x), bx = X(b.x);
+      if (bx < x - half || ax > x + half) return false;
+      const slope = bx === ax ? 0 : (Y(b.y) - Y(a.y)) / (bx - ax);
+      const from = Y(a.y) + slope * Math.max(0, x - half - ax);
+      const to = Y(b.y) - slope * Math.max(0, bx - x - half);
+      return y >= Math.min(from, to) - 9 && y <= Math.max(from, to) + 9;
+    }));
+  }
+  const occupied = lines.flatMap(s => s.markers.map(p => ({ x: X(p.x), y: Y(p.y), half: 5 })));
+  for (const s of lines) {
+    if (s.path.length > 1) {
+      const points = s.path.map(p => `${X(p.x)},${Y(p.y)}`).join(' ');
+      svg += `<polyline fill="none" stroke="${s.color}" stroke-width="${s.w}" stroke-dasharray="${s.dash || 'none'}" points="${points}"/>`;
+    }
+    for (const p of s.markers) {
+      const when = s.id === 'cow' ? time(p.x) : 'day ' + p.x;
+      svg += `<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="${s.id === 'cow' ? 3 : 2.5}" fill="${s.color}"><title>${s.name}, ${when}: ${p.y} ex</title></circle>`;
+    }
+    const p = s.markers.at(-1);
+    if (!p) continue;
+    const label = p.y + (s.id === 'cow' && p === s.pts.at(-1) ? ' now' : ' ex');
+    const half = label.length * 3.7;
+    let x = Math.max(left + half, Math.min(right - half, X(p.x)));
+    if (visible(today) && Math.abs(x - X(today)) < half + 6) {
+      x = X(today) + (X(today) < (left + right) / 2 ? 1 : -1) * (half + 6);
+    }
+    for (const y of [Y(p.y) - 18, Y(p.y) + 18, Y(p.y) - 32, Y(p.y) + 32]) {
+      if (y < top + 6 || y > bottom - 6) continue;
+      if (crossesLine(x, y, half)) continue;
+      if (occupied.some(b => Math.abs(b.x - x) < b.half + half && Math.abs(b.y - y) < 16)) continue;
+      occupied.push({ x, y, half });
+      svg += text(x, y + 4, label, 'middle', 'lab');
+      break;
+    }
+  }
+  if (!values.length) svg += text((left + right) / 2, 129, 'No readings in this range', 'middle', 'lab');
+  return svg;
+}
 const mult = fr.divine[1].ex / fr.divine[0].ex, span = fr.divine[1].day - fr.divine[0].day;
 const divNow = quote('divine').value ?? 0;
 const by = new Date(+leagueStart + (dayNo + span) * DAY).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
-const lastPt = (id: string) => { const s = S.find((z) => z.id === id)!; return s.pts[s.pts.length - 1]; };
-const pf = lastPt('fr'), pr = lastPt('ra'), pc = lastPt('cow');
 
 const m = history.moves, dd = m.rows.find((r: any) => r.id === 'divine'), dvx = dd.b / dd.a;
 ---
@@ -51,6 +170,7 @@ const m = history.moves, dd = m.rows.find((r: any) => r.id === 'divine'), dvx = 
         <p>{name(best.id)}s sell for <b>{fx(bq.gm)} ex</b> in-game and typically cost <b>{fx(bq.buy)}</b> on the trade site: <b>{signed(best.per)} ex</b> each. {LEAGUE}, day {dayNo}.</p>
       ) : <p>{LEAGUE}, day {dayNo}. No trade clears the gap in the latest readings.</p>}
     </div>
+    <a href={import.meta.env.BASE_URL.replace(/\/$/, '') + '/strategies/'}>Strategies</a>
     <div class="stamp">
       Trade site {lastTrade ? <><b><time datetime={lastTrade.toISOString()} data-f="hm">{utc(lastTrade)}</time></b> · <time datetime={lastTrade.toISOString()} data-f="rel"></time></> : '–'}<br>
       In-game {lastGame ? <><b><time datetime={lastGame.toISOString()} data-f="hm">{utc(lastGame)}</time></b> · <time datetime={lastGame.toISOString()} data-f="rel"></time></> : '–'}
@@ -151,22 +271,20 @@ const m = history.moves, dd = m.rows.find((r: any) => r.id === 'divine'), dvx = 
     </div>
     <div class="col c6">
       <section class="card" aria-labelledby="hi-h">
-        <div class="ch"><h2 id="hi-h">Divine by league day</h2>
+        <div class="ch divine-head"><h2 id="hi-h">Divine by league day</h2>
+          <div id="divine-ranges" role="group" aria-label="League period" hidden>
+            <button type="button" data-days="7">First week</button>
+            <button type="button" data-days="30">First month</button>
+            <button type="button" data-days="180">Whole league</button>
+          </div>
           <span class="end legend">{S.map((s) => <span><svg width="18" height="10" viewBox="0 0 18 10"><line x1="1" y1="5" x2="17" y2="5" stroke={s.color} stroke-width={s.w} stroke-dasharray={s.dash || undefined} /></svg>{s.name}</span>)}</span></div>
         <p class="finding">Last league a divine went from <b>{fx(fr.divine[0].ex)} to {fx(fr.divine[1].ex)} ex</b> in {span} days. If this one does the same, today's {fx(divNow)} ex divine is about <b>{fx(divNow * mult)} ex by {by}</b>.</p>
         <div class="chartwrap">
-          <svg class="chart" viewBox={`0 0 ${W} ${Ht}`} role="img" aria-label="Divine Orb price in exalted by day of the league, log scale">
-            {[30, 100, 300, 1000].map((v) => <><line x1={L} x2={W - Rm} y1={Y(v)} y2={Y(v)} stroke="var(--grid)" stroke-width={v === 30 ? 1.5 : 1} /><text x={L - 6} y={Y(v) + 4} text-anchor="end">{v}</text></>)}
-            {[0, 30, 60, 90, 120, 150, 180].map((d) => <text x={X(d)} y={Ht - 6} text-anchor={d === 0 ? 'start' : d === xMax ? 'end' : 'middle'}>{d === 0 ? 'day 0' : d}</text>)}
-            <line x1={X(dayNo)} x2={X(dayNo)} y1={T} y2={Ht - B} stroke="var(--accent)" /><text class="lab" x={X(dayNo) + 5} y={T + 9}>today</text>
-            {S.map((s) => <>
-              {s.pts.length > 1 && <polyline fill="none" stroke={s.color} stroke-width={s.w} stroke-dasharray={s.dash || undefined} points={s.pts.map((p: any) => `${X(p.x)},${Y(p.y)}`).join(' ')} />}
-              {s.pts.map((p: any) => <circle cx={X(p.x)} cy={Y(p.y)} r={s.id === 'cow' ? 3 : 2.5} fill={s.color}><title>{s.name}, day {p.x < 1 ? p.x.toFixed(1) : Math.round(p.x)}: {fx(p.y)} ex</title></circle>)}
-            </>)}
-            <text class="lab" x={X(pf.x) - 8} y={Y(pf.y) - 8} text-anchor="end">{fx(pf.y)} on day {pf.x}</text>
-            <text class="lab" x={X(pr.x)} y={Y(pr.y) + 18} text-anchor="end">{fx(pr.y)} on day {pr.x}</text>
-            {pc && <text class="lab" x={X(pc.x) + 8} y={Y(pc.y) + 4}>{fx(pc.y)} now</text>}
-          </svg>
+          <svg id="divine" class="chart" viewBox="0 0 620 272" role="img" tabindex="0" aria-describedby="divine-help"
+            aria-label="Divine price in exalted, log scale, days 0 to 14" set:html={drawDivine(chartData, 0, chartData.days, 620)}></svg>
+          <script type="application/json" id="divine-data" is:inline set:html={JSON.stringify(chartData).replaceAll('<', '\\u003c')}></script>
+          <script is:inline set:html={`document.getElementById('divine').draw = ${drawDivine.toString()};`}></script>
+          <p id="divine-help" hidden>Scroll or pinch to zoom. Drag or use ← → to pan.</p>
         </div>
       </section>
       <section class="card" aria-labelledby="ru-h">
@@ -184,6 +302,78 @@ const m = history.moves, dd = m.rows.find((r: any) => r.id === 'divine'), dvx = 
 </Site>
 
 <script>
+  const data = JSON.parse(document.getElementById('divine-data')!.textContent!);
+  const chart = document.querySelector<SVGSVGElement & {
+    draw: (input: typeof data, start: number, days: number, width: number) => string;
+  }>('#divine')!;
+  const ranges = document.getElementById('divine-ranges')!;
+  const buttons = ranges.querySelectorAll('button');
+  let start = 0, days = Number(data.days);
+  const plotWidth = () => chart.clientWidth - data.left - data.right;
+  function redraw() {
+    const width = chart.clientWidth;
+    if (!width) return;
+    chart.setAttribute('viewBox', `0 0 ${width} 272`);
+    chart.innerHTML = chart.draw(data, start, days, width);
+    chart.setAttribute('aria-label', `Divine price in exalted, log scale, days ${start.toFixed(2)} to ${(start + days).toFixed(2)}`);
+    buttons.forEach(b => b.setAttribute('aria-pressed', String(start === 0 && days === Number(b.dataset.days))));
+  }
+  function pan(to: number) {
+    start = Math.max(0, Math.min(data.limit - days, to));
+    redraw();
+  }
+  function zoom(factor: number, anchor: number) {
+    const old = days;
+    days = Math.max(1, Math.min(data.limit, days * factor));
+    pan(start + anchor * (old - days));
+  }
+  ranges.hidden = false;
+  chart.classList.add('interactive');
+  document.getElementById('divine-help')!.hidden = false;
+  buttons.forEach(b => b.addEventListener('click', () => {
+    days = Number(b.dataset.days);
+    pan(0);
+  }));
+  new ResizeObserver(redraw).observe(chart);
+  chart.addEventListener('wheel', e => {
+    e.preventDefault();
+    const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? plotWidth() : 1;
+    if (!e.ctrlKey && (e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY))) {
+      pan(start + (e.deltaX || e.deltaY) * unit * days / plotWidth());
+    } else {
+      const x = e.clientX - chart.getBoundingClientRect().left - data.left;
+      zoom(Math.exp(e.deltaY * unit * (e.ctrlKey ? .01 : .002)), Math.max(0, Math.min(1, x / plotWidth())));
+    }
+  }, { passive: false });
+  chart.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') pan(start - days / 5);
+    else if (e.key === 'ArrowRight') pan(start + days / 5);
+    else if (e.key === '+' || e.key === '=') zoom(.5, .5);
+    else if (e.key === '-') zoom(2, .5);
+    else return;
+    e.preventDefault();
+  });
+
+  const touches = new Map<number, number>();
+  chart.addEventListener('pointerdown', e => {
+    if (e.button !== 0 || touches.size >= 2) return;
+    chart.setPointerCapture(e.pointerId);
+    touches.set(e.pointerId, e.clientX);
+  });
+  chart.addEventListener('pointermove', e => {
+    const old = touches.get(e.pointerId);
+    if (old === undefined) return;
+    touches.set(e.pointerId, e.clientX);
+    if (touches.size === 1) {
+      pan(start + (old - e.clientX) * days / plotWidth());
+    } else {
+      const other = touches.get([...touches.keys()].find(id => id !== e.pointerId)!)!;
+      const anchor = (other - chart.getBoundingClientRect().left - data.left) / plotWidth();
+      zoom(Math.max(10, Math.abs(other - old)) / Math.max(10, Math.abs(other - e.clientX)), anchor);
+    }
+  });
+  chart.addEventListener('lostpointercapture', e => touches.delete(e.pointerId));
+
   // Times in the reader's own time zone, kept fresh
   function ago(d: Date) {
     const s = Math.max(0, (Date.now() - +d) / 1000);
@@ -282,10 +472,19 @@ const m = history.moves, dd = m.rows.find((r: any) => r.id === 'divine'), dvx = 
 
   .finding { margin: 0; padding: 0 20px 6px; font-size: 13.5px; color: var(--soft); max-width: 80ch; }
   .finding b { color: var(--text); font-weight: 600; }
+  .divine-head { row-gap: 6px; }
+  .divine-head .legend { width: 100%; gap: 4px 12px; }
+  #divine-ranges { display: flex; flex-wrap: wrap; gap: 0 16px; margin-left: auto; color: var(--soft); }
+  #divine-ranges button { min-height: 36px; }
+  #divine-ranges button:hover { color: var(--text); }
+  #divine-ranges button[aria-pressed="true"] { box-shadow: inset 0 -1px var(--accent); }
   .chartwrap { padding: 4px 12px 14px; }
-  svg.chart { display: block; width: 100%; height: auto; overflow: visible; }
-  svg.chart text { fill: var(--muted); font: 11px "Public Sans", system-ui, sans-serif; }
-  svg.chart .lab { fill: var(--soft); font-size: 11.5px; }
+  #divine-help { margin: 4px 8px 0; font-size: 12px; color: var(--muted); }
+  svg.chart { display: block; width: 100%; height: auto; }
+  svg.chart.interactive { touch-action: pan-y; user-select: none; cursor: grab; }
+  svg.chart:active { cursor: grabbing; }
+  svg.chart :global(text) { fill: var(--muted); font: 11px "Public Sans", system-ui, sans-serif; pointer-events: none; }
+  svg.chart :global(.lab) { fill: var(--soft); font-size: 12px; paint-order: stroke; stroke: var(--surface); stroke-width: 3px; }
   .rules { list-style: none; margin: 0; padding: 0; }
   .rules li { padding: 11px 20px 12px; border-top: 1px solid var(--rule); }
   .rules b { font-weight: 600; } .rules span { color: var(--muted); }
@@ -301,6 +500,7 @@ const m = history.moves, dd = m.rows.find((r: any) => r.id === 'divine'), dvx = 
     #mk tr.book td { display: block; }
     .ob { grid-template-columns: 1fr; gap: 14px; }
     .hold li { grid-template-columns: 1fr; } .hold .items, .hold .why { grid-column: 1; grid-row: auto; }
-    svg.chart text, svg.chart .lab { font-size: 19px; }
+    #divine-ranges { margin-left: 0; min-height: 44px; }
+    svg.chart:not(.interactive) :global(text) { font-size: 19px; }
   }
 </style>
