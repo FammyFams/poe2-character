@@ -18,7 +18,7 @@
     {
       "rank": 2,
       "title": "Sell the crafting stock that falls, late morning",
-      "detail": "Artificer's (−67% and −56% in divines, day 3 to 7), Gemcutter's Prism (−76%, −49%), Armourer's Scrap (−57%, −21%), Alchemy (−64%, −69%) and Whetstone (−40%, −39%) all fell in both past leagues. At 8 am prices a stash of 5 Prisms, 8 Scraps, 8 Artificer's, 5 Whetstones and 4 Alchemy is about 47 ex. Scraps sell best 11 am–noon Pacific (that rule held on both past leagues after costs). Keep what you need for your own gear.",
+      "detail": "Artificer's (−67% and −56% in divines, day 3 to 7), Gemcutter's Prism (−76%, −49%), Armourer's Scrap (−57%, −21%), Alchemy (−64%, −69%) and Whetstone (−40%, −39%) all fell in both past leagues. At 8 am prices a stash of 5 Prisms, 8 Artificer's, 5 Whetstones and 4 Alchemy is about 36 ex. Armourer's Scraps are worth using on your own gear; if you ever sell spares, 11 am–noon Pacific is the best time (that rule held on both past leagues after costs).",
       "confidence": "high",
       "evidence": [
         "ninja-history.json",
@@ -28,7 +28,7 @@
     {
       "rank": 3,
       "title": "Turn that into Chaos Orbs, and hold them",
-      "detail": "Chaos rose 97% and 224% in divines from day 3 to day 7 in the two past leagues, Annulment 108% and 180%, Greater Chaos 80% and 154%. 47 ex is about 8.5 Chaos at 5.5 ex. This league is tracking Forbidden Rites (36, 55, 103 ex per divine on days 1–3 vs 47, 67, 94), where Chaos went from 4.5 ex on day 3 to 24 ex on day 7.",
+      "detail": "Chaos rose 97% and 224% in divines from day 3 to day 7 in the two past leagues, Annulment 108% and 180%, Greater Chaos 80% and 154%. 36 ex is about 6.5 Chaos at 5.5 ex. This league is tracking Forbidden Rites (36, 55, 103 ex per divine on days 1–3 vs 47, 67, 94), where Chaos went from 4.5 ex on day 3 to 24 ex on day 7.",
       "confidence": "medium",
       "evidence": [
         "ninja-history.json"
@@ -4691,7 +4691,7 @@
       "Codex's best Divine window (5–10 am) was found by looking back at the same data; Claude tested every buy/sell window on the other league and found no Divine window that held.",
       "Codex keeps the 5 ex for upgrades; Claude would convert spare exalted now, after the 29% overnight drop.",
       "Codex lists Regals as falling; Claude measures Regal as mixed (+52% in one league, −47% in the other).",
-      "Claude adds selling the Armourer's Scrap and Gemcutter's Prism stacks (about 30 ex), which Codex didn't price."
+      "Claude adds selling the Gemcutter's Prism stack (about 19 ex), which Codex didn't price."
     ]
   }
 }
