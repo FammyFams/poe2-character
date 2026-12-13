@@ -52,10 +52,12 @@ const tiles = [
       const minutes = Math.floor((now.getTime() - date.getTime()) / 60000);
       const days = (localDay(now) - localDay(date)) / 86400000;
       stamp.title = date.toLocaleString();
-      if (minutes < 1) stamp.textContent = 'just now';
-      else if (minutes < 60) stamp.textContent = `${minutes} min ago`;
-      else if (minutes < 1440) stamp.textContent = relative.format(-Math.floor(minutes / 60), 'hour');
-      else stamp.textContent = relative.format(-days, 'day');
+      const rel = minutes < 1 ? 'just now'
+        : minutes < 60 ? `${minutes} min ago`
+        : minutes < 1440 ? relative.format(-Math.floor(minutes / 60), 'hour')
+        : relative.format(-days, 'day');
+      const when = date.toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+      stamp.textContent = `${when} · ${rel}`;
     }
   }
   refresh();
