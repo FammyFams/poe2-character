@@ -4,3 +4,8 @@ coach/last-run/
 coach/runs/
 coach/cache/
 __pycache__/
+
+# design-skill working files (local only)
+.impeccable/
+.taste-skill/
+PRODUCT.md

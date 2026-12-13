@@ -5,6 +5,7 @@
     latest.html           the newest report, with a small bar back to the home page
     reports\*.html        every report
     build-sheet\          the Fammerman build sheet
+    currency\             currency exchange page (currency\scan.ps1 refreshes it)
 
     powershell -File publish.ps1 [-NoPush]
 #>
@@ -33,6 +34,9 @@ $rows = ($all | ForEach-Object { "<li><a style=""$gold"" href=""reports/$($_.Nam
 $sheet = if (Test-Path (Join-Path $Root 'build-sheet\index.html')) {
   "<a class=""card"" href=""build-sheet/""><span class=""k"">Build sheet</span><b>Fammerman, Deadeye</b><span>Skills, supports, gear and upgrade plan, with wiki data.</span></a>"
 } else { '' }
+$cx = if (Test-Path (Join-Path $Root 'currency\index.html')) {
+  "<a class=""card"" href=""currency/""><span class=""k"">Currency exchange</span><b>Rates, what to hold, arbitrage</b><span>Timestamped trade-site and in-game rates, with how past leagues went.</span></a>"
+} else { '' }
 $page = @"
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Path of Exile 2 - character coach</title>
@@ -55,6 +59,7 @@ $page = @"
 <div class="cards">
 <a class="card" href="latest.html"><span class="k">Latest coach report</span><b>$(Get-Label $latest)</b><span>What to fix next: defenses, damage, gear, and what's on the market.</span></a>
 $sheet
+$cx
 </div>
 <h2>All coach reports</h2>
 <ul>
@@ -69,6 +74,7 @@ if ($NoPush) { return }
 Push-Location $Root
 try {
   git add -A index.html latest.html .nojekyll reports
+  if (Test-Path (Join-Path $Root 'currency')) { git add -A currency }
   git diff --cached --quiet
   if ($LASTEXITCODE -eq 0) { Write-Host "Nothing new to publish."; return }
   git commit -q -m "Report: $($latest.BaseName)"

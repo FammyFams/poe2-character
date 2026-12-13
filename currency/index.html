@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Currency · Fammerman's PoE2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Data-terminal style (taste-skill app sheet, seed 656869260). The one accent is PoE's currency gold, used only as
+     1px selection lines and on the gap you can trade. Grid: rail 56 + pad 32 + 12 cols, gap 24, pad 32. */
+  :root {
+    color-scheme: dark;
+    --ground: #171719; --surface: #131217; --raised: #212023; --hover: #1a191e;
+    --border: #222224; --rule: #1b1a1f; --control: #3a3a3e;
+    --text: #ffffff; --muted: #8a8c92; --soft: #b4b4b8;
+    --accent: #c8a96a;
+    --pos-ink: #5fc39c; --negative: #e5566f; --warning: #d9a441;
+    --chart-1: #f2f2f3; --chart-2: #8a8c92; --grid: #2b2a30;
+    --shadow: 0 12px 28px rgba(0,0,0,.2);
+    --radius: 6px; --gap: 24px; --pad: 32px; --rail: 56px; --row: 42px;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--ground); }
+  body { margin: 0; color: var(--text); font: 13px/1.55 "Public Sans", Inter, system-ui, sans-serif; font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
+  ::selection { background: rgba(200,169,106,.35); color: #fff; }
+  * { scrollbar-color: var(--control) transparent; scrollbar-width: thin; }
+  :focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
+  a { color: var(--text); text-decoration-color: var(--control); text-underline-offset: 3px; }
+  a:hover { text-decoration-color: var(--accent); }
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  .soft { color: var(--soft); } .pos { color: var(--pos-ink); } .neg { color: var(--negative); }
+  img.ic { width: 22px; height: 22px; object-fit: contain; flex: none; display: block; }
+  img.ic.xs { width: 16px; height: 16px; display: inline-block; vertical-align: -3px; }
+  .noic { width: 22px; height: 22px; flex: none; }
+  svg.i { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* rail */
+  .rail { position: fixed; inset: 0 auto 0 0; width: var(--rail); background: var(--ground); border-right: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; padding: 14px 0; z-index: 10; }
+  .rail .mark { width: 30px; height: 30px; margin-bottom: 22px; color: var(--accent); }
+  .rail a { width: var(--rail); height: 44px; display: grid; place-items: center; color: var(--muted); position: relative; text-decoration: none; }
+  .rail a:hover { color: var(--text); }
+  .rail a[aria-current="page"] { color: var(--text); }
+  .rail a[aria-current="page"]::after { content: ""; position: absolute; right: -1px; top: 12px; bottom: 12px; width: 1px; background: var(--accent); }
+  .rail .lbl { display: none; }
+
+  main { margin-left: var(--rail); padding: 28px var(--pad) 40px; }
+  .title { display: flex; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 22px; }
+  .title h1 { font-size: 26px; line-height: 1.2; font-weight: 600; letter-spacing: -.01em; margin: 0; }
+  .title p { margin: 4px 0 0; font-size: 15px; color: var(--soft); max-width: 78ch; }
+  .title p b { color: var(--text); font-weight: 600; }
+  .stamp { margin-left: auto; text-align: right; color: var(--muted); font-size: 12px; line-height: 1.6; white-space: nowrap; }
+  .stamp b { color: var(--soft); font-weight: 500; }
+
+  .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); align-items: start; }
+  .c8 { grid-column: span 8; } .c4 { grid-column: span 4; } .c6 { grid-column: span 6; }
+  .card { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); min-width: 0; }
+  .ch { display: flex; align-items: baseline; gap: 14px; padding: 16px 20px 10px; flex-wrap: wrap; }
+  .ch h2 { font-size: 16px; font-weight: 600; margin: 0; }
+  .ch .meta { color: var(--muted); font-size: 12px; }
+  .ch .end { margin-left: auto; }
+  .row2 { margin-top: var(--gap); }
+  .col { display: flex; flex-direction: column; gap: var(--gap); min-width: 0; }
+  .legend { display: inline-flex; gap: 14px; flex-wrap: wrap; color: var(--muted); font-size: 12px; align-items: center; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+
+  /* tables */
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-weight: 400; font-size: 12px; color: var(--muted); padding: 8px 12px; white-space: nowrap; }
+  th:first-child, td:first-child { padding-left: 20px; } th:last-child, td:last-child { padding-right: 20px; }
+  th.n, td.n { text-align: right; }
+  th button { display: inline-flex; gap: 4px; align-items: center; color: inherit; }
+  th button:hover { color: var(--text); }
+  th[aria-sort] button { color: var(--text); box-shadow: inset 0 -1px 0 var(--accent); }
+  td { height: var(--row); padding: 0 12px; border-top: 1px solid var(--rule); white-space: nowrap; }
+  .cur { display: flex; align-items: center; gap: 10px; }
+  .cur .nm { font-weight: 500; }
+  td .s { color: var(--muted); font-size: 12px; margin-left: 6px; }
+  .dash { color: var(--muted); }
+  tr.r { cursor: pointer; }
+  tr.r:hover td { background: var(--hover); }
+  tr.r[aria-expanded="true"] td { background: var(--raised); }
+  tr.r[aria-expanded="true"] td:first-child { box-shadow: inset 1px 0 0 var(--accent); }
+  td.strip { width: 34%; }
+  td.strip svg { display: block; width: 100%; height: 22px; overflow: visible; }
+  th.strip svg { display: block; width: 100%; height: 14px; overflow: visible; }
+  th.strip svg text { fill: var(--muted); font: 11px "Public Sans", system-ui, sans-serif; }
+  .more { display: block; width: 100%; text-align: left; padding: 12px 20px 16px; color: var(--soft); border-top: 1px solid var(--rule); }
+  .more:hover { color: var(--text); }
+
+  /* order book */
+  tr.book td { background: var(--raised); height: auto; padding: 14px 20px 18px; white-space: normal; }
+  .ob { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; max-width: 820px; }
+  .ob h3 { margin: 0 0 6px; font-size: 12px; font-weight: 400; color: var(--muted); }
+  .ob .side { display: grid; grid-template-columns: 70px 1fr 90px; gap: 3px 10px; align-items: center; }
+  .ob .side.buy .bar { justify-self: end; }
+  .ob .bar { height: 8px; background: var(--control); border-radius: 1px; }
+  .ob .side.sell .bar { background: var(--chart-1); opacity: .55; }
+  .ob .px { text-align: right; } .ob .q { color: var(--muted); }
+  .ob .x { color: var(--muted); text-decoration: line-through; }
+  .ob p { grid-column: 1 / -1; margin: 10px 0 0; color: var(--muted); font-size: 12px; }
+
+  /* trades list */
+  .tl { list-style: none; margin: 0; padding: 0; }
+  .tl li { padding: 11px 20px 12px; border-top: 1px solid var(--rule); display: grid; grid-template-columns: 22px 1fr auto; gap: 2px 10px; }
+  .tl li .t { font-weight: 500; line-height: 1.4; }
+  .tl li .g { text-align: right; font-weight: 600; white-space: nowrap; }
+  .tl li .d { grid-column: 2 / 4; color: var(--muted); font-size: 12.5px; line-height: 1.5; }
+  .tl li .d b { color: var(--soft); font-weight: 500; }
+  .tl .warn { color: var(--warning); } .tl .bait { color: var(--negative); }
+
+  /* hold */
+  .hold { margin: 0; padding: 0; list-style: none; }
+  .hold li { display: grid; grid-template-columns: 150px 1fr; gap: 4px 20px; padding: 14px 20px; border-top: 1px solid var(--rule); }
+  .hold h3 { margin: 0; font-size: 14px; font-weight: 600; }
+  .hold .why { color: var(--muted); font-size: 12.5px; line-height: 1.5; grid-column: 2; grid-row: 2; }
+  .hold .items { grid-column: 2; grid-row: 1; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  .hold .items span { white-space: nowrap; }
+  .hold .items .v { color: var(--muted); margin-left: 4px; }
+
+  /* history */
+  .finding { margin: 0; padding: 0 20px 6px; font-size: 13.5px; color: var(--soft); max-width: 80ch; }
+  .finding b { color: var(--text); font-weight: 600; }
+  .chartwrap { position: relative; padding: 4px 12px 14px; }
+  svg.chart { display: block; width: 100%; height: auto; overflow: visible; }
+  svg.chart text { fill: var(--muted); font: 11px "Public Sans", system-ui, sans-serif; }
+  svg.chart .lab { fill: var(--soft); font-size: 11.5px; }
+  .tip { position: absolute; pointer-events: none; display: none; background: var(--raised); box-shadow: var(--shadow); border-radius: 4px; padding: 6px 9px; font-size: 12px; white-space: nowrap; z-index: 3; }
+  .rules { list-style: none; margin: 0; padding: 0; }
+  .rules li { padding: 11px 20px 12px; border-top: 1px solid var(--rule); }
+  .rules b { font-weight: 600; } .rules span { color: var(--muted); }
+
+  footer { margin: 28px 0 0; color: var(--muted); font-size: 12px; display: flex; gap: 24px; flex-wrap: wrap; justify-content: space-between; }
+  footer code { color: var(--soft); font-family: ui-monospace, Consolas, monospace; font-size: 11.5px; }
+
+  @media (max-width: 1180px) { .c8, .c4, .c6 { grid-column: span 12; } }
+  @media (max-width: 640px) {
+    :root { --pad: 16px; --gap: 16px; }
+    .rail { inset: auto 0 0 0; width: auto; height: 56px; flex-direction: row; justify-content: space-around; padding: 0; border-right: 0; border-top: 1px solid var(--border); }
+    .rail .mark { display: none; }
+    .rail a { width: auto; flex: 1; height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+    .rail .lbl { display: block; font-size: 11px; }
+    .rail a[aria-current="page"]::after { right: 25%; left: 25%; top: -1px; bottom: auto; width: auto; height: 1px; }
+    main { margin-left: 0; padding-bottom: 80px; }
+    .title h1 { font-size: 22px; } .stamp { margin-left: 0; text-align: left; }
+    #mk thead { display: none; }
+    #mk tr.r { display: grid; grid-template-columns: 1fr auto; padding: 10px 16px; border-top: 1px solid var(--rule); }
+    #mk tr.r td { border: 0; height: auto; padding: 0; }
+    #mk tr.r td.c-cur { grid-column: 1; } #mk tr.r td.c-gap { grid-column: 2; grid-row: 1; }
+    #mk tr.r td.c-tr, #mk tr.r td.c-ig { grid-column: 1 / -1; text-align: left; color: var(--muted); font-size: 12px; }
+    #mk tr.r td.c-tr::before { content: "Trade site "; } #mk tr.r td.c-ig::before { content: "In-game "; }
+    #mk tr.r td.strip { grid-column: 1 / -1; width: auto; padding-top: 6px; }
+    #mk tr.book td { display: block; }
+    .ob { grid-template-columns: 1fr; gap: 14px; }
+    .hold li { grid-template-columns: 1fr; } .hold .items, .hold .why { grid-column: 1; grid-row: auto; }
+    th:first-child, td:first-child { padding-left: 16px; } th:last-child, td:last-child { padding-right: 16px; }
+    .tw { overflow-x: auto; }
+    svg.chart text { font-size: 19px; } svg.chart .lab { font-size: 19px; }
+  }
+</style>
+</head>
+<body>
+<nav class="rail" aria-label="Fammerman's PoE2">
+  <svg class="mark" viewBox="0 0 30 30" role="img" aria-label="Fammerman's PoE2"><circle cx="15" cy="15" r="12.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M15 6.5l6 8.5-6 8.5-6-8.5z" fill="currentColor"/></svg>
+  <a href="../index.html" title="Coach reports"><svg class="i" viewBox="0 0 24 24"><path d="M4 11l8-6.5 8 6.5M6.5 9.5V19h11V9.5"/></svg><span class="lbl">Reports</span></a>
+  <a href="../build-sheet/" title="Build sheet"><svg class="i" viewBox="0 0 24 24"><path d="M6 3.5h9l3 3V20.5H6z"/><path d="M9 10h6M9 13.5h6M9 17h4"/></svg><span class="lbl">Build</span></a>
+  <a href="./" aria-current="page" title="Currency"><svg class="i" viewBox="0 0 24 24"><ellipse cx="12" cy="7" rx="6.5" ry="2.8"/><path d="M5.5 7v5c0 1.5 2.9 2.8 6.5 2.8s6.5-1.3 6.5-2.8V7M5.5 12v5c0 1.5 2.9 2.8 6.5 2.8s6.5-1.3 6.5-2.8v-5"/></svg><span class="lbl">Currency</span></a>
+</nav>
+
+<main>
+  <div class="title">
+    <div><h1>Currency</h1><p id="find"></p></div>
+    <div class="stamp" id="stamp"></div>
+  </div>
+
+  <div class="grid">
+    <section class="card c8" aria-labelledby="mk-h">
+      <div class="ch"><h2 id="mk-h">Two markets</h2><span class="meta">Exalted Orbs per 1, on the trade site and the in-game exchange</span>
+        <span class="end legend" id="mk-leg"></span></div>
+      <div class="tw"><table id="mk"></table></div>
+      <button class="more" id="mk-more" type="button"></button>
+    </section>
+
+    <section class="card c4" aria-labelledby="tr-h">
+      <div class="ch"><h2 id="tr-h">Trades to make</h2><span class="meta" id="tr-meta"></span></div>
+      <ol class="tl" id="tl"></ol>
+      <button class="more" id="tl-more" type="button"></button>
+    </section>
+  </div>
+
+  <div class="grid row2">
+    <div class="col c6">
+      <section class="card" aria-labelledby="ho-h">
+      <div class="ch"><h2 id="ho-h">What to hold</h2><span class="meta">until the league ends and everything moves to Standard</span></div>
+      <ul class="hold" id="hold"></ul>
+    </section>
+      <section class="card" aria-labelledby="mv-h">
+      <div class="ch"><h2 id="mv-h">Last league, currency by currency</h2><span class="meta" id="mv-meta"></span></div>
+      <div class="tw"><table id="mv"></table></div>
+    </section>
+    </div>
+    <div class="col c6">
+      <section class="card" aria-labelledby="hi-h">
+      <div class="ch"><h2 id="hi-h">Divine by league day</h2><span class="end legend" id="hi-leg"></span></div>
+      <p class="finding" id="hi-find"></p>
+      <div class="chartwrap" id="hi"></div>
+    </section>
+      <section class="card" aria-labelledby="ru-h">
+      <div class="ch"><h2 id="ru-h">Rules of thumb</h2><span class="meta">from the last two leagues</span></div>
+      <ul class="rules" id="rules"></ul><p class="finding" id="src" style="font-size:12px;color:var(--muted);padding:12px 20px 16px;border-top:1px solid var(--rule)"></p>
+    </section>
+    </div>
+  </div>
+
+<footer>
+    
+    <span>Refresh trade-site prices: <code>powershell -File currency\scan.ps1</code> · in-game prices are read off the exchange screen. Read-only: nothing here messages anyone.</span>
+  </footer>
+</main>
+
+<script src="data.js"></script>
+<script src="history.js"></script>
+<script>
+(function () {
+  'use strict';
+  const D = window.CX || { readings: [], currencies: {}, league: '' }, H = window.CXH || null;
+  const HOUR = 3600e3, DAY = 864e5, $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const CUR = D.currencies || {};
+  const nm = id => (CUR[id] && CUR[id].name) || id;
+  const short = id => nm(id).replace(/ Orb$/, '').replace(/^Orb of /, '');
+  const ic = (id, cls) => CUR[id] && CUR[id].icon ? `<img class="ic ${cls || ''}" src="${esc(CUR[id].icon)}" alt="" loading="lazy">` : '<span class="noic"></span>';
+  const TRADE_URL = 'https://www.pathofexile.com/trade2/exchange/poe2/' + encodeURIComponent(D.league || 'Conquerors of Wraeclast');
+
+  // ---------- readings; bait is set aside (small, far under the next offer, and that next price is backed up) ----------
+  const R = (D.readings || []).map(r => Object.assign({}, r, { time: new Date(r.t), ask: (r.ask || []).slice(), bid: (r.bid || []).slice() }));
+  const backed = (a, far) => a[1] && (a[1].s >= 3 || (a[2] && !far(a[2].r, a[1].r)));
+  for (const r of R) {
+    if (r.src !== 'trade') continue;
+    r.lowAsk = []; r.highBid = [];
+    while (r.ask.length >= 2 && r.ask[0].s < 5 && r.ask[0].r < r.ask[1].r * 0.5 && backed(r.ask, (c, n) => c > n * 1.5)) r.lowAsk.push(r.ask.shift());
+    while (r.bid.length >= 2 && r.bid[0].s < 5 && r.bid[0].r > r.bid[1].r * 2 && backed(r.bid, (c, n) => c < n / 1.5)) r.highBid.push(r.bid.shift());
+  }
+
+  const hm = d => d.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
+  const dt = d => d.toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+  function ago(d) {
+    const s = Math.max(0, (Date.now() - d) / 1000);
+    if (s < 90) return 'just now'; if (s < 3600) return Math.round(s / 60) + ' min ago';
+    if (s < 86400) return Math.round(s / 3600) + ' h ago'; const n = Math.round(s / 86400); return n + (n === 1 ? ' day ago' : ' days ago');
+  }
+  const when = d => d ? `<time data-t="${d.toISOString()}" title="${dt(d)}">${ago(d)}</time>` : '<span class="dash">–</span>';
+  setInterval(() => document.querySelectorAll('time[data-t]').forEach(t => t.textContent = ago(new Date(t.dataset.t))), 30000);
+  function fx(v) {
+    if (v == null || isNaN(v)) return '–';
+    const a = Math.abs(v);
+    if (a >= 100) return Math.round(v).toLocaleString();
+    if (a >= 10) return (+v.toFixed(1)).toLocaleString();
+    if (a >= 1) return String(+v.toFixed(2));
+    return String(+v.toPrecision(2));
+  }
+  const signed = v => (v > 0 ? '+' : v < 0 ? '−' : '') + fx(Math.abs(v));
+  // the in-game exchange writes prices as a ratio: "1 : 93" for dear ones, "18 : 1" for cheap ones
+  const ratio = v => v == null ? '–' : v >= 1 ? `1\u00a0:\u00a0${fx(v)}` : `${fx(1 / v)}\u00a0:\u00a01`;
+
+  function latest(cur, src) { let b = null; for (const r of R) if (r.cur === cur && r.src === src && (!b || r.time > b.time)) b = r; return b; }
+  const gameMid = g => !g ? null : g.mkt != null ? +g.mkt : (g.ask[0] && g.bid[0] ? (g.ask[0].r + g.bid[0].r) / 2 : (g.ask[0] || g.bid[0] || {}).r ?? null);
+  const Q = {};
+  function quote(id) {
+    if (Q[id]) return Q[id];
+    const t = latest(id, 'trade'), g = latest(id, 'ingame');
+    const buy = t && t.ask[0] ? t.ask[0].r : null, sell = t && t.bid[0] ? t.bid[0].r : null, gm = gameMid(g);
+    let value = gm != null ? gm : buy != null && sell != null ? (buy + sell) / 2 : buy ?? sell;
+    if (id === 'exalted') value = 1;
+    const time = [t && t.time, g && g.time].filter(Boolean).sort((a, b) => b - a)[0] || null;
+    return (Q[id] = { id, t, g, buy, sell, gm, value, time, gap: buy != null && gm != null ? gm - buy : null });
+  }
+  const ids = [...new Set(R.map(r => r.cur))].filter(id => id !== 'exalted');
+  const div = quote('divine');
+
+  // ---------- trades ----------
+  const trades = [];
+  for (const id of ids) {
+    const q = quote(id), t = q.t, g = q.g;
+    if (t && g && q.gm != null) {
+      const apart = Math.abs(t.time - g.time) / HOUR, note = apart > 1 ? ` Readings are ${apart.toFixed(1)} h apart.` : '';
+      if (t.ask[0] && q.gm > t.ask[0].r * 1.03 && (q.gm - t.ask[0].r) * (t.ask[0].s || 1) >= 2)
+        trades.push({ id, per: q.gm - t.ask[0].r, qty: t.ask[0].s, sure: 'ok', time: new Date(Math.min(t.time, g.time)),
+          how: `Buy on the trade site at <b>${fx(t.ask[0].r)}</b> (${t.ask[0].s} for sale), sell in-game at <b>${ratio(q.gm)}</b>.${note}` });
+      if (!t.bid[0] && t.ask[0] && t.ask[0].r > q.gm * 1.3 && t.ask[0].r * 0.95 - q.gm >= 2)
+        trades.push({ id, per: t.ask[0].r * 0.95 - q.gm, qty: null, sure: 'maybe', time: new Date(Math.min(t.time, g.time)),
+          how: `Buy in-game at <b>${ratio(q.gm)}</b>, list on the trade site just under <b>${fx(t.ask[0].r)}</b>. Nobody there is buying yet, so it pays only if your listing sells.` });
+      if (t.bid[0] && t.bid[0].r > q.gm * 1.03)
+        trades.push({ id, per: t.bid[0].r - q.gm, qty: t.bid[0].s, sure: 'ok', time: new Date(Math.min(t.time, g.time)),
+          how: `Buy in-game at <b>${ratio(q.gm)}</b>, sell to the trade-site buyer paying <b>${fx(t.bid[0].r)}</b> (wants ${t.bid[0].s}).${note}` });
+    }
+    for (const a0 of (t && t.lowAsk) || [])
+      trades.push({ id, per: t.ask[0].r - a0.r, qty: a0.s, sure: 'bait', time: t.time,
+        how: `${a0.s} listed at <b>${fx(a0.r)}</b> while the next sellers want ${fx(t.ask[0].r)}. Usually bait or price-fixing that won't answer.` });
+  }
+  const rank = { ok: 0, maybe: 1, bait: 2 };
+  trades.sort((a, b) => rank[a.sure] - rank[b.sure] || (b.per * (b.qty || 1)) - (a.per * (a.qty || 1)));
+  const best = trades.find(x => x.sure === 'ok');
+
+  // ---------- title row ----------
+  {
+    const lstart = H ? new Date(H.leagues.find(l => l.id === 'cow').start) : null;
+    const day = lstart ? Math.max(1, Math.ceil((Date.now() - lstart) / DAY)) : null;
+    $('find').innerHTML = best
+      ? `${esc(nm(best.id))}s sell for <b>${fx(quote(best.id).gm)} ex</b> in-game and cost <b>${fx(quote(best.id).t.ask[0].r)}</b> on the trade site: <b>${signed(best.per)} ex</b> each. ${esc(D.league || '')}${day ? ', day ' + day : ''}.`
+      : `${esc(D.league || '')}${day ? ', day ' + day : ''}. No trade pays right now.`;
+    const lt = R.filter(r => r.src === 'trade').reduce((m, r) => (!m || r.time > m) ? r.time : m, null);
+    const lg = R.filter(r => r.src === 'ingame').reduce((m, r) => (!m || r.time > m) ? r.time : m, null);
+    $('stamp').innerHTML = `Trade site <b>${lt ? hm(lt) : '–'}</b> ${lt ? '· ' + when(lt) : ''}<br>In-game <b>${lg ? hm(lg) : '–'}</b> ${lg ? '· ' + when(lg) : ''}`;
+  }
+
+  // ---------- two markets (signature) ----------
+  {
+    const lo = Math.log(0.04), hi = Math.log(260), SX = v => ((Math.log(Math.max(0.04, Math.min(260, v))) - lo) / (hi - lo)) * 100;
+    const markTrade = (x, c) => `<circle cx="${x}%" cy="11" r="4" fill="var(--surface)" stroke="${c}" stroke-width="1.5"/>`;
+    const markGame = (x, c) => `<circle cx="${x}%" cy="11" r="4" fill="${c}"/>`;
+    $('mk-leg').innerHTML = `<span><svg width="12" height="12" viewBox="0 0 12 12"><circle cx="6" cy="6" r="4" fill="none" stroke="var(--chart-1)" stroke-width="1.5"/></svg>Trade site, cheapest seller</span><span><svg width="12" height="12" viewBox="0 0 12 12"><circle cx="6" cy="6" r="4" fill="var(--chart-1)"/></svg>In-game market</span><span><svg width="18" height="12" viewBox="0 0 18 12"><line x1="1" y1="6" x2="17" y2="6" stroke="var(--accent)" stroke-width="2"/></svg>Gap you can trade</span>`;
+    const st = { key: 'gap', dir: -1, all: false, open: new Set() };
+    const cols = [
+      { k: 'name', l: 'Currency', get: q => nm(q.id), cls: 'c-cur' },
+      { k: 'buy', l: 'Trade site', n: 1, get: q => q.buy ?? -1, cls: 'c-tr' },
+      { k: 'value', l: 'In-game', n: 1, get: q => q.gm ?? q.value ?? -1, cls: 'c-ig' },
+      { k: 'strip', l: '', cls: 'strip' },
+      { k: 'gap', l: 'Gap', n: 1, get: q => q.gap != null ? 1e6 + q.gap : (q.value ?? -1), cls: 'c-gap' }
+    ];
+    const ticks = [0.1, 1, 10, 100];
+    const book = q => {
+      const t = q.t; if (!t) return '<p>No trade-site listings were read for this one.</p>';
+      const max = Math.max(1, ...t.ask.slice(0, 5).map(o => o.s || 0), ...t.bid.slice(0, 5).map(o => o.s || 0));
+      const rows = (list, side) => list.slice(0, 5).map(o => side === 'sell'
+        ? `<span class="px">${fx(o.r)}</span><span class="bar" style="width:${Math.max(3, (o.s || 0) / max * 100)}%"></span><span class="q">${o.s ?? '–'} for sale</span>`
+        : `<span class="q" style="text-align:right">wants ${o.s ?? '–'}</span><span class="bar" style="width:${Math.max(3, (o.s || 0) / max * 100)}%"></span><span class="px">${fx(o.r)}</span>`).join('');
+      const aside = (t.lowAsk || []).map(o => `<span class="x px">${fx(o.r)}</span><span class="q" style="grid-column:span 2">${o.s} set aside: likely bait</span>`).join('');
+      return `<div class="ob"><div><h3>Sellers on the trade site: what 1 costs you</h3><div class="side sell">${t.ask.length ? rows(t.ask, 'sell') : '<span class="dash" style="grid-column:1/-1">Nobody is selling for exalted.</span>'}${aside}</div></div>
+        <div><h3>Buyers on the trade site: what you get for 1</h3><div class="side buy">${t.bid.length ? rows(t.bid, 'buy') : '<span class="dash" style="grid-column:1/-1">Nobody is buying for exalted.</span>'}</div></div>
+        <p>Trade site read ${dt(t.time)}${q.g ? ` · in-game ${ratio(q.gm)} read ${dt(q.g.time)}` : ''} · <a href="${TRADE_URL}" target="_blank" rel="noopener">Open the trade site's exchange</a></p></div>`;
+    };
+    function render() {
+      const col = cols.find(c => c.k === st.key);
+      const list = ids.map(quote).sort((a, b) => { const x = col.get(a), y = col.get(b); return (x > y ? 1 : x < y ? -1 : 0) * st.dir; });
+      const shown = st.all ? list : list.slice(0, 10);
+      const head = '<thead><tr>' + cols.map(c => c.k === 'strip'
+        ? `<th class="strip" aria-label="Price scale"><svg>${ticks.map(v => `<text x="${SX(v)}%" y="11" text-anchor="middle">${v}</text>`).join('')}</svg></th>`
+        : `<th class="${c.n ? 'n' : ''}" ${st.key === c.k ? `aria-sort="${st.dir > 0 ? 'ascending' : 'descending'}"` : ''}><button type="button" data-k="${c.k}">${c.l}</button></th>`).join('') + '</tr></thead>';
+      const body = shown.map(q => {
+        const tr = q.buy, g = q.gm, open = st.open.has(q.id), trade = q.gap != null && q.gap > 0 && q.gap >= tr * 0.03 && q.gap * (q.t.ask[0].s || 1) >= 2;
+        let svg = ticks.map(v => `<line x1="${SX(v)}%" x2="${SX(v)}%" y1="4" y2="18" stroke="var(--grid)"/>`).join('');
+        if (tr != null && g != null) svg += `<line x1="${SX(Math.min(tr, g))}%" x2="${SX(Math.max(tr, g))}%" y1="11" y2="11" stroke="${trade ? 'var(--accent)' : 'var(--control)'}" stroke-width="2"/>`;
+        if (tr != null) svg += markTrade(SX(tr), 'var(--chart-1)');
+        if (g != null) svg += markGame(SX(g), 'var(--chart-1)');
+        const gapTxt = q.gap == null ? '<span class="dash">–</span>' : `<span class="${trade ? 'pos' : 'soft'}">${signed(q.gap)}</span>`;
+        return `<tr class="r" tabindex="0" data-id="${q.id}" aria-expanded="${open}">
+          <td class="c-cur"><span class="cur">${ic(q.id)}<span class="nm">${esc(nm(q.id))}</span></span></td>
+          <td class="n c-tr">${tr != null ? fx(tr) + `<span class="s">${q.t.ask[0].s} for sale</span>` : '<span class="dash">no sellers</span>'}</td>
+          <td class="n c-ig">${g != null ? ratio(g) : '<span class="dash">–</span>'}</td>
+          <td class="strip"><svg aria-hidden="true">${svg}</svg></td>
+          <td class="n c-gap">${gapTxt}</td></tr>` + (open ? `<tr class="book"><td colspan="5">${book(q)}</td></tr>` : '');
+      }).join('');
+      $('mk').innerHTML = head + '<tbody>' + body + '</tbody>';
+      $('mk-more').textContent = st.all ? 'Show the top 10' : `Show all ${list.length} currencies`;
+    }
+    $('mk').addEventListener('click', e => {
+      const b = e.target.closest('th button');
+      if (b) { const k = b.dataset.k; if (st.key === k) st.dir *= -1; else { st.key = k; st.dir = k === 'name' ? 1 : -1; } render(); return; }
+      if (e.target.closest('a')) return;
+      const r = e.target.closest('tr.r'); if (r) { const id = r.dataset.id; st.open.has(id) ? st.open.delete(id) : st.open.add(id); render(); document.querySelector(`#mk tr.r[data-id="${id}"]`).focus(); }
+    });
+    $('mk').addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('tr.r')) { e.preventDefault(); e.target.click(); } });
+    $('mk-more').addEventListener('click', () => { st.all = !st.all; render(); });
+    render();
+  }
+
+  // ---------- trades to make ----------
+  {
+    let all = false;
+    const sureTxt = x => x.sure === 'ok' ? `measured ${ago(x.time)}` : x.sure === 'maybe' ? '<span class="warn">only if your listing sells</span>' : '<span class="bait">likely bait</span>';
+    function render() {
+      const list = all ? trades : trades.slice(0, 5);
+      $('tl').innerHTML = list.length ? list.map(x => `<li>${ic(x.id)}<span class="t">${esc(nm(x.id))}</span><span class="g ${x.sure === 'ok' ? 'pos' : 'soft'}">${signed(x.per)} ex each</span>
+        <span class="d">${x.how}<br>${x.qty ? `Up to <b>${signed(x.per * x.qty)} ex</b> · ` : ''}${sureTxt(x)}</span></li>`).join('')
+        : '<li><span></span><span class="d" style="grid-column:2/4">No trade clears the gap in the latest readings.</span></li>';
+      $('tl-more').textContent = all ? 'Show the top 5' : `Show all ${trades.length}`;
+      $('tl-more').style.display = trades.length > 5 ? '' : 'none';
+    }
+    $('tr-meta').innerHTML = `ranked by profit · <a href="${TRADE_URL}" target="_blank" rel="noopener">trade site</a>`;
+    $('tl-more').addEventListener('click', () => { all = !all; render(); });
+    render();
+  }
+
+  // ---------- what to hold ----------
+  {
+    const G = [
+      ['Save in', ['divine', 'chaos', 'annul'], 'Divines are your savings: last league one went from 65 to 543 ex in ten weeks. Chaos and Annulment rose even faster, so keep the ones you find.'],
+      ['Spend with', ['exalted'], 'Everyday money. Keep enough for your next upgrades and turn the rest into divines; last league exalted kept about 1/8 of their value against them.'],
+      ['Use or sell', ['alch', 'chance', 'artificers', 'vaal', 'regal', 'gcp', 'bauble', 'aug', 'transmute'], 'Common drops that stay cheap. Use them on your gear or sell them while people are still gearing up.'],
+      ['Keep, don’t buy', ['fracturing-orb', 'perfect-jewellers-orb', 'perfect-exalted-orb', 'perfect-chaos-orb', 'greater-chaos-orb', 'greater-exalted-orb', 'greater-jewellers-orb', 'perfect-regal-orb', 'greater-regal-orb', 'hinekoras-lock', 'mirror'], 'Some rose a lot last league, but few people buy them, so they are hard to turn back into divines.']
+    ];
+    $('hold').innerHTML = G.map(([h, list, why]) => `<li><h3>${h}</h3><div class="items">${list.map(id => { const v = id === 'exalted' ? 1 : quote(id).value; return `<span>${ic(id, 'xs')} ${esc(short(id))}<span class="v">${v != null ? fx(v) : 'no offers'}</span></span>`; }).join('')}</div><div class="why">${why}</div></li>`).join('');
+  }
+
+  // ---------- past leagues ----------
+  if (H) {
+    const cow = H.leagues.find(l => l.id === 'cow'), fr = H.leagues.find(l => l.id === 'fr');
+    const cs = new Date(cow.start), dayOf = d => (d - cs) / DAY;
+    const dv = R.filter(r => r.cur === 'divine'), useGame = dv.some(r => r.src === 'ingame');
+    cow.divine = dv.filter(r => !useGame || r.src === 'ingame').map(r => ({ day: Math.max(0.05, dayOf(r.time)), ex: r.src === 'ingame' ? gameMid(r) : (r.ask[0] && r.bid[0] ? (r.ask[0].r + r.bid[0].r) / 2 : null) })).filter(p => p.ex != null).sort((a, b) => a.day - b.day);
+    const mult = fr.divine[1].ex / fr.divine[0].ex, span = fr.divine[1].day - fr.divine[0].day, now = div.value;
+    const today = Math.max(1, Math.ceil(dayOf(Date.now()))), by = new Date(cs.getTime() + (today + span) * DAY).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+    $('hi-find').innerHTML = `Last league a divine went from <b>${fx(fr.divine[0].ex)} to ${fx(fr.divine[1].ex)} ex</b> in ${span} days. If this one does the same, today's ${fx(now)} ex divine is about <b>${fx(now * mult)} ex by ${by}</b>.`;
+    const S = [
+      { id: 'cow', name: 'This league', color: 'var(--accent)', w: 2.5, dash: '' },
+      { id: 'fr', name: 'Forbidden Rites', color: 'var(--chart-1)', w: 1.5, dash: '' },
+      { id: 'ra', name: 'Runes of Aldur', color: 'var(--chart-2)', w: 1.5, dash: '4 3' }
+    ].map(s => Object.assign(s, { pts: (H.leagues.find(l => l.id === s.id).divine || []).map(p => ({ x: p.day, y: p.ex, src: p.src })).sort((a, b) => a.x - b.x) }));
+    $('hi-leg').innerHTML = S.map(s => `<span><svg width="18" height="10" viewBox="0 0 18 10"><line x1="1" y1="5" x2="17" y2="5" stroke="${s.color}" stroke-width="${s.w}" ${s.dash ? `stroke-dasharray="${s.dash}"` : ''}/></svg>${s.name}</span>`).join('');
+    const W = 620, Ht = 300, L = 36, Rm = 14, T = 12, B = 24, xMax = 180, yMin = 30, yMax = 1000;
+    const X = d => L + d / xMax * (W - L - Rm), Y = v => T + (1 - (Math.log(v) - Math.log(yMin)) / (Math.log(yMax) - Math.log(yMin))) * (Ht - T - B);
+    let g = '';
+    for (const v of [30, 100, 300, 1000]) g += `<line x1="${L}" x2="${W - Rm}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--grid)" ${v === 30 ? 'stroke-width="1.5"' : ''}/><text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end">${v}</text>`;
+    for (let d = 0; d <= xMax; d += 30) g += `<text x="${X(d)}" y="${Ht - 6}" text-anchor="${d === 0 ? 'start' : d === xMax ? 'end' : 'middle'}">${d === 0 ? 'day 0' : d}</text>`;
+    g += `<line x1="${X(today)}" x2="${X(today)}" y1="${T}" y2="${Ht - B}" stroke="var(--accent)" stroke-width="1"/><text x="${X(today) + 5}" y="${T + 9}" class="lab">today</text>`;
+    for (const s of S) {
+      if (!s.pts.length) continue;
+      if (s.pts.length > 1) g += `<polyline fill="none" stroke="${s.color}" stroke-width="${s.w}" ${s.dash ? `stroke-dasharray="${s.dash}"` : ''} points="${s.pts.map(p => X(p.x) + ',' + Y(p.y)).join(' ')}"/>`;
+      if (s.pts.length === 1 || s.id === 'cow') { const p = s.pts[s.pts.length - 1]; g += `<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="3" fill="${s.color}"/>`; }
+    }
+    const lastOf = id => { const s = S.find(z => z.id === id); return s.pts[s.pts.length - 1]; };
+    const pf = lastOf('fr'), pr = lastOf('ra'), pc = lastOf('cow');
+    g += `<text class="lab" x="${X(pf.x) - 8}" y="${Y(pf.y) - 8}" text-anchor="end">${fx(pf.y)} on day ${pf.x}</text>`;
+    g += `<text class="lab" x="${X(pr.x)}" y="${Y(pr.y) + 18}" text-anchor="end">${fx(pr.y)} on day ${pr.x}</text>`;
+    if (pc) g += `<text class="lab" x="${X(pc.x) + 8}" y="${Y(pc.y) + 4}">${fx(pc.y)} now</text>`;
+    g += `<rect class="hit" x="${L}" y="${T}" width="${W - L - Rm}" height="${Ht - T - B}" fill="transparent"/>`;
+    $('hi').innerHTML = `<svg class="chart" viewBox="0 0 ${W} ${Ht}" role="img" aria-label="Divine Orb price in exalted by day of the league, log scale">${g}</svg><div class="tip"></div>`;
+    const svg = $('hi').querySelector('svg'), tip = $('hi').querySelector('.tip');
+    svg.querySelector('.hit').addEventListener('mousemove', ev => {
+      const pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY; const p = pt.matrixTransform(svg.getScreenCTM().inverse());
+      let b = null; for (const s of S) for (const q of s.pts) { const d = Math.hypot(X(q.x) - p.x, Y(q.y) - p.y); if (!b || d < b.d) b = { d, s, q }; }
+      if (!b || b.d > 30) { tip.style.display = 'none'; return; }
+      tip.innerHTML = `${esc(b.s.name)} · day ${b.q.x < 1 ? b.q.x.toFixed(1) : Math.round(b.q.x)} · <b>${fx(b.q.y)} ex</b>`;
+      const box = $('hi').getBoundingClientRect(); tip.style.display = 'block';
+      tip.style.left = Math.min(ev.clientX - box.left + 12, box.width - 220) + 'px'; tip.style.top = (ev.clientY - box.top + 12) + 'px';
+    });
+    svg.querySelector('.hit').addEventListener('mouseleave', () => tip.style.display = 'none');
+
+    const m = H.moves, dd = m.rows.find(r => r.id === 'divine'), dvx = dd.b / dd.a;
+    $('mv-meta').textContent = `${m.from} to ${m.to}`;
+    $('mv').innerHTML = `<thead><tr><th>Currency</th><th class="n">Day 1</th><th class="n">Day 73</th><th class="n">In exalted</th><th class="n">Against divines</th></tr></thead><tbody>` +
+      m.rows.map(r => { const xe = r.b / r.a, xd = xe / dvx; const tag = r.id === 'divine' ? '<span class="dash">yardstick</span>' : `<span class="${xd >= 1.3 ? 'pos' : xd < 0.8 ? 'neg' : 'soft'}">×${xd < 1 ? xd.toFixed(2) : fx(xd)}</span>`;
+        return `<tr><td><span class="cur">${ic(r.id)}<span class="nm">${esc(nm(r.id))}</span></span></td><td class="n">${fx(r.a)}</td><td class="n">${fx(r.b)}</td><td class="n">×${fx(xe)}</td><td class="n">${tag}</td></tr>`; }).join('') + '</tbody>';
+    $('rules').innerHTML = H.rules.map(([b, s]) => `<li><b>${esc(b)}</b> <span>${esc(s)}</span></li>`).join('');
+    $('src').innerHTML = 'Past leagues from ' + H.sources.map(s => `<a href="${esc(s.url)}">${esc(s.n.split(' – ')[0])}</a>`).join(', ') + ' (poe2scout and poe.ninja data, read as rough). Currency art © Grinding Gear Games.';
+  }
+})();
+</script>
+</body>
+</html>
