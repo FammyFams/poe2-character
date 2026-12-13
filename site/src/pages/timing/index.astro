@@ -88,6 +88,37 @@ const cdLabels = cdSeries.filter((s) => s.name !== league).map((s) => ({ s, y: c
 for (let i = 1; i < cdLabels.length; i++) if (cdLabels[i].y - cdLabels[i - 1].y < 14) cdLabels[i].y = cdLabels[i - 1].y + 14;
 const r1c = (v: any) => v == null ? '–' : (+v).toFixed(1);
 
+// "Holding" small multiples: value of 1 divine's worth bought on day 3, in divines, by league day (poe.ninja daily).
+const HOLD_IDS = ['chaos', 'annul', 'greater-chaos-orb', 'perfect-chaos-orb', 'exalted', 'greater-exalted-orb', 'perfect-exalted-orb',
+  'fracturing-orb', 'vaal', 'chance', 'alch', 'regal', 'artificers', 'gcp', 'scrap', 'whetstone', 'aug', 'transmute'];
+const HD = 60, HW = 320, HH = 168, HL = 30, HR = 10, HT = 12, HB = 138, HLO = Math.log(0.125), HHI = Math.log(16);
+const hx = (d: number) => HL + (d - 1) / (HD - 1) * (HW - HL - HR);
+const hy = (v: number) => HB - (Math.log(Math.min(16, Math.max(0.125, v))) - HLO) / (HHI - HLO) * (HB - HT);
+const exPer = (lg: string, id: string) => { const p = history.leagues?.[lg]?.items?.[id]?.pairs?.find((x: any) => x.id === 'exalted');
+  return (p?.history || []).slice().sort((a: any, b: any) => a.timestamp.localeCompare(b.timestamp)).map((x: any) => +x.rate); };
+function holding(lg: string, id: string) {
+  const dv = exPer(lg, 'divine'); const c = id === 'exalted' ? dv.map(() => 1) : exPer(lg, id);
+  const inDiv = c.map((v: number, i: number) => (v > 0 && dv[i] > 0 ? v / dv[i] : null));
+  const base = inDiv[2]; if (!base) return [];
+  return inDiv.slice(0, HD).map((v: number | null, i: number) => (v == null ? null : { day: i + 1, v: v / base })).filter(Boolean) as any[];
+}
+const holdLeagues = [
+  { name: 'Forbidden Rites', short: 'FR', color: 'var(--chart-1)', width: 1.4 },
+  { name: 'Runes of Aldur', short: 'RoA', color: 'var(--chart-2)', width: 1.4 },
+  { name: league, short: 'now', color: 'var(--accent)', width: 2.2 },
+];
+const holdPath = (pts: any[]) => pts.map((p, i) => `${i ? 'L' : 'M'}${hx(p.day).toFixed(1)},${hy(p.v).toFixed(1)}`).join('');
+const xFmt = (v: any) => v == null ? '–' : `×${v >= 10 ? v.toFixed(0) : v.toFixed(v < 1 ? 2 : 1)}`;
+const holds = HOLD_IDS.map((id) => {
+  const lines = holdLeagues.map((l) => ({ ...l, pts: holding(l.name, id) })).filter((l) => l.pts.length);
+  const at = (l: any, d: number) => l.pts.find((p: any) => p.day === d)?.v ?? null;
+  const past = lines.filter((l) => l.name !== league);
+  if (past.length < 2) return null;
+  const d14 = past.map((l) => at(l, 14)), d60 = past.map((l) => at(l, Math.min(HD, l.pts.at(-1).day)));
+  const geo = (xs: any[]) => { const v = xs.filter((x) => x > 0); return v.length ? Math.exp(v.reduce((s, x) => s + Math.log(x), 0) / v.length) : null; };
+  return { id, name: id === 'exalted' ? 'Exalted Orb' : (allItems[id]?.name || name(id)), icon: allItems[id]?.image || icon(id), lines, d14, d60, score: geo(d14) };
+}).filter(Boolean).sort((a: any, b: any) => (b.score ?? 0) - (a.score ?? 0)) as any[];
+
 const markdown = await createSatteriMarkdownProcessor();
 const prose = timingNote.trim() ? (await markdown.render(timingNote)).code.replaceAll('<table>', '<div class="scroll"><table>').replaceAll('</table>', '</table></div>') : '';
 const codexProse = codexNotes.trim() ? (await markdown.render(codexNotes)).code.replaceAll('<table>', '<div class="scroll"><table>').replaceAll('</table>', '</table></div>') : '';
@@ -141,6 +172,26 @@ const codexProse = codexNotes.trim() ? (await markdown.render(codexNotes)).code.
     <p class="finding">Both past leagues started near {r1c(cdAt('Forbidden Rites', 1))} and {r1c(cdAt('Runes of Aldur', 1))} chaos per divine on day 1 (Runes of Aldur briefly spiked on days 3–5 when Chaos crashed), reached {r1c(cdAt('Forbidden Rites', 14))} and {r1c(cdAt('Runes of Aldur', 14))} by day 14, and bottomed at {cdLow.map((p: any) => `${p.v.toFixed(1)} (day ${p.day})`).join(' and ')} within the first {CD_DAYS} days; from week 3 to week 8 it stayed between about 7 and 11. This league is at {r1c(cdNow)} now, so Chaos would gain about 2× against divines if it follows them. Most of the move is done by day 14: swap Chaos into Divines around days 10–14. This league started with Chaos dearer than both (15.8 per divine on day 1 against about 25), so it may have less room to fall.</p>
   </section>}
 
+  {holds.length > 0 && <section class="panel" aria-labelledby="hold-title">
+    <div class="ch"><h2 id="hold-title">What holding each currency did</h2><span class="meta">1 divine's worth bought on day 3, valued in divines by league day · above the dashed line beat holding divines · log scale · poe.ninja daily</span></div>
+    <p class="legend hold-legend"><span><i style="background:var(--chart-1)"></i>Forbidden Rites</span><span><i style="background:var(--chart-2)"></i>Runes of Aldur</span><span><i style="background:var(--accent)"></i>This league so far</span><span>Sorted by how well they did by day 14</span></p>
+    <div class="holds">{holds.map((h: any) => (
+      <figure>
+        <figcaption><span class="cur">{h.icon && <img class="ic xs" src={h.icon} alt="" />}<b>{h.name}</b></span>
+          <span class="nums">day 14 {h.d14.map((v: any, i: number) => <span class:list={[v == null ? 'muted' : v >= 1 ? 'pos' : 'neg']}>{xFmt(v)}{i === 0 ? ' / ' : ''}</span>)} · day 60 {h.d60.map((v: any, i: number) => <span class:list={[v == null ? 'muted' : v >= 1 ? 'pos' : 'neg']}>{xFmt(v)}{i === 0 ? ' / ' : ''}</span>)}</span></figcaption>
+        <svg class="chart" viewBox={`0 0 ${HW} ${HH}`} role="img" aria-label={`${h.name}: one divine's worth from day 3 was worth ${xFmt(h.d14[0])} and ${xFmt(h.d14[1])} divines by day 14, ${xFmt(h.d60[0])} and ${xFmt(h.d60[1])} by day 60 (Forbidden Rites, Runes of Aldur).`}>
+          {[0.25, 0.5, 2, 4, 8].map((v) => <><line x1={HL} x2={HW - HR} y1={hy(v)} y2={hy(v)} stroke="var(--grid)" /><text x={HL - 4} y={hy(v) + 3} text-anchor="end">×{v}</text></>)}
+          <rect x={hx(10)} y={HT} width={hx(14) - hx(10)} height={HB - HT} fill="var(--raised)" opacity=".7" />
+          <line x1={HL} x2={HW - HR} y1={hy(1)} y2={hy(1)} stroke="var(--soft)" stroke-dasharray="4 3" /><text x={HL - 4} y={hy(1) + 3} text-anchor="end">×1</text>
+          {[3, 14, 30, 60].map((d) => <text x={hx(d)} y={HB + 16} text-anchor="middle">{d === 3 ? 'day 3' : d}</text>)}
+          {h.lines.map((l: any) => <path d={holdPath(l.pts)} fill="none" stroke={l.color} stroke-width={l.width} stroke-linejoin="round" />)}
+          {h.lines.map((l: any) => l.pts.map((p: any) => <circle cx={hx(p.day)} cy={hy(p.v)} r="4" fill="transparent"><title>{l.name}, day {p.day}: {xFmt(p.v)} (worth {p.v.toFixed(2)} of the divine you put in)</title></circle>))}
+        </svg>
+      </figure>))}
+    </div>
+    <p class="note">Read: ×2 means one divine's worth bought on day 3 was worth two divines then; ×0.5 means half a divine. The shaded band is days 10–14, the swap window. Exalted is the price of the Exalted Orb itself against divines, i.e. what keeping exalted costs. Values outside ×0.125–×16 are drawn at the edge. Runes of Aldur's Chaos looks huge because Chaos crashed to 66 per divine on that league's day 3, so buying then was a steal.</p>
+  </section>}
+
   <section class="panel" aria-labelledby="hour-title">
     <div class="ch"><h2 id="hour-title">Hour by hour</h2><span class="meta">Pacific time</span></div>
     {ids.length ? <div class="hours"><div class="chartwrap"><svg id="hour-profile" class="chart" role="img" aria-label="Price movement by Pacific hour"><title>Hour by hour price movement</title></svg></div><p id="morning" class="finding"></p><div class="chartwrap"><svg id="hour-current" class="chart" role="img" aria-label="Last 72 hours of executed exchange prices"><title>Last 72 hours</title></svg></div><p class="legend"><span>● in-game reading</span><span>○ trade-site typical</span><span>line: executed exchange</span></p><p id="verdict" class="finding"></p></div> : <p class="empty">Hourly analysis will appear after comparable history arrives.</p>}
@@ -175,6 +226,11 @@ const codexProse = codexNotes.trim() ? (await markdown.render(codexNotes)).code.
 <style>
   .panel,.action { background:var(--surface); border-radius:var(--radius); margin:0 0 var(--gap); min-width:0; } .action h2 { margin:0; padding:16px 20px 8px; font-size:16px; font-weight:600; }.action ol { margin:0; padding:0 20px 10px 44px; }.action li { padding:10px 0 12px 4px; border-top:1px solid var(--rule); }.action strong,.action span,.action small { display:block; }.action span { color:var(--soft); margin-top:2px; }.action small { color:var(--muted); margin-top:3px; }.action li::marker { color:var(--accent); font-weight:600; }.control { color:var(--muted); font-size:12px; display:flex; align-items:center; gap:7px; }.control select { background:var(--ground); color:var(--text); border:1px solid var(--control); border-radius:3px; padding:4px 24px 4px 7px; font:inherit; }.control input { accent-color:var(--accent); }.chartwrap { position:relative; padding:6px 12px 12px; }.chart { display:block; width:100%; height:auto; overflow:visible; }.chart :global(text) { fill:var(--muted); font:11px "Public Sans",system-ui,sans-serif; }.chart :global(.lab) { fill:var(--soft); paint-order:stroke; stroke:var(--surface); stroke-width:3px; }.tip { position:absolute; background:var(--raised); border:1px solid var(--control); padding:5px 7px; font-size:12px; pointer-events:none; }.empty { margin:0; padding:16px 20px 20px; color:var(--muted); }.finding { margin:0; padding:0 20px 13px; color:var(--soft); }.legend { display:flex; gap:14px; flex-wrap:wrap; margin:0; padding:0 20px 13px; color:var(--muted); font-size:12px; }.reader { max-width:70ch; font-size:16px; color:#d2d2d5; line-height:1.65; overflow-wrap:anywhere; }.reader :global(h2) { color:var(--text); font-size:21px; margin:42px 0 14px; padding-top:22px; border-top:1px solid var(--control); }.reader :global(h3) { color:var(--text); font-size:18px; margin:30px 0 8px; }.reader :global(strong) { color:var(--text); }.reader :global(.scroll) { overflow-x:auto; }.reader :global(th),.reader :global(td) { white-space:normal; vertical-align:top; }.cautions { max-width:70ch; }.cautions h2 { font-size:18px; }.cautions li { color:var(--soft); margin:6px 0; } @media(max-width:640px){.ch { padding-left:16px;padding-right:16px; }.control { width:100%; }.chartwrap { padding-left:4px;padding-right:4px; }.chart :global(text) { font-size:10px; }.action ol { padding-left:38px; }.reader { font-size:15px; }}
   .tw { overflow-x:auto; } .panel { overflow:hidden; }
+  .holds { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:1px; background:var(--rule); border-top:1px solid var(--rule); border-bottom:1px solid var(--rule); }
+  .holds figure { margin:0; background:var(--surface); padding:12px 14px 6px; min-width:0; }
+  .holds figcaption { display:flex; flex-direction:column; gap:2px; font-size:12px; margin-bottom:4px; }
+  .holds figcaption b { font-weight:600; font-size:13px; } .holds .nums { color:var(--muted); font-variant-numeric:tabular-nums; }
+  .hold-legend { padding-top:0; } .hold-legend i { display:inline-block; width:14px; height:2px; vertical-align:middle; margin-right:6px; }
   .two { margin:0 0 var(--gap); } .two > h2 { font-size:16px; font-weight:600; margin:28px 0 4px; } .two .lead { margin:0 0 14px; max-width:78ch; }
   .two .cols { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1px; background:var(--rule); margin-bottom:1px; }
   .two .cols > * { background:var(--surface); padding:16px 20px 18px; min-width:0; }
