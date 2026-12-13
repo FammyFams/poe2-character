@@ -7,4 +7,5 @@
   "#% increased Rarity of Items found" with a sensible minimum, unless that leaves almost nothing listed.
   Then also show one search without it, so I can compare.
 - My Spirit IS used in combat (Herald of Thunder). The town HUD shows it differently because skills are off in town.
+- I don't care about accuracy. Don't count losing accuracy against an upgrade, and don't add accuracy to trade searches.
 - I'm playing the campaign casually and don't want to spend much: cheapest good option first.

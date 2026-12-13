@@ -1,6 +1,6 @@
 {
  "api": "https://www.poe2wiki.net/api.php",
- "fetched": "2026-12-12 02:58",
+ "fetched": "2026-12-12 20:32",
  "icons": {
   "barrage.png": {
    "file": "File:Barrage inventory icon.png",
@@ -30,6 +30,10 @@
    "file": "File:Spark inventory icon.png",
    "url": "https://www.poe2wiki.net/images/4/4b/Spark_inventory_icon.png"
   },
+  "voltaic_mark.png": {
+   "file": "File:Voltaic Mark inventory icon.png",
+   "url": "https://www.poe2wiki.net/images/d/da/Voltaic_Mark_inventory_icon.png"
+  },
   "chain_i.png": {
    "file": "File:Chain (support gem) inventory icon.png",
    "url": "https://www.poe2wiki.net/images/a/a5/Chain_I_inventory_icon.png"
@@ -38,19 +42,11 @@
    "file": "File:Chain I inventory icon.png",
    "url": "https://www.poe2wiki.net/images/a/a5/Chain_I_inventory_icon.png"
   },
-  "chain_iii.png": {
-   "file": "File:Chain I inventory icon.png",
-   "url": "https://www.poe2wiki.net/images/a/a5/Chain_I_inventory_icon.png"
-  },
   "concentrated_area.png": {
    "file": "File:Concentrated Area inventory icon.png",
    "url": "https://www.poe2wiki.net/images/9/94/Concentrated_Area_inventory_icon.png"
   },
   "elemental_armament_i.png": {
-   "file": "File:Elemental Armament I inventory icon.png",
-   "url": "https://www.poe2wiki.net/images/b/bb/Elemental_Armament_I_inventory_icon.png"
-  },
-  "elemental_armament_ii.png": {
    "file": "File:Elemental Armament I inventory icon.png",
    "url": "https://www.poe2wiki.net/images/b/bb/Elemental_Armament_I_inventory_icon.png"
   },
@@ -70,13 +66,17 @@
    "file": "File:Rapid Attacks I inventory icon.png",
    "url": "https://www.poe2wiki.net/images/6/63/Rapid_Attacks_I_inventory_icon.png"
   },
-  "rapid_attacks_ii.png": {
-   "file": "File:Rapid Attacks I inventory icon.png",
-   "url": "https://www.poe2wiki.net/images/6/63/Rapid_Attacks_I_inventory_icon.png"
-  },
   "bitterbloom.png": {
    "file": "File:Bitterbloom inventory icon.png",
    "url": "https://www.poe2wiki.net/images/b/b6/Bitterbloom_inventory_icon.png"
+  },
+  "blunt_quiver.png": {
+   "file": "File:Blunt Quiver inventory icon.png",
+   "url": "https://www.poe2wiki.net/images/1/1a/Blunt_Quiver_inventory_icon.png"
+  },
+  "byrnabas.png": {
+   "file": "File:Byrnabas inventory icon.png",
+   "url": "https://www.poe2wiki.net/images/d/d5/Byrnabas_inventory_icon.png"
   },
   "crimson_amulet.png": {
    "file": "File:Crimson Amulet inventory icon.png",
@@ -90,6 +90,10 @@
    "file": "File:Embossed Boots inventory icon.png",
    "url": "https://www.poe2wiki.net/images/6/6c/Embossed_Boots_inventory_icon.png"
   },
+  "enfolding_dawn.png": {
+   "file": "File:Enfolding Dawn inventory icon.png",
+   "url": "https://www.poe2wiki.net/images/d/d8/Enfolding_Dawn_inventory_icon.png"
+  },
   "feathered_robe.png": {
    "file": "File:Feathered Robe inventory icon.png",
    "url": "https://www.poe2wiki.net/images/5/5c/Feathered_Robe_inventory_icon.png"
@@ -101,6 +105,10 @@
   "ingenuity.png": {
    "file": "File:Ingenuity (belt) inventory icon.png",
    "url": "https://www.poe2wiki.net/images/e/e9/Ingenuity_%28belt%29_inventory_icon.png"
+  },
+  "iron_ring.png": {
+   "file": "File:Iron Ring inventory icon.png",
+   "url": "https://www.poe2wiki.net/images/3/3e/Iron_Ring_inventory_icon.png"
   },
   "lazuli_ring.png": {
    "file": "File:Lazuli Ring inventory icon.png",
@@ -114,6 +122,10 @@
    "file": "File:Lesser Storm Rune inventory icon.png",
    "url": "https://www.poe2wiki.net/images/7/7e/Lesser_Storm_Rune_inventory_icon.png"
   },
+  "lizardscale_boots.png": {
+   "file": "File:Lizardscale Boots inventory icon.png",
+   "url": "https://www.poe2wiki.net/images/a/a2/Lizardscale_Boots_inventory_icon.png"
+  },
   "rawhide_belt.png": {
    "file": "File:Rawhide Belt inventory icon.png",
    "url": "https://www.poe2wiki.net/images/0/0f/Rawhide_Belt_inventory_icon.png"
@@ -125,6 +137,30 @@
   "ruby_ring.png": {
    "file": "File:Ruby Ring inventory icon.png",
    "url": "https://www.poe2wiki.net/images/9/9b/Ruby_Ring_inventory_icon.png"
+  },
+  "safrin_s_resolve.png": {
+   "file": "File:Safrin's Resolve inventory icon.png",
+   "url": "https://www.poe2wiki.net/images/6/6f/Safrin%27s_Resolve_inventory_icon.png"
+  },
+  "stitched_gloves.png": {
+   "file": "File:Stitched Gloves inventory icon.png",
+   "url": "https://www.poe2wiki.net/images/a/ad/Stitched_Gloves_inventory_icon.png"
+  },
+  "stone_charm.png": {
+   "file": "File:Stone Charm inventory icon.png",
+   "url": "https://www.poe2wiki.net/images/9/94/Stone_Charm_inventory_icon.png"
+  },
+  "swathed_cap.png": {
+   "file": "File:Swathed Cap inventory icon.png",
+   "url": "https://www.poe2wiki.net/images/3/35/Swathed_Cap_inventory_icon.png"
+  },
+  "thawing_charm.png": {
+   "file": "File:Thawing Charm inventory icon.png",
+   "url": "https://www.poe2wiki.net/images/d/da/Thawing_Charm_inventory_icon.png"
+  },
+  "thunderstep.png": {
+   "file": "File:Thunderstep inventory icon.png",
+   "url": "https://www.poe2wiki.net/images/9/9e/Thunderstep_inventory_icon.png"
   },
   "two_point_quiver.png": {
    "file": "File:Two-Point Quiver inventory icon.png",
@@ -142,6 +178,10 @@
    "file": "File:Widowhail inventory icon.png",
    "url": "https://www.poe2wiki.net/images/b/b4/Widowhail_inventory_icon.png"
   },
+  "yoke_of_suffering.png": {
+   "file": "File:Yoke of Suffering inventory icon.png",
+   "url": "https://www.poe2wiki.net/images/0/0c/Yoke_of_Suffering_inventory_icon.png"
+  },
   "gathering_winds.png": {
    "file": "File:DeadeyeTailwind (DeadEye) passive skill icon.png",
    "url": "https://www.poe2wiki.net/images/1/1b/DeadeyeTailwind_%28DeadEye%29_passive_skill_icon.png"
@@ -149,11 +189,6 @@
   "deadeye.png": {
    "file": "File:Deadeye portrait.png",
    "url": "https://www.poe2wiki.net/images/d/d4/Deadeye_portrait.png"
-  },
-  "lightning_infusion.webp": {
-   "file": "LightningInfusionBuff.webp",
-   "url": "https://cdn.poe2db.tw/image/Art/2DArt/BuffIcons/LightningInfusionBuff.webp",
-   "site": "PoE2DB (Lightning Infusion is a buff with no icon on poe2wiki)"
   }
  }
 }

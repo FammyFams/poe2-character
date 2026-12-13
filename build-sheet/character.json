@@ -1,28 +1,29 @@
 {
- "_about": "What the wiki can't know: read from the game on 2026-12-12 (character sheet and item tooltips), plus the plan from the guides. build.py merges this with ..\\wiki-data\\*.json. Gem levels added 2026-12-12 from the coach tool's capture (coach\\last-run).",
+ "_about": "What the wiki can't know: read from the game (character sheet, item text, skill tooltips) by the coach tool's capture on 2026-12-12 19:49 at level 40, plus the plan from the guides. build.py merges this with ..\\wiki-data\\*.json.",
  "name": "Fammerman",
- "level": 30,
+ "level": 40,
  "ascendancy": "Deadeye",
- "act": "Act 2",
+ "act": "Act 3",
  "stats": {
-  "Life": 485,
-  "Energy shield": 100,
-  "Mana": 360,
-  "Dexterity": 148,
-  "Intelligence": 38
+  "Life": 685,
+  "Energy shield": 44,
+  "Mana": 289,
+  "Strength": 29,
+  "Dexterity": 203,
+  "Intelligence": 28
  },
  "spirit": {
-  "used": 0,
-  "total": 30
+  "used": 100,
+  "total": 160
  },
  "resistances": [
   [
    "Fire",
-   29
+   75
   ],
   [
    "Cold",
-   0
+   7
   ],
   [
    "Lightning",
@@ -38,9 +39,9 @@
   {
    "key": "LMB",
    "skill": "Lightning Arrow",
-   "mana": 16,
+   "mana": 20,
    "main": true,
-   "gem_level": 8,
+   "gem_level": 10,
    "supports_socketed": 3
   },
   {
@@ -53,23 +54,16 @@
   {
    "key": "Q",
    "skill": "Lightning Rod",
-   "mana": 10,
-   "gem_level": 7,
+   "mana": 13,
+   "gem_level": 10,
    "supports_socketed": 2
   },
   {
    "key": "E",
-   "skill": "Spark",
-   "mana": 5,
-   "gem_level": 1,
-   "supports_socketed": 0
-  },
-  {
-   "key": "R",
-   "skill": "Orb of Storms",
-   "mana": 26,
-   "gem_level": 6,
-   "supports_socketed": 2
+   "skill": "Voltaic Mark",
+   "mana": 46,
+   "gem_level": 9,
+   "supports_socketed": 1
   }
  ],
  "support_plan": [
@@ -114,7 +108,7 @@
   },
   {
    "skill": "Herald of Thunder",
-   "tag": "Socketed (level 5, 3 supports) but switched off",
+   "tag": "Level 10, 3 supports, switched on in combat",
    "supports": [
     {
      "gem": "Lightning Attunement"
@@ -126,39 +120,35 @@
  "upgrades": [
   {
    "icons": [
-    "Two-Point Quiver"
+    "Blunt Quiver"
    ],
-   "title": "All-lightning, attack-speed quiver",
-   "text": "Widowhail multiplies the quiver's bonuses (yours rolled 225%), so every lightning and attack-speed line counts about three times. Drop the fire damage."
+   "title": "Quiver: Rapture Barb (Blunt Quiver, level 36)",
+   "text": "1–31 lightning, 9–14 fire, 26% increased bow damage and 11% attack speed. Widowhail makes every quiver line 3.25× as strong, so that's about +85% bow damage and roughly +50–80% damage overall. You lose the old quiver's accuracy, which you don't mind."
   },
   {
    "icons": [
-    "Ruby Ring",
-    "Embossed Boots"
+    "Lizardscale Boots",
+    "Thunderstep"
    ],
-   "title": "Cold and lightning resistance on rings and boots",
-   "text": "Cold is 0% and lightning −3%, far below the 75% cap."
+   "title": "Boots with movement speed, life and lightning resistance",
+   "text": "Kraken Sole has no movement speed, 13 life and no resistances. Best listing: Domination Pace (15% movement speed, +96 life, 14% rarity, +17% lightning) for 1 exalted. Or the unique Thunderstep for +30–50% lightning and +3–5% maximum lightning."
   },
   {
    "icons": [
-    "Gauze Wraps"
+    "Safrin's Resolve",
+    "Byrnabas",
+    "Yoke of Suffering"
    ],
-   "title": "Replace the gloves",
-   "text": "Corpse Touch's \"+1 to level of all melee skills\" does nothing for a bow build."
+   "title": "Cold and lightning resistance",
+   "text": "Fire is 90% before the 75% cap, but cold is 7% and lightning −3%. Safrin's Resolve (ring) adds 5–10% cold and lightning resistance for each item with a fire resistance mod and keeps rarity. Byrnabas (belt) has a cold or a lightning version and Cannot be Shocked. Yoke of Suffering (amulet) has 10–15% to all elemental resistances."
   },
   {
    "icons": [
-    "skill:Herald of Thunder"
+    "Crimson Amulet",
+    "Rawhide Belt"
    ],
-   "title": "Switch on Herald of Thunder",
-   "text": "It's already socketed (level 5, 3 supports), but Spirit shows 0 of 30 used, so it isn't on. Turning it on uses the 30 Spirit."
-  },
-  {
-   "icons": [
-    "Lesser Storm Rune"
-   ],
-   "title": "More Storm Runes in Widowhail",
-   "text": "Widowhail has 1 rune socket and your Lesser Storm Rune already fills it, so another rune needs another socket first."
+   "title": "Replace the amulet and belt",
+   "text": "The amulet is item level 8 with only mana and Str. The belt's thorns and stun threshold do nothing for you. Look for life plus cold and lightning resistance on both, and keep 2 charm slots on the belt."
   }
  ],
  "gear": [
@@ -173,7 +163,11 @@
      "key"
     ],
     [
-     "Adds 1 to 10 lightning damage (from the rune)",
+     "Adds 1 to 10 lightning damage (rune)",
+     ""
+    ],
+    [
+     "Gain 15 life per enemy killed (rune)",
      ""
     ]
    ]
@@ -186,6 +180,10 @@
    "rolls": [
     [
      "Martial weapon: adds 1 to 10 lightning damage",
+     ""
+    ],
+    [
+     "The second rune socket holds a life-on-kill rune",
      ""
     ]
    ]
@@ -201,20 +199,16 @@
      ""
     ],
     [
-     "Adds 7 to 13 fire damage to attacks",
-     "bad"
-    ],
-    [
      "Adds 1 to 21 lightning damage to attacks",
      "key"
     ],
     [
-     "+91 to accuracy rating",
+     "Adds 7 to 13 fire damage to attacks",
      ""
     ],
     [
-     "9% increased attack speed",
-     "key"
+     "+91 to accuracy rating",
+     ""
     ],
     [
      "+16 to dexterity",
@@ -223,53 +217,61 @@
     [
      "Gain 3 mana per enemy killed",
      ""
+    ],
+    [
+     "9% increased attack speed",
+     "key"
     ]
    ]
   },
   {
    "slot": "Chest",
-   "name": "Bitterbloom",
+   "name": "Enfolding Dawn",
    "rarity": "unique",
-   "wiki": "Bitterbloom",
+   "wiki": "Enfolding Dawn",
    "rolls": [
     [
-     "63 energy shield",
+     "41 armour, 26 energy shield (62% increased)",
      ""
     ],
     [
-     "81% increased energy shield",
-     ""
+     "+100 to Spirit",
+     "key"
     ],
     [
-     "+62 to maximum mana",
+     "+13% to all elemental resistances",
+     "key"
+    ],
+    [
+     "Gain no inherent bonus from Intelligence",
      ""
     ]
    ]
   },
   {
    "slot": "Helmet",
-   "name": "Blood Visor",
+   "name": "Brood Glance",
    "rarity": "rare",
-   "wiki": "Wicker Tiara",
+   "wiki": "Swathed Cap",
    "rolls": [
     [
-     "31 energy shield, 7% increased",
+     "171 evasion (35% increased)",
      ""
     ],
     [
-     "+8 to maximum mana",
+     "+62 to maximum mana",
      ""
     ],
     [
-     "8% increased rarity of items found",
+     "+20% to fire resistance",
      ""
     ],
     [
-     "11% increased critical hit chance",
-     ""
+     "13% increased rarity of items found",
+     "key"
     ],
     [
-     "+10 to intelligence",
+     "+9 to dexterity",
      ""
     ]
    ]
@@ -289,39 +291,47 @@
      ""
     ],
     [
+     "10% increased mana regeneration rate",
+     ""
+    ],
+    [
      "+6 to strength",
      ""
     ],
     [
-     "10% increased mana regeneration rate",
-     ""
+     "Item level 8: no life or resistances",
+     "bad"
     ]
    ]
   },
   {
    "slot": "Left ring",
-   "name": "Damnation Spiral",
+   "name": "Corpse Band",
    "rarity": "rare",
-   "wiki": "Lazuli Ring",
+   "wiki": "Iron Ring",
    "rolls": [
     [
-     "+24 to maximum mana",
+     "Adds 1 to 4 physical damage to attacks",
      ""
     ],
     [
-     "+26 to maximum life",
+     "18% increased rarity of items found (two mods)",
+     "key"
+    ],
+    [
+     "+14 to maximum mana",
      ""
     ],
     [
-     "+17 to maximum mana",
+     "Adds 1 to 5 lightning damage to attacks",
+     "key"
+    ],
+    [
+     "+4% to all elemental resistances",
      ""
     ],
     [
-     "9% increased rarity of items found",
-     ""
-    ],
-    [
-     "2.2 life regeneration per second",
+     "+16 to strength",
      ""
     ]
    ]
@@ -337,12 +347,16 @@
      ""
     ],
     [
-     "Adds 3 to 8 fire damage to attacks",
+     "+10% to fire resistance (fire is already over the cap)",
      "bad"
     ],
     [
      "11% increased fire damage",
-     "bad"
+     ""
+    ],
+    [
+     "Adds 3 to 8 fire damage to attacks",
+     ""
     ],
     [
      "+24 to maximum life",
@@ -350,43 +364,39 @@
     ],
     [
      "7% increased rarity of items found",
-     ""
+     "key"
     ],
     [
      "+11 to intelligence",
-     ""
-    ],
-    [
-     "+10% to fire resistance",
      ""
     ]
    ]
   },
   {
    "slot": "Gloves",
-   "name": "Corpse Touch",
+   "name": "Viper Touch",
    "rarity": "rare",
-   "wiki": "Gauze Wraps",
+   "wiki": "Stitched Gloves",
    "rolls": [
     [
-     "9 evasion, 6 energy shield",
+     "18 energy shield",
      ""
     ],
     [
-     "Adds 3 to 4 physical damage to attacks",
-     ""
-    ],
-    [
-     "Adds 1 to 3 fire damage to attacks",
-     "bad"
-    ],
-    [
-     "Adds 1 to 14 lightning damage to attacks",
+     "+74 to maximum life",
      "key"
     ],
     [
-     "+1 to level of all melee skills (wasted on a bow)",
-     "bad"
+     "Adds 1 to 22 lightning damage to attacks",
+     "key"
+    ],
+    [
+     "8% increased rarity of items found",
+     "key"
+    ],
+    [
+     "+24% to fire resistance",
+     ""
     ]
    ]
   },
@@ -405,63 +415,95 @@
      ""
     ],
     [
-     "7% increased rarity of items found",
-     ""
-    ],
-    [
      "+11 to dexterity",
      ""
     ],
     [
      "1.4 life regeneration per second",
      ""
+    ],
+    [
+     "7% increased rarity of items found",
+     "key"
+    ],
+    [
+     "No movement speed and no resistances",
+     "bad"
     ]
    ]
   },
   {
    "slot": "Belt",
-   "name": "Cataclysm Trap",
+   "name": "Skull Lock",
    "rarity": "rare",
    "wiki": "Rawhide Belt",
    "rolls": [
     [
-     "Has 1 charm slot",
+     "Has 2 charm slots",
      ""
     ],
     [
-     "40% increased life recovery from flasks",
+     "35% increased life recovery from flasks",
      ""
     ],
     [
-     "+14 to armour",
+     "16 to 22 physical thorns damage",
+     "bad"
+    ],
+    [
+     "21% increased flask mana recovery rate",
      ""
     ],
     [
-     "+7% to lightning resistance",
-     "key"
-    ],
-    [
-     "2.7 life regeneration per second",
+     "3.3 life regeneration per second",
      ""
     ],
     [
-     "+13 to stun threshold",
+     "+7 to stun threshold",
+     "bad"
+    ]
+   ]
+  },
+  {
+   "slot": "Charm",
+   "name": "Investigator's Ruby Charm of the Medic",
+   "rarity": "magic",
+   "wiki": "Ruby Charm",
+   "rolls": [
+    [
+     "+25% to fire resistance for 4.6 seconds, when you take fire damage",
      ""
     ]
    ]
   },
   {
    "slot": "Charm",
-   "name": "Ruby Charm",
+   "name": "Soaked Thawing Charm of the Copious",
    "rarity": "magic",
-   "wiki": "Ruby Charm",
+   "wiki": "Thawing Charm",
    "rolls": [
     [
-     "+25% to fire resistance for 4 seconds",
+     "Immune to freeze for 3 seconds, when you're frozen",
      ""
     ],
     [
-     "Uses 20 of 40 charges",
+     "Recover 43 mana when used",
+     ""
+    ]
+   ]
+  },
+  {
+   "slot": "Charm",
+   "name": "Dawnlit Stone Charm of the Foliage",
+   "rarity": "magic",
+   "wiki": "Stone Charm",
+   "rolls": [
+    [
+     "Cannot be stunned for 3 seconds, when you're stunned",
+     ""
+    ],
+    [
+     "Also grants 97 guard",
      ""
     ]
    ]
@@ -494,5 +536,5 @@
   "Maxroll",
   "Poe-Vault"
  ],
- "gems_note": "Gem levels and socketed supports from the game's Skills panel (G), read by the coach tool on 2026-12-12 03:11. Herald of Thunder is socketed (level 5, 3 supports) but Spirit is 0/30 used, so it is switched off. Spark has 2 empty support sockets."
+ "gems_note": "Gem levels and socketed supports from the game's Skills panel (G), read by the coach tool on 2026-12-12 19:49. Spirit: Herald of Thunder, Ghost Dance and Wind Dancer are reserved (100 of 160). Spark (level 1) and Projected Mirage (level 10) are socketed but not on the bar. R, T and F are empty."
 }

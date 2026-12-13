@@ -14,13 +14,15 @@ os.makedirs(ICONS, exist_ok=True)
 API = "https://www.poe2wiki.net/api.php"
 UA = {"User-Agent": "build-sheet-wiki-data/1.0 (personal build page)"}
 
-SKILLS = ["Lightning Arrow", "Barrage", "Lightning Rod", "Spark", "Orb of Storms", "Herald of Thunder", "Conductivity"]
+SKILLS = ["Lightning Arrow", "Barrage", "Lightning Rod", "Spark", "Orb of Storms", "Herald of Thunder", "Conductivity", "Voltaic Mark"]
 SUPPORTS = ["Rapid Attacks", "Lightning Attunement", "Chain", "Elemental Armament", "Concentrated Area",
             "Premeditation", "Murderous Intent"]
 ITEMS = ["Widowhail", "Bitterbloom", "Ingenuity",                                   # uniques
          "Crude Bow", "Two-Point Quiver", "Feathered Robe", "Wicker Tiara", "Crimson Amulet", "Lazuli Ring",
          "Ruby Ring", "Gauze Wraps", "Embossed Boots", "Rawhide Belt", "Utility Belt", "Ruby Charm",
-         "Lesser Storm Rune", "Lesser Jeweller's Orb"]
+         "Lesser Storm Rune", "Lesser Jeweller's Orb",
+         "Enfolding Dawn", "Swathed Cap", "Iron Ring", "Stitched Gloves", "Thawing Charm", "Stone Charm",   # gear at level 40
+         "Blunt Quiver", "Lizardscale Boots", "Safrin's Resolve", "Thunderstep", "Byrnabas", "Yoke of Suffering"]  # upgrades
 PASSIVES = ["Gathering Winds"]
 EXTRA_FILES = {"deadeye": "File:Deadeye portrait.png"}                              # icons with no table row
 

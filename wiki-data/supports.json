@@ -252,7 +252,7 @@
       "duration": null
      }
     ],
-    "icon": "chain_iii.png"
+    "icon": "chain_ii.png"
    }
   ]
  },
@@ -514,7 +514,7 @@
       "duration": null
      }
     ],
-    "icon": "elemental_armament_ii.png"
+    "icon": "elemental_armament_i.png"
    }
   ]
  },
@@ -954,7 +954,7 @@
       "duration": null
      }
     ],
-    "icon": "rapid_attacks_ii.png"
+    "icon": "rapid_attacks_i.png"
    }
   ]
  }
