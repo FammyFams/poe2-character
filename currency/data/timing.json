@@ -1,0 +1,4697 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-13T17:20:07.273Z",
+  "league": "Conquerors of Wraeclast",
+  "leagueDay": 3,
+  "headline": "Don't buy in the morning to sell at night: once the league-wide climb is taken out, evenings are the cheap hours. What makes money now is getting out of Exalted before they lose more value.",
+  "doNow": [
+    {
+      "rank": 1,
+      "title": "Stop holding Exalted Orbs",
+      "detail": "Last night the divine went from 82.8 ex (8–10 pm) to 116.5 ex (8 am): anyone holding exalted lost 29% of their value against divines in one night. In both past leagues exalted lost 63% and 39% against divines between day 3 and day 7. Keep only what you need for the next upgrade.",
+      "confidence": "high",
+      "evidence": [
+        "cx-conquerors-of-wraeclast.json 2026-12-12 20-22 / 2026-12-13 08 Pacific",
+        "ninja-history.json"
+      ]
+    },
+    {
+      "rank": 2,
+      "title": "Sell the crafting stock that falls, late morning",
+      "detail": "Artificer's (−67% and −56% in divines, day 3 to 7), Gemcutter's Prism (−76%, −49%), Armourer's Scrap (−57%, −21%), Alchemy (−64%, −69%) and Whetstone (−40%, −39%) all fell in both past leagues. At 8 am prices a stash of 5 Prisms, 8 Scraps, 8 Artificer's, 5 Whetstones and 4 Alchemy is about 47 ex. Scraps sell best 11 am–noon Pacific (that rule held on both past leagues after costs). Keep what you need for your own gear.",
+      "confidence": "high",
+      "evidence": [
+        "ninja-history.json",
+        "timing-stats.json Armourer's Scrap"
+      ]
+    },
+    {
+      "rank": 3,
+      "title": "Turn that into Chaos Orbs, and hold them",
+      "detail": "Chaos rose 97% and 224% in divines from day 3 to day 7 in the two past leagues, Annulment 108% and 180%, Greater Chaos 80% and 154%. 47 ex is about 8.5 Chaos at 5.5 ex. This league is tracking Forbidden Rites (36, 55, 103 ex per divine on days 1–3 vs 47, 67, 94), where Chaos went from 4.5 ex on day 3 to 24 ex on day 7.",
+      "confidence": "medium",
+      "evidence": [
+        "ninja-history.json"
+      ]
+    },
+    {
+      "rank": 4,
+      "title": "Buy in the evening, sell in the late morning",
+      "detail": "Measured with the league-wide climb removed, buying 8–9 am and selling 8–10 pm lost money for 18 of 20 currencies, and the divine was lower in the evening than that morning on 13 of 13 days in Forbidden Rites. When you place orders, place buys around 8–10 pm Pacific and sells around 9 am–noon. For Chaos and Divine the time of day is a small effect, so don't wait days for it.",
+      "confidence": "medium",
+      "evidence": [
+        "timing-stats.json"
+      ]
+    },
+    {
+      "rank": 5,
+      "title": "Move into Divines around day 7–10",
+      "detail": "In Forbidden Rites the divine reached 255 ex by day 7 and 456 by day 15, while Chaos kept rising until about day 14 (57 ex). Swap Chaos for Divines once Chaos stops gaining against divines, and keep Divines as savings.",
+      "confidence": "medium",
+      "evidence": [
+        "ninja-history.json"
+      ]
+    },
+    {
+      "rank": 6,
+      "title": "Check your open exchange order",
+      "detail": "It is listed at a ratio of 1 : 3.50 while the market ratio on it shows 1 : 5.30. With prices rising it is unlikely to fill. Cancelling loses the gold you paid to place it, so decide whether to reprice near the market or leave it.",
+      "confidence": "high",
+      "evidence": [
+        "in-game Currency Exchange, 2026-12-13 08:56 Pacific"
+      ]
+    }
+  ],
+  "timeOfDay": {
+    "verdict": "Buy-in-the-morning, sell-at-night only looks good because everything priced in exalted climbs all day (the exalted is losing value). With that climb removed, the evening price was below the morning price for most currencies: −2.5% on the median item (Codex), negative for 18 of 20 currencies (Claude). The rules that held when tested on a league they weren't picked from all buy in the evening and sell the next morning, except Uncut Skill Gems (level 20) and Omen of Amelioration, which do rise through the day.",
+    "morningMovesToday": [
+      {
+        "cur": "divine",
+        "from": 102,
+        "fromAt": "2026-12-13T13:15:01Z",
+        "to": 116,
+        "toAt": "2026-12-13T16:57:26Z",
+        "pct": 13.7
+      },
+      {
+        "cur": "annul",
+        "from": 11,
+        "fromAt": "2026-12-13T13:15:04Z",
+        "to": 13.67,
+        "toAt": "2026-12-13T16:57:29Z",
+        "pct": 24.3
+      },
+      {
+        "cur": "chaos",
+        "from": 4.7,
+        "fromAt": "2026-12-13T13:15:08Z",
+        "to": 5.41,
+        "toAt": "2026-12-13T16:57:32Z",
+        "pct": 15.1
+      },
+      {
+        "cur": "chance",
+        "from": 5,
+        "fromAt": "2026-12-13T13:15:22Z",
+        "to": 7,
+        "toAt": "2026-12-13T16:57:44Z",
+        "pct": 40
+      },
+      {
+        "cur": "regal",
+        "from": 0.303,
+        "fromAt": "2026-12-13T13:15:11Z",
+        "to": 0.244,
+        "toAt": "2026-12-13T16:57:35Z",
+        "pct": -19.5
+      }
+    ],
+    "exaltInflationPctPerDay": 68.1,
+    "needed": "Each league so far gives about 13 usable days, so these are two independent tests. Running currency\\refresh.ps1 fills in this league's hours; after day 7 the same rules can be checked on this league too."
+  },
+  "hourProfile": [
+    {
+      "cur": "divine",
+      "name": "Divine Orb",
+      "unit": "exalted",
+      "byHourPct": [
+        -1.8,
+        -1,
+        -1,
+        -0.7,
+        -1,
+        -1.4,
+        -2.1,
+        -1,
+        0.2,
+        1.4,
+        2.9,
+        1.4,
+        1.3,
+        0.5,
+        0.2,
+        1.4,
+        2.6,
+        2.4,
+        1.1,
+        -0.1,
+        -0.2,
+        -0.3,
+        -1,
+        -1.6
+      ],
+      "byHourNow": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "volumeShareByHour": [
+        3.6,
+        3.8,
+        4.1,
+        4.1,
+        4.4,
+        4.8,
+        5.2,
+        5.6,
+        5.8,
+        5.5,
+        5.2,
+        4.8,
+        4.5,
+        4.3,
+        4,
+        3.7,
+        3.2,
+        3.2,
+        3.3,
+        3.3,
+        3.4,
+        3.4,
+        3.6,
+        3.7
+      ],
+      "cheapestHours": [
+        6,
+        0
+      ],
+      "dearestHours": [
+        10,
+        16
+      ],
+      "swingPct": 5,
+      "morningToNight": {
+        "medianPct": 1,
+        "wins": 14,
+        "days": 26,
+        "medianPctInDivines": null,
+        "detrendedPct": -2.8,
+        "detrendedP": [
+          0.0001,
+          0.3856
+        ]
+      },
+      "verdict": "No buy/sell hours held up on both past leagues. Typical swing between cheapest and dearest hour: 5%."
+    },
+    {
+      "cur": "scrap",
+      "name": "Armourer's Scrap",
+      "unit": "exalted",
+      "byHourPct": [
+        -3.2,
+        -2.1,
+        -2.3,
+        -1.9,
+        -0.9,
+        0.7,
+        0.4,
+        -0.8,
+        1.5,
+        2.5,
+        1.1,
+        4.1,
+        5.4,
+        3.9,
+        6.4,
+        5.1,
+        0.8,
+        1.5,
+        -1.5,
+        -1.6,
+        -2.3,
+        -7.7,
+        -9.5,
+        -7.9
+      ],
+      "byHourNow": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "volumeShareByHour": [
+        3.6,
+        3.7,
+        4.1,
+        4.1,
+        4.3,
+        4.6,
+        5,
+        5.4,
+        5.6,
+        5.4,
+        5.1,
+        5,
+        4.7,
+        4.6,
+        4.4,
+        3.9,
+        3.3,
+        3.5,
+        3.4,
+        3.3,
+        3.4,
+        3.3,
+        3.4,
+        3.6
+      ],
+      "cheapestHours": [
+        22,
+        23
+      ],
+      "dearestHours": [
+        14,
+        12
+      ],
+      "swingPct": 15.9,
+      "morningToNight": {
+        "medianPct": -7.8,
+        "wins": 10,
+        "days": 26,
+        "medianPctInDivines": -2.9,
+        "detrendedPct": -10,
+        "detrendedP": [
+          0.0165,
+          0.0155
+        ]
+      },
+      "verdict": "Held on both past leagues: 9 pm → 12 pm next day: +10.3% on Runes of Aldur; 10 pm → 11 am next day: +11.7% on Forbidden Rites (trading cost about 2.86%)."
+    },
+    {
+      "cur": "chance",
+      "name": "Orb of Chance",
+      "unit": "exalted",
+      "byHourPct": [
+        -10.3,
+        -7.4,
+        -3.7,
+        -3.1,
+        -3.6,
+        -3.9,
+        -7.1,
+        -3.8,
+        -2.3,
+        2.2,
+        3.1,
+        6.5,
+        11.2,
+        15,
+        12,
+        14.3,
+        12.7,
+        7.3,
+        2.1,
+        0.3,
+        -0.5,
+        -4,
+        -7.6,
+        -8.9
+      ],
+      "byHourNow": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "volumeShareByHour": [
+        3.2,
+        3.5,
+        3.8,
+        3.9,
+        4.3,
+        4.3,
+        4.9,
+        5.4,
+        5.6,
+        5.5,
+        5.5,
+        5.2,
+        5,
+        4.9,
+        4.7,
+        4.3,
+        3.7,
+        3.6,
+        3.4,
+        3,
+        3.2,
+        3.2,
+        3.1,
+        3.2
+      ],
+      "cheapestHours": [
+        0,
+        23
+      ],
+      "dearestHours": [
+        13,
+        15
+      ],
+      "swingPct": 25.3,
+      "morningToNight": {
+        "medianPct": -3.7,
+        "wins": 8,
+        "days": 26,
+        "medianPctInDivines": -5.2,
+        "detrendedPct": -7.2,
+        "detrendedP": [
+          0.0493,
+          0.0812
+        ]
+      },
+      "verdict": "Held on both past leagues: 10 pm → 4 pm next day: +18.5% on Runes of Aldur; 10 pm → 1 pm next day: +21% on Forbidden Rites (trading cost about 4.6%)."
+    },
+    {
+      "cur": "perfect-chaos-orb",
+      "name": "Perfect Chaos Orb",
+      "unit": "exalted",
+      "byHourPct": [
+        0.1,
+        -2.8,
+        -1.6,
+        -2,
+        -0.4,
+        0.6,
+        1.4,
+        3.6,
+        2.4,
+        7.3,
+        5.3,
+        3.2,
+        2.5,
+        0.2,
+        0.2,
+        -0.6,
+        -0.7,
+        -1.5,
+        -2.9,
+        -2,
+        -1.1,
+        -3.7,
+        -0.1,
+        1.1
+      ],
+      "byHourNow": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "volumeShareByHour": [
+        3.3,
+        3.5,
+        3.8,
+        4.1,
+        4.4,
+        4.9,
+        5.5,
+        6.1,
+        5.8,
+        5.8,
+        5.4,
+        5,
+        4.7,
+        4.3,
+        4.1,
+        3.8,
+        3.5,
+        3.2,
+        3.2,
+        3,
+        3.1,
+        3.1,
+        3.3,
+        3.7
+      ],
+      "cheapestHours": [
+        21,
+        18
+      ],
+      "dearestHours": [
+        9,
+        10
+      ],
+      "swingPct": 11,
+      "morningToNight": {
+        "medianPct": -0.2,
+        "wins": 13,
+        "days": 26,
+        "medianPctInDivines": 0.5,
+        "detrendedPct": -10.1,
+        "detrendedP": [
+          0.01,
+          0.0902
+        ]
+      },
+      "verdict": "Held on both past leagues: 9 pm → 9 am next day: +13.3% on Runes of Aldur; 8 pm → 9 am next day: +15.6% on Forbidden Rites (trading cost about 2.33%)."
+    },
+    {
+      "cur": "perfect-exalted-orb",
+      "name": "Perfect Exalted Orb",
+      "unit": "exalted",
+      "byHourPct": [
+        -0.1,
+        -1.3,
+        -2.2,
+        -0.6,
+        -0.8,
+        -1.8,
+        -0.4,
+        0,
+        0,
+        4.6,
+        3.2,
+        4.9,
+        4.7,
+        3.4,
+        0.4,
+        0.6,
+        0.9,
+        0.2,
+        -0.8,
+        -1.6,
+        -2.1,
+        -3.4,
+        -2.4,
+        -2
+      ],
+      "byHourNow": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "volumeShareByHour": [
+        3.4,
+        3.7,
+        3.8,
+        4,
+        4.2,
+        4.6,
+        5.1,
+        5.7,
+        5.7,
+        5.6,
+        5.3,
+        4.9,
+        4.6,
+        4.4,
+        4.3,
+        3.9,
+        3.4,
+        3.3,
+        3.4,
+        3.3,
+        3.3,
+        3.3,
+        3.4,
+        3.6
+      ],
+      "cheapestHours": [
+        21,
+        22
+      ],
+      "dearestHours": [
+        11,
+        12
+      ],
+      "swingPct": 8.3,
+      "morningToNight": {
+        "medianPct": -1.9,
+        "wins": 12,
+        "days": 26,
+        "medianPctInDivines": 1.6,
+        "detrendedPct": -5.6,
+        "detrendedP": [
+          0.0281,
+          0.0024
+        ]
+      },
+      "verdict": "Held on both past leagues: 8 pm → 12 pm next day: +5.8% on Runes of Aldur; 9 pm → 9 am next day: +8.4% on Forbidden Rites (trading cost about 2.83%)."
+    },
+    {
+      "cur": "vaal",
+      "name": "Vaal Orb",
+      "unit": "exalted",
+      "byHourPct": [
+        3.2,
+        3.7,
+        2.2,
+        2.3,
+        5.1,
+        7.9,
+        7.9,
+        8.3,
+        8.1,
+        5.1,
+        2.1,
+        2.2,
+        -0.2,
+        -5.5,
+        -8.5,
+        -8.3,
+        -10.2,
+        -8.1,
+        -6.9,
+        -2,
+        -2.8,
+        -3.6,
+        -0.7,
+        -1.9
+      ],
+      "byHourNow": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "volumeShareByHour": [
+        3.7,
+        3.9,
+        4.3,
+        4.3,
+        4.8,
+        4.9,
+        5.5,
+        5.7,
+        5.6,
+        5.4,
+        5.1,
+        4.7,
+        4.4,
+        4.1,
+        3.7,
+        3.3,
+        3,
+        3.2,
+        3.3,
+        3.2,
+        3.4,
+        3.5,
+        3.7,
+        3.8
+      ],
+      "cheapestHours": [
+        16,
+        14
+      ],
+      "dearestHours": [
+        7,
+        8
+      ],
+      "swingPct": 18.5,
+      "morningToNight": {
+        "medianPct": -8.9,
+        "wins": 11,
+        "days": 26,
+        "medianPctInDivines": -4.6,
+        "detrendedPct": -11.5,
+        "detrendedP": [
+          0.0461,
+          0.029
+        ]
+      },
+      "verdict": "Held on both past leagues: 3 pm → 6 am next day: +16% on Runes of Aldur; 5 pm → 6 am next day: +26.3% on Forbidden Rites (trading cost about 3.83%)."
+    },
+    {
+      "cur": "chaos",
+      "name": "Chaos Orb",
+      "unit": "exalted",
+      "byHourPct": [
+        -0.4,
+        -0.3,
+        -1,
+        -0.6,
+        -0.6,
+        -1.1,
+        -0.5,
+        -0.7,
+        0.3,
+        0.3,
+        1.8,
+        1.6,
+        1.4,
+        0.8,
+        -0.4,
+        0.4,
+        0.2,
+        0.5,
+        -0.6,
+        -2,
+        -1,
+        -0.5,
+        0,
+        -1
+      ],
+      "byHourNow": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "volumeShareByHour": [
+        3.2,
+        3.5,
+        3.8,
+        4,
+        4.4,
+        4.7,
+        5.1,
+        5.5,
+        5.8,
+        5.7,
+        5.3,
+        5,
+        4.9,
+        4.6,
+        4.4,
+        4,
+        3.4,
+        3.3,
+        3.4,
+        3.2,
+        3.3,
+        3.3,
+        3.3,
+        3.5
+      ],
+      "cheapestHours": [
+        19,
+        5
+      ],
+      "dearestHours": [
+        10,
+        11
+      ],
+      "swingPct": 3.8,
+      "morningToNight": {
+        "medianPct": 4,
+        "wins": 19,
+        "days": 26,
+        "medianPctInDivines": 3.2,
+        "detrendedPct": -1.6,
+        "detrendedP": [
+          0.0973,
+          0.1736
+        ]
+      },
+      "verdict": "No buy/sell hours held up on both past leagues. Typical swing between cheapest and dearest hour: 3.8%."
+    },
+    {
+      "cur": "fracturing-orb",
+      "name": "Fracturing Orb",
+      "unit": "exalted",
+      "byHourPct": [
+        -1.5,
+        -1.5,
+        -1.1,
+        -0.4,
+        -2.2,
+        -2.4,
+        -2.9,
+        -4,
+        -3.3,
+        2.1,
+        0.6,
+        1,
+        1,
+        1,
+        2,
+        1.1,
+        0.9,
+        2.2,
+        1.3,
+        1.8,
+        1.1,
+        0.7,
+        0.1,
+        0.2
+      ],
+      "byHourNow": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "volumeShareByHour": [
+        3.9,
+        4.1,
+        4.4,
+        4.3,
+        4.7,
+        5.1,
+        5.3,
+        5.8,
+        6,
+        5.4,
+        4.9,
+        4.6,
+        4,
+        4.1,
+        3.9,
+        3.8,
+        3.1,
+        3.1,
+        3.2,
+        3.4,
+        3,
+        3.3,
+        3.5,
+        3.8
+      ],
+      "cheapestHours": [
+        7,
+        8
+      ],
+      "dearestHours": [
+        17,
+        9
+      ],
+      "swingPct": 6.2,
+      "morningToNight": {
+        "medianPct": 5.7,
+        "wins": 16,
+        "days": 24,
+        "medianPctInDivines": 5.5,
+        "detrendedPct": -1.1,
+        "detrendedP": [
+          0.1423,
+          0.6929
+        ]
+      },
+      "verdict": "No buy/sell hours held up on both past leagues. Typical swing between cheapest and dearest hour: 6.2%."
+    },
+    {
+      "cur": "gcp",
+      "name": "Gemcutter's Prism",
+      "unit": "exalted",
+      "byHourPct": [
+        0,
+        -1,
+        -4.7,
+        -2.9,
+        -0.7,
+        1,
+        2.2,
+        2.3,
+        1.4,
+        2.3,
+        1.8,
+        2.3,
+        4.8,
+        1.7,
+        1.5,
+        -1.6,
+        -3.8,
+        -2.2,
+        -0.5,
+        4.9,
+        0.2,
+        -0.8,
+        -0.1,
+        1.5
+      ],
+      "byHourNow": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "volumeShareByHour": [
+        3.7,
+        3.7,
+        4.1,
+        4,
+        4.2,
+        4.7,
+        5.3,
+        5.5,
+        5.7,
+        5.4,
+        5.2,
+        5,
+        4.6,
+        4.3,
+        4.1,
+        3.5,
+        3.1,
+        3.2,
+        3.4,
+        3.4,
+        3.4,
+        3.6,
+        3.6,
+        3.6
+      ],
+      "cheapestHours": [
+        2,
+        16
+      ],
+      "dearestHours": [
+        19,
+        12
+      ],
+      "swingPct": 9.6,
+      "morningToNight": {
+        "medianPct": -8.4,
+        "wins": 8,
+        "days": 26,
+        "medianPctInDivines": -8.7,
+        "detrendedPct": -3.5,
+        "detrendedP": [
+          0.304,
+          0.636
+        ]
+      },
+      "verdict": "No buy/sell hours held up on both past leagues. Typical swing between cheapest and dearest hour: 9.6%."
+    },
+    {
+      "cur": "greater-chaos-orb",
+      "name": "Greater Chaos Orb",
+      "unit": "exalted",
+      "byHourPct": [
+        -1.1,
+        -1,
+        -0.5,
+        -1.5,
+        -2.1,
+        -2.1,
+        1.3,
+        -0.1,
+        1.3,
+        2.2,
+        1.9,
+        1.5,
+        1.7,
+        0,
+        0,
+        0,
+        -1.2,
+        -0.9,
+        -0.5,
+        -0.3,
+        0,
+        -0.2,
+        0.4,
+        -0.1
+      ],
+      "byHourNow": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "volumeShareByHour": [
+        3.2,
+        3.5,
+        3.7,
+        3.8,
+        4.3,
+        4.6,
+        5.2,
+        5.6,
+        5.8,
+        5.6,
+        5.3,
+        5.1,
+        4.9,
+        4.6,
+        4.4,
+        4,
+        3.4,
+        3.3,
+        3.3,
+        3.2,
+        3.4,
+        3.4,
+        3.4,
+        3.6
+      ],
+      "cheapestHours": [
+        4,
+        5
+      ],
+      "dearestHours": [
+        9,
+        10
+      ],
+      "swingPct": 4.3,
+      "morningToNight": {
+        "medianPct": 4.8,
+        "wins": 20,
+        "days": 26,
+        "medianPctInDivines": 2.8,
+        "detrendedPct": -0.8,
+        "detrendedP": [
+          0.2952,
+          0.0219
+        ]
+      },
+      "verdict": "No buy/sell hours held up on both past leagues. Typical swing between cheapest and dearest hour: 4.3%."
+    },
+    {
+      "cur": "greater-exalted-orb",
+      "name": "Greater Exalted Orb",
+      "unit": "exalted",
+      "byHourPct": [
+        -3.5,
+        -5.1,
+        -3.3,
+        -5.4,
+        -4.2,
+        -1.8,
+        -1.2,
+        -1.3,
+        -1.7,
+        0.4,
+        1.2,
+        5.5,
+        4.9,
+        8.7,
+        10.9,
+        8.2,
+        6,
+        5.1,
+        2.4,
+        2.9,
+        0.4,
+        -2.8,
+        -3.9,
+        -4.6
+      ],
+      "byHourNow": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "volumeShareByHour": [
+        3.5,
+        3.7,
+        3.8,
+        4.1,
+        4.4,
+        4.6,
+        5.1,
+        5.3,
+        5.3,
+        5.3,
+        5.1,
+        4.9,
+        4.9,
+        4.6,
+        4.5,
+        4,
+        3.5,
+        3.4,
+        3.4,
+        3.3,
+        3.4,
+        3.4,
+        3.5,
+        3.6
+      ],
+      "cheapestHours": [
+        3,
+        1
+      ],
+      "dearestHours": [
+        14,
+        13
+      ],
+      "swingPct": 16.3,
+      "morningToNight": {
+        "medianPct": -3.7,
+        "wins": 9,
+        "days": 26,
+        "medianPctInDivines": -5.2,
+        "detrendedPct": -1,
+        "detrendedP": [
+          0.1478,
+          0.1471
+        ]
+      },
+      "verdict": "No buy/sell hours held up on both past leagues. Typical swing between cheapest and dearest hour: 16.3%."
+    },
+    {
+      "cur": "alch",
+      "name": "Orb of Alchemy",
+      "unit": "exalted",
+      "byHourPct": [
+        0,
+        5.3,
+        6.4,
+        2.8,
+        3.7,
+        2.7,
+        8.9,
+        6.2,
+        6.6,
+        9,
+        4.7,
+        0.6,
+        1.4,
+        -3,
+        -4.6,
+        -8.1,
+        -14.6,
+        -14.1,
+        -3.3,
+        -4.7,
+        1,
+        -2.6,
+        -3.9,
+        -1.8
+      ],
+      "byHourNow": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "volumeShareByHour": [
+        3.6,
+        4,
+        4.3,
+        4.1,
+        4.6,
+        5.1,
+        5.4,
+        5.8,
+        5.9,
+        5.8,
+        5.1,
+        4.8,
+        4.3,
+        4.3,
+        3.8,
+        3.4,
+        3,
+        3,
+        3.1,
+        3.2,
+        3.2,
+        3.5,
+        3.5,
+        3.8
+      ],
+      "cheapestHours": [
+        16,
+        17
+      ],
+      "dearestHours": [
+        9,
+        6
+      ],
+      "swingPct": 23.6,
+      "morningToNight": {
+        "medianPct": -19.5,
+        "wins": 8,
+        "days": 26,
+        "medianPctInDivines": -19,
+        "detrendedPct": -11.1,
+        "detrendedP": [
+          0.2165,
+          0.0476
+        ]
+      },
+      "verdict": "No buy/sell hours held up on both past leagues. Typical swing between cheapest and dearest hour: 23.6%."
+    },
+    {
+      "cur": "annul",
+      "name": "Orb of Annulment",
+      "unit": "exalted",
+      "byHourPct": [
+        0,
+        0.3,
+        0.6,
+        0.2,
+        -0.2,
+        0,
+        0,
+        0.6,
+        3.7,
+        6.1,
+        5,
+        2.9,
+        1.1,
+        -1.1,
+        -2,
+        -2.3,
+        -2.4,
+        -1.9,
+        -1.7,
+        -1,
+        -3.5,
+        0,
+        -0.2,
+        0
+      ],
+      "byHourNow": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "volumeShareByHour": [
+        3.4,
+        3.7,
+        3.9,
+        4.1,
+        4.3,
+        4.7,
+        5.2,
+        5.9,
+        5.9,
+        5.8,
+        5.4,
+        5.1,
+        4.7,
+        4.4,
+        4.2,
+        3.9,
+        3.2,
+        3.2,
+        3.3,
+        3.1,
+        3.1,
+        3.3,
+        3.3,
+        3.5
+      ],
+      "cheapestHours": [
+        20,
+        16
+      ],
+      "dearestHours": [
+        9,
+        10
+      ],
+      "swingPct": 9.6,
+      "morningToNight": {
+        "medianPct": -1.8,
+        "wins": 12,
+        "days": 26,
+        "medianPctInDivines": -2.5,
+        "detrendedPct": -6.2,
+        "detrendedP": [
+          0.0031,
+          0.0198
+        ]
+      },
+      "verdict": "No buy/sell hours held up on both past leagues. Typical swing between cheapest and dearest hour: 9.6%."
+    },
+    {
+      "cur": "perfect-orb-of-augmentation",
+      "name": "Perfect Orb of Augmentation",
+      "unit": "exalted",
+      "byHourPct": [
+        -0.4,
+        0,
+        3.5,
+        2.7,
+        2.7,
+        0.7,
+        -1.5,
+        3.4,
+        3,
+        3.5,
+        -2.1,
+        1.1,
+        3.1,
+        -1.7,
+        -1.2,
+        -5.6,
+        -5.6,
+        -1.8,
+        -0.1,
+        1,
+        2.3,
+        -1.2,
+        -1,
+        -0.2
+      ],
+      "byHourNow": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "volumeShareByHour": [
+        3.6,
+        3.8,
+        4.4,
+        4.4,
+        4.6,
+        4.8,
+        5.4,
+        5.8,
+        5.9,
+        5.4,
+        5.1,
+        4.6,
+        4.4,
+        4,
+        3.9,
+        3.5,
+        3.1,
+        3.1,
+        3.1,
+        3.3,
+        3.5,
+        3.4,
+        3.6,
+        3.7
+      ],
+      "cheapestHours": [
+        15,
+        16
+      ],
+      "dearestHours": [
+        9,
+        2
+      ],
+      "swingPct": 9.1,
+      "morningToNight": {
+        "medianPct": 0.3,
+        "wins": 12,
+        "days": 26,
+        "medianPctInDivines": 0.7,
+        "detrendedPct": -5.2,
+        "detrendedP": [
+          0.4197,
+          0.0943
+        ]
+      },
+      "verdict": "No buy/sell hours held up on both past leagues. Typical swing between cheapest and dearest hour: 9.1%."
+    },
+    {
+      "cur": "perfect-orb-of-transmutation",
+      "name": "Perfect Orb of Transmutation",
+      "unit": "exalted",
+      "byHourPct": [
+        -2.5,
+        -2.8,
+        -2.1,
+        -1.8,
+        -3.9,
+        -3.4,
+        -0.8,
+        -1.7,
+        -1,
+        -0.4,
+        0.1,
+        2.5,
+        1.8,
+        4.7,
+        2.4,
+        5.5,
+        4.8,
+        5.1,
+        0.4,
+        3.3,
+        -2.2,
+        -3.1,
+        -6.3,
+        -2
+      ],
+      "byHourNow": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "volumeShareByHour": [
+        3.3,
+        3.7,
+        3.9,
+        4.1,
+        4.4,
+        4.6,
+        5.3,
+        5.5,
+        5.7,
+        5.4,
+        5.1,
+        5,
+        4.7,
+        4.4,
+        4.3,
+        4,
+        3.5,
+        3.5,
+        3.2,
+        3.2,
+        3.3,
+        3.3,
+        3.4,
+        3.4
+      ],
+      "cheapestHours": [
+        22,
+        4
+      ],
+      "dearestHours": [
+        15,
+        17
+      ],
+      "swingPct": 11.8,
+      "morningToNight": {
+        "medianPct": -0.1,
+        "wins": 14,
+        "days": 26,
+        "medianPctInDivines": -0.7,
+        "detrendedPct": -4,
+        "detrendedP": [
+          0.1159,
+          0.5224
+        ]
+      },
+      "verdict": "No buy/sell hours held up on both past leagues. Typical swing between cheapest and dearest hour: 11.8%."
+    }
+  ],
+  "curves": [
+    {
+      "cur": "chaos",
+      "name": "Chaos Orb",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Forbidden Rites": 97.2,
+        "Runes of Aldur": 224.3
+      },
+      "pastDay3to14Pct": {
+        "Forbidden Rites": 142.9,
+        "Runes of Aldur": 568.5
+      },
+      "verdict": "rises",
+      "note": "Change in divines"
+    },
+    {
+      "cur": "annul",
+      "name": "Orb of Annulment",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Forbidden Rites": 107.8,
+        "Runes of Aldur": 179.5
+      },
+      "pastDay3to14Pct": {
+        "Forbidden Rites": 135.7,
+        "Runes of Aldur": 210.9
+      },
+      "verdict": "rises",
+      "note": "Change in divines"
+    },
+    {
+      "cur": "divine",
+      "name": "Divine Orb",
+      "unit": "exalted",
+      "pastDay3to7Pct": {
+        "Forbidden Rites": 171.2,
+        "Runes of Aldur": 64.7
+      },
+      "pastDay3to14Pct": {
+        "Forbidden Rites": 381.3,
+        "Runes of Aldur": 146.8
+      },
+      "verdict": "rises",
+      "note": "Exalted per divine"
+    },
+    {
+      "cur": "greater-chaos-orb",
+      "name": "Greater Chaos Orb",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Forbidden Rites": 80,
+        "Runes of Aldur": 154.3
+      },
+      "pastDay3to14Pct": {
+        "Forbidden Rites": 112,
+        "Runes of Aldur": 442.4
+      },
+      "verdict": "rises",
+      "note": "Change in divines"
+    },
+    {
+      "cur": "vaal-catalysing-infuser",
+      "name": "Vaal Catalysing Infuser",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Forbidden Rites": 94.7,
+        "Runes of Aldur": 24
+      },
+      "pastDay3to14Pct": {
+        "Forbidden Rites": 179,
+        "Runes of Aldur": 432.9
+      },
+      "verdict": "rises",
+      "note": "Change in divines"
+    },
+    {
+      "cur": "perfect-exalted-orb",
+      "name": "Perfect Exalted Orb",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Forbidden Rites": 30.5,
+        "Runes of Aldur": 51.5
+      },
+      "pastDay3to14Pct": {
+        "Forbidden Rites": 87.8,
+        "Runes of Aldur": 52.8
+      },
+      "verdict": "rises",
+      "note": "Change in divines"
+    },
+    {
+      "cur": "perfect-orb-of-transmutation",
+      "name": "Perfect Orb of Transmutation",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Forbidden Rites": -30.5,
+        "Runes of Aldur": -27
+      },
+      "pastDay3to14Pct": {
+        "Forbidden Rites": -67.5,
+        "Runes of Aldur": -22.7
+      },
+      "verdict": "falls",
+      "note": "Change in divines"
+    },
+    {
+      "cur": "wisdom",
+      "name": "Scroll of Wisdom",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Forbidden Rites": -20.6,
+        "Runes of Aldur": -39.5
+      },
+      "pastDay3to14Pct": {
+        "Forbidden Rites": 31.4,
+        "Runes of Aldur": -10.1
+      },
+      "verdict": "falls",
+      "note": "Change in divines"
+    },
+    {
+      "cur": "perfect-jewellers-orb",
+      "name": "Perfect Jeweller's Orb",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Forbidden Rites": -44.9,
+        "Runes of Aldur": -22.1
+      },
+      "pastDay3to14Pct": {
+        "Forbidden Rites": -64.8,
+        "Runes of Aldur": -52
+      },
+      "verdict": "falls",
+      "note": "Change in divines"
+    },
+    {
+      "cur": "vaal-blacksmiths-infuser",
+      "name": "Vaal Blacksmith's Infuser",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Forbidden Rites": -34.1,
+        "Runes of Aldur": -36.6
+      },
+      "pastDay3to14Pct": {
+        "Forbidden Rites": -42.6,
+        "Runes of Aldur": -40.9
+      },
+      "verdict": "falls",
+      "note": "Change in divines"
+    },
+    {
+      "cur": "perfect-regal-orb",
+      "name": "Perfect Regal Orb",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Forbidden Rites": -41.7,
+        "Runes of Aldur": -32.3
+      },
+      "pastDay3to14Pct": {
+        "Forbidden Rites": -59.8,
+        "Runes of Aldur": -52.7
+      },
+      "verdict": "falls",
+      "note": "Change in divines"
+    },
+    {
+      "cur": "scrap",
+      "name": "Armourer's Scrap",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Forbidden Rites": -57.1,
+        "Runes of Aldur": -21.4
+      },
+      "pastDay3to14Pct": {
+        "Forbidden Rites": -48.2,
+        "Runes of Aldur": -44.4
+      },
+      "verdict": "falls",
+      "note": "Change in divines"
+    },
+    {
+      "cur": "whetstone",
+      "name": "Blacksmith's Whetstone",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Forbidden Rites": -39.7,
+        "Runes of Aldur": -39.2
+      },
+      "pastDay3to14Pct": {
+        "Forbidden Rites": -43.5,
+        "Runes of Aldur": -23.3
+      },
+      "verdict": "falls",
+      "note": "Change in divines"
+    },
+    {
+      "cur": "vaal-arcanists-infuser",
+      "name": "Vaal Arcanist's Infuser",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Forbidden Rites": -57,
+        "Runes of Aldur": -51.5
+      },
+      "pastDay3to14Pct": {
+        "Forbidden Rites": -63.6,
+        "Runes of Aldur": -70.7
+      },
+      "verdict": "falls",
+      "note": "Change in divines"
+    },
+    {
+      "cur": "greater-exalted-orb",
+      "name": "Greater Exalted Orb",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Forbidden Rites": -82.1,
+        "Runes of Aldur": -32.3
+      },
+      "pastDay3to14Pct": {
+        "Forbidden Rites": -90.1,
+        "Runes of Aldur": -75.4
+      },
+      "verdict": "falls",
+      "note": "Change in divines"
+    },
+    {
+      "cur": "artificers",
+      "name": "Artificer's Orb",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Forbidden Rites": -67.3,
+        "Runes of Aldur": -56.2
+      },
+      "pastDay3to14Pct": {
+        "Forbidden Rites": -86.5,
+        "Runes of Aldur": -79.9
+      },
+      "verdict": "falls",
+      "note": "Change in divines"
+    },
+    {
+      "cur": "gcp",
+      "name": "Gemcutter's Prism",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Forbidden Rites": -75.8,
+        "Runes of Aldur": -49.2
+      },
+      "pastDay3to14Pct": {
+        "Forbidden Rites": -75.4,
+        "Runes of Aldur": -79.2
+      },
+      "verdict": "falls",
+      "note": "Change in divines"
+    },
+    {
+      "cur": "lesser-jewellers-orb",
+      "name": "Lesser Jeweller's Orb",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Forbidden Rites": -58.6,
+        "Runes of Aldur": -67.3
+      },
+      "pastDay3to14Pct": {
+        "Forbidden Rites": -80.5,
+        "Runes of Aldur": -80.6
+      },
+      "verdict": "falls",
+      "note": "Change in divines"
+    },
+    {
+      "cur": "greater-regal-orb",
+      "name": "Greater Regal Orb",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Forbidden Rites": -56.7,
+        "Runes of Aldur": -72.4
+      },
+      "pastDay3to14Pct": {
+        "Forbidden Rites": -51.1,
+        "Runes of Aldur": -85.8
+      },
+      "verdict": "falls",
+      "note": "Change in divines"
+    },
+    {
+      "cur": "alch",
+      "name": "Orb of Alchemy",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Forbidden Rites": -64,
+        "Runes of Aldur": -68.8
+      },
+      "pastDay3to14Pct": {
+        "Forbidden Rites": -61.4,
+        "Runes of Aldur": -83.9
+      },
+      "verdict": "falls",
+      "note": "Change in divines"
+    },
+    {
+      "cur": "greater-orb-of-transmutation",
+      "name": "Greater Orb of Transmutation",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Forbidden Rites": -55.8,
+        "Runes of Aldur": -81.6
+      },
+      "pastDay3to14Pct": {
+        "Forbidden Rites": -64.2,
+        "Runes of Aldur": -89.8
+      },
+      "verdict": "falls",
+      "note": "Change in divines"
+    },
+    {
+      "cur": "greater-jewellers-orb",
+      "name": "Greater Jeweller's Orb",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Forbidden Rites": -81.9,
+        "Runes of Aldur": -76.8
+      },
+      "pastDay3to14Pct": {
+        "Forbidden Rites": -90,
+        "Runes of Aldur": -95.1
+      },
+      "verdict": "falls",
+      "note": "Change in divines"
+    },
+    {
+      "cur": "architects-orb",
+      "name": "Architect's Orb",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Forbidden Rites": 259.7,
+        "Runes of Aldur": -3
+      },
+      "pastDay3to14Pct": {
+        "Forbidden Rites": 763.2,
+        "Runes of Aldur": 84.7
+      },
+      "verdict": "mixed",
+      "note": "Change in divines"
+    },
+    {
+      "cur": "crystallised-corruption",
+      "name": "Crystallised Corruption",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Forbidden Rites": 244.6,
+        "Runes of Aldur": -3.9
+      },
+      "pastDay3to14Pct": {
+        "Forbidden Rites": 502.8,
+        "Runes of Aldur": -9.3
+      },
+      "verdict": "mixed",
+      "note": "Change in divines"
+    },
+    {
+      "cur": "vaal-armourers-infuser",
+      "name": "Vaal Armourer's Infuser",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Forbidden Rites": 185.7,
+        "Runes of Aldur": -23.2
+      },
+      "pastDay3to14Pct": {
+        "Forbidden Rites": 467.8,
+        "Runes of Aldur": 7.7
+      },
+      "verdict": "mixed",
+      "note": "Change in divines"
+    },
+    {
+      "cur": "core-destabiliser",
+      "name": "Core Destabiliser",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Forbidden Rites": 106.5,
+        "Runes of Aldur": -15.6
+      },
+      "pastDay3to14Pct": {
+        "Forbidden Rites": 146.4,
+        "Runes of Aldur": 22
+      },
+      "verdict": "mixed",
+      "note": "Change in divines"
+    },
+    {
+      "cur": "aug",
+      "name": "Orb of Augmentation",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Forbidden Rites": 126.7,
+        "Runes of Aldur": -37.4
+      },
+      "pastDay3to14Pct": {
+        "Forbidden Rites": 294,
+        "Runes of Aldur": -70.5
+      },
+      "verdict": "mixed",
+      "note": "Change in divines"
+    },
+    {
+      "cur": "yuguls-orb-of-sacrifice",
+      "name": "Yugul's Orb of Sacrifice",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Forbidden Rites": -16.6,
+        "Runes of Aldur": 76.3
+      },
+      "pastDay3to14Pct": {
+        "Forbidden Rites": -60.4,
+        "Runes of Aldur": -85.7
+      },
+      "verdict": "mixed",
+      "note": "Change in divines"
+    },
+    {
+      "cur": "transmute",
+      "name": "Orb of Transmutation",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Forbidden Rites": 66.1,
+        "Runes of Aldur": -17.4
+      },
+      "pastDay3to14Pct": {
+        "Forbidden Rites": 14.3,
+        "Runes of Aldur": -25.7
+      },
+      "verdict": "mixed",
+      "note": "Change in divines"
+    },
+    {
+      "cur": "vaal",
+      "name": "Vaal Orb",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Forbidden Rites": 41.9,
+        "Runes of Aldur": 4.5
+      },
+      "pastDay3to14Pct": {
+        "Forbidden Rites": 172.9,
+        "Runes of Aldur": -1.1
+      },
+      "verdict": "mixed",
+      "note": "Change in divines"
+    },
+    {
+      "cur": "etcher",
+      "name": "Arcanist's Etcher",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Forbidden Rites": -11.3,
+        "Runes of Aldur": 47.6
+      },
+      "pastDay3to14Pct": {
+        "Forbidden Rites": 8.8,
+        "Runes of Aldur": 255.3
+      },
+      "verdict": "mixed",
+      "note": "Change in divines"
+    },
+    {
+      "cur": "perfect-orb-of-augmentation",
+      "name": "Perfect Orb of Augmentation",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Forbidden Rites": 71.1,
+        "Runes of Aldur": -42.7
+      },
+      "pastDay3to14Pct": {
+        "Forbidden Rites": 148.6,
+        "Runes of Aldur": -48.5
+      },
+      "verdict": "mixed",
+      "note": "Change in divines"
+    },
+    {
+      "cur": "yaomacs-orb-of-sacrifice",
+      "name": "Yaomac's Orb of Sacrifice",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Forbidden Rites": 12.7,
+        "Runes of Aldur": 3.2
+      },
+      "pastDay3to14Pct": {
+        "Forbidden Rites": -36.8,
+        "Runes of Aldur": -65.7
+      },
+      "verdict": "mixed",
+      "note": "Change in divines"
+    },
+    {
+      "cur": "vaal-cultivation-orb",
+      "name": "Vaal Cultivation Orb",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Forbidden Rites": 59.7,
+        "Runes of Aldur": -45.6
+      },
+      "pastDay3to14Pct": {
+        "Forbidden Rites": 79.6,
+        "Runes of Aldur": -17.7
+      },
+      "verdict": "mixed",
+      "note": "Change in divines"
+    },
+    {
+      "cur": "cryptic-key",
+      "name": "Cryptic Key",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Forbidden Rites": 5.9,
+        "Runes of Aldur": 5.7
+      },
+      "pastDay3to14Pct": {
+        "Forbidden Rites": -34.8,
+        "Runes of Aldur": 33.8
+      },
+      "verdict": "mixed",
+      "note": "Change in divines"
+    },
+    {
+      "cur": "regal",
+      "name": "Regal Orb",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Forbidden Rites": 51.5,
+        "Runes of Aldur": -46.7
+      },
+      "pastDay3to14Pct": {
+        "Forbidden Rites": 39.1,
+        "Runes of Aldur": -71.8
+      },
+      "verdict": "mixed",
+      "note": "Change in divines"
+    },
+    {
+      "cur": "ancient-infuser",
+      "name": "Ancient Infuser",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Forbidden Rites": 15.6,
+        "Runes of Aldur": -16.4
+      },
+      "pastDay3to14Pct": {
+        "Forbidden Rites": 87.3,
+        "Runes of Aldur": 39.3
+      },
+      "verdict": "mixed",
+      "note": "Change in divines"
+    },
+    {
+      "cur": "greater-orb-of-augmentation",
+      "name": "Greater Orb of Augmentation",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Forbidden Rites": 61.5,
+        "Runes of Aldur": -65.2
+      },
+      "pastDay3to14Pct": {
+        "Forbidden Rites": 191.5,
+        "Runes of Aldur": -85.2
+      },
+      "verdict": "mixed",
+      "note": "Change in divines"
+    },
+    {
+      "cur": "chance-shard",
+      "name": "Chance Shard",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Forbidden Rites": -1.7,
+        "Runes of Aldur": -5.1
+      },
+      "pastDay3to14Pct": {
+        "Forbidden Rites": -5.9,
+        "Runes of Aldur": -44.8
+      },
+      "verdict": "mixed",
+      "note": "Change in divines"
+    },
+    {
+      "cur": "perfect-chaos-orb",
+      "name": "Perfect Chaos Orb",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Forbidden Rites": 4.3,
+        "Runes of Aldur": -12.5
+      },
+      "pastDay3to14Pct": {
+        "Forbidden Rites": 116.9,
+        "Runes of Aldur": -7.2
+      },
+      "verdict": "mixed",
+      "note": "Change in divines"
+    },
+    {
+      "cur": "chance",
+      "name": "Orb of Chance",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Forbidden Rites": -7.7,
+        "Runes of Aldur": -6.6
+      },
+      "pastDay3to14Pct": {
+        "Forbidden Rites": -60.8,
+        "Runes of Aldur": -48.7
+      },
+      "verdict": "mixed",
+      "note": "Change in divines"
+    },
+    {
+      "cur": "orb-of-extraction",
+      "name": "Orb of Extraction",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Forbidden Rites": 42,
+        "Runes of Aldur": -67.5
+      },
+      "pastDay3to14Pct": {
+        "Forbidden Rites": 145.8,
+        "Runes of Aldur": -78.9
+      },
+      "verdict": "mixed",
+      "note": "Change in divines"
+    },
+    {
+      "cur": "bauble",
+      "name": "Glassblower's Bauble",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Forbidden Rites": -34.4,
+        "Runes of Aldur": 7
+      },
+      "pastDay3to14Pct": {
+        "Forbidden Rites": -53.5,
+        "Runes of Aldur": -61
+      },
+      "verdict": "mixed",
+      "note": "Change in divines"
+    },
+    {
+      "cur": "kopecs-orb-of-sacrifice",
+      "name": "Kopec's Orb of Sacrifice",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Forbidden Rites": 0.1,
+        "Runes of Aldur": -35.7
+      },
+      "pastDay3to14Pct": {
+        "Forbidden Rites": 60.1,
+        "Runes of Aldur": -81
+      },
+      "verdict": "mixed",
+      "note": "Change in divines"
+    },
+    {
+      "cur": "fracturing-orb",
+      "name": "Fracturing Orb",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Forbidden Rites": 22.7,
+        "Runes of Aldur": -78.9
+      },
+      "pastDay3to14Pct": {
+        "Forbidden Rites": 17,
+        "Runes of Aldur": -43.5
+      },
+      "verdict": "mixed",
+      "note": "Change in divines"
+    }
+  ],
+  "gaps": [
+    {
+      "cur": "perfect-jewellers-orb",
+      "ingame": 151,
+      "trade": null,
+      "at": "2026-12-13T16:58:35Z",
+      "note": "Thin. 0 asks kept at 17:08:05 UTC."
+    },
+    {
+      "cur": "greater-jewellers-orb",
+      "ingame": 10,
+      "trade": 13,
+      "at": "2026-12-13T16:58:32Z",
+      "note": "5 asks kept at 17:07:35 UTC."
+    },
+    {
+      "cur": "transmute",
+      "ingame": 0.0455,
+      "trade": 1,
+      "at": "2026-12-13T16:58:20Z",
+      "note": "5 asks kept at 17:03:31 UTC."
+    },
+    {
+      "cur": "aug",
+      "ingame": 0.05,
+      "trade": 1,
+      "at": "2026-12-13T16:58:11Z",
+      "note": "5 asks kept at 17:03:00 UTC."
+    },
+    {
+      "cur": "perfect-exalted-orb",
+      "ingame": 60,
+      "trade": null,
+      "at": "2026-12-13T16:57:56Z",
+      "note": "Thin. 0 asks kept at 17:07:04 UTC."
+    },
+    {
+      "cur": "greater-exalted-orb",
+      "ingame": 15,
+      "trade": 7,
+      "at": "2026-12-13T16:57:53Z",
+      "note": "Thin. 1 asks kept at 17:06:34 UTC."
+    },
+    {
+      "cur": "fracturing-orb",
+      "ingame": 180,
+      "trade": null,
+      "at": "2026-12-13T16:57:50Z",
+      "note": "Thin. 0 asks kept at 17:06:03 UTC."
+    },
+    {
+      "cur": "artificers",
+      "ingame": 1.47,
+      "trade": 1,
+      "at": "2026-12-13T16:57:47Z",
+      "note": "5 asks kept at 17:04:32 UTC."
+    },
+    {
+      "cur": "chance",
+      "ingame": 7,
+      "trade": 15,
+      "at": "2026-12-13T16:57:44Z",
+      "note": "5 asks kept at 17:04:01 UTC."
+    },
+    {
+      "cur": "vaal",
+      "ingame": 0.5,
+      "trade": 1,
+      "at": "2026-12-13T16:57:41Z",
+      "note": "5 asks kept at 17:02:30 UTC."
+    },
+    {
+      "cur": "alch",
+      "ingame": 1.17,
+      "trade": 1,
+      "at": "2026-12-13T16:57:38Z",
+      "note": "5 asks kept at 17:01:29 UTC."
+    },
+    {
+      "cur": "regal",
+      "ingame": 0.2439,
+      "trade": 1,
+      "at": "2026-12-13T16:57:35Z",
+      "note": "5 asks kept at 17:01:59 UTC."
+    },
+    {
+      "cur": "chaos",
+      "ingame": 5.41,
+      "trade": 7,
+      "at": "2026-12-13T16:57:32Z",
+      "note": "4 asks kept at 17:00:27 UTC."
+    },
+    {
+      "cur": "annul",
+      "ingame": 13.67,
+      "trade": 12,
+      "at": "2026-12-13T16:57:29Z",
+      "note": "3 asks kept at 17:00:58 UTC."
+    },
+    {
+      "cur": "divine",
+      "ingame": 116,
+      "trade": 118,
+      "at": "2026-12-13T16:57:26Z",
+      "note": "5 asks kept at 16:59:56 UTC."
+    },
+    {
+      "cur": "perfect-jewellers-orb",
+      "ingame": 109.33,
+      "trade": null,
+      "at": "2026-12-13T13:16:11Z",
+      "note": "Thin. 0 asks kept at 13:20:37 UTC."
+    },
+    {
+      "cur": "greater-jewellers-orb",
+      "ingame": 9.5,
+      "trade": 12,
+      "at": "2026-12-13T13:16:08Z",
+      "note": "5 asks kept at 13:20:06 UTC."
+    },
+    {
+      "cur": "transmute",
+      "ingame": 0.0417,
+      "trade": 1,
+      "at": "2026-12-13T13:16:04Z",
+      "note": "5 asks kept at 13:16:03 UTC."
+    },
+    {
+      "cur": "aug",
+      "ingame": 0.0526,
+      "trade": 1,
+      "at": "2026-12-13T13:16:01Z",
+      "note": "5 asks kept at 13:15:32 UTC."
+    },
+    {
+      "cur": "perfect-exalted-orb",
+      "ingame": 59,
+      "trade": null,
+      "at": "2026-12-13T13:15:43Z",
+      "note": "Thin. 0 asks kept at 13:19:36 UTC."
+    },
+    {
+      "cur": "greater-exalted-orb",
+      "ingame": 13,
+      "trade": 7,
+      "at": "2026-12-13T13:15:40Z",
+      "note": "Thin. 1 asks kept at 13:19:05 UTC."
+    },
+    {
+      "cur": "fracturing-orb",
+      "ingame": 140,
+      "trade": null,
+      "at": "2026-12-13T13:15:29Z",
+      "note": "Thin. 0 asks kept at 13:18:35 UTC."
+    },
+    {
+      "cur": "artificers",
+      "ingame": 1,
+      "trade": 1,
+      "at": "2026-12-13T13:15:26Z",
+      "note": "5 asks kept at 13:17:04 UTC."
+    },
+    {
+      "cur": "chance",
+      "ingame": 5,
+      "trade": 20,
+      "at": "2026-12-13T13:15:22Z",
+      "note": "Thin. 2 asks kept at 13:16:33 UTC."
+    },
+    {
+      "cur": "vaal",
+      "ingame": 0.5,
+      "trade": 1,
+      "at": "2026-12-13T13:15:19Z",
+      "note": "5 asks kept at 13:15:01 UTC."
+    },
+    {
+      "cur": "alch",
+      "ingame": 1.43,
+      "trade": 1,
+      "at": "2026-12-13T13:15:15Z",
+      "note": "5 asks kept at 13:14:00 UTC."
+    },
+    {
+      "cur": "regal",
+      "ingame": 0.303,
+      "trade": 1,
+      "at": "2026-12-13T13:15:11Z",
+      "note": "5 asks kept at 13:14:31 UTC."
+    },
+    {
+      "cur": "chaos",
+      "ingame": 4.7,
+      "trade": 6,
+      "at": "2026-12-13T13:15:08Z",
+      "note": "4 asks kept at 13:12:59 UTC."
+    },
+    {
+      "cur": "annul",
+      "ingame": 11,
+      "trade": 12,
+      "at": "2026-12-13T13:15:04Z",
+      "note": "5 asks kept at 13:13:30 UTC."
+    },
+    {
+      "cur": "divine",
+      "ingame": 102,
+      "trade": 80,
+      "at": "2026-12-13T13:15:01Z",
+      "note": "5 asks kept at 13:12:28 UTC."
+    }
+  ],
+  "movers": [
+    {
+      "category": "Idols",
+      "id": "idol-of-sirrius",
+      "name": "Idol of Sirrius",
+      "change7dPct": 3315,
+      "valueDiv": 0.6655,
+      "volumeDiv": 32.39,
+      "note": "3 daily points. About 68.28 ex at the snapshot."
+    },
+    {
+      "category": "Idols",
+      "id": "idol-of-maxarius",
+      "name": "Idol of Maxarius",
+      "change7dPct": 1911,
+      "valueDiv": 0.1959,
+      "volumeDiv": 12.08,
+      "note": "3 daily points. About 20.099 ex at the snapshot."
+    },
+    {
+      "category": "SoulCores",
+      "id": "topotantes-soul-core-of-dampening",
+      "name": "Topotante's Soul Core of Dampening",
+      "change7dPct": 1496,
+      "valueDiv": 0.4821,
+      "volumeDiv": 12.86,
+      "note": "2 daily points. About 49.463 ex at the snapshot."
+    },
+    {
+      "category": "SoulCores",
+      "id": "jiquanis-soul-core-of-rippling",
+      "name": "Jiquani's Soul Core of Rippling",
+      "change7dPct": 1083,
+      "valueDiv": 1.27,
+      "volumeDiv": 6.79,
+      "note": "2 daily points. About 130.302 ex at the snapshot."
+    },
+    {
+      "category": "Runes",
+      "id": "greater-vision-rune",
+      "name": "Greater Vision Rune",
+      "change7dPct": 929.3,
+      "valueDiv": 0.1003,
+      "volumeDiv": 15.21,
+      "note": "3 daily points. About 10.291 ex at the snapshot."
+    },
+    {
+      "category": "Idols",
+      "id": "idol-of-kraityn",
+      "name": "Idol of Kraityn",
+      "change7dPct": 762.7,
+      "valueDiv": 0.1573,
+      "volumeDiv": 2.31,
+      "note": "2 daily points. About 16.139 ex at the snapshot."
+    },
+    {
+      "category": "Currency",
+      "id": "scrap",
+      "name": "Armourer's Scrap",
+      "change7dPct": 697.2,
+      "valueDiv": 0.01012,
+      "volumeDiv": 510.4,
+      "note": "3 daily points. About 1.038 ex at the snapshot."
+    },
+    {
+      "category": "Currency",
+      "id": "bauble",
+      "name": "Glassblower's Bauble",
+      "change7dPct": 350.7,
+      "valueDiv": 0.01011,
+      "volumeDiv": 42.67,
+      "note": "3 daily points. About 1.037 ex at the snapshot."
+    },
+    {
+      "category": "Currency",
+      "id": "gcp",
+      "name": "Gemcutter's Prism",
+      "change7dPct": 271.8,
+      "valueDiv": 0.03683,
+      "volumeDiv": 502,
+      "note": "3 daily points. About 3.779 ex at the snapshot."
+    },
+    {
+      "category": "Runes",
+      "id": "lesser-iron-rune",
+      "name": "Lesser Iron Rune",
+      "change7dPct": 257.5,
+      "valueDiv": 0.03828,
+      "volumeDiv": 35.01,
+      "note": "3 daily points. About 3.928 ex at the snapshot."
+    },
+    {
+      "category": "UncutGems",
+      "id": "uncut-support-gem-3",
+      "name": "Uncut Support Gem (Level 3)",
+      "change7dPct": 252.2,
+      "valueDiv": 0.03079,
+      "volumeDiv": 36.52,
+      "note": "3 daily points. About 3.159 ex at the snapshot."
+    },
+    {
+      "category": "UncutGems",
+      "id": "uncut-support-gem-4",
+      "name": "Uncut Support Gem (Level 4)",
+      "change7dPct": 240.1,
+      "valueDiv": 0.03261,
+      "volumeDiv": 64.32,
+      "note": "3 daily points. About 3.346 ex at the snapshot."
+    },
+    {
+      "category": "Essences",
+      "id": "greater-essence-of-ice",
+      "name": "Greater Essence of Ice",
+      "change7dPct": -76.71,
+      "valueDiv": 0.008163,
+      "volumeDiv": 1.15,
+      "note": "3 daily points. About 0.838 ex at the snapshot."
+    },
+    {
+      "category": "Essences",
+      "id": "greater-essence-of-enhancement",
+      "name": "Greater Essence of Enhancement",
+      "change7dPct": -78.6,
+      "valueDiv": 0.01214,
+      "volumeDiv": 18.77,
+      "note": "3 daily points. About 1.246 ex at the snapshot."
+    },
+    {
+      "category": "Essences",
+      "id": "greater-essence-of-electricity",
+      "name": "Greater Essence of Electricity",
+      "change7dPct": -78.73,
+      "valueDiv": 0.008121,
+      "volumeDiv": 1.46,
+      "note": "3 daily points. About 0.833 ex at the snapshot."
+    },
+    {
+      "category": "Essences",
+      "id": "greater-essence-of-sorcery",
+      "name": "Greater Essence of Sorcery",
+      "change7dPct": -81.87,
+      "valueDiv": 0.007637,
+      "volumeDiv": 5.28,
+      "note": "3 daily points. About 0.784 ex at the snapshot."
+    },
+    {
+      "category": "Essences",
+      "id": "perfect-essence-of-sorcery",
+      "name": "Perfect Essence of Sorcery",
+      "change7dPct": -82.14,
+      "valueDiv": 0.03479,
+      "volumeDiv": 10.9,
+      "note": "3 daily points. About 3.569 ex at the snapshot."
+    },
+    {
+      "category": "Essences",
+      "id": "perfect-essence-of-abrasion",
+      "name": "Perfect Essence of Abrasion",
+      "change7dPct": -83.57,
+      "valueDiv": 0.04001,
+      "volumeDiv": 10.8,
+      "note": "3 daily points. About 4.105 ex at the snapshot."
+    }
+  ],
+  "cautions": [
+    "Only two past launches. Current day 3 is incomplete.",
+    "Hourly averages and market ratios cannot guarantee fills. Gold and spreads matter.",
+    "Divine profiles use direct trades except Greater Essence of Grounding, converted via ex.",
+    "The 7-day field covers only two or three daily points so far.",
+    "Daily prices use UTC. Hourly results use Pacific dates.",
+    "The daily inflation figure compounds the opening move in ex per div. It is not a forecast."
+  ],
+  "sources": [
+    {
+      "label": "GGG hourly exchange",
+      "url": "https://www.pathofexile.com/developer/docs/reference#currencyexchange"
+    },
+    {
+      "label": "Runes of Aldur hourly feed",
+      "url": "currency/data/cx-runes-of-aldur.json"
+    },
+    {
+      "label": "Forbidden Rites hourly feed",
+      "url": "currency/data/cx-forbidden-rites.json"
+    },
+    {
+      "label": "Conquerors of Wraeclast hourly feed",
+      "url": "currency/data/cx-conquerors-of-wraeclast.json"
+    },
+    {
+      "label": "Daily pairs",
+      "url": "currency/data/ninja-history.json"
+    },
+    {
+      "label": "Category snapshots",
+      "url": "currency/data/ninja-overview.json"
+    },
+    {
+      "label": "Our market readings",
+      "url": "currency/data/readings.json"
+    },
+    {
+      "label": "Exchange mechanics",
+      "url": "https://mobalytics.gg/poe-2/guides/currency-exchange"
+    },
+    {
+      "label": "Player discussion about regional hours",
+      "url": "https://www.reddit.com/r/pathofexile/comments/1cgn9pa/"
+    }
+  ],
+  "tested": [
+    {
+      "cur": "scrap",
+      "name": "Armourer's Scrap",
+      "verdict": "real edge after costs",
+      "costPct": 2.86,
+      "net": [
+        7.41,
+        8.81
+      ],
+      "rules": [
+        {
+          "pickedOn": "Forbidden Rites",
+          "testedOn": "Runes of Aldur",
+          "buy": 21,
+          "sell": 12,
+          "overnight": true,
+          "mean": 10.27,
+          "p": 0.0081,
+          "up": 9,
+          "n": 12
+        },
+        {
+          "pickedOn": "Runes of Aldur",
+          "testedOn": "Forbidden Rites",
+          "buy": 22,
+          "sell": 11,
+          "overnight": true,
+          "mean": 11.67,
+          "p": 0.0109,
+          "up": 10,
+          "n": 12
+        }
+      ],
+      "userRule": {
+        "Forbidden Rites": {
+          "raw": {
+            "n": 13,
+            "mean": -1.84,
+            "median": -6.25,
+            "t": -0.25,
+            "p": 0.8101,
+            "up": 5,
+            "signP": 0.5811
+          },
+          "inDivines": {
+            "n": 13,
+            "mean": -1.01,
+            "median": -2.34,
+            "t": -0.13,
+            "p": 0.8978,
+            "up": 3,
+            "signP": 0.0923
+          },
+          "detrended": {
+            "n": 13,
+            "mean": -10.89,
+            "median": -12.54,
+            "t": -2.78,
+            "p": 0.0165,
+            "up": 2,
+            "signP": 0.0225
+          }
+        },
+        "Runes of Aldur": {
+          "raw": {
+            "n": 13,
+            "mean": -0.45,
+            "median": -9.44,
+            "t": -0.05,
+            "p": 0.9577,
+            "up": 5,
+            "signP": 0.5811
+          },
+          "inDivines": {
+            "n": 13,
+            "mean": -2,
+            "median": -3.5,
+            "t": -0.22,
+            "p": 0.8276,
+            "up": 5,
+            "signP": 0.5811
+          },
+          "detrended": {
+            "n": 13,
+            "mean": -9.16,
+            "median": -12.66,
+            "t": -2.82,
+            "p": 0.0155,
+            "up": 4,
+            "signP": 0.2668
+          }
+        }
+      }
+    },
+    {
+      "cur": null,
+      "name": "Omen of Amelioration",
+      "verdict": "real edge after costs",
+      "costPct": 3.97,
+      "net": [
+        11.47,
+        22.47
+      ],
+      "rules": [
+        {
+          "pickedOn": "Forbidden Rites",
+          "testedOn": "Runes of Aldur",
+          "buy": 2,
+          "sell": 14,
+          "overnight": false,
+          "mean": 15.44,
+          "p": 0.0062,
+          "up": 10,
+          "n": 12
+        },
+        {
+          "pickedOn": "Runes of Aldur",
+          "testedOn": "Forbidden Rites",
+          "buy": 5,
+          "sell": 17,
+          "overnight": false,
+          "mean": 26.44,
+          "p": 0,
+          "up": 13,
+          "n": 13
+        }
+      ],
+      "userRule": {
+        "Forbidden Rites": {
+          "raw": {
+            "n": 13,
+            "mean": 21.43,
+            "median": 22.93,
+            "t": 3.58,
+            "p": 0.0038,
+            "up": 9,
+            "signP": 0.2668
+          },
+          "inDivines": {
+            "n": 13,
+            "mean": 22.2,
+            "median": 26.19,
+            "t": 3.93,
+            "p": 0.002,
+            "up": 10,
+            "signP": 0.0923
+          },
+          "detrended": {
+            "n": 13,
+            "mean": 7.06,
+            "median": 8.59,
+            "t": 3.23,
+            "p": 0.0072,
+            "up": 11,
+            "signP": 0.0225
+          }
+        },
+        "Runes of Aldur": {
+          "raw": {
+            "n": 13,
+            "mean": 19.61,
+            "median": 26.8,
+            "t": 3.28,
+            "p": 0.0065,
+            "up": 9,
+            "signP": 0.2668
+          },
+          "inDivines": {
+            "n": 13,
+            "mean": 18.06,
+            "median": 21.23,
+            "t": 2.59,
+            "p": 0.0236,
+            "up": 9,
+            "signP": 0.2668
+          },
+          "detrended": {
+            "n": 13,
+            "mean": 11.11,
+            "median": 11.14,
+            "t": 3.64,
+            "p": 0.0034,
+            "up": 11,
+            "signP": 0.0225
+          }
+        }
+      }
+    },
+    {
+      "cur": null,
+      "name": "Omen of Sinistral Erasure",
+      "verdict": "real edge after costs",
+      "costPct": 3.52,
+      "net": [
+        4.29,
+        1.46
+      ],
+      "rules": [
+        {
+          "pickedOn": "Forbidden Rites",
+          "testedOn": "Runes of Aldur",
+          "buy": 23,
+          "sell": 10,
+          "overnight": true,
+          "mean": 7.81,
+          "p": 0.0273,
+          "up": 9,
+          "n": 11
+        },
+        {
+          "pickedOn": "Runes of Aldur",
+          "testedOn": "Forbidden Rites",
+          "buy": 1,
+          "sell": 10,
+          "overnight": false,
+          "mean": 4.98,
+          "p": 0.0044,
+          "up": 7,
+          "n": 8
+        }
+      ],
+      "userRule": {
+        "Forbidden Rites": {
+          "raw": {
+            "n": 11,
+            "mean": 12.27,
+            "median": 11.16,
+            "t": 2.34,
+            "p": 0.0413,
+            "up": 8,
+            "signP": 0.2266
+          },
+          "inDivines": {
+            "n": 11,
+            "mean": 11.71,
+            "median": 11.5,
+            "t": 2.52,
+            "p": 0.0306,
+            "up": 8,
+            "signP": 0.2266
+          },
+          "detrended": {
+            "n": 8,
+            "mean": -5.71,
+            "median": -5.14,
+            "t": -1.61,
+            "p": 0.1511,
+            "up": 2,
+            "signP": 0.2891
+          }
+        },
+        "Runes of Aldur": {
+          "raw": {
+            "n": 12,
+            "mean": 0.45,
+            "median": -0.06,
+            "t": 0.12,
+            "p": 0.9052,
+            "up": 6,
+            "signP": 1
+          },
+          "inDivines": {
+            "n": 12,
+            "mean": -1.87,
+            "median": 2.33,
+            "t": -0.57,
+            "p": 0.5827,
+            "up": 7,
+            "signP": 0.7744
+          },
+          "detrended": {
+            "n": 11,
+            "mean": -3.58,
+            "median": -3.93,
+            "t": -1.87,
+            "p": 0.0903,
+            "up": 4,
+            "signP": 0.5488
+          }
+        }
+      }
+    },
+    {
+      "cur": "chance",
+      "name": "Orb of Chance",
+      "verdict": "real edge after costs",
+      "costPct": 4.6,
+      "net": [
+        13.88,
+        16.41
+      ],
+      "rules": [
+        {
+          "pickedOn": "Forbidden Rites",
+          "testedOn": "Runes of Aldur",
+          "buy": 22,
+          "sell": 16,
+          "overnight": true,
+          "mean": 18.48,
+          "p": 0.0002,
+          "up": 12,
+          "n": 12
+        },
+        {
+          "pickedOn": "Runes of Aldur",
+          "testedOn": "Forbidden Rites",
+          "buy": 22,
+          "sell": 13,
+          "overnight": true,
+          "mean": 21.01,
+          "p": 0.0001,
+          "up": 12,
+          "n": 12
+        }
+      ],
+      "userRule": {
+        "Forbidden Rites": {
+          "raw": {
+            "n": 13,
+            "mean": -2.86,
+            "median": -4.06,
+            "t": -0.56,
+            "p": 0.5853,
+            "up": 5,
+            "signP": 0.5811
+          },
+          "inDivines": {
+            "n": 13,
+            "mean": -2.12,
+            "median": -2.91,
+            "t": -0.43,
+            "p": 0.6713,
+            "up": 6,
+            "signP": 1
+          },
+          "detrended": {
+            "n": 13,
+            "mean": -7.57,
+            "median": -4.71,
+            "t": -2.19,
+            "p": 0.0493,
+            "up": 4,
+            "signP": 0.2668
+          }
+        },
+        "Runes of Aldur": {
+          "raw": {
+            "n": 13,
+            "mean": -3.95,
+            "median": -3.33,
+            "t": -1.45,
+            "p": 0.1725,
+            "up": 3,
+            "signP": 0.0923
+          },
+          "inDivines": {
+            "n": 13,
+            "mean": -5.52,
+            "median": -7.46,
+            "t": -1.82,
+            "p": 0.093,
+            "up": 3,
+            "signP": 0.0923
+          },
+          "detrended": {
+            "n": 13,
+            "mean": -6.78,
+            "median": -2.8,
+            "t": -1.9,
+            "p": 0.0812,
+            "up": 4,
+            "signP": 0.2668
+          }
+        }
+      }
+    },
+    {
+      "cur": "perfect-chaos-orb",
+      "name": "Perfect Chaos Orb",
+      "verdict": "real edge after costs",
+      "costPct": 2.33,
+      "net": [
+        10.94,
+        13.23
+      ],
+      "rules": [
+        {
+          "pickedOn": "Forbidden Rites",
+          "testedOn": "Runes of Aldur",
+          "buy": 21,
+          "sell": 9,
+          "overnight": true,
+          "mean": 13.27,
+          "p": 0.0407,
+          "up": 9,
+          "n": 12
+        },
+        {
+          "pickedOn": "Runes of Aldur",
+          "testedOn": "Forbidden Rites",
+          "buy": 20,
+          "sell": 9,
+          "overnight": true,
+          "mean": 15.56,
+          "p": 0.0015,
+          "up": 10,
+          "n": 12
+        }
+      ],
+      "userRule": {
+        "Forbidden Rites": {
+          "raw": {
+            "n": 13,
+            "mean": 0.64,
+            "median": 1.64,
+            "t": 0.14,
+            "p": 0.8945,
+            "up": 8,
+            "signP": 0.5811
+          },
+          "inDivines": {
+            "n": 13,
+            "mean": 1.48,
+            "median": 5.99,
+            "t": 0.31,
+            "p": 0.7615,
+            "up": 8,
+            "signP": 0.5811
+          },
+          "detrended": {
+            "n": 13,
+            "mean": -10.63,
+            "median": -6.99,
+            "t": -3.05,
+            "p": 0.01,
+            "up": 1,
+            "signP": 0.0034
+          }
+        },
+        "Runes of Aldur": {
+          "raw": {
+            "n": 13,
+            "mean": -1.17,
+            "median": -1.96,
+            "t": -0.22,
+            "p": 0.8264,
+            "up": 5,
+            "signP": 0.5811
+          },
+          "inDivines": {
+            "n": 13,
+            "mean": -2.51,
+            "median": -5.05,
+            "t": -0.52,
+            "p": 0.6096,
+            "up": 4,
+            "signP": 0.2668
+          },
+          "detrended": {
+            "n": 12,
+            "mean": -9.5,
+            "median": -3.44,
+            "t": -1.86,
+            "p": 0.0902,
+            "up": 5,
+            "signP": 0.7744
+          }
+        }
+      }
+    },
+    {
+      "cur": "perfect-exalted-orb",
+      "name": "Perfect Exalted Orb",
+      "verdict": "real edge after costs",
+      "costPct": 2.83,
+      "net": [
+        3.01,
+        5.57
+      ],
+      "rules": [
+        {
+          "pickedOn": "Forbidden Rites",
+          "testedOn": "Runes of Aldur",
+          "buy": 20,
+          "sell": 12,
+          "overnight": true,
+          "mean": 5.84,
+          "p": 0.0003,
+          "up": 12,
+          "n": 12
+        },
+        {
+          "pickedOn": "Runes of Aldur",
+          "testedOn": "Forbidden Rites",
+          "buy": 21,
+          "sell": 9,
+          "overnight": true,
+          "mean": 8.4,
+          "p": 0.0033,
+          "up": 10,
+          "n": 12
+        }
+      ],
+      "userRule": {
+        "Forbidden Rites": {
+          "raw": {
+            "n": 13,
+            "mean": 4.39,
+            "median": -1.79,
+            "t": 1.02,
+            "p": 0.3261,
+            "up": 6,
+            "signP": 1
+          },
+          "inDivines": {
+            "n": 13,
+            "mean": 5.26,
+            "median": 7.65,
+            "t": 1.32,
+            "p": 0.2103,
+            "up": 7,
+            "signP": 1
+          },
+          "detrended": {
+            "n": 13,
+            "mean": -6.39,
+            "median": -6.26,
+            "t": -2.5,
+            "p": 0.0281,
+            "up": 2,
+            "signP": 0.0225
+          }
+        },
+        "Runes of Aldur": {
+          "raw": {
+            "n": 13,
+            "mean": -0.36,
+            "median": -2.09,
+            "t": -0.14,
+            "p": 0.8918,
+            "up": 6,
+            "signP": 1
+          },
+          "inDivines": {
+            "n": 13,
+            "mean": -1.87,
+            "median": -4.47,
+            "t": -0.71,
+            "p": 0.4899,
+            "up": 5,
+            "signP": 0.5811
+          },
+          "detrended": {
+            "n": 13,
+            "mean": -4.88,
+            "median": -6.68,
+            "t": -3.82,
+            "p": 0.0024,
+            "up": 3,
+            "signP": 0.0923
+          }
+        }
+      }
+    },
+    {
+      "cur": null,
+      "name": "Uncut Skill Gem (Level 20)",
+      "verdict": "real edge after costs",
+      "costPct": 2.94,
+      "net": [
+        10.32,
+        7.12
+      ],
+      "rules": [
+        {
+          "pickedOn": "Forbidden Rites",
+          "testedOn": "Runes of Aldur",
+          "buy": 7,
+          "sell": 19,
+          "overnight": false,
+          "mean": 13.26,
+          "p": 0,
+          "up": 12,
+          "n": 12
+        },
+        {
+          "pickedOn": "Runes of Aldur",
+          "testedOn": "Forbidden Rites",
+          "buy": 7,
+          "sell": 18,
+          "overnight": false,
+          "mean": 10.06,
+          "p": 0.0207,
+          "up": 11,
+          "n": 13
+        }
+      ],
+      "userRule": {
+        "Forbidden Rites": {
+          "raw": {
+            "n": 12,
+            "mean": 22.08,
+            "median": 23.03,
+            "t": 5.04,
+            "p": 0.0004,
+            "up": 12,
+            "signP": 0.0005
+          },
+          "inDivines": {
+            "n": 12,
+            "mean": 22.08,
+            "median": 19.61,
+            "t": 5.03,
+            "p": 0.0004,
+            "up": 12,
+            "signP": 0.0005
+          },
+          "detrended": {
+            "n": 12,
+            "mean": 4.13,
+            "median": 2.93,
+            "t": 1.89,
+            "p": 0.0852,
+            "up": 9,
+            "signP": 0.146
+          }
+        },
+        "Runes of Aldur": {
+          "raw": {
+            "n": 13,
+            "mean": 15.63,
+            "median": 13.6,
+            "t": 5.32,
+            "p": 0.0002,
+            "up": 12,
+            "signP": 0.0034
+          },
+          "inDivines": {
+            "n": 13,
+            "mean": 14.12,
+            "median": 15.47,
+            "t": 5.06,
+            "p": 0.0003,
+            "up": 11,
+            "signP": 0.0225
+          },
+          "detrended": {
+            "n": 13,
+            "mean": 6.93,
+            "median": 8.45,
+            "t": 4.4,
+            "p": 0.0009,
+            "up": 11,
+            "signP": 0.0225
+          }
+        }
+      }
+    },
+    {
+      "cur": "vaal",
+      "name": "Vaal Orb",
+      "verdict": "real edge after costs",
+      "costPct": 3.83,
+      "net": [
+        12.19,
+        22.42
+      ],
+      "rules": [
+        {
+          "pickedOn": "Forbidden Rites",
+          "testedOn": "Runes of Aldur",
+          "buy": 15,
+          "sell": 6,
+          "overnight": true,
+          "mean": 16.02,
+          "p": 0.004,
+          "up": 10,
+          "n": 12
+        },
+        {
+          "pickedOn": "Runes of Aldur",
+          "testedOn": "Forbidden Rites",
+          "buy": 17,
+          "sell": 6,
+          "overnight": true,
+          "mean": 26.25,
+          "p": 0.0045,
+          "up": 9,
+          "n": 12
+        }
+      ],
+      "userRule": {
+        "Forbidden Rites": {
+          "raw": {
+            "n": 13,
+            "mean": 0.26,
+            "median": -8.2,
+            "t": 0.03,
+            "p": 0.974,
+            "up": 6,
+            "signP": 1
+          },
+          "inDivines": {
+            "n": 13,
+            "mean": 1.09,
+            "median": 0.03,
+            "t": 0.14,
+            "p": 0.8894,
+            "up": 7,
+            "signP": 1
+          },
+          "detrended": {
+            "n": 13,
+            "mean": -11.76,
+            "median": -10.92,
+            "t": -2.22,
+            "p": 0.0461,
+            "up": 3,
+            "signP": 0.0923
+          }
+        },
+        "Runes of Aldur": {
+          "raw": {
+            "n": 13,
+            "mean": -2.57,
+            "median": -9.55,
+            "t": -0.28,
+            "p": 0.7846,
+            "up": 5,
+            "signP": 0.5811
+          },
+          "inDivines": {
+            "n": 13,
+            "mean": -4.14,
+            "median": -9.14,
+            "t": -0.4,
+            "p": 0.6939,
+            "up": 5,
+            "signP": 0.5811
+          },
+          "detrended": {
+            "n": 13,
+            "mean": -11.31,
+            "median": -4.58,
+            "t": -2.48,
+            "p": 0.029,
+            "up": 3,
+            "signP": 0.0923
+          }
+        }
+      }
+    },
+    {
+      "cur": "chaos",
+      "name": "Chaos Orb",
+      "verdict": "no reliable time-of-day edge",
+      "costPct": 1.23,
+      "net": [
+        2.63,
+        2.84
+      ],
+      "rules": [
+        {
+          "pickedOn": "Forbidden Rites",
+          "testedOn": "Runes of Aldur",
+          "buy": 2,
+          "sell": 12,
+          "overnight": false,
+          "mean": 3.86,
+          "p": 0.1911,
+          "up": 9,
+          "n": 13
+        },
+        {
+          "pickedOn": "Runes of Aldur",
+          "testedOn": "Forbidden Rites",
+          "buy": 0,
+          "sell": 12,
+          "overnight": false,
+          "mean": 4.07,
+          "p": 0.0225,
+          "up": 10,
+          "n": 13
+        }
+      ],
+      "userRule": {
+        "Forbidden Rites": {
+          "raw": {
+            "n": 13,
+            "mean": 9.31,
+            "median": 5.62,
+            "t": 2.91,
+            "p": 0.0132,
+            "up": 11,
+            "signP": 0.0225
+          },
+          "inDivines": {
+            "n": 13,
+            "mean": 10.09,
+            "median": 10.4,
+            "t": 3.7,
+            "p": 0.0031,
+            "up": 12,
+            "signP": 0.0034
+          },
+          "detrended": {
+            "n": 13,
+            "mean": -1.58,
+            "median": -1.55,
+            "t": -1.8,
+            "p": 0.0973,
+            "up": 4,
+            "signP": 0.2668
+          }
+        },
+        "Runes of Aldur": {
+          "raw": {
+            "n": 13,
+            "mean": 4.21,
+            "median": 2.3,
+            "t": 0.92,
+            "p": 0.3748,
+            "up": 8,
+            "signP": 0.5811
+          },
+          "inDivines": {
+            "n": 13,
+            "mean": 2.65,
+            "median": -4.08,
+            "t": 0.54,
+            "p": 0.5978,
+            "up": 6,
+            "signP": 1
+          },
+          "detrended": {
+            "n": 13,
+            "mean": -1.68,
+            "median": -1.94,
+            "t": -1.45,
+            "p": 0.1736,
+            "up": 4,
+            "signP": 0.2668
+          }
+        }
+      }
+    },
+    {
+      "cur": "divine",
+      "name": "Divine Orb",
+      "verdict": "no reliable time-of-day edge",
+      "costPct": 0,
+      "net": [
+        1.64,
+        1.57
+      ],
+      "rules": [
+        {
+          "pickedOn": "Forbidden Rites",
+          "testedOn": "Runes of Aldur",
+          "buy": 22,
+          "sell": 11,
+          "overnight": true,
+          "mean": 1.64,
+          "p": 0.0999,
+          "up": 8,
+          "n": 12
+        },
+        {
+          "pickedOn": "Runes of Aldur",
+          "testedOn": "Forbidden Rites",
+          "buy": 6,
+          "sell": 16,
+          "overnight": false,
+          "mean": 1.57,
+          "p": 0.5049,
+          "up": 9,
+          "n": 13
+        }
+      ],
+      "userRule": {
+        "Forbidden Rites": {
+          "raw": {
+            "n": 13,
+            "mean": -0.8,
+            "median": -0.53,
+            "t": -0.64,
+            "p": 0.5333,
+            "up": 6,
+            "signP": 1
+          },
+          "inDivines": {
+            "n": 13,
+            "mean": 0,
+            "median": 0,
+            "t": 0,
+            "p": 1,
+            "up": 0,
+            "signP": 0.0002
+          },
+          "detrended": {
+            "n": 13,
+            "mean": -4.5,
+            "median": -3.24,
+            "t": -5.52,
+            "p": 0.0001,
+            "up": 0,
+            "signP": 0.0002
+          }
+        },
+        "Runes of Aldur": {
+          "raw": {
+            "n": 13,
+            "mean": 1.53,
+            "median": 2.56,
+            "t": 0.93,
+            "p": 0.3706,
+            "up": 8,
+            "signP": 0.5811
+          },
+          "inDivines": {
+            "n": 13,
+            "mean": 0,
+            "median": 0,
+            "t": 0,
+            "p": 1,
+            "up": 0,
+            "signP": 0.0002
+          },
+          "detrended": {
+            "n": 13,
+            "mean": -1.14,
+            "median": -1.1,
+            "t": -0.9,
+            "p": 0.3856,
+            "up": 6,
+            "signP": 1
+          }
+        }
+      }
+    },
+    {
+      "cur": "fracturing-orb",
+      "name": "Fracturing Orb",
+      "verdict": "no reliable time-of-day edge",
+      "costPct": 4.54,
+      "net": [
+        -2.16,
+        -2.96
+      ],
+      "rules": [
+        {
+          "pickedOn": "Forbidden Rites",
+          "testedOn": "Runes of Aldur",
+          "buy": 4,
+          "sell": 9,
+          "overnight": false,
+          "mean": 2.38,
+          "p": 0.4677,
+          "up": 7,
+          "n": 11
+        },
+        {
+          "pickedOn": "Runes of Aldur",
+          "testedOn": "Forbidden Rites",
+          "buy": 7,
+          "sell": 22,
+          "overnight": false,
+          "mean": 1.58,
+          "p": 0.7222,
+          "up": 6,
+          "n": 12
+        }
+      ],
+      "userRule": {
+        "Forbidden Rites": {
+          "raw": {
+            "n": 12,
+            "mean": 6.52,
+            "median": 3.51,
+            "t": 1.55,
+            "p": 0.1482,
+            "up": 8,
+            "signP": 0.3877
+          },
+          "inDivines": {
+            "n": 12,
+            "mean": 7.32,
+            "median": 4.82,
+            "t": 1.93,
+            "p": 0.0792,
+            "up": 7,
+            "signP": 0.7744
+          },
+          "detrended": {
+            "n": 12,
+            "mean": -3.8,
+            "median": -0.43,
+            "t": -1.58,
+            "p": 0.1423,
+            "up": 5,
+            "signP": 0.7744
+          }
+        },
+        "Runes of Aldur": {
+          "raw": {
+            "n": 12,
+            "mean": -0.48,
+            "median": 7.91,
+            "t": -0.06,
+            "p": 0.9498,
+            "up": 8,
+            "signP": 0.3877
+          },
+          "inDivines": {
+            "n": 12,
+            "mean": -2.45,
+            "median": 6.17,
+            "t": -0.33,
+            "p": 0.7479,
+            "up": 8,
+            "signP": 0.3877
+          },
+          "detrended": {
+            "n": 12,
+            "mean": 1.64,
+            "median": 4.73,
+            "t": 0.41,
+            "p": 0.6929,
+            "up": 9,
+            "signP": 0.146
+          }
+        }
+      }
+    },
+    {
+      "cur": "gcp",
+      "name": "Gemcutter's Prism",
+      "verdict": "no reliable time-of-day edge",
+      "costPct": 4.4,
+      "net": [
+        7.27,
+        1.73
+      ],
+      "rules": [
+        {
+          "pickedOn": "Forbidden Rites",
+          "testedOn": "Runes of Aldur",
+          "buy": 16,
+          "sell": 13,
+          "overnight": true,
+          "mean": 11.67,
+          "p": 0.0252,
+          "up": 10,
+          "n": 12
+        },
+        {
+          "pickedOn": "Runes of Aldur",
+          "testedOn": "Forbidden Rites",
+          "buy": 16,
+          "sell": 19,
+          "overnight": false,
+          "mean": 6.13,
+          "p": 0.2253,
+          "up": 7,
+          "n": 13
+        }
+      ],
+      "userRule": {
+        "Forbidden Rites": {
+          "raw": {
+            "n": 13,
+            "mean": -3.93,
+            "median": -8.98,
+            "t": -0.6,
+            "p": 0.558,
+            "up": 4,
+            "signP": 0.2668
+          },
+          "inDivines": {
+            "n": 13,
+            "mean": -3.07,
+            "median": -8.04,
+            "t": -0.44,
+            "p": 0.6654,
+            "up": 4,
+            "signP": 0.2668
+          },
+          "detrended": {
+            "n": 13,
+            "mean": -5.37,
+            "median": -4.98,
+            "t": -1.07,
+            "p": 0.304,
+            "up": 5,
+            "signP": 0.5811
+          }
+        },
+        "Runes of Aldur": {
+          "raw": {
+            "n": 13,
+            "mean": -1.97,
+            "median": -7.74,
+            "t": -0.35,
+            "p": 0.7335,
+            "up": 4,
+            "signP": 0.2668
+          },
+          "inDivines": {
+            "n": 13,
+            "mean": -3.53,
+            "median": -9.27,
+            "t": -0.54,
+            "p": 0.6005,
+            "up": 4,
+            "signP": 0.2668
+          },
+          "detrended": {
+            "n": 13,
+            "mean": -1.73,
+            "median": -0.86,
+            "t": -0.49,
+            "p": 0.636,
+            "up": 6,
+            "signP": 1
+          }
+        }
+      }
+    },
+    {
+      "cur": "greater-chaos-orb",
+      "name": "Greater Chaos Orb",
+      "verdict": "no reliable time-of-day edge",
+      "costPct": 3.13,
+      "net": [
+        -3.83,
+        1.04
+      ],
+      "rules": [
+        {
+          "pickedOn": "Forbidden Rites",
+          "testedOn": "Runes of Aldur",
+          "buy": 5,
+          "sell": 21,
+          "overnight": false,
+          "mean": -0.7,
+          "p": 0.8267,
+          "up": 6,
+          "n": 13
+        },
+        {
+          "pickedOn": "Runes of Aldur",
+          "testedOn": "Forbidden Rites",
+          "buy": 2,
+          "sell": 12,
+          "overnight": false,
+          "mean": 4.17,
+          "p": 0.0623,
+          "up": 7,
+          "n": 12
+        }
+      ],
+      "userRule": {
+        "Forbidden Rites": {
+          "raw": {
+            "n": 13,
+            "mean": 11.71,
+            "median": 8.03,
+            "t": 3.55,
+            "p": 0.004,
+            "up": 13,
+            "signP": 0.0002
+          },
+          "inDivines": {
+            "n": 13,
+            "mean": 12.5,
+            "median": 8.97,
+            "t": 4.53,
+            "p": 0.0007,
+            "up": 12,
+            "signP": 0.0034
+          },
+          "detrended": {
+            "n": 13,
+            "mean": 1.19,
+            "median": 1.04,
+            "t": 1.09,
+            "p": 0.2952,
+            "up": 9,
+            "signP": 0.2668
+          }
+        },
+        "Runes of Aldur": {
+          "raw": {
+            "n": 13,
+            "mean": 3.43,
+            "median": 1.48,
+            "t": 0.77,
+            "p": 0.4563,
+            "up": 7,
+            "signP": 1
+          },
+          "inDivines": {
+            "n": 13,
+            "mean": 1.88,
+            "median": -3.43,
+            "t": 0.41,
+            "p": 0.6895,
+            "up": 4,
+            "signP": 0.2668
+          },
+          "detrended": {
+            "n": 13,
+            "mean": -2.74,
+            "median": -3.42,
+            "t": -2.63,
+            "p": 0.0219,
+            "up": 2,
+            "signP": 0.0225
+          }
+        }
+      }
+    },
+    {
+      "cur": "greater-exalted-orb",
+      "name": "Greater Exalted Orb",
+      "verdict": "no reliable time-of-day edge",
+      "costPct": 4.18,
+      "net": [
+        -1.67,
+        14.17
+      ],
+      "rules": [
+        {
+          "pickedOn": "Forbidden Rites",
+          "testedOn": "Runes of Aldur",
+          "buy": 22,
+          "sell": 14,
+          "overnight": true,
+          "mean": 2.51,
+          "p": 0.4358,
+          "up": 8,
+          "n": 12
+        },
+        {
+          "pickedOn": "Runes of Aldur",
+          "testedOn": "Forbidden Rites",
+          "buy": 2,
+          "sell": 15,
+          "overnight": false,
+          "mean": 18.35,
+          "p": 0.0039,
+          "up": 11,
+          "n": 13
+        }
+      ],
+      "userRule": {
+        "Forbidden Rites": {
+          "raw": {
+            "n": 13,
+            "mean": -11.74,
+            "median": -11.76,
+            "t": -3.85,
+            "p": 0.0023,
+            "up": 2,
+            "signP": 0.0225
+          },
+          "inDivines": {
+            "n": 13,
+            "mean": -10.95,
+            "median": -11.3,
+            "t": -2.95,
+            "p": 0.0122,
+            "up": 2,
+            "signP": 0.0225
+          },
+          "detrended": {
+            "n": 13,
+            "mean": -6.13,
+            "median": -6.46,
+            "t": -1.55,
+            "p": 0.1478,
+            "up": 6,
+            "signP": 1
+          }
+        },
+        "Runes of Aldur": {
+          "raw": {
+            "n": 13,
+            "mean": 1.97,
+            "median": 4.36,
+            "t": 0.61,
+            "p": 0.5509,
+            "up": 7,
+            "signP": 1
+          },
+          "inDivines": {
+            "n": 13,
+            "mean": 0.41,
+            "median": 0.81,
+            "t": 0.1,
+            "p": 0.9243,
+            "up": 7,
+            "signP": 1
+          },
+          "detrended": {
+            "n": 13,
+            "mean": 4.15,
+            "median": 2.01,
+            "t": 1.55,
+            "p": 0.1471,
+            "up": 9,
+            "signP": 0.2668
+          }
+        }
+      }
+    },
+    {
+      "cur": null,
+      "name": "Omen of Dextral Erasure",
+      "verdict": "no reliable time-of-day edge",
+      "costPct": 5.34,
+      "net": [
+        -3.95,
+        -2.9
+      ],
+      "rules": [
+        {
+          "pickedOn": "Forbidden Rites",
+          "testedOn": "Runes of Aldur",
+          "buy": 19,
+          "sell": 10,
+          "overnight": true,
+          "mean": 1.39,
+          "p": 0.692,
+          "up": 4,
+          "n": 10
+        },
+        {
+          "pickedOn": "Runes of Aldur",
+          "testedOn": "Forbidden Rites",
+          "buy": 3,
+          "sell": 12,
+          "overnight": false,
+          "mean": 2.44,
+          "p": 0.714,
+          "up": 5,
+          "n": 9
+        }
+      ],
+      "userRule": {
+        "Forbidden Rites": {
+          "raw": {
+            "n": 11,
+            "mean": 7.2,
+            "median": 9.24,
+            "t": 1.23,
+            "p": 0.2457,
+            "up": 8,
+            "signP": 0.2266
+          },
+          "inDivines": {
+            "n": 11,
+            "mean": 7.28,
+            "median": 9.77,
+            "t": 1.44,
+            "p": 0.1817,
+            "up": 8,
+            "signP": 0.2266
+          },
+          "detrended": {
+            "n": 9,
+            "mean": -8.85,
+            "median": -11.42,
+            "t": -3.4,
+            "p": 0.0093,
+            "up": 1,
+            "signP": 0.0391
+          }
+        },
+        "Runes of Aldur": {
+          "raw": {
+            "n": 11,
+            "mean": 1.84,
+            "median": -0.32,
+            "t": 0.61,
+            "p": 0.5538,
+            "up": 5,
+            "signP": 1
+          },
+          "inDivines": {
+            "n": 11,
+            "mean": 0.25,
+            "median": 3.7,
+            "t": 0.08,
+            "p": 0.9352,
+            "up": 7,
+            "signP": 0.5488
+          },
+          "detrended": {
+            "n": 11,
+            "mean": -1.57,
+            "median": -0.64,
+            "t": -0.67,
+            "p": 0.5163,
+            "up": 5,
+            "signP": 1
+          }
+        }
+      }
+    },
+    {
+      "cur": "alch",
+      "name": "Orb of Alchemy",
+      "verdict": "no reliable time-of-day edge",
+      "costPct": 8.65,
+      "net": [
+        15.13,
+        2.87
+      ],
+      "rules": [
+        {
+          "pickedOn": "Forbidden Rites",
+          "testedOn": "Runes of Aldur",
+          "buy": 17,
+          "sell": 9,
+          "overnight": true,
+          "mean": 23.78,
+          "p": 0.0003,
+          "up": 12,
+          "n": 12
+        },
+        {
+          "pickedOn": "Runes of Aldur",
+          "testedOn": "Forbidden Rites",
+          "buy": 16,
+          "sell": 5,
+          "overnight": true,
+          "mean": 11.52,
+          "p": 0.0872,
+          "up": 9,
+          "n": 12
+        }
+      ],
+      "userRule": {
+        "Forbidden Rites": {
+          "raw": {
+            "n": 13,
+            "mean": -4.01,
+            "median": -18.6,
+            "t": -0.44,
+            "p": 0.6682,
+            "up": 4,
+            "signP": 0.2668
+          },
+          "inDivines": {
+            "n": 13,
+            "mean": -3.21,
+            "median": -19.12,
+            "t": -0.33,
+            "p": 0.7482,
+            "up": 4,
+            "signP": 0.2668
+          },
+          "detrended": {
+            "n": 13,
+            "mean": -9.93,
+            "median": -2.53,
+            "t": -1.3,
+            "p": 0.2165,
+            "up": 5,
+            "signP": 0.5811
+          }
+        },
+        "Runes of Aldur": {
+          "raw": {
+            "n": 13,
+            "mean": -15.41,
+            "median": -20.41,
+            "t": -1.72,
+            "p": 0.1115,
+            "up": 4,
+            "signP": 0.2668
+          },
+          "inDivines": {
+            "n": 13,
+            "mean": -16.99,
+            "median": -18.88,
+            "t": -1.76,
+            "p": 0.1045,
+            "up": 4,
+            "signP": 0.2668
+          },
+          "detrended": {
+            "n": 13,
+            "mean": -12.31,
+            "median": -14.85,
+            "t": -2.21,
+            "p": 0.0476,
+            "up": 3,
+            "signP": 0.0923
+          }
+        }
+      }
+    },
+    {
+      "cur": "annul",
+      "name": "Orb of Annulment",
+      "verdict": "no reliable time-of-day edge",
+      "costPct": 2.84,
+      "net": [
+        2.29,
+        6.79
+      ],
+      "rules": [
+        {
+          "pickedOn": "Forbidden Rites",
+          "testedOn": "Runes of Aldur",
+          "buy": 14,
+          "sell": 9,
+          "overnight": true,
+          "mean": 5.13,
+          "p": 0.3059,
+          "up": 10,
+          "n": 12
+        },
+        {
+          "pickedOn": "Runes of Aldur",
+          "testedOn": "Forbidden Rites",
+          "buy": 20,
+          "sell": 9,
+          "overnight": true,
+          "mean": 9.63,
+          "p": 0.0123,
+          "up": 11,
+          "n": 12
+        }
+      ],
+      "userRule": {
+        "Forbidden Rites": {
+          "raw": {
+            "n": 13,
+            "mean": 4.19,
+            "median": -1.12,
+            "t": 0.89,
+            "p": 0.3886,
+            "up": 6,
+            "signP": 1
+          },
+          "inDivines": {
+            "n": 13,
+            "mean": 4.99,
+            "median": 0.15,
+            "t": 1.09,
+            "p": 0.2977,
+            "up": 8,
+            "signP": 0.5811
+          },
+          "detrended": {
+            "n": 13,
+            "mean": -6.53,
+            "median": -6.36,
+            "t": -3.68,
+            "p": 0.0031,
+            "up": 1,
+            "signP": 0.0034
+          }
+        },
+        "Runes of Aldur": {
+          "raw": {
+            "n": 13,
+            "mean": 3.36,
+            "median": -2.55,
+            "t": 0.42,
+            "p": 0.6836,
+            "up": 6,
+            "signP": 1
+          },
+          "inDivines": {
+            "n": 13,
+            "mean": 1.82,
+            "median": -5.1,
+            "t": 0.23,
+            "p": 0.8198,
+            "up": 4,
+            "signP": 0.2668
+          },
+          "detrended": {
+            "n": 13,
+            "mean": -5.84,
+            "median": -6.37,
+            "t": -2.69,
+            "p": 0.0198,
+            "up": 3,
+            "signP": 0.0923
+          }
+        }
+      }
+    },
+    {
+      "cur": "perfect-orb-of-augmentation",
+      "name": "Perfect Orb of Augmentation",
+      "verdict": "no reliable time-of-day edge",
+      "costPct": 2.91,
+      "net": [
+        -14.51,
+        -5.03
+      ],
+      "rules": [
+        {
+          "pickedOn": "Forbidden Rites",
+          "testedOn": "Runes of Aldur",
+          "buy": 5,
+          "sell": 12,
+          "overnight": false,
+          "mean": -11.6,
+          "p": 0.0002,
+          "up": 0,
+          "n": 13
+        },
+        {
+          "pickedOn": "Runes of Aldur",
+          "testedOn": "Forbidden Rites",
+          "buy": 16,
+          "sell": 6,
+          "overnight": true,
+          "mean": -2.12,
+          "p": 0.4617,
+          "up": 6,
+          "n": 12
+        }
+      ],
+      "userRule": {
+        "Forbidden Rites": {
+          "raw": {
+            "n": 13,
+            "mean": 9.59,
+            "median": 4.69,
+            "t": 1.24,
+            "p": 0.2373,
+            "up": 7,
+            "signP": 1
+          },
+          "inDivines": {
+            "n": 13,
+            "mean": 10.41,
+            "median": 7.99,
+            "t": 1.39,
+            "p": 0.1895,
+            "up": 7,
+            "signP": 1
+          },
+          "detrended": {
+            "n": 13,
+            "mean": -4.73,
+            "median": 0.14,
+            "t": -0.84,
+            "p": 0.4197,
+            "up": 7,
+            "signP": 1
+          }
+        },
+        "Runes of Aldur": {
+          "raw": {
+            "n": 13,
+            "mean": -4.97,
+            "median": -4.06,
+            "t": -1.07,
+            "p": 0.304,
+            "up": 5,
+            "signP": 0.5811
+          },
+          "inDivines": {
+            "n": 13,
+            "mean": -6.56,
+            "median": -6.66,
+            "t": -1.21,
+            "p": 0.2497,
+            "up": 5,
+            "signP": 0.5811
+          },
+          "detrended": {
+            "n": 13,
+            "mean": -5.65,
+            "median": -7.61,
+            "t": -1.82,
+            "p": 0.0943,
+            "up": 3,
+            "signP": 0.0923
+          }
+        }
+      }
+    },
+    {
+      "cur": "perfect-orb-of-transmutation",
+      "name": "Perfect Orb of Transmutation",
+      "verdict": "no reliable time-of-day edge",
+      "costPct": 4.21,
+      "net": [
+        0.03,
+        15.96
+      ],
+      "rules": [
+        {
+          "pickedOn": "Forbidden Rites",
+          "testedOn": "Runes of Aldur",
+          "buy": 3,
+          "sell": 17,
+          "overnight": false,
+          "mean": 4.24,
+          "p": 0.2769,
+          "up": 8,
+          "n": 12
+        },
+        {
+          "pickedOn": "Runes of Aldur",
+          "testedOn": "Forbidden Rites",
+          "buy": 23,
+          "sell": 12,
+          "overnight": true,
+          "mean": 20.17,
+          "p": 0.0388,
+          "up": 10,
+          "n": 12
+        }
+      ],
+      "userRule": {
+        "Forbidden Rites": {
+          "raw": {
+            "n": 13,
+            "mean": -2.65,
+            "median": -3.28,
+            "t": -0.55,
+            "p": 0.5946,
+            "up": 6,
+            "signP": 1
+          },
+          "inDivines": {
+            "n": 13,
+            "mean": -1.92,
+            "median": 0.02,
+            "t": -0.39,
+            "p": 0.7062,
+            "up": 7,
+            "signP": 1
+          },
+          "detrended": {
+            "n": 13,
+            "mean": -6.21,
+            "median": -3.43,
+            "t": -1.69,
+            "p": 0.1159,
+            "up": 6,
+            "signP": 1
+          }
+        },
+        "Runes of Aldur": {
+          "raw": {
+            "n": 13,
+            "mean": 1.86,
+            "median": 3.09,
+            "t": 0.45,
+            "p": 0.6616,
+            "up": 8,
+            "signP": 0.5811
+          },
+          "inDivines": {
+            "n": 13,
+            "mean": 0.28,
+            "median": -1.47,
+            "t": 0.06,
+            "p": 0.9562,
+            "up": 6,
+            "signP": 1
+          },
+          "detrended": {
+            "n": 13,
+            "mean": -1.7,
+            "median": -2.54,
+            "t": -0.66,
+            "p": 0.5224,
+            "up": 5,
+            "signP": 0.5811
+          }
+        }
+      }
+    },
+    {
+      "cur": null,
+      "name": "Simulacrum Splinter",
+      "verdict": "no reliable time-of-day edge",
+      "costPct": 1.74,
+      "net": [
+        3.81,
+        5.39
+      ],
+      "rules": [
+        {
+          "pickedOn": "Forbidden Rites",
+          "testedOn": "Runes of Aldur",
+          "buy": 21,
+          "sell": 8,
+          "overnight": true,
+          "mean": 5.55,
+          "p": 0.2371,
+          "up": 5,
+          "n": 8
+        },
+        {
+          "pickedOn": "Runes of Aldur",
+          "testedOn": "Forbidden Rites",
+          "buy": 23,
+          "sell": 11,
+          "overnight": true,
+          "mean": 7.13,
+          "p": 0.0185,
+          "up": 8,
+          "n": 11
+        }
+      ],
+      "userRule": {
+        "Forbidden Rites": {
+          "raw": {
+            "n": 12,
+            "mean": -1.32,
+            "median": -5.74,
+            "t": -0.35,
+            "p": 0.7356,
+            "up": 3,
+            "signP": 0.146
+          },
+          "inDivines": {
+            "n": 12,
+            "mean": -0.45,
+            "median": -5.24,
+            "t": -0.14,
+            "p": 0.8947,
+            "up": 3,
+            "signP": 0.146
+          },
+          "detrended": {
+            "n": 12,
+            "mean": -8.06,
+            "median": -6.36,
+            "t": -3.55,
+            "p": 0.0046,
+            "up": 3,
+            "signP": 0.146
+          }
+        },
+        "Runes of Aldur": {
+          "raw": {
+            "n": 10,
+            "mean": -5.34,
+            "median": -5.36,
+            "t": -1.48,
+            "p": 0.1719,
+            "up": 4,
+            "signP": 0.7539
+          },
+          "inDivines": {
+            "n": 10,
+            "mean": -7.17,
+            "median": -6.27,
+            "t": -1.6,
+            "p": 0.1449,
+            "up": 3,
+            "signP": 0.3437
+          },
+          "detrended": {
+            "n": 9,
+            "mean": -5.84,
+            "median": -5.4,
+            "t": -2.09,
+            "p": 0.0702,
+            "up": 3,
+            "signP": 0.5078
+          }
+        }
+      }
+    }
+  ],
+  "statsMethod": "Hourly executed prices from GGG's Currency Exchange feed; 25-hour centred median trend removed; league days 2-14; rules picked on one past league and tested on the other (t-test across days); trading cost from Roll's spread estimate.",
+  "analyses": [
+    {
+      "by": "Claude",
+      "model": "Claude Opus 5.5",
+      "method": "Hourly traded prices from GGG's exchange feed for the first 15 days of Forbidden Rites and Runes of Aldur. A 25-hour centred median removes the league-wide climb. Every buy/sell hour pair was picked on one league and then tested on the other (t-test and sign test across days); trading cost from how much the price bounces hour to hour (Roll's estimate).",
+      "headline": "Morning buy, night sell loses money once the climb is removed; the rules that held all buy in the evening. The bigger win is leaving Exalted for Chaos.",
+      "points": [
+        "Divine, climb removed: evening below morning on 13 of 13 days (Forbidden Rites, p = 0.0001; Runes of Aldur 7 of 13, not significant); no buy/sell hours for Divine held up on both leagues.",
+        "Held on both leagues after costs: Perfect Exalted (8–9 pm → 9 am–noon), Perfect Chaos (8–9 pm → 9 am), Orb of Chance (10 pm → 1–4 pm), Vaal Orb (3–5 pm → 6 am), Armourer's Scrap (9–10 pm → 11 am–noon), Uncut Skill Gem lvl 20 (7 am → 6–7 pm), Omen of Amelioration (2–5 am → 2–5 pm), Omen of Sinistral Erasure.",
+        "No reliable edge: Chaos, Divine, Annulment, Fracturing, Greater Chaos, Greater Exalted, Alchemy, Gemcutter's.",
+        "Regal Orb day 3→7 is mixed (+52% Forbidden Rites, −47% Runes of Aldur), not a clear fall."
+      ]
+    },
+    {
+      "by": "Codex",
+      "model": "GPT-6.3 Astra",
+      "method": "Same GGG hourly feed and poe.ninja daily history; trend removed per item; morning-to-night returns over days 2–7 and 2–14; past-league curves; poe.ninja movers; in-game vs trade-site gaps.",
+      "headline": "Skip the morning flip and protect spare ex overnight, when ex lost buying power against div on 17 of 24 nights.",
+      "points": [
+        "Morning-to-night: median +1.77% in exalted but −2.50% after removing each item's trend (days 2–7); −2.03% over days 2–14, before costs.",
+        "Exalted lost a median 7.39% against divines from 11 pm to 8 am Pacific.",
+        "Strongest Divine window 5–10 am Pacific, up on 24 of 26 days, but found by looking back (not tested on a second league).",
+        "Keep the 3 Chaos, keep 5 ex for upgrades, sell spare Artificer's/Alchemy/Regals, put surplus ex into Chaos before logging off, keep Annulments, save towards a Divine.",
+        "Biggest 7-day movers (only 2–3 daily points so far): Idols of Sirrius and Maxarius, two Soul Cores, Greater Vision Rune; Greater/Perfect Essences fell about 80%."
+      ]
+    }
+  ],
+  "agreement": {
+    "agree": [
+      "Buying in the morning and selling at night does not pay once the league-wide climb is removed (Codex −2.5% median, Claude negative for 18 of 20 currencies).",
+      "Exalted Orbs lose value fast, especially overnight: don't keep spare exalted.",
+      "Chaos and Annulment rose against divines from day 3 to day 7 in both past leagues; Artificer's and Alchemy fell.",
+      "Only two past leagues to learn from; fills, gold and spreads are not guaranteed."
+    ],
+    "differ": [
+      "Codex's best Divine window (5–10 am) was found by looking back at the same data; Claude tested every buy/sell window on the other league and found no Divine window that held.",
+      "Codex keeps the 5 ex for upgrades; Claude would convert spare exalted now, after the 29% overnight drop.",
+      "Codex lists Regals as falling; Claude measures Regal as mixed (+52% in one league, −47% in the other).",
+      "Claude adds selling the Armourer's Scrap and Gemcutter's Prism stacks (about 30 ex), which Codex didn't price."
+    ]
+  }
+}

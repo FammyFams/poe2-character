@@ -9,3 +9,9 @@ __pycache__/
 .impeccable/
 .taste-skill/
 PRODUCT.md
+currency/data/refresh.log
+
+# past-league hourly exchange history (large; re-download with currency/fetch-cx.mjs)
+currency/data/cx-forbidden-rites.json
+currency/data/cx-runes-of-aldur.json
+currency/data/*.tmp

@@ -1,13 +1,14 @@
 ---
 import '../styles/global.css';
 
-interface Props { title: string; current: 'home' | 'currency' | 'strategies' }
+interface Props { title: string; current: 'home' | 'currency' | 'strategies' | 'timing' }
 const { title, current } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
 const nav = [
   { id: 'home', href: base, label: 'Reports', title: 'Coach reports', path: 'M4 11l8-6.5 8 6.5M6.5 9.5V19h11V9.5' },
   { id: 'build', href: base + 'build-sheet/', label: 'Build', title: 'Build sheet', path: 'M6 3.5h9l3 3V20.5H6zM9 10h6M9 13.5h6M9 17h4' },
   { id: 'currency', href: base + 'currency/', label: 'Currency', title: 'Currency', path: 'M5.5 7a6.5 2.8 0 1 0 13 0a6.5 2.8 0 1 0-13 0M5.5 7v5c0 1.5 2.9 2.8 6.5 2.8s6.5-1.3 6.5-2.8V7M5.5 12v5c0 1.5 2.9 2.8 6.5 2.8s6.5-1.3 6.5-2.8v-5' },
+  { id: 'timing', href: base + 'timing/', label: 'Timing', title: 'Market timing', path: 'M12 5v7l4 2.5M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z' },
   { id: 'strategies', href: base + 'strategies/', label: 'Strategies', title: 'Strategies', path: 'M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1v14' },
 ];
 ---

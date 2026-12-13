@@ -166,6 +166,7 @@ const m = history.moves, dd = m.rows.find((r: any) => r.id === 'divine'), dvx = 
   <div class="title">
     <div>
       <h1>Currency</h1>
+      <p><a href="../timing/">Market timing: what to do right now</a></p>
       {best && bq ? (
         <p>{name(best.id)}s sell for <b>{fx(bq.gm)} ex</b> in-game and typically cost <b>{fx(bq.buy)}</b> on the trade site: <b>{signed(best.per)} ex</b> each. {LEAGUE}, day {dayNo}.</p>
       ) : <p>{LEAGUE}, day {dayNo}. No trade clears the gap in the latest readings.</p>}

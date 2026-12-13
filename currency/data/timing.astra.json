@@ -1,0 +1,4850 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-13T17:20:07.273Z",
+  "league": "Conquerors of Wraeclast",
+  "leagueDay": 3,
+  "headline": "Skip the morning flip and protect spare ex overnight, when ex lost buying power against div on 17 of 24 nights.",
+  "doNow": [
+    {
+      "rank": 1,
+      "title": "Keep the 3 Chaos and finish Act 4",
+      "detail": "At 5.41 ex each, those three are worth about 16.23 ex at the displayed ratio. Keep the 5 loose ex for upgrades and check the open order before counting any stock twice. A fourth Chaos costs more than the loose wallet, and the first three already carry price risk.",
+      "confidence": "high",
+      "evidence": [
+        "currency/data/readings.json 16:57 UTC",
+        "currency/data/ninja-history.json"
+      ]
+    },
+    {
+      "rank": 2,
+      "title": "Sell spare crafting drops in batches",
+      "detail": "Check the reverse order at Ange for spare Artificer’s Orbs, Alchemy and Regals. One of each adds up to about 2.88 ex at the morning ratios, but the actual bid can pay less. Keep what you need for sockets or gear.",
+      "confidence": "high",
+      "evidence": [
+        "currency/data/readings.json 16:57 UTC",
+        "currency/data/ninja-history.json"
+      ]
+    },
+    {
+      "rank": 3,
+      "title": "Check scraps and spare support gems",
+      "detail": "Pick up Armourer’s Scrap and price duplicate level 3 support gems before using them. The overview put them near 1.04 ex and 3.16 ex each, respectively. Keep a gem that improves your clear speed and check live bids before selling the rest.",
+      "confidence": "medium",
+      "evidence": [
+        "currency/data/ninja-overview.json",
+        "currency/strategies/early-money.md"
+      ]
+    },
+    {
+      "rank": 4,
+      "title": "Put surplus ex into Chaos before logging off",
+      "detail": "Once gear is covered, try a limit of 5 ex for 1 Chaos against the 5.41 ex display and reassess on day 7. Chaos gained 84.73% and 214.32% in div from day 3 to 7 in the two past leagues. The order may sit, and this league started Chaos higher in ex than either comparison on day 3.",
+      "confidence": "medium",
+      "evidence": [
+        "currency/data/readings.json",
+        "currency/data/ninja-history.json",
+        "currency/data/cx-runes-of-aldur.json",
+        "currency/data/cx-forbidden-rites.json",
+        "currency/data/cx-conquerors-of-wraeclast.json"
+      ]
+    },
+    {
+      "rank": 5,
+      "title": "Keep an Annulment if one drops",
+      "detail": "At 13.67 ex, buying one would take more than twice your loose ex. Annulment gained over 100% in both past leagues in div by day 7 from day 3, so hold a drop unless selling it buys a needed upgrade. That gain could reverse.",
+      "confidence": "medium",
+      "evidence": [
+        "currency/data/readings.json",
+        "currency/data/ninja-history.json"
+      ]
+    },
+    {
+      "rank": 6,
+      "title": "Save for a whole Divine",
+      "detail": "When you have the live price plus your gear budget, convert spare ex through Ange. At 116 ex per div plus 5 ex in reserve that means 121 ex, and a move back to 96 would cost 20 ex on paper. Check both directions and the gold charge first.",
+      "confidence": "medium",
+      "evidence": [
+        "currency/data/readings.json",
+        "https://mobalytics.gg/poe-2/guides/currency-exchange"
+      ]
+    }
+  ],
+  "timeOfDay": {
+    "verdict": "Across 15 items on days 2–7, the median morning-to-night return was +1.77% in ex and −2.50% after removing each item’s trend. Across days 2–14 it was −2.03% before costs. Chaos gained 3.38% in ex on the median day and rose on 19 of 26 days, but its trend-adjusted median was −3.01%. Ex lost a median 7.39% against div from 23:00 to 08:00 Pacific.",
+    "morningMovesToday": [
+      {
+        "cur": "divine",
+        "from": 96,
+        "fromAt": "2026-12-13T12:27:00Z",
+        "to": 116,
+        "toAt": "2026-12-13T16:57:26Z",
+        "pct": 20.83
+      },
+      {
+        "cur": "annul",
+        "from": 11,
+        "fromAt": "2026-12-13T12:27:30Z",
+        "to": 13.67,
+        "toAt": "2026-12-13T16:57:29Z",
+        "pct": 24.27
+      },
+      {
+        "cur": "chaos",
+        "from": 4.86,
+        "fromAt": "2026-12-13T12:28:05Z",
+        "to": 5.41,
+        "toAt": "2026-12-13T16:57:32Z",
+        "pct": 11.32
+      },
+      {
+        "cur": "regal",
+        "from": 0.3333,
+        "fromAt": "2026-12-13T12:28:40Z",
+        "to": 0.2439,
+        "toAt": "2026-12-13T16:57:35Z",
+        "pct": -26.82
+      },
+      {
+        "cur": "alch",
+        "from": 1.3,
+        "fromAt": "2026-12-13T12:28:43Z",
+        "to": 1.17,
+        "toAt": "2026-12-13T16:57:38Z",
+        "pct": -10
+      },
+      {
+        "cur": "vaal",
+        "from": 0.4762,
+        "fromAt": "2026-12-13T12:28:45Z",
+        "to": 0.5,
+        "toAt": "2026-12-13T16:57:41Z",
+        "pct": 5
+      },
+      {
+        "cur": "chance",
+        "from": 4.75,
+        "fromAt": "2026-12-13T12:28:48Z",
+        "to": 7,
+        "toAt": "2026-12-13T16:57:44Z",
+        "pct": 47.37
+      },
+      {
+        "cur": "artificers",
+        "from": 0.5,
+        "fromAt": "2026-12-13T12:28:50Z",
+        "to": 1.47,
+        "toAt": "2026-12-13T16:57:47Z",
+        "pct": 194
+      },
+      {
+        "cur": "fracturing-orb",
+        "from": 190,
+        "fromAt": "2026-12-13T12:28:53Z",
+        "to": 180,
+        "toAt": "2026-12-13T16:57:50Z",
+        "pct": -5.26
+      },
+      {
+        "cur": "greater-exalted-orb",
+        "from": 11,
+        "fromAt": "2026-12-13T12:29:00Z",
+        "to": 15,
+        "toAt": "2026-12-13T16:57:53Z",
+        "pct": 36.36
+      },
+      {
+        "cur": "perfect-exalted-orb",
+        "from": 52,
+        "fromAt": "2026-12-13T12:29:03Z",
+        "to": 60,
+        "toAt": "2026-12-13T16:57:56Z",
+        "pct": 15.38
+      },
+      {
+        "cur": "greater-chaos-orb",
+        "from": 12.92,
+        "fromAt": "2026-12-13T12:29:05Z",
+        "to": 13.43,
+        "toAt": "2026-12-13T16:57:59Z",
+        "pct": 3.95
+      },
+      {
+        "cur": "perfect-chaos-orb",
+        "from": 43,
+        "fromAt": "2026-12-13T12:29:08Z",
+        "to": 59,
+        "toAt": "2026-12-13T16:58:02Z",
+        "pct": 37.21
+      },
+      {
+        "cur": "greater-regal-orb",
+        "from": 2,
+        "fromAt": "2026-12-13T12:29:10Z",
+        "to": 2,
+        "toAt": "2026-12-13T16:58:05Z",
+        "pct": 0
+      },
+      {
+        "cur": "perfect-regal-orb",
+        "from": 9,
+        "fromAt": "2026-12-13T12:29:13Z",
+        "to": 8,
+        "toAt": "2026-12-13T16:58:08Z",
+        "pct": -11.11
+      },
+      {
+        "cur": "aug",
+        "from": 0.0556,
+        "fromAt": "2026-12-13T12:29:15Z",
+        "to": 0.05,
+        "toAt": "2026-12-13T16:58:11Z",
+        "pct": -10.07
+      },
+      {
+        "cur": "transmute",
+        "from": 0.0556,
+        "fromAt": "2026-12-13T12:29:18Z",
+        "to": 0.0455,
+        "toAt": "2026-12-13T16:58:20Z",
+        "pct": -18.17
+      },
+      {
+        "cur": "greater-jewellers-orb",
+        "from": 9.25,
+        "fromAt": "2026-12-13T12:29:20Z",
+        "to": 10,
+        "toAt": "2026-12-13T16:58:32Z",
+        "pct": 8.11
+      },
+      {
+        "cur": "perfect-jewellers-orb",
+        "from": 118,
+        "fromAt": "2026-12-13T12:29:23Z",
+        "to": 151,
+        "toAt": "2026-12-13T16:58:35Z",
+        "pct": 27.97
+      }
+    ],
+    "exaltInflationPctPerDay": 68.14,
+    "needed": "Run refresh.ps1 by hand to backfill completed hours. Record both sides, gold, size and actual fills at each window through day 14, then test the same hours in a fresh league."
+  },
+  "hourProfile": [
+    {
+      "cur": "chaos",
+      "name": "Chaos Orb",
+      "unit": "divine",
+      "byHourPct": [
+        0.7,
+        1.08,
+        0.86,
+        0.61,
+        1.27,
+        1.18,
+        2.24,
+        1.41,
+        -0.43,
+        -0.66,
+        0.21,
+        -0.15,
+        0.01,
+        -0.11,
+        0.13,
+        -0.09,
+        -0.64,
+        -1.1,
+        -1.1,
+        -1.12,
+        -0.05,
+        0.29,
+        0.73,
+        0.27
+      ],
+      "byHourNow": [
+        -4.53,
+        -12.69,
+        -8.65,
+        -7.88,
+        -8.95,
+        -9.11,
+        -5.24,
+        -3.46,
+        -5.39,
+        12,
+        7.54,
+        13.68,
+        16.75,
+        16.89,
+        14.54,
+        9.34,
+        22.31,
+        14.78,
+        13.06,
+        11.46,
+        8.8,
+        2.74,
+        0.35,
+        -2.14
+      ],
+      "volumeShareByHour": [
+        3.19,
+        3.43,
+        3.62,
+        3.83,
+        4.18,
+        4.51,
+        4.92,
+        5.37,
+        5.57,
+        5.5,
+        5.15,
+        4.81,
+        4.55,
+        4.34,
+        4,
+        3.72,
+        3.34,
+        3.46,
+        3.59,
+        3.56,
+        3.64,
+        3.81,
+        3.92,
+        4
+      ],
+      "cheapestHours": [
+        19
+      ],
+      "dearestHours": [
+        6
+      ],
+      "swingPct": 3.37,
+      "morningToNight": {
+        "medianPct": 4.47,
+        "wins": 18,
+        "days": 26,
+        "medianPctInDivines": 4.47
+      },
+      "verdict": "High beat low on 21/26 days, adjusted morning trade +0.67% vs 2.3% assumed cost."
+    },
+    {
+      "cur": "annul",
+      "name": "Orb of Annulment",
+      "unit": "divine",
+      "byHourPct": [
+        1.21,
+        1.94,
+        1.98,
+        2.26,
+        1.32,
+        2.56,
+        4.12,
+        2.74,
+        1.57,
+        1.91,
+        0.43,
+        -0.37,
+        -0.43,
+        -1.02,
+        -1.52,
+        -2.46,
+        -3.42,
+        -3.88,
+        -2.22,
+        -1.54,
+        -1.59,
+        -0.64,
+        0.02,
+        0.83
+      ],
+      "byHourNow": [
+        -13.24,
+        -22.75,
+        -16.55,
+        -10.97,
+        -3.02,
+        -8.98,
+        -3.48,
+        -0.01,
+        5.25,
+        -2.64,
+        -14.18,
+        -6.03,
+        -3.45,
+        2.91,
+        9.48,
+        5.97,
+        5.74,
+        6.3,
+        51.17,
+        26.58,
+        18.02,
+        10.01,
+        -4.59,
+        -8.61
+      ],
+      "volumeShareByHour": [
+        2.95,
+        3.06,
+        3.44,
+        3.61,
+        3.84,
+        4.12,
+        4.73,
+        4.81,
+        5.43,
+        5.29,
+        5.06,
+        4.64,
+        4.55,
+        4.27,
+        4.28,
+        3.74,
+        3.63,
+        3.64,
+        3.99,
+        3.65,
+        3.98,
+        4.01,
+        4.58,
+        4.71
+      ],
+      "cheapestHours": [
+        17
+      ],
+      "dearestHours": [
+        6
+      ],
+      "swingPct": 8.01,
+      "morningToNight": {
+        "medianPct": 1.35,
+        "wins": 14,
+        "days": 26,
+        "medianPctInDivines": 1.35
+      },
+      "verdict": "High beat low on 21/26 days, adjusted morning trade -2.07% vs 3.64% assumed cost."
+    },
+    {
+      "cur": "greater-exalted-orb",
+      "name": "Greater Exalted Orb",
+      "unit": "divine",
+      "byHourPct": [
+        -0.59,
+        -1.27,
+        -0.39,
+        -2.25,
+        0.05,
+        0.91,
+        0.21,
+        0.59,
+        0.92,
+        -2.84,
+        -2.01,
+        -1.69,
+        -0.09,
+        -0.49,
+        0.42,
+        2,
+        -0.83,
+        -0.69,
+        -2.39,
+        1.02,
+        -0.82,
+        0.19,
+        0.35,
+        0.84
+      ],
+      "byHourNow": [
+        -2.3,
+        -10.51,
+        -1.04,
+        -0.1,
+        7.15,
+        -0.04,
+        -0.79,
+        18.4,
+        -6.6,
+        15.89,
+        11.43,
+        7.15,
+        -0.97,
+        null,
+        6.15,
+        32.62,
+        17.33,
+        18.66,
+        -20.89,
+        0,
+        -6.48,
+        -2.11,
+        0.24,
+        27.15
+      ],
+      "volumeShareByHour": [
+        2.63,
+        3.06,
+        3.16,
+        3.35,
+        3.59,
+        3.72,
+        4.16,
+        4.89,
+        4.74,
+        5.18,
+        5.16,
+        5.3,
+        4.68,
+        4.56,
+        4.24,
+        4.1,
+        3.58,
+        3.96,
+        3.95,
+        4.38,
+        4.52,
+        4.16,
+        4.7,
+        4.23
+      ],
+      "cheapestHours": [
+        9
+      ],
+      "dearestHours": [
+        15
+      ],
+      "swingPct": 4.84,
+      "morningToNight": {
+        "medianPct": -4.89,
+        "wins": 8,
+        "days": 25,
+        "medianPctInDivines": -4.89
+      },
+      "verdict": "High beat low on 16/25 days, adjusted morning trade +1.94% vs 7.2% assumed cost."
+    },
+    {
+      "cur": "perfect-exalted-orb",
+      "name": "Perfect Exalted Orb",
+      "unit": "divine",
+      "byHourPct": [
+        1.67,
+        0.71,
+        0.07,
+        0.05,
+        0.17,
+        1.3,
+        0.81,
+        1.33,
+        0.72,
+        0.31,
+        0.16,
+        0.81,
+        1.41,
+        1.42,
+        0.01,
+        -0.57,
+        -2.4,
+        -1.95,
+        -2.17,
+        -1.23,
+        -0.93,
+        -0.46,
+        -0.25,
+        -0.34
+      ],
+      "byHourNow": [
+        -12.61,
+        -7.5,
+        5.91,
+        5.88,
+        -8.34,
+        1.2,
+        -1.69,
+        7.36,
+        -3.02,
+        20.19,
+        -15.74,
+        -19.28,
+        1.18,
+        2.82,
+        10.53,
+        32,
+        21.88,
+        5.93,
+        44.17,
+        5.91,
+        -6.23,
+        -3.36,
+        -7.26,
+        -8.17
+      ],
+      "volumeShareByHour": [
+        3.03,
+        3.02,
+        3.29,
+        3.38,
+        4.07,
+        4.45,
+        4.76,
+        5.11,
+        5.57,
+        5.27,
+        5.16,
+        4.8,
+        4.2,
+        4.41,
+        3.87,
+        3.68,
+        3.26,
+        3.45,
+        3.42,
+        3.88,
+        4.03,
+        4.53,
+        4.62,
+        4.72
+      ],
+      "cheapestHours": [
+        16
+      ],
+      "dearestHours": [
+        0
+      ],
+      "swingPct": 4.08,
+      "morningToNight": {
+        "medianPct": -1.63,
+        "wins": 11,
+        "days": 26,
+        "medianPctInDivines": -1.63
+      },
+      "verdict": "High beat low on 19/24 days, adjusted morning trade -1.37% vs 2.46% assumed cost."
+    },
+    {
+      "cur": "greater-chaos-orb",
+      "name": "Greater Chaos Orb",
+      "unit": "divine",
+      "byHourPct": [
+        0.65,
+        0.42,
+        0.61,
+        0.38,
+        0.57,
+        0.5,
+        5.64,
+        2.61,
+        1.52,
+        -1.09,
+        -0.31,
+        -0.84,
+        -1.11,
+        0.66,
+        0.41,
+        -1.79,
+        -1.7,
+        -2.63,
+        -1.17,
+        -0.14,
+        -0.58,
+        0.71,
+        1.74,
+        0.97
+      ],
+      "byHourNow": [
+        -1.37,
+        -9.23,
+        -11.46,
+        -9.15,
+        -7.94,
+        -4.66,
+        -3.82,
+        -6.75,
+        -8.28,
+        -3.81,
+        2.74,
+        8.08,
+        10.9,
+        10.85,
+        11.54,
+        5.08,
+        0,
+        2.45,
+        11.86,
+        10.81,
+        -0.31,
+        -1.51,
+        0.63,
+        -0.6
+      ],
+      "volumeShareByHour": [
+        2.88,
+        3.09,
+        3.28,
+        3.79,
+        3.94,
+        4.14,
+        4.73,
+        5.16,
+        4.92,
+        4.71,
+        4.76,
+        4.32,
+        4.33,
+        3.77,
+        3.6,
+        3.29,
+        3.48,
+        4,
+        3.36,
+        3.84,
+        3.49,
+        4.84,
+        5.15,
+        7.16
+      ],
+      "cheapestHours": [
+        17
+      ],
+      "dearestHours": [
+        6
+      ],
+      "swingPct": 8.26,
+      "morningToNight": {
+        "medianPct": 3.47,
+        "wins": 16,
+        "days": 24,
+        "medianPctInDivines": 3.47
+      },
+      "verdict": "High beat low on 19/24 days, adjusted morning trade +0.36% vs 3.54% assumed cost."
+    },
+    {
+      "cur": "perfect-chaos-orb",
+      "name": "Perfect Chaos Orb",
+      "unit": "divine",
+      "byHourPct": [
+        0.34,
+        -0.13,
+        1.27,
+        1.08,
+        0.76,
+        0.9,
+        4.86,
+        2.89,
+        2.15,
+        2.28,
+        0.98,
+        0.94,
+        0.39,
+        -2.07,
+        -1.17,
+        -2.75,
+        -3.7,
+        -2.89,
+        -1.15,
+        -1.71,
+        -0.3,
+        -0.73,
+        1.11,
+        1.08
+      ],
+      "byHourNow": [
+        -20.2,
+        -11.17,
+        -13.21,
+        -4.56,
+        -0.26,
+        -5.25,
+        -16.97,
+        -3.48,
+        18.82,
+        null,
+        -15.71,
+        7.43,
+        5,
+        1.69,
+        49.63,
+        16.67,
+        27.27,
+        16.67,
+        35.94,
+        12.69,
+        -4.46,
+        0,
+        -21.71,
+        -18.48
+      ],
+      "volumeShareByHour": [
+        2.85,
+        2.94,
+        3.46,
+        3.51,
+        4,
+        4.37,
+        5,
+        5.24,
+        5.11,
+        5.17,
+        4.63,
+        5.04,
+        3.83,
+        3.56,
+        3.65,
+        3.55,
+        3.34,
+        3.35,
+        3.47,
+        3.38,
+        3.96,
+        3.89,
+        5.79,
+        6.9
+      ],
+      "cheapestHours": [
+        16
+      ],
+      "dearestHours": [
+        6
+      ],
+      "swingPct": 8.56,
+      "morningToNight": {
+        "medianPct": -0.2,
+        "wins": 12,
+        "days": 24,
+        "medianPctInDivines": -0.2
+      },
+      "verdict": "High beat low on 21/24 days, adjusted morning trade -1% vs 4.34% assumed cost."
+    },
+    {
+      "cur": "fracturing-orb",
+      "name": "Fracturing Orb",
+      "unit": "divine",
+      "byHourPct": [
+        0.57,
+        -0.15,
+        -0.19,
+        -1.01,
+        -0.67,
+        -0.26,
+        -0.7,
+        -1.67,
+        -1.91,
+        -2.27,
+        -1.69,
+        -1.28,
+        0.12,
+        -0.05,
+        -0.06,
+        -0.07,
+        0.26,
+        1.43,
+        0.97,
+        0.75,
+        1.04,
+        1.68,
+        3.34,
+        1.21
+      ],
+      "byHourNow": [
+        -13.43,
+        -11.45,
+        -6.84,
+        -8.96,
+        -15.17,
+        -17.6,
+        -12.8,
+        -16.54,
+        -17.67,
+        11.95,
+        2.92,
+        null,
+        -1.28,
+        11.85,
+        25.07,
+        11.26,
+        11.06,
+        21.21,
+        6.69,
+        7.36,
+        0,
+        0.62,
+        -2.66,
+        -9.91
+      ],
+      "volumeShareByHour": [
+        3.05,
+        3.38,
+        3.25,
+        3.51,
+        3.93,
+        4.12,
+        4.53,
+        5.23,
+        5.27,
+        5.1,
+        4.62,
+        4.45,
+        4.45,
+        3.96,
+        3.96,
+        3.48,
+        3.24,
+        3.38,
+        3.51,
+        3.51,
+        3.7,
+        5.77,
+        6.24,
+        4.35
+      ],
+      "cheapestHours": [
+        9
+      ],
+      "dearestHours": [
+        22
+      ],
+      "swingPct": 5.61,
+      "morningToNight": {
+        "medianPct": 5.63,
+        "wins": 17,
+        "days": 25,
+        "medianPctInDivines": 5.63
+      },
+      "verdict": "High beat low on 20/25 days, adjusted morning trade +3.94% vs 2.78% assumed cost."
+    },
+    {
+      "cur": "alch",
+      "name": "Orb of Alchemy",
+      "unit": "divine",
+      "byHourPct": [
+        -1.31,
+        0.85,
+        3.24,
+        5.3,
+        4.44,
+        3.94,
+        5.94,
+        7.07,
+        4.38,
+        -0.14,
+        -3.95,
+        -4.95,
+        0.18,
+        1.15,
+        -0.62,
+        -0.94,
+        -5,
+        -5.43,
+        -7.16,
+        -5.11,
+        -5.72,
+        -1.7,
+        -1.45,
+        0.05
+      ],
+      "byHourNow": [
+        2.25,
+        -1.95,
+        -12.17,
+        28.52,
+        31.73,
+        -7.91,
+        36.68,
+        4.33,
+        4.36,
+        1.44,
+        2.91,
+        -6.68,
+        null,
+        -20.85,
+        10.77,
+        18.59,
+        6.42,
+        4.16,
+        -31.12,
+        -14.46,
+        0,
+        4.04,
+        -24.26,
+        12.61
+      ],
+      "volumeShareByHour": [
+        3.01,
+        2.99,
+        3.15,
+        3.53,
+        3.84,
+        4.19,
+        4.91,
+        4.57,
+        5,
+        4.99,
+        5.17,
+        4.82,
+        4.4,
+        4.09,
+        4.26,
+        3.95,
+        3.58,
+        3.79,
+        3.91,
+        3.91,
+        3.91,
+        4.42,
+        4.46,
+        5.13
+      ],
+      "cheapestHours": [
+        18
+      ],
+      "dearestHours": [
+        7
+      ],
+      "swingPct": 14.24,
+      "morningToNight": {
+        "medianPct": -15.8,
+        "wins": 8,
+        "days": 26,
+        "medianPctInDivines": -15.8
+      },
+      "verdict": "High beat low on 21/26 days, adjusted morning trade -1.53% vs 12.64% assumed cost."
+    },
+    {
+      "cur": "regal",
+      "name": "Regal Orb",
+      "unit": "divine",
+      "byHourPct": [
+        -6.27,
+        -3.28,
+        -0.42,
+        -0.43,
+        -1.63,
+        -0.89,
+        1.58,
+        -1.73,
+        0.73,
+        -3.34,
+        -1.29,
+        0.19,
+        1.83,
+        0.67,
+        2.49,
+        4.99,
+        4.31,
+        0.19,
+        3.68,
+        1.15,
+        -2.38,
+        2.32,
+        0.38,
+        -3.38
+      ],
+      "byHourNow": [
+        6.55,
+        -5.29,
+        -11.2,
+        -21.86,
+        -26.91,
+        -41.56,
+        -40.1,
+        2.3,
+        -17.69,
+        62.5,
+        88.99,
+        28.28,
+        40.8,
+        30.77,
+        20.47,
+        0,
+        0,
+        -0.49,
+        0.98,
+        -8.91,
+        -0.3,
+        -0.45,
+        -6.25,
+        -4.55
+      ],
+      "volumeShareByHour": [
+        3.27,
+        2.87,
+        2.72,
+        3.45,
+        3.98,
+        3.85,
+        4.93,
+        4.87,
+        4.47,
+        5.06,
+        5.16,
+        4.54,
+        4.59,
+        3.82,
+        5.43,
+        4.11,
+        3.74,
+        3.92,
+        3.8,
+        4.3,
+        4.24,
+        4.61,
+        4.35,
+        3.92
+      ],
+      "cheapestHours": [
+        0
+      ],
+      "dearestHours": [
+        15
+      ],
+      "swingPct": 11.26,
+      "morningToNight": {
+        "medianPct": -7.13,
+        "wins": 11,
+        "days": 26,
+        "medianPctInDivines": -7.13
+      },
+      "verdict": "High beat low on 19/24 days, adjusted morning trade -1.56% vs 16.62% assumed cost."
+    },
+    {
+      "cur": "vaal",
+      "name": "Vaal Orb",
+      "unit": "divine",
+      "byHourPct": [
+        1.09,
+        2.33,
+        3.1,
+        2.89,
+        3,
+        3.45,
+        4.85,
+        11.8,
+        9.72,
+        3.78,
+        -0.49,
+        0.31,
+        -0.87,
+        -3.78,
+        -3.71,
+        -6.58,
+        -8.43,
+        -10.22,
+        -11.09,
+        -6.17,
+        -3.95,
+        -2.57,
+        -1.96,
+        0.6
+      ],
+      "byHourNow": [
+        -20.84,
+        4.88,
+        6.66,
+        null,
+        -0.9,
+        0.45,
+        -4.12,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        0,
+        4.17,
+        null,
+        12.24,
+        0,
+        null,
+        81.82,
+        null,
+        -9.91
+      ],
+      "volumeShareByHour": [
+        2.78,
+        2.85,
+        2.77,
+        3.18,
+        3.37,
+        3.69,
+        4.17,
+        4.34,
+        4.65,
+        4.99,
+        4.99,
+        4.43,
+        4.38,
+        4.46,
+        3.99,
+        3.69,
+        3.62,
+        4.01,
+        4.25,
+        3.84,
+        6.29,
+        5.01,
+        4.6,
+        5.66
+      ],
+      "cheapestHours": [
+        18
+      ],
+      "dearestHours": [
+        7
+      ],
+      "swingPct": 22.89,
+      "morningToNight": {
+        "medianPct": -10.36,
+        "wins": 7,
+        "days": 24,
+        "medianPctInDivines": -10.36
+      },
+      "verdict": "High beat low on 21/24 days, adjusted morning trade -12.23% vs 11.64% assumed cost."
+    },
+    {
+      "cur": "chance",
+      "name": "Orb of Chance",
+      "unit": "divine",
+      "byHourPct": [
+        -6.35,
+        -1.17,
+        -2.16,
+        -5.05,
+        -6.14,
+        -7.05,
+        -3.65,
+        -2.2,
+        0.75,
+        -1.8,
+        -0.59,
+        1.73,
+        6.57,
+        10.98,
+        12.34,
+        11.56,
+        7.18,
+        2.36,
+        0.48,
+        -2.26,
+        -1.52,
+        -2.52,
+        -3.59,
+        -3.56
+      ],
+      "byHourNow": [
+        -19.35,
+        2.13,
+        9.46,
+        13.16,
+        0.65,
+        1.04,
+        20.16,
+        33.96,
+        47.2,
+        5.88,
+        5.88,
+        null,
+        0,
+        0,
+        0,
+        5.88,
+        5.11,
+        -5.26,
+        -6.09,
+        -20.88,
+        -14.69,
+        -9.09,
+        -7.87,
+        -12.73
+      ],
+      "volumeShareByHour": [
+        2.84,
+        2.93,
+        3.26,
+        3.44,
+        3.71,
+        4.4,
+        5.05,
+        4.89,
+        5.16,
+        5.41,
+        5.23,
+        5.04,
+        5.13,
+        4.57,
+        4.12,
+        3.72,
+        3.5,
+        3.66,
+        4.04,
+        4.12,
+        3.84,
+        3.54,
+        4.04,
+        4.37
+      ],
+      "cheapestHours": [
+        5
+      ],
+      "dearestHours": [
+        14
+      ],
+      "swingPct": 19.39,
+      "morningToNight": {
+        "medianPct": -7.42,
+        "wins": 10,
+        "days": 26,
+        "medianPctInDivines": -7.42
+      },
+      "verdict": "High beat low on 22/25 days, adjusted morning trade -0.57% vs 8.86% assumed cost."
+    },
+    {
+      "cur": "artificers",
+      "name": "Artificer's Orb",
+      "unit": "divine",
+      "byHourPct": [
+        1.8,
+        -0.12,
+        -1.99,
+        -0.69,
+        0,
+        -2.33,
+        1.03,
+        2.71,
+        -7.47,
+        0.87,
+        0.99,
+        -1.89,
+        1.75,
+        2.08,
+        6.59,
+        0.65,
+        -1.02,
+        -3.56,
+        1.03,
+        -0.41,
+        0.21,
+        -5.36,
+        0,
+        2.2
+      ],
+      "byHourNow": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "volumeShareByHour": [
+        2.62,
+        3.08,
+        3.69,
+        3.1,
+        3.06,
+        4.41,
+        4.35,
+        4.32,
+        5.26,
+        5.33,
+        4.06,
+        5.2,
+        3.47,
+        4.23,
+        4.1,
+        4.82,
+        3.11,
+        3.71,
+        4.06,
+        4.79,
+        5.29,
+        2.94,
+        5.02,
+        5.99
+      ],
+      "cheapestHours": [
+        8
+      ],
+      "dearestHours": [
+        14
+      ],
+      "swingPct": 14.06,
+      "morningToNight": {
+        "medianPct": -6.44,
+        "wins": 8,
+        "days": 23,
+        "medianPctInDivines": -6.44
+      },
+      "verdict": "High beat low on 14/24 days, adjusted morning trade -2.3% vs 16.86% assumed cost."
+    },
+    {
+      "cur": "greater-jewellers-orb",
+      "name": "Greater Jeweller's Orb",
+      "unit": "divine",
+      "byHourPct": [
+        0.46,
+        -5.66,
+        -3.94,
+        -3.59,
+        -2.67,
+        -4.03,
+        -5.57,
+        2.44,
+        -3.78,
+        -3.82,
+        -3,
+        -3.32,
+        -4.12,
+        -0.99,
+        0,
+        1.32,
+        -1.41,
+        -0.91,
+        3.99,
+        8,
+        4.7,
+        5.4,
+        -0.3,
+        -0.85
+      ],
+      "byHourNow": [
+        0.78,
+        -21.78,
+        -27.39,
+        -17.68,
+        -9.98,
+        5.31,
+        -5.77,
+        -17.81,
+        -12.1,
+        66.39,
+        117.78,
+        48.68,
+        2.14,
+        -3.11,
+        -5.12,
+        85.68,
+        4.33,
+        11.63,
+        15.9,
+        20.07,
+        27.19,
+        11.57,
+        1.84,
+        2.53
+      ],
+      "volumeShareByHour": [
+        2.65,
+        3.11,
+        3.35,
+        3.33,
+        3.85,
+        3.72,
+        4.83,
+        5.02,
+        5.41,
+        5.12,
+        5.21,
+        5.88,
+        6.05,
+        4.62,
+        4.64,
+        4.11,
+        3.91,
+        3.82,
+        3.34,
+        4.35,
+        3.32,
+        3.36,
+        3,
+        3.99
+      ],
+      "cheapestHours": [
+        1
+      ],
+      "dearestHours": [
+        19
+      ],
+      "swingPct": 13.67,
+      "morningToNight": {
+        "medianPct": -6.69,
+        "wins": 11,
+        "days": 26,
+        "medianPctInDivines": -6.69
+      },
+      "verdict": "High beat low on 22/25 days, adjusted morning trade +4.76% vs 22.56% assumed cost."
+    },
+    {
+      "cur": "greater-essence-of-grounding",
+      "name": "Greater Essence of Grounding",
+      "unit": "divine",
+      "byHourPct": [
+        0.71,
+        2.28,
+        1.82,
+        -1.05,
+        -0.95,
+        1.99,
+        1.78,
+        -4.1,
+        -2.88,
+        -5.71,
+        -2.53,
+        1.1,
+        0.29,
+        -2.91,
+        4.69,
+        -4.67,
+        -2.72,
+        -5.59,
+        -4.2,
+        3.39,
+        2.96,
+        -0.48,
+        -3.08,
+        -0.02
+      ],
+      "byHourNow": [
+        -4.03,
+        -10.68,
+        11.79,
+        8.72,
+        8.97,
+        -9.6,
+        -13.86,
+        -17.73,
+        -11.51,
+        -0.08,
+        3.92,
+        12.46,
+        12.98,
+        12.22,
+        0.06,
+        8.95,
+        11.31,
+        5.38,
+        10.96,
+        12.96,
+        8.51,
+        -0.28,
+        2.78,
+        1.57
+      ],
+      "volumeShareByHour": [
+        3.73,
+        4,
+        4.34,
+        3.97,
+        4.63,
+        5.02,
+        5.17,
+        5.53,
+        5.66,
+        5.67,
+        5.13,
+        4.65,
+        4.42,
+        3.99,
+        3.89,
+        3.44,
+        3.19,
+        3.38,
+        3.22,
+        3.14,
+        3.48,
+        3.51,
+        3.12,
+        3.71
+      ],
+      "cheapestHours": [
+        9
+      ],
+      "dearestHours": [
+        14
+      ],
+      "swingPct": 10.4,
+      "morningToNight": {
+        "medianPct": -6.76,
+        "wins": 8,
+        "days": 26,
+        "medianPctInDivines": -6.76
+      },
+      "verdict": "Via ex, High beat low on 18/26 days, adjusted morning trade +6.04% vs 18.08% assumed cost."
+    },
+    {
+      "cur": "divine",
+      "name": "Divine Orb",
+      "unit": "exalted",
+      "byHourPct": [
+        -1.44,
+        -1.51,
+        -1,
+        -0.13,
+        -0.59,
+        -1.65,
+        -1.63,
+        0.58,
+        1.81,
+        2.34,
+        2.93,
+        2.48,
+        1.16,
+        0.7,
+        0.99,
+        1.22,
+        2.67,
+        2.87,
+        1.37,
+        -0.07,
+        -0.25,
+        0.02,
+        -0.98,
+        -1.1
+      ],
+      "byHourNow": [
+        6.06,
+        8.51,
+        6.27,
+        5.18,
+        2.49,
+        6.22,
+        5.23,
+        10.71,
+        11.57,
+        -1.45,
+        0.8,
+        -1.9,
+        -4.75,
+        -0.38,
+        4.04,
+        -20.76,
+        -12.33,
+        -11.76,
+        -7.67,
+        -6.77,
+        -6.6,
+        -4.39,
+        -3.04,
+        -0.43
+      ],
+      "volumeShareByHour": [
+        3.75,
+        3.88,
+        4.15,
+        4.21,
+        4.45,
+        4.86,
+        5.32,
+        5.51,
+        5.52,
+        5.18,
+        4.83,
+        4.56,
+        4.29,
+        4.08,
+        3.84,
+        3.56,
+        3.09,
+        3.16,
+        3.29,
+        3.34,
+        3.52,
+        3.67,
+        3.84,
+        4.1
+      ],
+      "cheapestHours": [
+        5
+      ],
+      "dearestHours": [
+        10
+      ],
+      "swingPct": 4.58,
+      "morningToNight": {
+        "medianPct": -0.99,
+        "wins": 9,
+        "days": 26,
+        "medianPctInDivines": 0
+      },
+      "verdict": "High beat low on 24/26 days, adjusted morning trade -4.36% vs 2.44% assumed cost."
+    },
+    {
+      "cur": "chaos",
+      "name": "Chaos Orb",
+      "unit": "exalted",
+      "byHourPct": [
+        -0.81,
+        -0.17,
+        -0.84,
+        -0.5,
+        0.6,
+        -0.88,
+        -0.19,
+        0.43,
+        1.66,
+        2.23,
+        2.46,
+        2.63,
+        1.87,
+        0.35,
+        -0.02,
+        0.39,
+        0.77,
+        0.85,
+        0.34,
+        -1.49,
+        -1.24,
+        -0.6,
+        -0.11,
+        -0.94
+      ],
+      "byHourNow": [
+        0.42,
+        -1.5,
+        -1.15,
+        2.74,
+        2.26,
+        4.65,
+        8.24,
+        10.52,
+        10.34,
+        6.4,
+        -0.47,
+        -0.37,
+        0.28,
+        6.23,
+        16.42,
+        -8.14,
+        -13.06,
+        -9.88,
+        -0.74,
+        1,
+        1.87,
+        -1.76,
+        -1.32,
+        -1.13
+      ],
+      "volumeShareByHour": [
+        3.48,
+        3.75,
+        3.99,
+        4.18,
+        4.5,
+        4.84,
+        5.25,
+        5.56,
+        5.65,
+        5.44,
+        5.05,
+        4.78,
+        4.57,
+        4.42,
+        4.14,
+        3.82,
+        3.31,
+        3.26,
+        3.28,
+        3.22,
+        3.33,
+        3.34,
+        3.35,
+        3.51
+      ],
+      "cheapestHours": [
+        19
+      ],
+      "dearestHours": [
+        11
+      ],
+      "swingPct": 4.12,
+      "morningToNight": {
+        "medianPct": 3.38,
+        "wins": 19,
+        "days": 26,
+        "medianPctInDivines": 4.47
+      },
+      "verdict": "High beat low on 19/26 days, adjusted morning trade -3.01% vs 3.58% assumed cost."
+    },
+    {
+      "cur": "annul",
+      "name": "Orb of Annulment",
+      "unit": "exalted",
+      "byHourPct": [
+        0.45,
+        1.63,
+        1.58,
+        0.99,
+        -0.06,
+        0.23,
+        1.42,
+        2.13,
+        4.49,
+        6.03,
+        5.02,
+        2.83,
+        1.29,
+        -0.36,
+        -1.66,
+        -1.5,
+        -1.26,
+        -3.38,
+        -0.84,
+        -1.45,
+        -4.47,
+        -0.24,
+        -0.06,
+        0.35
+      ],
+      "byHourNow": [
+        -9.08,
+        -2.44,
+        3.02,
+        -1.61,
+        -0.4,
+        3.88,
+        3.95,
+        12.53,
+        22.7,
+        2.13,
+        -1.52,
+        -4.38,
+        -0.48,
+        4.71,
+        3.63,
+        0.33,
+        -1.95,
+        2.05,
+        12.95,
+        8.3,
+        -10.25,
+        -7.54,
+        -12.86,
+        -14.28
+      ],
+      "volumeShareByHour": [
+        3.56,
+        3.66,
+        3.99,
+        4.02,
+        4.31,
+        4.65,
+        5.05,
+        5.58,
+        5.55,
+        5.29,
+        5.01,
+        4.74,
+        4.49,
+        4.28,
+        4.11,
+        3.79,
+        3.34,
+        3.28,
+        3.37,
+        3.36,
+        3.51,
+        3.55,
+        3.6,
+        3.91
+      ],
+      "cheapestHours": [
+        20
+      ],
+      "dearestHours": [
+        9
+      ],
+      "swingPct": 10.5,
+      "morningToNight": {
+        "medianPct": -1.27,
+        "wins": 12,
+        "days": 26,
+        "medianPctInDivines": 1.35
+      },
+      "verdict": "High beat low on 21/26 days, adjusted morning trade -6.21% vs 4.94% assumed cost."
+    },
+    {
+      "cur": "greater-exalted-orb",
+      "name": "Greater Exalted Orb",
+      "unit": "exalted",
+      "byHourPct": [
+        -2.51,
+        -2.65,
+        -4.66,
+        -3.09,
+        -2.28,
+        -0.79,
+        -1,
+        -1.53,
+        -1.88,
+        0.25,
+        -0.09,
+        4.24,
+        5.22,
+        6.25,
+        8.93,
+        5.94,
+        3.53,
+        2.22,
+        3.49,
+        3.55,
+        0.35,
+        -1.11,
+        -2.61,
+        -4.02
+      ],
+      "byHourNow": [
+        -6.72,
+        -5.17,
+        1,
+        -2.66,
+        -0.48,
+        0.25,
+        -9.53,
+        -5.35,
+        13.25,
+        1.59,
+        22.04,
+        9.67,
+        1.07,
+        7.24,
+        28.81,
+        33.62,
+        16.13,
+        -0.6,
+        -9.64,
+        16.4,
+        18.04,
+        -1.09,
+        -8.07,
+        -0.69
+      ],
+      "volumeShareByHour": [
+        3.38,
+        3.63,
+        3.84,
+        4.12,
+        4.39,
+        4.48,
+        4.98,
+        5.22,
+        5.23,
+        5.23,
+        5.04,
+        4.67,
+        4.6,
+        4.31,
+        4.11,
+        3.81,
+        3.37,
+        3.37,
+        3.4,
+        3.33,
+        3.67,
+        3.71,
+        3.99,
+        4.12
+      ],
+      "cheapestHours": [
+        2
+      ],
+      "dearestHours": [
+        14
+      ],
+      "swingPct": 13.59,
+      "morningToNight": {
+        "medianPct": -7,
+        "wins": 7,
+        "days": 26,
+        "medianPctInDivines": -4.89
+      },
+      "verdict": "High beat low on 22/26 days, adjusted morning trade -2.78% vs 7.1% assumed cost."
+    },
+    {
+      "cur": "perfect-exalted-orb",
+      "name": "Perfect Exalted Orb",
+      "unit": "exalted",
+      "byHourPct": [
+        0.07,
+        -0.39,
+        -0.61,
+        0.07,
+        -0.84,
+        -1.52,
+        -0.22,
+        0.28,
+        1.65,
+        5.25,
+        3.81,
+        5.23,
+        5.2,
+        2.31,
+        0.94,
+        0.97,
+        0.7,
+        0.25,
+        -0.46,
+        -1.02,
+        -1.94,
+        -3.15,
+        -1.16,
+        -0.94
+      ],
+      "byHourNow": [
+        -8.22,
+        3.71,
+        -9.16,
+        -9.42,
+        -12.62,
+        -5,
+        -0.93,
+        7.39,
+        16.13,
+        0,
+        -19.14,
+        -12.33,
+        -0.09,
+        -0.79,
+        -0.12,
+        17.6,
+        21.17,
+        -3.18,
+        16.62,
+        12.32,
+        -0.24,
+        -8.92,
+        -11.83,
+        -7.59
+      ],
+      "volumeShareByHour": [
+        3.42,
+        3.67,
+        3.82,
+        4.01,
+        4.13,
+        4.61,
+        5.15,
+        5.6,
+        5.44,
+        5.14,
+        4.85,
+        4.44,
+        4.15,
+        4.1,
+        4.07,
+        3.62,
+        3.35,
+        3.24,
+        3.51,
+        3.58,
+        3.76,
+        3.89,
+        4.08,
+        4.38
+      ],
+      "cheapestHours": [
+        21
+      ],
+      "dearestHours": [
+        9
+      ],
+      "swingPct": 8.4,
+      "morningToNight": {
+        "medianPct": -3.13,
+        "wins": 9,
+        "days": 26,
+        "medianPctInDivines": -1.63
+      },
+      "verdict": "High beat low on 20/26 days, adjusted morning trade -7.55% vs 4.84% assumed cost."
+    },
+    {
+      "cur": "greater-chaos-orb",
+      "name": "Greater Chaos Orb",
+      "unit": "exalted",
+      "byHourPct": [
+        -1.85,
+        -0.98,
+        -0.14,
+        -1.6,
+        -1.35,
+        0.34,
+        0.54,
+        -0.02,
+        2.08,
+        1.97,
+        2.54,
+        2.2,
+        2.06,
+        0.63,
+        0.45,
+        0.13,
+        -0.23,
+        -0.79,
+        -0.32,
+        0.09,
+        0.46,
+        0.06,
+        0.68,
+        -0.13
+      ],
+      "byHourNow": [
+        -6.33,
+        -12.43,
+        -14.41,
+        -11.63,
+        -9.22,
+        -3.78,
+        1.02,
+        2.61,
+        6.56,
+        5.41,
+        2.34,
+        -2.21,
+        1.52,
+        2.26,
+        1.62,
+        0.17,
+        -1.4,
+        1.48,
+        1.87,
+        0.4,
+        1.41,
+        -7,
+        -8.82,
+        -6.9
+      ],
+      "volumeShareByHour": [
+        3.17,
+        3.47,
+        3.64,
+        3.81,
+        4.15,
+        4.52,
+        5.02,
+        5.37,
+        5.49,
+        5.39,
+        5.15,
+        4.88,
+        4.6,
+        4.45,
+        4.22,
+        3.85,
+        3.51,
+        3.44,
+        3.53,
+        3.48,
+        3.58,
+        3.66,
+        3.69,
+        3.94
+      ],
+      "cheapestHours": [
+        0
+      ],
+      "dearestHours": [
+        10
+      ],
+      "swingPct": 4.39,
+      "morningToNight": {
+        "medianPct": 5.53,
+        "wins": 18,
+        "days": 26,
+        "medianPctInDivines": 3.47
+      },
+      "verdict": "High beat low on 19/26 days, adjusted morning trade -2.03% vs 4.94% assumed cost."
+    },
+    {
+      "cur": "perfect-chaos-orb",
+      "name": "Perfect Chaos Orb",
+      "unit": "exalted",
+      "byHourPct": [
+        0.62,
+        -1.42,
+        -0.48,
+        -0.98,
+        -0.11,
+        0.6,
+        1.69,
+        4.11,
+        3.02,
+        9,
+        5.89,
+        3.91,
+        3.33,
+        -0.1,
+        -0.13,
+        -1.55,
+        -0.16,
+        -1.45,
+        -1.49,
+        -1.78,
+        -1.4,
+        -3.33,
+        0.07,
+        1.74
+      ],
+      "byHourNow": [
+        -11.87,
+        6.31,
+        -13.97,
+        -11.85,
+        -5.16,
+        9.57,
+        0.73,
+        6.64,
+        15.39,
+        -6.74,
+        -13.44,
+        2.01,
+        9.04,
+        20.96,
+        20.33,
+        18.08,
+        5.91,
+        2.34,
+        7.28,
+        -3.28,
+        -4.02,
+        -1.85,
+        -15.81,
+        -16.97
+      ],
+      "volumeShareByHour": [
+        3.25,
+        3.73,
+        3.81,
+        4.16,
+        4.11,
+        4.57,
+        5.08,
+        5.67,
+        5.06,
+        5.03,
+        4.72,
+        4.53,
+        4.43,
+        4.17,
+        3.73,
+        3.87,
+        3.58,
+        3.52,
+        3.52,
+        3.38,
+        3.69,
+        3.72,
+        4.15,
+        4.51
+      ],
+      "cheapestHours": [
+        21
+      ],
+      "dearestHours": [
+        9
+      ],
+      "swingPct": 12.33,
+      "morningToNight": {
+        "medianPct": 1.24,
+        "wins": 14,
+        "days": 25,
+        "medianPctInDivines": -0.2
+      },
+      "verdict": "High beat low on 21/25 days, adjusted morning trade -5.78% vs 6.28% assumed cost."
+    },
+    {
+      "cur": "fracturing-orb",
+      "name": "Fracturing Orb",
+      "unit": "exalted",
+      "byHourPct": [
+        -0.54,
+        -1.8,
+        -0.86,
+        -0.66,
+        -2.2,
+        -0.71,
+        -0.35,
+        -0.9,
+        -1.74,
+        0.11,
+        0.37,
+        0.98,
+        0.9,
+        2.14,
+        2.05,
+        1.26,
+        1.79,
+        2.73,
+        0.94,
+        2.64,
+        1.61,
+        1.27,
+        0.11,
+        0.2
+      ],
+      "byHourNow": [
+        2.38,
+        6.17,
+        10.74,
+        5.75,
+        -9.51,
+        -19.08,
+        -6.98,
+        -7.03,
+        0,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        -11.64,
+        4.08,
+        -5.33,
+        2.29
+      ],
+      "volumeShareByHour": [
+        3.67,
+        3.77,
+        4.32,
+        4.25,
+        4.59,
+        4.76,
+        5.05,
+        5.92,
+        5.55,
+        5.01,
+        4.58,
+        3.97,
+        3.82,
+        3.88,
+        3.86,
+        3.61,
+        3.22,
+        3.02,
+        3.43,
+        3.85,
+        3.59,
+        3.72,
+        3.96,
+        4.57
+      ],
+      "cheapestHours": [
+        4
+      ],
+      "dearestHours": [
+        17
+      ],
+      "swingPct": 4.93,
+      "morningToNight": {
+        "medianPct": 6.6,
+        "wins": 13,
+        "days": 20,
+        "medianPctInDivines": 5.63
+      },
+      "verdict": "High beat low on 15/18 days, adjusted morning trade +1.12% vs 6.32% assumed cost."
+    },
+    {
+      "cur": "alch",
+      "name": "Orb of Alchemy",
+      "unit": "exalted",
+      "byHourPct": [
+        0.27,
+        7.41,
+        4.6,
+        1.94,
+        3.32,
+        4.55,
+        9.16,
+        7.92,
+        6.77,
+        7.56,
+        3.02,
+        1.72,
+        0.58,
+        -1.91,
+        -4.18,
+        -7.64,
+        -11.75,
+        -14.44,
+        -2.24,
+        -4.03,
+        -0.38,
+        -4.07,
+        -1.88,
+        -2.18
+      ],
+      "byHourNow": [
+        -0.25,
+        13.94,
+        9.97,
+        1.05,
+        16.49,
+        12.91,
+        -0.91,
+        -3.51,
+        3.17,
+        2.59,
+        11.35,
+        -4.12,
+        -1.13,
+        -3.68,
+        57.54,
+        19.84,
+        11.14,
+        0.18,
+        1.15,
+        -4.4,
+        -7.05,
+        -7.61,
+        -13.48,
+        -8.47
+      ],
+      "volumeShareByHour": [
+        3.54,
+        3.72,
+        4.06,
+        3.96,
+        4.22,
+        4.61,
+        4.81,
+        5.3,
+        5.28,
+        5.13,
+        4.81,
+        4.65,
+        4.32,
+        4.51,
+        4.08,
+        3.77,
+        3.49,
+        3.58,
+        3.46,
+        3.48,
+        3.64,
+        3.79,
+        3.66,
+        4.11
+      ],
+      "cheapestHours": [
+        17
+      ],
+      "dearestHours": [
+        6
+      ],
+      "swingPct": 23.6,
+      "morningToNight": {
+        "medianPct": -15.24,
+        "wins": 8,
+        "days": 26,
+        "medianPctInDivines": -15.8
+      },
+      "verdict": "High beat low on 25/26 days, adjusted morning trade -11.65% vs 15.34% assumed cost."
+    },
+    {
+      "cur": "regal",
+      "name": "Regal Orb",
+      "unit": "exalted",
+      "byHourPct": [
+        -0.74,
+        -3.84,
+        -2.01,
+        -2.56,
+        -5.25,
+        0.25,
+        2.73,
+        -2.86,
+        -1.34,
+        4.12,
+        1.34,
+        3.12,
+        4.42,
+        5.11,
+        3.01,
+        -1.82,
+        -4.28,
+        1.14,
+        -3.64,
+        -0.85,
+        0.56,
+        1.21,
+        -1.51,
+        0.11
+      ],
+      "byHourNow": [
+        -14.14,
+        -8.2,
+        -8.5,
+        -5.94,
+        -0.5,
+        -9.08,
+        1.59,
+        5.97,
+        16.57,
+        15.09,
+        -12.3,
+        -8.74,
+        14.85,
+        7.94,
+        54.59,
+        13.42,
+        33.07,
+        33.41,
+        23.07,
+        14.77,
+        17.13,
+        10.8,
+        -5.59,
+        -16.22
+      ],
+      "volumeShareByHour": [
+        3.52,
+        3.91,
+        3.95,
+        4.18,
+        4.36,
+        4.84,
+        5.09,
+        5.65,
+        5.69,
+        5.11,
+        4.94,
+        4.57,
+        4.42,
+        4.16,
+        4.17,
+        3.65,
+        3.33,
+        3.45,
+        3.44,
+        3.54,
+        3.39,
+        3.52,
+        3.42,
+        3.7
+      ],
+      "cheapestHours": [
+        4
+      ],
+      "dearestHours": [
+        13
+      ],
+      "swingPct": 10.36,
+      "morningToNight": {
+        "medianPct": 5.76,
+        "wins": 14,
+        "days": 26,
+        "medianPctInDivines": -7.13
+      },
+      "verdict": "High beat low on 18/26 days, adjusted morning trade +4.99% vs 18.7% assumed cost."
+    },
+    {
+      "cur": "vaal",
+      "name": "Vaal Orb",
+      "unit": "exalted",
+      "byHourPct": [
+        2.2,
+        4.65,
+        0.53,
+        3.32,
+        4.14,
+        9.62,
+        9.02,
+        9.39,
+        7.84,
+        5.68,
+        2.58,
+        1.27,
+        0.24,
+        -5.14,
+        -6.91,
+        -6.93,
+        -9.82,
+        -6.01,
+        -3.96,
+        -1.85,
+        -1.52,
+        -1.6,
+        -0.72,
+        -1.22
+      ],
+      "byHourNow": [
+        -7.26,
+        -2.58,
+        1.11,
+        3.96,
+        8.41,
+        7.75,
+        10.88,
+        2.71,
+        3.26,
+        8.71,
+        20.08,
+        8.96,
+        -4.41,
+        -11.57,
+        -19.2,
+        -11.25,
+        12.76,
+        32.04,
+        6.34,
+        3.5,
+        1.31,
+        7.65,
+        5.8,
+        -4.25
+      ],
+      "volumeShareByHour": [
+        3.52,
+        3.5,
+        3.93,
+        3.81,
+        4.23,
+        4.28,
+        4.73,
+        5.05,
+        5.03,
+        4.92,
+        4.83,
+        4.64,
+        4.4,
+        4.29,
+        4.14,
+        3.85,
+        3.55,
+        3.77,
+        3.71,
+        3.66,
+        3.86,
+        3.99,
+        4.12,
+        4.19
+      ],
+      "cheapestHours": [
+        16
+      ],
+      "dearestHours": [
+        5
+      ],
+      "swingPct": 19.44,
+      "morningToNight": {
+        "medianPct": -3.2,
+        "wins": 12,
+        "days": 26,
+        "medianPctInDivines": -10.36
+      },
+      "verdict": "High beat low on 23/26 days, adjusted morning trade -5.58% vs 9.58% assumed cost."
+    },
+    {
+      "cur": "chance",
+      "name": "Orb of Chance",
+      "unit": "exalted",
+      "byHourPct": [
+        -6.72,
+        -5.7,
+        -3.22,
+        -2.32,
+        -3.37,
+        -2.5,
+        -5.63,
+        -3.69,
+        -1.47,
+        1.2,
+        3.44,
+        7.1,
+        10.27,
+        14.97,
+        11.97,
+        15.34,
+        12.22,
+        7.77,
+        2.69,
+        0.16,
+        -1,
+        -4.75,
+        -6.52,
+        -7.78
+      ],
+      "byHourNow": [
+        -6.21,
+        2.78,
+        9,
+        19.74,
+        14.63,
+        7,
+        15.77,
+        21.71,
+        22.31,
+        1.32,
+        0.96,
+        1.73,
+        11.29,
+        -6.01,
+        6.6,
+        -0.54,
+        15.68,
+        8.1,
+        1.78,
+        -0.11,
+        -0.53,
+        -3.91,
+        1.38,
+        -2.57
+      ],
+      "volumeShareByHour": [
+        3.46,
+        3.71,
+        3.97,
+        4.05,
+        4.36,
+        4.47,
+        5.14,
+        5.34,
+        5.53,
+        5.4,
+        5.27,
+        4.85,
+        4.52,
+        4.35,
+        4.07,
+        3.77,
+        3.29,
+        3.41,
+        3.3,
+        3.22,
+        3.5,
+        3.56,
+        3.66,
+        3.82
+      ],
+      "cheapestHours": [
+        23
+      ],
+      "dearestHours": [
+        15
+      ],
+      "swingPct": 23.12,
+      "morningToNight": {
+        "medianPct": -7.98,
+        "wins": 8,
+        "days": 26,
+        "medianPctInDivines": -7.42
+      },
+      "verdict": "High beat low on 25/26 days, adjusted morning trade -8.01% vs 9.08% assumed cost."
+    },
+    {
+      "cur": "artificers",
+      "name": "Artificer's Orb",
+      "unit": "exalted",
+      "byHourPct": [
+        -1.06,
+        -1.05,
+        -2.22,
+        -0.48,
+        -1.85,
+        2.93,
+        3.62,
+        0.72,
+        -2.39,
+        0.67,
+        0.68,
+        1.59,
+        3.8,
+        4.69,
+        -2.13,
+        -8.2,
+        -4.24,
+        -4.12,
+        3.13,
+        6.78,
+        4.72,
+        4.19,
+        -0.57,
+        0.74
+      ],
+      "byHourNow": [
+        15.28,
+        14.13,
+        7.22,
+        3.82,
+        6.18,
+        -6.15,
+        -0.34,
+        -0.23,
+        8.43,
+        24.16,
+        5.75,
+        -2.52,
+        -16.12,
+        -2.89,
+        1.72,
+        4.96,
+        2.05,
+        -5.08,
+        -14.63,
+        2.76,
+        -5.81,
+        -8.46,
+        -3.52,
+        7.05
+      ],
+      "volumeShareByHour": [
+        3.91,
+        4.03,
+        3.95,
+        4.06,
+        4.24,
+        4.81,
+        5.04,
+        5.53,
+        5.4,
+        5.16,
+        4.99,
+        5.19,
+        4.52,
+        4.3,
+        4.05,
+        3.75,
+        3.23,
+        3.45,
+        3.26,
+        3.21,
+        3.16,
+        3.44,
+        3.67,
+        3.63
+      ],
+      "cheapestHours": [
+        15
+      ],
+      "dearestHours": [
+        19
+      ],
+      "swingPct": 14.98,
+      "morningToNight": {
+        "medianPct": -2.6,
+        "wins": 11,
+        "days": 26,
+        "medianPctInDivines": -6.44
+      },
+      "verdict": "High beat low on 18/26 days, adjusted morning trade +2.19% vs 26.4% assumed cost."
+    },
+    {
+      "cur": "greater-jewellers-orb",
+      "name": "Greater Jeweller's Orb",
+      "unit": "exalted",
+      "byHourPct": [
+        -4.86,
+        -5.24,
+        -8.94,
+        -9.82,
+        -9.08,
+        -8.3,
+        0.08,
+        -0.28,
+        0.25,
+        8.48,
+        2.76,
+        -1.87,
+        9.27,
+        8.25,
+        8.88,
+        0.69,
+        1.66,
+        -1.15,
+        0.13,
+        4.22,
+        2.11,
+        -2.89,
+        -1.44,
+        -3.79
+      ],
+      "byHourNow": [
+        -3.15,
+        -3.69,
+        -10.96,
+        -5.83,
+        -3.97,
+        2.11,
+        9.1,
+        0.87,
+        -1.46,
+        8.44,
+        5.92,
+        -3.89,
+        4.02,
+        6.76,
+        2.66,
+        15.86,
+        11.34,
+        14.94,
+        1.49,
+        -1.11,
+        -2.6,
+        -18.42,
+        -14.87,
+        -9.32
+      ],
+      "volumeShareByHour": [
+        3.61,
+        3.67,
+        3.94,
+        4.06,
+        4.15,
+        4.8,
+        5.05,
+        5.25,
+        5.4,
+        5.22,
+        5.33,
+        5.11,
+        4.84,
+        4.6,
+        4.38,
+        3.74,
+        3.22,
+        3.36,
+        3.46,
+        3.19,
+        3.29,
+        3.34,
+        3.42,
+        3.58
+      ],
+      "cheapestHours": [
+        3
+      ],
+      "dearestHours": [
+        12
+      ],
+      "swingPct": 19.09,
+      "morningToNight": {
+        "medianPct": -14.63,
+        "wins": 7,
+        "days": 26,
+        "medianPctInDivines": -6.69
+      },
+      "verdict": "High beat low on 20/26 days, adjusted morning trade -4.97% vs 15.62% assumed cost."
+    },
+    {
+      "cur": "greater-essence-of-grounding",
+      "name": "Greater Essence of Grounding",
+      "unit": "exalted",
+      "byHourPct": [
+        -1.05,
+        0.02,
+        0.37,
+        -0.53,
+        -1.75,
+        -0.45,
+        0.44,
+        -2.83,
+        -1.69,
+        -0.83,
+        -0.3,
+        3.62,
+        3.75,
+        -0.31,
+        5.08,
+        -2.92,
+        0.66,
+        -1.92,
+        -2.78,
+        4.26,
+        0.18,
+        -1.01,
+        -5.08,
+        -1.31
+      ],
+      "byHourNow": [
+        -2.24,
+        -6.77,
+        13.27,
+        11.72,
+        12.62,
+        1.43,
+        -1.9,
+        -5.82,
+        -2.29,
+        0.25,
+        4.05,
+        6.32,
+        4.09,
+        6.47,
+        0.92,
+        6.17,
+        7.1,
+        -0.2,
+        -0.05,
+        5.37,
+        1.44,
+        -5.06,
+        -1.84,
+        -2.46
+      ],
+      "volumeShareByHour": [
+        3.73,
+        4,
+        4.34,
+        3.97,
+        4.63,
+        5.02,
+        5.17,
+        5.53,
+        5.66,
+        5.67,
+        5.13,
+        4.65,
+        4.42,
+        3.99,
+        3.89,
+        3.44,
+        3.19,
+        3.38,
+        3.22,
+        3.14,
+        3.48,
+        3.51,
+        3.12,
+        3.71
+      ],
+      "cheapestHours": [
+        22
+      ],
+      "dearestHours": [
+        14
+      ],
+      "swingPct": 10.16,
+      "morningToNight": {
+        "medianPct": -6.53,
+        "wins": 7,
+        "days": 26,
+        "medianPctInDivines": -6.76
+      },
+      "verdict": "High beat low on 17/26 days, adjusted morning trade -1.84% vs 17.42% assumed cost."
+    }
+  ],
+  "curves": [
+    {
+      "cur": "alch",
+      "name": "Orb of Alchemy",
+      "unit": "exalted",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": -48.63,
+        "Forbidden Rites": -2.36
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": -60.23,
+        "Forbidden Rites": 85.83
+      },
+      "verdict": "mixed",
+      "note": "In ex. The two horizons or leagues disagree."
+    },
+    {
+      "cur": "alch",
+      "name": "Orb of Alchemy",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": -66.95,
+        "Forbidden Rites": -68.38
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": -84.27,
+        "Forbidden Rites": -59.82
+      },
+      "verdict": "falls",
+      "note": "In div. Same direction in both leagues at days 7 and 14."
+    },
+    {
+      "cur": "ancient-infuser",
+      "name": "Ancient Infuser",
+      "unit": "exalted",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": 32.72,
+        "Forbidden Rites": 491.91
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": 192.13,
+        "Forbidden Rites": 1497.55
+      },
+      "verdict": "rises",
+      "note": "In ex. Same direction in both leagues at days 7 and 14."
+    },
+    {
+      "cur": "ancient-infuser",
+      "name": "Ancient Infuser",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": null,
+        "Forbidden Rites": null
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": null,
+        "Forbidden Rites": null
+      },
+      "verdict": "mixed",
+      "note": "In div. Too few matching dates to classify."
+    },
+    {
+      "cur": "annul",
+      "name": "Orb of Annulment",
+      "unit": "exalted",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": 360.3,
+        "Forbidden Rites": 463.55
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": 667.2,
+        "Forbidden Rites": 1034.42
+      },
+      "verdict": "rises",
+      "note": "In ex. Same direction in both leagues at days 7 and 14."
+    },
+    {
+      "cur": "annul",
+      "name": "Orb of Annulment",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": 174.38,
+        "Forbidden Rites": 112.69
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": 206.84,
+        "Forbidden Rites": 165.92
+      },
+      "verdict": "rises",
+      "note": "In div. Same direction in both leagues at days 7 and 14."
+    },
+    {
+      "cur": "architects-orb",
+      "name": "Architect's Orb",
+      "unit": "exalted",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": 97.92,
+        "Forbidden Rites": 875.71
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": 501.3,
+        "Forbidden Rites": 4054.19
+      },
+      "verdict": "rises",
+      "note": "In ex. Same direction in both leagues at days 7 and 14."
+    },
+    {
+      "cur": "architects-orb",
+      "name": "Architect's Orb",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": -37.63,
+        "Forbidden Rites": 103.51
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": 12,
+        "Forbidden Rites": 530.89
+      },
+      "verdict": "mixed",
+      "note": "In div. The two horizons or leagues disagree."
+    },
+    {
+      "cur": "artificers",
+      "name": "Artificer's Orb",
+      "unit": "exalted",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": -27.88,
+        "Forbidden Rites": -11.32
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": -50.32,
+        "Forbidden Rites": -35.22
+      },
+      "verdict": "falls",
+      "note": "In ex. Same direction in both leagues at days 7 and 14."
+    },
+    {
+      "cur": "artificers",
+      "name": "Artificer's Orb",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": -46.87,
+        "Forbidden Rites": -48.47
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": -74.74,
+        "Forbidden Rites": -67.48
+      },
+      "verdict": "falls",
+      "note": "In div. Same direction in both leagues at days 7 and 14."
+    },
+    {
+      "cur": "aug",
+      "name": "Orb of Augmentation",
+      "unit": "exalted",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": 3.14,
+        "Forbidden Rites": 514.91
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": -27.29,
+        "Forbidden Rites": 1796.02
+      },
+      "verdict": "mixed",
+      "note": "In ex. The two horizons or leagues disagree."
+    },
+    {
+      "cur": "aug",
+      "name": "Orb of Augmentation",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": -54.43,
+        "Forbidden Rites": 49.69
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": -85.97,
+        "Forbidden Rites": 38
+      },
+      "verdict": "mixed",
+      "note": "In div. The two horizons or leagues disagree."
+    },
+    {
+      "cur": "bauble",
+      "name": "Glassblower's Bauble",
+      "unit": "exalted",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": 76.19,
+        "Forbidden Rites": 78.06
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": -3.81,
+        "Forbidden Rites": 123.98
+      },
+      "verdict": "mixed",
+      "note": "In ex. The two horizons or leagues disagree."
+    },
+    {
+      "cur": "bauble",
+      "name": "Glassblower's Bauble",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": -62.95,
+        "Forbidden Rites": -56.68
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": -85.91,
+        "Forbidden Rites": -79.86
+      },
+      "verdict": "falls",
+      "note": "In div. Same direction in both leagues at days 7 and 14."
+    },
+    {
+      "cur": "chance",
+      "name": "Orb of Chance",
+      "unit": "exalted",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": 53.87,
+        "Forbidden Rites": 150.27
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": 26.69,
+        "Forbidden Rites": 88.47
+      },
+      "verdict": "rises",
+      "note": "In ex. Same direction in both leagues at days 7 and 14."
+    },
+    {
+      "cur": "chance",
+      "name": "Orb of Chance",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": -3.69,
+        "Forbidden Rites": -19.15
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": -49.49,
+        "Forbidden Rites": -74.04
+      },
+      "verdict": "falls",
+      "note": "In div. Same direction in both leagues at days 7 and 14."
+    },
+    {
+      "cur": "chance-shard",
+      "name": "Chance Shard",
+      "unit": "exalted",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": 56.28,
+        "Forbidden Rites": 166.61
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": 36.33,
+        "Forbidden Rites": 352.77
+      },
+      "verdict": "rises",
+      "note": "In ex. Same direction in both leagues at days 7 and 14."
+    },
+    {
+      "cur": "chance-shard",
+      "name": "Chance Shard",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": null,
+        "Forbidden Rites": null
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": -86.14,
+        "Forbidden Rites": null
+      },
+      "verdict": "mixed",
+      "note": "In div. Too few matching dates to classify."
+    },
+    {
+      "cur": "chaos",
+      "name": "Chaos Orb",
+      "unit": "exalted",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": 434.06,
+        "Forbidden Rites": 434.89
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": 1549.86,
+        "Forbidden Rites": 1068.89
+      },
+      "verdict": "rises",
+      "note": "In ex. Same direction in both leagues at days 7 and 14."
+    },
+    {
+      "cur": "chaos",
+      "name": "Chaos Orb",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": 214.32,
+        "Forbidden Rites": 84.73
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": 526.41,
+        "Forbidden Rites": 125.85
+      },
+      "verdict": "rises",
+      "note": "In div. Same direction in both leagues at days 7 and 14."
+    },
+    {
+      "cur": "core-destabiliser",
+      "name": "Core Destabiliser",
+      "unit": "exalted",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": 226.34,
+        "Forbidden Rites": 460.04
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": 502.14,
+        "Forbidden Rites": 1085.65
+      },
+      "verdict": "rises",
+      "note": "In ex. Same direction in both leagues at days 7 and 14."
+    },
+    {
+      "cur": "core-destabiliser",
+      "name": "Core Destabiliser",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": null,
+        "Forbidden Rites": 54.17
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": null,
+        "Forbidden Rites": 174.55
+      },
+      "verdict": "mixed",
+      "note": "In div. Too few matching dates to classify."
+    },
+    {
+      "cur": "cryptic-key",
+      "name": "Cryptic Key",
+      "unit": "exalted",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": 72.84,
+        "Forbidden Rites": 146.31
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": 251.76,
+        "Forbidden Rites": 370.7
+      },
+      "verdict": "rises",
+      "note": "In ex. Same direction in both leagues at days 7 and 14."
+    },
+    {
+      "cur": "cryptic-key",
+      "name": "Cryptic Key",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": null,
+        "Forbidden Rites": -40.29
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": null,
+        "Forbidden Rites": -32.57
+      },
+      "verdict": "mixed",
+      "note": "In div. Too few matching dates to classify."
+    },
+    {
+      "cur": "crystallised-corruption",
+      "name": "Crystallised Corruption",
+      "unit": "exalted",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": 165.99,
+        "Forbidden Rites": 834.75
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": 242.21,
+        "Forbidden Rites": 2801.03
+      },
+      "verdict": "rises",
+      "note": "In ex. Same direction in both leagues at days 7 and 14."
+    },
+    {
+      "cur": "crystallised-corruption",
+      "name": "Crystallised Corruption",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": -6.17,
+        "Forbidden Rites": 235.21
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": -18.24,
+        "Forbidden Rites": 710.99
+      },
+      "verdict": "mixed",
+      "note": "In div. The two horizons or leagues disagree."
+    },
+    {
+      "cur": "divine",
+      "name": "Divine Orb",
+      "unit": "exalted",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": 64.66,
+        "Forbidden Rites": 171.25
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": 146.79,
+        "Forbidden Rites": 381.26
+      },
+      "verdict": "rises",
+      "note": "In ex. Same direction in both leagues at days 7 and 14."
+    },
+    {
+      "cur": "etcher",
+      "name": "Arcanist's Etcher",
+      "unit": "exalted",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": 143.04,
+        "Forbidden Rites": 140.68
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": 776.91,
+        "Forbidden Rites": 423.73
+      },
+      "verdict": "rises",
+      "note": "In ex. Same direction in both leagues at days 7 and 14."
+    },
+    {
+      "cur": "etcher",
+      "name": "Arcanist's Etcher",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": -17.5,
+        "Forbidden Rites": -57.88
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": -22.28,
+        "Forbidden Rites": -51.88
+      },
+      "verdict": "falls",
+      "note": "In div. Same direction in both leagues at days 7 and 14."
+    },
+    {
+      "cur": "exalted",
+      "name": "Exalted Orb",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": -39.58,
+        "Forbidden Rites": -63.59
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": -59.8,
+        "Forbidden Rites": -79.45
+      },
+      "verdict": "falls",
+      "note": "In div. Same direction in both leagues at days 7 and 14."
+    },
+    {
+      "cur": "fracturing-orb",
+      "name": "Fracturing Orb",
+      "unit": "exalted",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": -46.85,
+        "Forbidden Rites": 406.79
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": -60.42,
+        "Forbidden Rites": 723.41
+      },
+      "verdict": "mixed",
+      "note": "In ex. The two horizons or leagues disagree."
+    },
+    {
+      "cur": "fracturing-orb",
+      "name": "Fracturing Orb",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": -72.28,
+        "Forbidden Rites": 87.33
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": -87.16,
+        "Forbidden Rites": 90
+      },
+      "verdict": "mixed",
+      "note": "In div. The two horizons or leagues disagree."
+    },
+    {
+      "cur": "gcp",
+      "name": "Gemcutter's Prism",
+      "unit": "exalted",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": -16.39,
+        "Forbidden Rites": -34.36
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": -48.77,
+        "Forbidden Rites": 18.56
+      },
+      "verdict": "mixed",
+      "note": "In ex. The two horizons or leagues disagree."
+    },
+    {
+      "cur": "gcp",
+      "name": "Gemcutter's Prism",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": -50.19,
+        "Forbidden Rites": -76.9
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": -82.8,
+        "Forbidden Rites": -77.76
+      },
+      "verdict": "falls",
+      "note": "In div. Same direction in both leagues at days 7 and 14."
+    },
+    {
+      "cur": "greater-chaos-orb",
+      "name": "Greater Chaos Orb",
+      "unit": "exalted",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": 318.68,
+        "Forbidden Rites": 388.36
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": 1238.52,
+        "Forbidden Rites": 920.44
+      },
+      "verdict": "rises",
+      "note": "In ex. Same direction in both leagues at days 7 and 14."
+    },
+    {
+      "cur": "greater-chaos-orb",
+      "name": "Greater Chaos Orb",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": 102.08,
+        "Forbidden Rites": 76.22
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": 296.64,
+        "Forbidden Rites": 114.95
+      },
+      "verdict": "rises",
+      "note": "In div. Same direction in both leagues at days 7 and 14."
+    },
+    {
+      "cur": "greater-exalted-orb",
+      "name": "Greater Exalted Orb",
+      "unit": "exalted",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": 11.49,
+        "Forbidden Rites": -51.4
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": -39.18,
+        "Forbidden Rites": -52.53
+      },
+      "verdict": "mixed",
+      "note": "In ex. The two horizons or leagues disagree."
+    },
+    {
+      "cur": "greater-exalted-orb",
+      "name": "Greater Exalted Orb",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": -33.2,
+        "Forbidden Rites": -83.42
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": -76.82,
+        "Forbidden Rites": -91.66
+      },
+      "verdict": "falls",
+      "note": "In div. Same direction in both leagues at days 7 and 14."
+    },
+    {
+      "cur": "greater-jewellers-orb",
+      "name": "Greater Jeweller's Orb",
+      "unit": "exalted",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": -61.84,
+        "Forbidden Rites": -50.77
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": -87.82,
+        "Forbidden Rites": -51.79
+      },
+      "verdict": "falls",
+      "note": "In ex. Same direction in both leagues at days 7 and 14."
+    },
+    {
+      "cur": "greater-jewellers-orb",
+      "name": "Greater Jeweller's Orb",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": -78.08,
+        "Forbidden Rites": -59.37
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": -91.97,
+        "Forbidden Rites": -85.11
+      },
+      "verdict": "falls",
+      "note": "In div. Same direction in both leagues at days 7 and 14."
+    },
+    {
+      "cur": "greater-orb-of-augmentation",
+      "name": "Greater Orb of Augmentation",
+      "unit": "exalted",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": -42.62,
+        "Forbidden Rites": 338.18
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": -63.58,
+        "Forbidden Rites": 1302.85
+      },
+      "verdict": "mixed",
+      "note": "In ex. The two horizons or leagues disagree."
+    },
+    {
+      "cur": "greater-orb-of-augmentation",
+      "name": "Greater Orb of Augmentation",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": -92.85,
+        "Forbidden Rites": -73.21
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": -97.04,
+        "Forbidden Rites": -57.58
+      },
+      "verdict": "falls",
+      "note": "In div. Same direction in both leagues at days 7 and 14."
+    },
+    {
+      "cur": "greater-orb-of-transmutation",
+      "name": "Greater Orb of Transmutation",
+      "unit": "exalted",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": -69.76,
+        "Forbidden Rites": 19.81
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": -74.71,
+        "Forbidden Rites": 72.15
+      },
+      "verdict": "mixed",
+      "note": "In ex. The two horizons or leagues disagree."
+    },
+    {
+      "cur": "greater-orb-of-transmutation",
+      "name": "Greater Orb of Transmutation",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": -87.35,
+        "Forbidden Rites": -72.52
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": -94.48,
+        "Forbidden Rites": -76.37
+      },
+      "verdict": "falls",
+      "note": "In div. Same direction in both leagues at days 7 and 14."
+    },
+    {
+      "cur": "greater-regal-orb",
+      "name": "Greater Regal Orb",
+      "unit": "exalted",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": -54.51,
+        "Forbidden Rites": 17.45
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": -64.91,
+        "Forbidden Rites": 135.57
+      },
+      "verdict": "mixed",
+      "note": "In ex. The two horizons or leagues disagree."
+    },
+    {
+      "cur": "greater-regal-orb",
+      "name": "Greater Regal Orb",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": -85.56,
+        "Forbidden Rites": -97.35
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": -94.04,
+        "Forbidden Rites": -97.78
+      },
+      "verdict": "falls",
+      "note": "In div. Same direction in both leagues at days 7 and 14."
+    },
+    {
+      "cur": "hinekoras-lock",
+      "name": "Hinekora's Lock",
+      "unit": "exalted",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": null,
+        "Forbidden Rites": null
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": null,
+        "Forbidden Rites": null
+      },
+      "verdict": "mixed",
+      "note": "In ex. Too few matching dates to classify."
+    },
+    {
+      "cur": "hinekoras-lock",
+      "name": "Hinekora's Lock",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": 53.4,
+        "Forbidden Rites": 176.53
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": 234.78,
+        "Forbidden Rites": 499.39
+      },
+      "verdict": "rises",
+      "note": "In div. Same direction in both leagues at days 7 and 14."
+    },
+    {
+      "cur": "kopecs-orb-of-sacrifice",
+      "name": "Kopec's Orb of Sacrifice",
+      "unit": "exalted",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": null,
+        "Forbidden Rites": 99.48
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": null,
+        "Forbidden Rites": 1096.36
+      },
+      "verdict": "mixed",
+      "note": "In ex. Too few matching dates to classify."
+    },
+    {
+      "cur": "kopecs-orb-of-sacrifice",
+      "name": "Kopec's Orb of Sacrifice",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": null,
+        "Forbidden Rites": null
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": null,
+        "Forbidden Rites": null
+      },
+      "verdict": "mixed",
+      "note": "In div. Too few matching dates to classify."
+    },
+    {
+      "cur": "lesser-jewellers-orb",
+      "name": "Lesser Jeweller's Orb",
+      "unit": "exalted",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": -46.08,
+        "Forbidden Rites": 12.37
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": -52.04,
+        "Forbidden Rites": -6.37
+      },
+      "verdict": "mixed",
+      "note": "In ex. The two horizons or leagues disagree."
+    },
+    {
+      "cur": "lesser-jewellers-orb",
+      "name": "Lesser Jeweller's Orb",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": -4.89,
+        "Forbidden Rites": -46.11
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": 74.74,
+        "Forbidden Rites": 17.43
+      },
+      "verdict": "mixed",
+      "note": "In div. The two horizons or leagues disagree."
+    },
+    {
+      "cur": "orb-of-extraction",
+      "name": "Orb of Extraction",
+      "unit": "exalted",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": 27.42,
+        "Forbidden Rites": 285.08
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": 0.8,
+        "Forbidden Rites": 1082.86
+      },
+      "verdict": "rises",
+      "note": "In ex. Same direction in both leagues at days 7 and 14."
+    },
+    {
+      "cur": "orb-of-extraction",
+      "name": "Orb of Extraction",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": -23.96,
+        "Forbidden Rites": -40.64
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": -63.25,
+        "Forbidden Rites": 28.94
+      },
+      "verdict": "mixed",
+      "note": "In div. The two horizons or leagues disagree."
+    },
+    {
+      "cur": "perfect-chaos-orb",
+      "name": "Perfect Chaos Orb",
+      "unit": "exalted",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": 290.65,
+        "Forbidden Rites": 353.53
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": 566.16,
+        "Forbidden Rites": 1586.14
+      },
+      "verdict": "rises",
+      "note": "In ex. Same direction in both leagues at days 7 and 14."
+    },
+    {
+      "cur": "perfect-chaos-orb",
+      "name": "Perfect Chaos Orb",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": 133.33,
+        "Forbidden Rites": 62.5
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": 161.24,
+        "Forbidden Rites": 278.47
+      },
+      "verdict": "rises",
+      "note": "In div. Same direction in both leagues at days 7 and 14."
+    },
+    {
+      "cur": "perfect-exalted-orb",
+      "name": "Perfect Exalted Orb",
+      "unit": "exalted",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": 149.46,
+        "Forbidden Rites": 253.89
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": 277.02,
+        "Forbidden Rites": 803.93
+      },
+      "verdict": "rises",
+      "note": "In ex. Same direction in both leagues at days 7 and 14."
+    },
+    {
+      "cur": "perfect-exalted-orb",
+      "name": "Perfect Exalted Orb",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": 56.52,
+        "Forbidden Rites": 30.95
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": 56.52,
+        "Forbidden Rites": 103.17
+      },
+      "verdict": "rises",
+      "note": "In div. Same direction in both leagues at days 7 and 14."
+    },
+    {
+      "cur": "perfect-jewellers-orb",
+      "name": "Perfect Jeweller's Orb",
+      "unit": "exalted",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": 28.25,
+        "Forbidden Rites": 49.52
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": 18.57,
+        "Forbidden Rites": 69.43
+      },
+      "verdict": "rises",
+      "note": "In ex. Same direction in both leagues at days 7 and 14."
+    },
+    {
+      "cur": "perfect-jewellers-orb",
+      "name": "Perfect Jeweller's Orb",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": -19.85,
+        "Forbidden Rites": -47.74
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": -48.72,
+        "Forbidden Rites": -69.6
+      },
+      "verdict": "falls",
+      "note": "In div. Same direction in both leagues at days 7 and 14."
+    },
+    {
+      "cur": "perfect-orb-of-augmentation",
+      "name": "Perfect Orb of Augmentation",
+      "unit": "exalted",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": -5.58,
+        "Forbidden Rites": 364.01
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": 27.07,
+        "Forbidden Rites": 1096.63
+      },
+      "verdict": "mixed",
+      "note": "In ex. The two horizons or leagues disagree."
+    },
+    {
+      "cur": "perfect-orb-of-augmentation",
+      "name": "Perfect Orb of Augmentation",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": -46.48,
+        "Forbidden Rites": 62.69
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": -51.55,
+        "Forbidden Rites": 133.73
+      },
+      "verdict": "mixed",
+      "note": "In div. The two horizons or leagues disagree."
+    },
+    {
+      "cur": "perfect-orb-of-transmutation",
+      "name": "Perfect Orb of Transmutation",
+      "unit": "exalted",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": 20.24,
+        "Forbidden Rites": 88.65
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": 90.66,
+        "Forbidden Rites": 56.34
+      },
+      "verdict": "rises",
+      "note": "In ex. Same direction in both leagues at days 7 and 14."
+    },
+    {
+      "cur": "perfect-orb-of-transmutation",
+      "name": "Perfect Orb of Transmutation",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": -36.67,
+        "Forbidden Rites": -41.97
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": -32.34,
+        "Forbidden Rites": -66.88
+      },
+      "verdict": "falls",
+      "note": "In div. Same direction in both leagues at days 7 and 14."
+    },
+    {
+      "cur": "perfect-regal-orb",
+      "name": "Perfect Regal Orb",
+      "unit": "exalted",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": 11.49,
+        "Forbidden Rites": 58.06
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": 16.75,
+        "Forbidden Rites": 93.27
+      },
+      "verdict": "rises",
+      "note": "In ex. Same direction in both leagues at days 7 and 14."
+    },
+    {
+      "cur": "perfect-regal-orb",
+      "name": "Perfect Regal Orb",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": -53.73,
+        "Forbidden Rites": -62.96
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": -70.63,
+        "Forbidden Rites": -74.61
+      },
+      "verdict": "falls",
+      "note": "In div. Same direction in both leagues at days 7 and 14."
+    },
+    {
+      "cur": "regal",
+      "name": "Regal Orb",
+      "unit": "exalted",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": -12.17,
+        "Forbidden Rites": 311.06
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": -30.51,
+        "Forbidden Rites": 569.33
+      },
+      "verdict": "mixed",
+      "note": "In ex. The two horizons or leagues disagree."
+    },
+    {
+      "cur": "regal",
+      "name": "Regal Orb",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": -65.27,
+        "Forbidden Rites": -21.27
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": -80.76,
+        "Forbidden Rites": -49.74
+      },
+      "verdict": "falls",
+      "note": "In div. Same direction in both leagues at days 7 and 14."
+    },
+    {
+      "cur": "scrap",
+      "name": "Armourer's Scrap",
+      "unit": "exalted",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": 29.45,
+        "Forbidden Rites": 16.39
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": 37.18,
+        "Forbidden Rites": 149.18
+      },
+      "verdict": "rises",
+      "note": "In ex. Same direction in both leagues at days 7 and 14."
+    },
+    {
+      "cur": "scrap",
+      "name": "Armourer's Scrap",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": -29.16,
+        "Forbidden Rites": -56.04
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": -54.66,
+        "Forbidden Rites": -42.68
+      },
+      "verdict": "falls",
+      "note": "In div. Same direction in both leagues at days 7 and 14."
+    },
+    {
+      "cur": "transmute",
+      "name": "Orb of Transmutation",
+      "unit": "exalted",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": 36,
+        "Forbidden Rites": 350.47
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": 83.39,
+        "Forbidden Rites": 450
+      },
+      "verdict": "rises",
+      "note": "In ex. Same direction in both leagues at days 7 and 14."
+    },
+    {
+      "cur": "transmute",
+      "name": "Orb of Transmutation",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": -61.97,
+        "Forbidden Rites": -26.33
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": -68.42,
+        "Forbidden Rites": -57.71
+      },
+      "verdict": "falls",
+      "note": "In div. Same direction in both leagues at days 7 and 14."
+    },
+    {
+      "cur": "vaal",
+      "name": "Vaal Orb",
+      "unit": "exalted",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": 72.13,
+        "Forbidden Rites": 285.02
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": 144.04,
+        "Forbidden Rites": 1213.22
+      },
+      "verdict": "rises",
+      "note": "In ex. Same direction in both leagues at days 7 and 14."
+    },
+    {
+      "cur": "vaal",
+      "name": "Vaal Orb",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": -43.91,
+        "Forbidden Rites": -26.64
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": -53.22,
+        "Forbidden Rites": 23.2
+      },
+      "verdict": "mixed",
+      "note": "In div. The two horizons or leagues disagree."
+    },
+    {
+      "cur": "vaal-arcanists-infuser",
+      "name": "Vaal Arcanist's Infuser",
+      "unit": "exalted",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": -74.27,
+        "Forbidden Rites": 171.76
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": -59.65,
+        "Forbidden Rites": 308.4
+      },
+      "verdict": "mixed",
+      "note": "In ex. The two horizons or leagues disagree."
+    },
+    {
+      "cur": "vaal-arcanists-infuser",
+      "name": "Vaal Arcanist's Infuser",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": null,
+        "Forbidden Rites": -68.79
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": null,
+        "Forbidden Rites": -87.34
+      },
+      "verdict": "mixed",
+      "note": "In div. Too few matching dates to classify."
+    },
+    {
+      "cur": "vaal-armourers-infuser",
+      "name": "Vaal Armourer's Infuser",
+      "unit": "exalted",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": 147.17,
+        "Forbidden Rites": 674.87
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": 313.75,
+        "Forbidden Rites": 2632.53
+      },
+      "verdict": "rises",
+      "note": "In ex. Same direction in both leagues at days 7 and 14."
+    },
+    {
+      "cur": "vaal-armourers-infuser",
+      "name": "Vaal Armourer's Infuser",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": -24.87,
+        "Forbidden Rites": 102.06
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": -19.21,
+        "Forbidden Rites": 365.02
+      },
+      "verdict": "mixed",
+      "note": "In div. The two horizons or leagues disagree."
+    },
+    {
+      "cur": "vaal-blacksmiths-infuser",
+      "name": "Vaal Blacksmith's Infuser",
+      "unit": "exalted",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": 104.6,
+        "Forbidden Rites": 215.46
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": 152.33,
+        "Forbidden Rites": 317.82
+      },
+      "verdict": "rises",
+      "note": "In ex. Same direction in both leagues at days 7 and 14."
+    },
+    {
+      "cur": "vaal-blacksmiths-infuser",
+      "name": "Vaal Blacksmith's Infuser",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": -16.8,
+        "Forbidden Rites": -15.55
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": -30.4,
+        "Forbidden Rites": -1.37
+      },
+      "verdict": "falls",
+      "note": "In div. Same direction in both leagues at days 7 and 14."
+    },
+    {
+      "cur": "vaal-catalysing-infuser",
+      "name": "Vaal Catalysing Infuser",
+      "unit": "exalted",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": 359.6,
+        "Forbidden Rites": 428.02
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": 917.23,
+        "Forbidden Rites": 1242.88
+      },
+      "verdict": "rises",
+      "note": "In ex. Same direction in both leagues at days 7 and 14."
+    },
+    {
+      "cur": "vaal-catalysing-infuser",
+      "name": "Vaal Catalysing Infuser",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": -64.9,
+        "Forbidden Rites": 60.26
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": -53.84,
+        "Forbidden Rites": 187.32
+      },
+      "verdict": "mixed",
+      "note": "In div. The two horizons or leagues disagree."
+    },
+    {
+      "cur": "vaal-cultivation-orb",
+      "name": "Vaal Cultivation Orb",
+      "unit": "exalted",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": -10.49,
+        "Forbidden Rites": 333.27
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": 103.07,
+        "Forbidden Rites": 764.21
+      },
+      "verdict": "mixed",
+      "note": "In ex. The two horizons or leagues disagree."
+    },
+    {
+      "cur": "vaal-cultivation-orb",
+      "name": "Vaal Cultivation Orb",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": -49.31,
+        "Forbidden Rites": 58.04
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": -21.43,
+        "Forbidden Rites": 70.54
+      },
+      "verdict": "mixed",
+      "note": "In div. The two horizons or leagues disagree."
+    },
+    {
+      "cur": "whetstone",
+      "name": "Blacksmith's Whetstone",
+      "unit": "exalted",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": 0.19,
+        "Forbidden Rites": 63.56
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": 89.4,
+        "Forbidden Rites": 172.09
+      },
+      "verdict": "rises",
+      "note": "In ex. Same direction in both leagues at days 7 and 14."
+    },
+    {
+      "cur": "whetstone",
+      "name": "Blacksmith's Whetstone",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": -35.05,
+        "Forbidden Rites": -43.49
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": -50.57,
+        "Forbidden Rites": -44.03
+      },
+      "verdict": "falls",
+      "note": "In div. Same direction in both leagues at days 7 and 14."
+    },
+    {
+      "cur": "wisdom",
+      "name": "Scroll of Wisdom",
+      "unit": "exalted",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": -0.36,
+        "Forbidden Rites": 115.49
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": 121.74,
+        "Forbidden Rites": 532.16
+      },
+      "verdict": "mixed",
+      "note": "In ex. The two horizons or leagues disagree."
+    },
+    {
+      "cur": "wisdom",
+      "name": "Scroll of Wisdom",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": -60.53,
+        "Forbidden Rites": -82.89
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": -80.38,
+        "Forbidden Rites": -83.05
+      },
+      "verdict": "falls",
+      "note": "In div. Same direction in both leagues at days 7 and 14."
+    },
+    {
+      "cur": "yaomacs-orb-of-sacrifice",
+      "name": "Yaomac's Orb of Sacrifice",
+      "unit": "exalted",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": null,
+        "Forbidden Rites": 43.47
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": null,
+        "Forbidden Rites": 66.13
+      },
+      "verdict": "mixed",
+      "note": "In ex. Too few matching dates to classify."
+    },
+    {
+      "cur": "yaomacs-orb-of-sacrifice",
+      "name": "Yaomac's Orb of Sacrifice",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": null,
+        "Forbidden Rites": -68.75
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": null,
+        "Forbidden Rites": -46.64
+      },
+      "verdict": "mixed",
+      "note": "In div. Too few matching dates to classify."
+    },
+    {
+      "cur": "yuguls-orb-of-sacrifice",
+      "name": "Yugul's Orb of Sacrifice",
+      "unit": "exalted",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": null,
+        "Forbidden Rites": 7.01
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": null,
+        "Forbidden Rites": 59.35
+      },
+      "verdict": "mixed",
+      "note": "In ex. Too few matching dates to classify."
+    },
+    {
+      "cur": "yuguls-orb-of-sacrifice",
+      "name": "Yugul's Orb of Sacrifice",
+      "unit": "divine",
+      "pastDay3to7Pct": {
+        "Runes of Aldur": null,
+        "Forbidden Rites": null
+      },
+      "pastDay3to14Pct": {
+        "Runes of Aldur": null,
+        "Forbidden Rites": null
+      },
+      "verdict": "mixed",
+      "note": "In div. Too few matching dates to classify."
+    }
+  ],
+  "gaps": [
+    {
+      "cur": "perfect-jewellers-orb",
+      "ingame": 151,
+      "trade": null,
+      "at": "2026-12-13T16:58:35Z",
+      "note": "Thin. 0 asks kept at 17:08:05 UTC."
+    },
+    {
+      "cur": "greater-jewellers-orb",
+      "ingame": 10,
+      "trade": 13,
+      "at": "2026-12-13T16:58:32Z",
+      "note": "5 asks kept at 17:07:35 UTC."
+    },
+    {
+      "cur": "transmute",
+      "ingame": 0.0455,
+      "trade": 1,
+      "at": "2026-12-13T16:58:20Z",
+      "note": "5 asks kept at 17:03:31 UTC."
+    },
+    {
+      "cur": "aug",
+      "ingame": 0.05,
+      "trade": 1,
+      "at": "2026-12-13T16:58:11Z",
+      "note": "5 asks kept at 17:03:00 UTC."
+    },
+    {
+      "cur": "perfect-exalted-orb",
+      "ingame": 60,
+      "trade": null,
+      "at": "2026-12-13T16:57:56Z",
+      "note": "Thin. 0 asks kept at 17:07:04 UTC."
+    },
+    {
+      "cur": "greater-exalted-orb",
+      "ingame": 15,
+      "trade": 7,
+      "at": "2026-12-13T16:57:53Z",
+      "note": "Thin. 1 asks kept at 17:06:34 UTC."
+    },
+    {
+      "cur": "fracturing-orb",
+      "ingame": 180,
+      "trade": null,
+      "at": "2026-12-13T16:57:50Z",
+      "note": "Thin. 0 asks kept at 17:06:03 UTC."
+    },
+    {
+      "cur": "artificers",
+      "ingame": 1.47,
+      "trade": 1,
+      "at": "2026-12-13T16:57:47Z",
+      "note": "5 asks kept at 17:04:32 UTC."
+    },
+    {
+      "cur": "chance",
+      "ingame": 7,
+      "trade": 15,
+      "at": "2026-12-13T16:57:44Z",
+      "note": "5 asks kept at 17:04:01 UTC."
+    },
+    {
+      "cur": "vaal",
+      "ingame": 0.5,
+      "trade": 1,
+      "at": "2026-12-13T16:57:41Z",
+      "note": "5 asks kept at 17:02:30 UTC."
+    },
+    {
+      "cur": "alch",
+      "ingame": 1.17,
+      "trade": 1,
+      "at": "2026-12-13T16:57:38Z",
+      "note": "5 asks kept at 17:01:29 UTC."
+    },
+    {
+      "cur": "regal",
+      "ingame": 0.2439,
+      "trade": 1,
+      "at": "2026-12-13T16:57:35Z",
+      "note": "5 asks kept at 17:01:59 UTC."
+    },
+    {
+      "cur": "chaos",
+      "ingame": 5.41,
+      "trade": 7,
+      "at": "2026-12-13T16:57:32Z",
+      "note": "4 asks kept at 17:00:27 UTC."
+    },
+    {
+      "cur": "annul",
+      "ingame": 13.67,
+      "trade": 12,
+      "at": "2026-12-13T16:57:29Z",
+      "note": "3 asks kept at 17:00:58 UTC."
+    },
+    {
+      "cur": "divine",
+      "ingame": 116,
+      "trade": 118,
+      "at": "2026-12-13T16:57:26Z",
+      "note": "5 asks kept at 16:59:56 UTC."
+    },
+    {
+      "cur": "perfect-jewellers-orb",
+      "ingame": 109.33,
+      "trade": null,
+      "at": "2026-12-13T13:16:11Z",
+      "note": "Thin. 0 asks kept at 13:20:37 UTC."
+    },
+    {
+      "cur": "greater-jewellers-orb",
+      "ingame": 9.5,
+      "trade": 12,
+      "at": "2026-12-13T13:16:08Z",
+      "note": "5 asks kept at 13:20:06 UTC."
+    },
+    {
+      "cur": "transmute",
+      "ingame": 0.0417,
+      "trade": 1,
+      "at": "2026-12-13T13:16:04Z",
+      "note": "5 asks kept at 13:16:03 UTC."
+    },
+    {
+      "cur": "aug",
+      "ingame": 0.0526,
+      "trade": 1,
+      "at": "2026-12-13T13:16:01Z",
+      "note": "5 asks kept at 13:15:32 UTC."
+    },
+    {
+      "cur": "perfect-exalted-orb",
+      "ingame": 59,
+      "trade": null,
+      "at": "2026-12-13T13:15:43Z",
+      "note": "Thin. 0 asks kept at 13:19:36 UTC."
+    },
+    {
+      "cur": "greater-exalted-orb",
+      "ingame": 13,
+      "trade": 7,
+      "at": "2026-12-13T13:15:40Z",
+      "note": "Thin. 1 asks kept at 13:19:05 UTC."
+    },
+    {
+      "cur": "fracturing-orb",
+      "ingame": 140,
+      "trade": null,
+      "at": "2026-12-13T13:15:29Z",
+      "note": "Thin. 0 asks kept at 13:18:35 UTC."
+    },
+    {
+      "cur": "artificers",
+      "ingame": 1,
+      "trade": 1,
+      "at": "2026-12-13T13:15:26Z",
+      "note": "5 asks kept at 13:17:04 UTC."
+    },
+    {
+      "cur": "chance",
+      "ingame": 5,
+      "trade": 20,
+      "at": "2026-12-13T13:15:22Z",
+      "note": "Thin. 2 asks kept at 13:16:33 UTC."
+    },
+    {
+      "cur": "vaal",
+      "ingame": 0.5,
+      "trade": 1,
+      "at": "2026-12-13T13:15:19Z",
+      "note": "5 asks kept at 13:15:01 UTC."
+    },
+    {
+      "cur": "alch",
+      "ingame": 1.43,
+      "trade": 1,
+      "at": "2026-12-13T13:15:15Z",
+      "note": "5 asks kept at 13:14:00 UTC."
+    },
+    {
+      "cur": "regal",
+      "ingame": 0.303,
+      "trade": 1,
+      "at": "2026-12-13T13:15:11Z",
+      "note": "5 asks kept at 13:14:31 UTC."
+    },
+    {
+      "cur": "chaos",
+      "ingame": 4.7,
+      "trade": 6,
+      "at": "2026-12-13T13:15:08Z",
+      "note": "4 asks kept at 13:12:59 UTC."
+    },
+    {
+      "cur": "annul",
+      "ingame": 11,
+      "trade": 12,
+      "at": "2026-12-13T13:15:04Z",
+      "note": "5 asks kept at 13:13:30 UTC."
+    },
+    {
+      "cur": "divine",
+      "ingame": 102,
+      "trade": 80,
+      "at": "2026-12-13T13:15:01Z",
+      "note": "5 asks kept at 13:12:28 UTC."
+    }
+  ],
+  "movers": [
+    {
+      "category": "Idols",
+      "id": "idol-of-sirrius",
+      "name": "Idol of Sirrius",
+      "change7dPct": 3315,
+      "valueDiv": 0.6655,
+      "volumeDiv": 32.39,
+      "note": "3 daily points. About 68.28 ex at the snapshot."
+    },
+    {
+      "category": "Idols",
+      "id": "idol-of-maxarius",
+      "name": "Idol of Maxarius",
+      "change7dPct": 1911,
+      "valueDiv": 0.1959,
+      "volumeDiv": 12.08,
+      "note": "3 daily points. About 20.099 ex at the snapshot."
+    },
+    {
+      "category": "SoulCores",
+      "id": "topotantes-soul-core-of-dampening",
+      "name": "Topotante's Soul Core of Dampening",
+      "change7dPct": 1496,
+      "valueDiv": 0.4821,
+      "volumeDiv": 12.86,
+      "note": "2 daily points. About 49.463 ex at the snapshot."
+    },
+    {
+      "category": "SoulCores",
+      "id": "jiquanis-soul-core-of-rippling",
+      "name": "Jiquani's Soul Core of Rippling",
+      "change7dPct": 1083,
+      "valueDiv": 1.27,
+      "volumeDiv": 6.79,
+      "note": "2 daily points. About 130.302 ex at the snapshot."
+    },
+    {
+      "category": "Runes",
+      "id": "greater-vision-rune",
+      "name": "Greater Vision Rune",
+      "change7dPct": 929.3,
+      "valueDiv": 0.1003,
+      "volumeDiv": 15.21,
+      "note": "3 daily points. About 10.291 ex at the snapshot."
+    },
+    {
+      "category": "Idols",
+      "id": "idol-of-kraityn",
+      "name": "Idol of Kraityn",
+      "change7dPct": 762.7,
+      "valueDiv": 0.1573,
+      "volumeDiv": 2.31,
+      "note": "2 daily points. About 16.139 ex at the snapshot."
+    },
+    {
+      "category": "Currency",
+      "id": "scrap",
+      "name": "Armourer's Scrap",
+      "change7dPct": 697.2,
+      "valueDiv": 0.01012,
+      "volumeDiv": 510.4,
+      "note": "3 daily points. About 1.038 ex at the snapshot."
+    },
+    {
+      "category": "Currency",
+      "id": "bauble",
+      "name": "Glassblower's Bauble",
+      "change7dPct": 350.7,
+      "valueDiv": 0.01011,
+      "volumeDiv": 42.67,
+      "note": "3 daily points. About 1.037 ex at the snapshot."
+    },
+    {
+      "category": "Currency",
+      "id": "gcp",
+      "name": "Gemcutter's Prism",
+      "change7dPct": 271.8,
+      "valueDiv": 0.03683,
+      "volumeDiv": 502,
+      "note": "3 daily points. About 3.779 ex at the snapshot."
+    },
+    {
+      "category": "Runes",
+      "id": "lesser-iron-rune",
+      "name": "Lesser Iron Rune",
+      "change7dPct": 257.5,
+      "valueDiv": 0.03828,
+      "volumeDiv": 35.01,
+      "note": "3 daily points. About 3.928 ex at the snapshot."
+    },
+    {
+      "category": "UncutGems",
+      "id": "uncut-support-gem-3",
+      "name": "Uncut Support Gem (Level 3)",
+      "change7dPct": 252.2,
+      "valueDiv": 0.03079,
+      "volumeDiv": 36.52,
+      "note": "3 daily points. About 3.159 ex at the snapshot."
+    },
+    {
+      "category": "UncutGems",
+      "id": "uncut-support-gem-4",
+      "name": "Uncut Support Gem (Level 4)",
+      "change7dPct": 240.1,
+      "valueDiv": 0.03261,
+      "volumeDiv": 64.32,
+      "note": "3 daily points. About 3.346 ex at the snapshot."
+    },
+    {
+      "category": "Essences",
+      "id": "greater-essence-of-ice",
+      "name": "Greater Essence of Ice",
+      "change7dPct": -76.71,
+      "valueDiv": 0.008163,
+      "volumeDiv": 1.15,
+      "note": "3 daily points. About 0.838 ex at the snapshot."
+    },
+    {
+      "category": "Essences",
+      "id": "greater-essence-of-enhancement",
+      "name": "Greater Essence of Enhancement",
+      "change7dPct": -78.6,
+      "valueDiv": 0.01214,
+      "volumeDiv": 18.77,
+      "note": "3 daily points. About 1.246 ex at the snapshot."
+    },
+    {
+      "category": "Essences",
+      "id": "greater-essence-of-electricity",
+      "name": "Greater Essence of Electricity",
+      "change7dPct": -78.73,
+      "valueDiv": 0.008121,
+      "volumeDiv": 1.46,
+      "note": "3 daily points. About 0.833 ex at the snapshot."
+    },
+    {
+      "category": "Essences",
+      "id": "greater-essence-of-sorcery",
+      "name": "Greater Essence of Sorcery",
+      "change7dPct": -81.87,
+      "valueDiv": 0.007637,
+      "volumeDiv": 5.28,
+      "note": "3 daily points. About 0.784 ex at the snapshot."
+    },
+    {
+      "category": "Essences",
+      "id": "perfect-essence-of-sorcery",
+      "name": "Perfect Essence of Sorcery",
+      "change7dPct": -82.14,
+      "valueDiv": 0.03479,
+      "volumeDiv": 10.9,
+      "note": "3 daily points. About 3.569 ex at the snapshot."
+    },
+    {
+      "category": "Essences",
+      "id": "perfect-essence-of-abrasion",
+      "name": "Perfect Essence of Abrasion",
+      "change7dPct": -83.57,
+      "valueDiv": 0.04001,
+      "volumeDiv": 10.8,
+      "note": "3 daily points. About 4.105 ex at the snapshot."
+    }
+  ],
+  "cautions": [
+    "Only two past launches. Current day 3 is incomplete.",
+    "Hourly averages and market ratios cannot guarantee fills. Gold and spreads matter.",
+    "Divine profiles use direct trades except Greater Essence of Grounding, converted via ex.",
+    "The 7-day field covers only two or three daily points so far.",
+    "Daily prices use UTC. Hourly results use Pacific dates.",
+    "The daily inflation figure compounds the opening move in ex per div. It is not a forecast."
+  ],
+  "sources": [
+    {
+      "label": "GGG hourly exchange",
+      "url": "https://www.pathofexile.com/developer/docs/reference#currencyexchange"
+    },
+    {
+      "label": "Runes of Aldur hourly feed",
+      "url": "currency/data/cx-runes-of-aldur.json"
+    },
+    {
+      "label": "Forbidden Rites hourly feed",
+      "url": "currency/data/cx-forbidden-rites.json"
+    },
+    {
+      "label": "Conquerors of Wraeclast hourly feed",
+      "url": "currency/data/cx-conquerors-of-wraeclast.json"
+    },
+    {
+      "label": "Daily pairs",
+      "url": "currency/data/ninja-history.json"
+    },
+    {
+      "label": "Category snapshots",
+      "url": "currency/data/ninja-overview.json"
+    },
+    {
+      "label": "Our market readings",
+      "url": "currency/data/readings.json"
+    },
+    {
+      "label": "Exchange mechanics",
+      "url": "https://mobalytics.gg/poe-2/guides/currency-exchange"
+    },
+    {
+      "label": "Player discussion about regional hours",
+      "url": "https://www.reddit.com/r/pathofexile/comments/1cgn9pa/"
+    }
+  ]
+}

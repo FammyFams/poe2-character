@@ -44,6 +44,22 @@ for (const f of ['readings.json', 'static.json', 'history.json']) {
   else if (f === 'readings.json') writeFileSync(join(data, f), '[]');
   else throw new Error(`sync: currency/data/${f} is missing; the currency page needs it`);
 }
+// Timing is an additive analysis: collectors can arrive independently, so a missing
+// feed must leave the page quietly empty rather than stop Pages from building.
+for (const f of ['timing.json', 'timing-stats.json', 'cx-names.json', 'ninja-history.json', 'ninja-overview.json', 'cx-conquerors-of-wraeclast.json']) {
+  const from = join(repo, 'currency', 'data', f);
+  if (existsSync(from)) cpSync(from, join(data, f));
+  else {
+    console.warn(`sync: currency/data/${f} not found; timing page will omit it`);
+    writeFileSync(join(data, f), f === 'timing.json' ? '{}' : '{}');
+  }
+}
+const timingNote = join(strategies, 'timing.md');
+if (existsSync(timingNote)) cpSync(timingNote, join(data, 'timing.md'));
+else {
+  console.warn('sync: currency/strategies/timing.md not found; timing prose omitted');
+  writeFileSync(join(data, 'timing.md'), '');
+}
 writeFileSync(join(data, 'reports.json'), JSON.stringify(reports));
 
 const readJson = (file) => JSON.parse(readFileSync(file, 'utf8').replace(/^\uFEFF/, ''));

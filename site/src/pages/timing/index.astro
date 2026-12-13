@@ -1,0 +1,136 @@
+---
+import Site from '../../layouts/Site.astro';
+import timingRaw from '../../data/timing.json';
+import ninjaHistory from '../../data/ninja-history.json';
+import ninjaOverview from '../../data/ninja-overview.json';
+import cxRaw from '../../data/cx-conquerors-of-wraeclast.json';
+import cxNames from '../../data/cx-names.json';
+import timingNote from '../../data/timing.md?raw';
+const codexNotes = Object.values(import.meta.glob('../../data/timing-codex.md', { query: '?raw', import: 'default', eager: true }))[0] as string || '';
+import { createSatteriMarkdownProcessor } from '@astrojs/markdown-satteri';
+import { icon, name, readings, typical, fx, signed, gameMid } from '../../lib/market';
+
+const timing: any = timingRaw || {};
+const league = timing.league || 'Conquerors of Wraeclast';
+const pastLeagues = ['Forbidden Rites', 'Runes of Aldur'];
+const history: any = ninjaHistory || {};
+const cx: any = cxRaw || {};
+const overview: any = ninjaOverview || {};
+const DAY = 864e5;
+const hour = (h: number) => `${((h + 11) % 12) + 1} ${h < 12 ? 'am' : 'pm'}`;
+const fmt = (v: any, suffix = '') => v == null || !Number.isFinite(+v) ? '–' : `${fx(+v)}${suffix}`;
+const when = (v: any) => v ? new Date(v).toISOString() : undefined;
+const utc = (v: any) => v ? new Date(v).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'UTC', hour12: false }) + ' UTC' : 'No analysis yet';
+const profile = new Map((timing.hourProfile || []).map((x: any) => [x.cur, x]));
+
+// The Ninja pair is explicitly quoted in the pair currency. For the Exalted pair,
+// that is Exalted per item (including Divine), which is exactly this page's unit.
+function historySeries(id: string, leagueName: string) {
+  const item = history.leagues?.[leagueName]?.items?.[id];
+  const pair = item?.pairs?.find((p: any) => p.id === 'exalted');
+  const points = (pair?.history || []).filter((p: any) => +p.rate > 0).sort((a: any, b: any) => +new Date(a.timestamp) - +new Date(b.timestamp)).map((p: any, i: number, a: any[]) => ({
+    day: Math.max(1, Math.round((+new Date(p.timestamp) - +new Date(a[0].timestamp)) / DAY) + 1), rate: +p.rate,
+  }));
+  return points;
+}
+const allItems: Record<string, any> = {};
+for (const group of Object.values(overview.types || {}) as any[]) for (const item of group.items || []) allItems[item.id] = item;
+const available = Object.keys(history.leagues?.[league]?.items || {}).filter(id =>
+  pastLeagues.some(l => historySeries(id, l).length) && historySeries(id, league).length).sort((a, b) => (a === 'divine' ? -1 : b === 'divine' ? 1 : name(a).localeCompare(name(b))));
+const ids = [...new Set([...available, ...profile.keys()])];
+const selected = ids.includes('divine') ? 'divine' : ids[0] || 'divine';
+// GGG metadata name per currency id (tiered orbs share one icon file, so icons can't identify them)
+const metaOf: Record<string, string> = Object.fromEntries(Object.entries(cxNames as Record<string, any>).filter(([k, v]) => k[0] !== '_' && v.id).map(([k, v]) => [v.id, k]));
+const base = 'currencyaddmodtorare';
+function hourly(id: string) {
+  if (!metaOf[id]) return [];
+  const key = `${metaOf[id]}|${base}`;
+  return (cx.hours || []).slice(-72).map((x: any) => {
+    const p = x.p?.[key];
+    return p && p[0] > 0 ? [x.h * 1000, p[1] / p[0]] : [x.h * 1000, null];
+  });
+}
+function ownMarks(id: string) {
+  return readings.filter(r => r.cur === id).slice(-72).map(r => [r.time.getTime(), r.src === 'ingame' ? gameMid(r) : typical(r.ask), r.src]);
+}
+const chartData = Object.fromEntries(ids.map(id => [id, {
+  name: allItems[id]?.name || name(id), unit: profile.get(id)?.unit || 'exalted',
+  histories: Object.fromEntries([league, ...pastLeagues].map(l => [l, historySeries(id, l)])),
+  hourly: hourly(id), marks: ownMarks(id), profile: profile.get(id) || null,
+}]));
+const newest = readings.reduce<Date | null>((m, r) => !m || r.time > m ? r.time : m, null);
+const markdown = await createSatteriMarkdownProcessor();
+const prose = timingNote.trim() ? (await markdown.render(timingNote)).code.replaceAll('<table>', '<div class="scroll"><table>').replaceAll('</table>', '</table></div>') : '';
+const codexProse = codexNotes.trim() ? (await markdown.render(codexNotes)).code.replaceAll('<table>', '<div class="scroll"><table>').replaceAll('</table>', '</table></div>') : '';
+---
+<Site title="Market timing · Fammerman's PoE2" current="timing">
+  <header class="title">
+    <div><h1>Market timing</h1><p>{timing.headline || 'How prices move by day and by hour in Path of Exile 2.'}</p></div>
+    <div class="stamp"><span>Analysis <b>{utc(timing.generatedAt)}</b></span><br/><span>Newest reading <b>{newest ? utc(newest) : 'none'}</b></span></div>
+  </header>
+
+  {timing.doNow?.length > 0 && <section class="action" aria-labelledby="now"><h2 id="now">Do this now</h2><ol>{[...timing.doNow].sort((a: any, b: any) => a.rank - b.rank).map((x: any) => <li><strong>{x.title}</strong><span>{x.detail}</span><small>{x.confidence} confidence</small></li>)}</ol></section>}
+
+  {timing.analyses?.length > 0 && <section class="two" aria-labelledby="two-title">
+    <h2 id="two-title">Two analyses, same data</h2>
+    <p class="soft lead">Claude and Codex each worked through the hourly exchange data on their own. Their findings side by side, then where they agree and where they differ.</p>
+    <div class="cols">{timing.analyses.map((a: any) => <article>
+      <h3>{a.by} <span class="muted">· {a.model}</span></h3>
+      <p class="head">{a.headline}</p>
+      <ul>{a.points.map((p: string) => <li>{p}</li>)}</ul>
+      <p class="how"><b>Method.</b> {a.method}</p>
+    </article>)}</div>
+    {timing.agreement && <div class="cols">
+      <div><h3>Both found</h3><ul>{timing.agreement.agree.map((p: string) => <li>{p}</li>)}</ul></div>
+      <div><h3>Where they differ</h3><ul>{timing.agreement.differ.map((p: string) => <li>{p}</li>)}</ul></div>
+    </div>}
+  </section>}
+
+  <section class="panel clock" aria-labelledby="clock-title">
+    <div class="ch"><h2 id="clock-title">League clock</h2><label class="control">Currency <select id="currency-select">{ids.map(id => <option value={id} selected={id === selected}>{chartData[id].name}</option>)}</select></label><label class="control" id="div-toggle" hidden><input type="checkbox" id="in-divines"/> in divines</label></div>
+    {ids.length ? <><div class="chartwrap"><svg id="league-chart" class="chart" role="img" aria-label="League-day prices in exalted"><title>League clock</title></svg><div id="league-tip" class="tip" hidden></div></div></> : <p class="empty">No comparable league history yet.</p>}
+  </section>
+
+  <section class="panel" aria-labelledby="hour-title">
+    <div class="ch"><h2 id="hour-title">Hour by hour</h2><span class="meta">Pacific time</span></div>
+    {ids.length ? <div class="hours"><div class="chartwrap"><svg id="hour-profile" class="chart" role="img" aria-label="Price movement by Pacific hour"><title>Hour by hour price movement</title></svg></div><p id="morning" class="finding"></p><div class="chartwrap"><svg id="hour-current" class="chart" role="img" aria-label="Last 72 hours of executed exchange prices"><title>Last 72 hours</title></svg></div><p class="legend"><span>● in-game reading</span><span>○ trade-site typical</span><span>line: executed exchange</span></p><p id="verdict" class="finding"></p></div> : <p class="empty">Hourly analysis will appear after comparable history arrives.</p>}
+  </section>
+
+  {timing.tested?.length > 0 && <section class="panel" aria-labelledby="tested-title"><div class="ch"><h2 id="tested-title">Buy and sell hours, tested</h2><span class="meta">Picked on one past league, checked on the other · Pacific time · % after removing the league-wide climb</span></div><div class="tw"><table><thead><tr><th>Currency</th><th>Picked on Forbidden Rites, checked on Runes of Aldur</th><th>Picked on Runes of Aldur, checked on Forbidden Rites</th><th class="n">Trading cost</th><th>Result</th></tr></thead><tbody>{[...timing.tested].sort((a: any, b: any) => (b.verdict === 'real edge after costs' ? 1 : 0) - (a.verdict === 'real edge after costs' ? 1 : 0)).map((t: any) => <tr><td><span class="cur">{icon(t.cur) && <img class="ic" src={icon(t.cur)} alt=""/>}<span>{t.name}</span></span></td>{t.rules.map((r: any) => <td>{hour(r.buy)} → {hour(r.sell)}{r.overnight ? ' next day' : ''} <span class:list={['n', r.mean > 0 ? 'pos' : 'neg']}>{signed(r.mean)}%</span> <span class="s">up {r.up}/{r.n} days{r.p != null ? `, p ${r.p < 0.001 ? '<0.001' : r.p.toFixed(3)}` : ''}</span></td>)}<td class="n">{!t.costPct ? '–' : `${fx(t.costPct)}%`}</td><td class:list={[t.verdict === 'real edge after costs' ? '' : 'muted']}>{t.verdict}</td></tr>)}</tbody></table></div><p class="note">{timing.statsMethod}</p></section>}
+
+  {timing.curves?.length > 0 &&<section class="panel"><div class="ch"><h2>How past leagues went from day 3</h2></div><div class="tw"><table><thead><tr><th>Currency</th>{pastLeagues.map(x => <th class="n">{x}<br/>day 3→7</th>)}{pastLeagues.map(x => <th class="n">{x}<br/>day 3→14</th>)}<th>Read</th><th>Note</th></tr></thead><tbody>{timing.curves.map((x: any) => <tr><td><span class="cur">{icon(x.cur) && <img class="ic" src={icon(x.cur)} alt=""/>}<span>{x.name || name(x.cur)}</span></span></td>{pastLeagues.map(l => <td class:list={['n', x.pastDay3to7Pct?.[l] >= 0 ? 'pos' : 'neg']}>{x.pastDay3to7Pct?.[l] == null ? '–' : signed(x.pastDay3to7Pct[l]) + '%'}</td>)}{pastLeagues.map(l => <td class:list={['n', x.pastDay3to14Pct?.[l] >= 0 ? 'pos' : 'neg']}>{x.pastDay3to14Pct?.[l] == null ? '–' : signed(x.pastDay3to14Pct[l]) + '%'}</td>)}<td>{x.verdict}</td><td class="soft">{x.note}</td></tr>)}</tbody></table></div></section>}
+  {timing.movers?.length > 0 && <section class="panel"><div class="ch"><h2>What's moving now</h2></div><div class="tw"><table><thead><tr><th>Category</th><th>Name</th><th class="n">7-day</th><th class="n">Value</th><th class="n">Volume / day</th><th>Note</th></tr></thead><tbody>{timing.movers.map((x: any) => <tr><td>{x.category}</td><td><span class="cur">{allItems[x.id]?.image && <img class="ic" src={allItems[x.id].image} alt=""/>}<span>{x.name}</span></span></td><td class:list={['n', x.change7dPct >= 0 ? 'pos' : 'neg']}>{signed(x.change7dPct)}%</td><td class="n">{fmt(x.valueDiv, ' div')}</td><td class="n">{fmt(x.volumeDiv, ' div')}</td><td class="soft">{x.note}</td></tr>)}</tbody></table></div></section>}
+  {timing.gaps?.length > 0 && <section class="panel"><div class="ch"><h2>In-game vs trade site</h2></div><div class="tw"><table><thead><tr><th>Currency</th><th class="n">In-game</th><th class="n">Trade site</th><th>At</th><th>Note</th></tr></thead><tbody>{timing.gaps.map((x: any) => <tr><td>{x.cur}</td><td class="n">{fmt(x.ingame)}</td><td class="n">{fmt(x.trade)}</td><td>{x.at}</td><td class="soft">{x.note}</td></tr>)}</tbody></table></div></section>}
+  {prose && <section class="reader" set:html={prose} />}
+  {codexProse && <details class="reader codex"><summary>Codex's full write-up (GPT-6.3 Astra)</summary><div set:html={codexProse} /></details>}
+  {timing.cautions?.length > 0 && <section class="cautions"><h2>Keep in mind</h2><ul>{timing.cautions.map((x: string) => <li>{x}</li>)}</ul></section>}
+  <footer class="site"><span>Data: GGG Currency Exchange feed (hourly), poe.ninja (daily), pathofexile.com trade and the in-game exchange read off the screen.</span><span>Hourly prices: GGG Currency Exchange feed.</span></footer>
+</Site>
+
+<script type="application/json" id="timing-data" set:html={JSON.stringify({ chartData, league, pastLeagues, today: timing.leagueDay || 1, timeOfDay: timing.timeOfDay || {} })}></script>
+
+<script>
+  const data = JSON.parse(document.querySelector('#timing-data')?.textContent || '{}');
+  const sel = document.querySelector('#currency-select'); const toggle = document.querySelector('#in-divines');
+  const root = document.querySelector('#div-toggle'); let id = sel?.value; let divines = false;
+  const esc = (s) => String(s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+  const path = (pts, X, Y) => pts.filter(p => p.rate > 0).map((p,i) => `${i?'L':'M'}${X(p.day).toFixed(1)},${Y(p.rate).toFixed(1)}`).join('');
+  function clock() { const svg = document.querySelector('#league-chart'); if (!svg || !data.chartData[id]) return; const d=data.chartData[id], W=svg.clientWidth||700,H=270,L=40,R=16,T=24,B=238; const raw=[data.league,...data.pastLeagues].map(l=>[l,(d.histories[l]||[]).filter(p=>p.day<=21)]); const series=raw.map(([l,pts])=>[l, divines&&id!=='divine' ? pts.map(p=>{const q=(data.chartData.divine?.histories[l]||[]).find(x=>x.day===p.day);return {...p,rate:q?.rate?p.rate/q.rate:p.rate}}) : pts]); const vals=series.flatMap(x=>x[1].map(p=>p.rate)); if(!vals.length){svg.innerHTML='';return} const mx=Math.max(...vals),mn=Math.min(...vals), lo=Math.log(mn*.85),hi=Math.log(mx*1.15), X=x=>L+(x-1)/20*(W-L-R), Y=v=>B-(Math.log(v)-lo)/(hi-lo)*(B-T); svg.setAttribute('viewBox',`0 0 ${W} ${H}`); let s=''; [mn,mx].forEach(v=>s+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--grid)"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end">${v.toPrecision(3)}</text>`); const today=Math.min(21,data.today||1); s+=`<line x1="${X(today)}" x2="${X(today)}" y1="${T}" y2="${B}" stroke="var(--accent)" stroke-dasharray="3 3"/><text x="${X(today)}" y="14" text-anchor="middle" class="lab">today, day ${today}</text>`; series.forEach(([l,pts],i)=>{const c=i===0?'var(--accent)':i===1?'var(--chart-1)':'var(--chart-2)';s+=`<path d="${path(pts,X,Y)}" fill="none" stroke="${c}" stroke-width="${i?'1.5':'2.5'}"/><text x="${W-R}" y="${Y(pts.at(-1)?.rate||mn)-5}" text-anchor="end" class="lab">${esc(i?l:'This league')}</text>`}); s+=`<text x="${L}" y="${H-7}">day 1</text><text x="${W-R}" y="${H-7}" text-anchor="end">day 21 · ${divines&&id!=='divine'?'divines':'exalted'}</text>`; svg.innerHTML=s; svg.setAttribute('aria-label',`${d.name} by league day; current league in gold, past leagues compared`); }
+  function hourProfile(){const svg=document.querySelector('#hour-profile'),d=data.chartData[id],p=d?.profile;if(!svg)return;if(!p){svg.innerHTML='';document.querySelector('#morning').textContent='No comparable hourly profile yet.';return}const W=svg.clientWidth||700,H=190,L=32,R=12,T=18,B=152,X=h=>L+h/24*(W-L-R),max=Math.max(1,...[...(p.byHourPct||[]),...(p.byHourNow||[])].map(Math.abs).filter(Number)),Y=v=>T+(max-v)/(max*2)*(B-T);let s=`<rect x="${X(9)}" y="${T}" width="${X(15)-X(9)}" height="${B-T}" fill="var(--raised)"/><rect x="${X(17)}" y="${T}" width="${X(23)-X(17)}" height="${B-T}" fill="var(--raised)"/><line x1="${L}" x2="${W-R}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--grid)"/>`;(p.byHourPct||[]).forEach((v,h)=>{if(v==null)return;const y=Y(v),z=Y(0);s+=`<rect x="${X(h)+1}" y="${Math.min(y,z)}" width="${Math.max(2,X(h+1)-X(h)-2)}" height="${Math.abs(z-y)}" fill="var(--chart-2)"/>`});const now=(p.byHourNow||[]).map((v,h)=>v==null?null:{day:h,rate:v}).filter(Boolean);s+=`<path d="${path(now,X,Y)}" fill="none" stroke="var(--accent)" stroke-width="2"/>`;(p.volumeShareByHour||[]).forEach((v,h)=>s+=`<rect x="${X(h)}" y="${B-v/Math.max(...p.volumeShareByHour)*18}" width="${X(h+1)-X(h)}" height="${v/Math.max(...p.volumeShareByHour)*18}" fill="var(--soft)" opacity=".2"/>`);[0,6,12,18,24].forEach(h=>s+=`<text x="${X(h)}" y="${H-6}" text-anchor="middle">${h===0||h===24?'12 am':h===12?'12 pm':h<12?h+' am':(h-12)+' pm'}</text>`);s+=`<text x="${L-4}" y="${Y(max)+4}" text-anchor="end">+${max.toFixed(0)}%</text><text x="${L-4}" y="${Y(0)+4}" text-anchor="end">0</text><text x="${L-4}" y="${Y(-max)+4}" text-anchor="end">−${max.toFixed(0)}%</text><text x="${(X(9)+X(15))/2}" y="${T-5}" text-anchor="middle">EU evening</text><text x="${(X(17)+X(23))/2}" y="${T-5}" text-anchor="middle">NA evening</text>`;const lab=(h,t)=>{const v=p.byHourPct[h];if(v==null)return;s+=`<text class="lab" x="${X(h+.5)}" y="${v>=0?Y(v)-5:Y(v)+13}" text-anchor="middle">${t}</text>`};lab(p.cheapestHours?.[0],'cheapest');lab(p.dearestHours?.[0],'dearest');svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=s;const m=p.morningToNight||{},unit=divines&&id!=='divine'?' divines':' exalted';document.querySelector('#morning').textContent=`Buying 8–10 am, selling 8–11 pm: median ${m.medianPct==null?'–':(m.medianPct>=0?'+':'')+m.medianPct+'%'} in exalted${m.medianPctInDivines!=null?', '+(m.medianPctInDivines>=0?'+':'')+m.medianPctInDivines+'% in divines':''}, up on ${m.wins??'–'} of ${m.days??'–'} days${m.detrendedPct!=null?'; with the league-wide climb removed: '+(m.detrendedPct>=0?'+':'')+m.detrendedPct+'%':''}. ${p.verdict||''}`;}
+  function current(){const svg=document.querySelector('#hour-current'),d=data.chartData[id];if(!svg||!d)return;const pts=d.hourly.filter(x=>x[1]>0).map(x=>({day:x[0],rate:x[1]}));if(!pts.length){svg.innerHTML='';return}const W=svg.clientWidth||700,H=190,L=40,R=12,T=16,B=154,mn=Math.min(...pts.map(x=>x.rate)),mx=Math.max(...pts.map(x=>x.rate)),X=x=>L+(x-pts[0].day)/(pts.at(-1).day-pts[0].day||1)*(W-L-R),Y=v=>B-(v-mn*.98)/(mx*1.02-mn*.98||1)*(B-T);let s=`<path d="${path(pts,X,Y)}" fill="none" stroke="var(--accent)" stroke-width="2"/>`;d.marks.forEach(([t,v,src])=>{if(v>0)s+=src==='ingame'?`<circle cx="${X(t)}" cy="${Y(v)}" r="3" fill="var(--chart-1)"/>`:`<circle cx="${X(t)}" cy="${Y(v)}" r="3" fill="var(--surface)" stroke="var(--chart-1)"/>`});s+=`<text x="${L-4}" y="${Y(mx)+4}" text-anchor="end">${mx.toPrecision(3)}</text><text x="${L-4}" y="${Y(mn)+4}" text-anchor="end">${mn.toPrecision(3)}</text>`;s+=`<text x="${L}" y="${H-6}">${new Date(pts[0].day).toLocaleDateString(undefined,{month:'short',day:'numeric'})}</text><text x="${W-R}" y="${H-6}" text-anchor="end">now · exalted</text>`;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=s;}
+  function draw(){divines=toggle?.checked||false;root.hidden=id==='divine';clock();hourProfile();current();document.querySelector('#verdict').textContent=[data.timeOfDay?.verdict, data.timeOfDay?.needed].filter(Boolean).join(' ');}
+  sel?.addEventListener('change',()=>{id=sel.value;draw()});toggle?.addEventListener('change',draw);new ResizeObserver(draw).observe(document.querySelector('main'));document.querySelector('#league-chart')?.addEventListener('pointermove',e=>{const svg=e.currentTarget, box=svg.getBoundingClientRect(), day=Math.max(1,Math.min(21,Math.round(1+(e.clientX-box.left-40)/(box.width-56)*20))), d=data.chartData[id], values=[data.league,...data.pastLeagues].map(l=>{const p=(d.histories[l]||[]).find(x=>x.day===day);return p?`${l}: ${p.rate.toPrecision(4)} ex`:null}).filter(Boolean); const tip=document.querySelector('#league-tip');if(values.length){tip.hidden=false;tip.textContent=`Day ${day} · ${values.join(' · ')}`;tip.style.left=`${Math.max(8,e.clientX-box.left-80)}px`;tip.style.top=`${Math.max(4,e.clientY-box.top-35)}px`}});draw();
+</script>
+
+<style>
+  .panel,.action { background:var(--surface); border-radius:var(--radius); margin:0 0 var(--gap); min-width:0; } .action h2 { margin:0; padding:16px 20px 8px; font-size:16px; font-weight:600; }.action ol { margin:0; padding:0 20px 10px 44px; }.action li { padding:10px 0 12px 4px; border-top:1px solid var(--rule); }.action strong,.action span,.action small { display:block; }.action span { color:var(--soft); margin-top:2px; }.action small { color:var(--muted); margin-top:3px; }.action li::marker { color:var(--accent); font-weight:600; }.control { color:var(--muted); font-size:12px; display:flex; align-items:center; gap:7px; }.control select { background:var(--ground); color:var(--text); border:1px solid var(--control); border-radius:3px; padding:4px 24px 4px 7px; font:inherit; }.control input { accent-color:var(--accent); }.chartwrap { position:relative; padding:6px 12px 12px; }.chart { display:block; width:100%; height:auto; overflow:visible; }.chart :global(text) { fill:var(--muted); font:11px "Public Sans",system-ui,sans-serif; }.chart :global(.lab) { fill:var(--soft); paint-order:stroke; stroke:var(--surface); stroke-width:3px; }.tip { position:absolute; background:var(--raised); border:1px solid var(--control); padding:5px 7px; font-size:12px; pointer-events:none; }.empty { margin:0; padding:16px 20px 20px; color:var(--muted); }.finding { margin:0; padding:0 20px 13px; color:var(--soft); }.legend { display:flex; gap:14px; flex-wrap:wrap; margin:0; padding:0 20px 13px; color:var(--muted); font-size:12px; }.reader { max-width:70ch; font-size:16px; color:#d2d2d5; line-height:1.65; overflow-wrap:anywhere; }.reader :global(h2) { color:var(--text); font-size:21px; margin:42px 0 14px; padding-top:22px; border-top:1px solid var(--control); }.reader :global(h3) { color:var(--text); font-size:18px; margin:30px 0 8px; }.reader :global(strong) { color:var(--text); }.reader :global(.scroll) { overflow-x:auto; }.reader :global(th),.reader :global(td) { white-space:normal; vertical-align:top; }.cautions { max-width:70ch; }.cautions h2 { font-size:18px; }.cautions li { color:var(--soft); margin:6px 0; } @media(max-width:640px){.ch { padding-left:16px;padding-right:16px; }.control { width:100%; }.chartwrap { padding-left:4px;padding-right:4px; }.chart :global(text) { font-size:10px; }.action ol { padding-left:38px; }.reader { font-size:15px; }}
+  .tw { overflow-x:auto; } .panel { overflow:hidden; }
+  .two { margin:0 0 var(--gap); } .two > h2 { font-size:16px; font-weight:600; margin:28px 0 4px; } .two .lead { margin:0 0 14px; max-width:78ch; }
+  .two .cols { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1px; background:var(--rule); margin-bottom:1px; }
+  .two .cols > * { background:var(--surface); padding:16px 20px 18px; min-width:0; }
+  .two h3 { margin:0 0 8px; font-size:15px; font-weight:600; } .two .head { margin:0 0 10px; color:var(--text); font-size:15px; line-height:1.5; }
+  .two ul { margin:0; padding-left:1.2em; color:var(--soft); line-height:1.55; } .two li { margin:5px 0; }
+  .two .how { margin:12px 0 0; color:var(--muted); font-size:12px; line-height:1.5; } .two .how b { color:var(--soft); font-weight:500; }
+  .codex { margin-top:28px; } .codex summary { cursor:pointer; color:var(--soft); font-size:15px; padding:10px 0; border-top:1px solid var(--control); } .codex summary:hover { color:var(--text); }
+  @media(max-width:900px){ .two .cols { grid-template-columns:1fr; } }
+</style>
