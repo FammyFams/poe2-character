@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fammerman – Deadeye coaching report (12 Dec 2026)</title>
+<style>
+  :root{--bg:#0c0a08;--panel:#17130f;--panel2:#1f1a14;--line:#3a2f22;--gold:#d2a85a;--gold2:#f0cf8a;--text:#e2d8c6;--muted:#a69a85;--red:#d8574a;--green:#7fbf6a;--amber:#e0a640;--fire:#e06a3a;--cold:#5aa6e0;--light:#e8d24a;--chaos:#b05ad0}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 Georgia,"Times New Roman",serif}
+  .wrap{max-width:1050px;margin:0 auto;padding:18px}
+  h1,h2,h3{color:var(--gold);font-weight:normal;letter-spacing:.03em}
+  h1{font-size:1.9rem;margin:.2em 0;color:var(--gold2)}
+  h2{font-size:1.45rem;border-bottom:1px solid var(--line);padding-bottom:6px;margin-top:2.2em}
+  h3{font-size:1.12rem;margin:1.3em 0 .4em}
+  a{color:#e9c27a}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:12px 0}
+  .verdict{background:linear-gradient(90deg,#2a1d10,#17130f);border-left:4px solid var(--gold);padding:12px 16px;border-radius:6px;font-size:1.08rem}
+  .meta{color:var(--muted);font-size:.95rem}
+  .tile{background:#060504;border:1px solid #4a3b28;border-radius:6px;padding:4px;display:inline-flex;align-items:center;justify-content:center;min-width:56px;height:60px;vertical-align:middle}
+  .tile img{max-height:52px;max-width:52px}
+  .thumb{border:1px solid var(--line);border-radius:6px;max-width:100%;height:auto}
+  .thumbs{display:flex;flex-wrap:wrap;gap:10px}
+  .thumbs a img{width:220px;height:auto;border:1px solid var(--line);border-radius:6px}
+  table{width:100%;border-collapse:collapse;margin:8px 0;font-size:.95rem}
+  th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}
+  th{color:var(--gold);font-weight:normal;background:var(--panel2)}
+  .scroll{overflow-x:auto}
+  .fix{display:flex;gap:14px;align-items:flex-start}
+  .fix .num{font-size:2rem;color:var(--gold2);min-width:34px;text-align:center}
+  .tag{display:inline-block;padding:1px 8px;border-radius:10px;font-size:.82rem;white-space:nowrap}
+  .keep{background:#1f3a1c;color:#a8e094}.soon{background:#4a3a12;color:#f0d38a}.now{background:#4a1a16;color:#f2a39a}
+  .bar{position:relative;height:18px;background:#26201a;border-radius:4px;overflow:hidden;margin:3px 0 10px}
+  .bar span{position:absolute;left:0;top:0;bottom:0;border-radius:4px}
+  .bar .cap{position:absolute;top:0;bottom:0;width:2px;background:#fff8}
+  .resrow{display:grid;grid-template-columns:120px 1fr 160px;gap:10px;align-items:center}
+  .neg{color:var(--red)} .ok{color:var(--green)} .warn{color:var(--amber)}
+  .small{font-size:.88rem;color:var(--muted)}
+  ul.check{list-style:none;padding-left:0} ul.check li{margin:8px 0;padding-left:28px;position:relative}
+  ul.check li:before{content:"☐";position:absolute;left:4px;color:var(--gold)}
+  .listing{display:flex;gap:10px;align-items:flex-start;background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:8px;margin:6px 0}
+  .listing img{width:48px;height:auto;max-height:64px;background:#060504;border-radius:4px;padding:2px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .stat{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:8px 10px}
+  .stat b{color:var(--gold2);font-size:1.25rem;font-weight:normal}
+  code{background:#26201a;padding:1px 5px;border-radius:4px;font-size:.9em}
+  @media (max-width:700px){.grid2{grid-template-columns:1fr}.resrow{grid-template-columns:90px 1fr;}.resrow .rv{grid-column:1/3;margin-top:-8px}.fix{flex-direction:column}.thumbs a img{width:100%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- 1. HEADER -->
+<header>
+  <h1>fammerman · Deadeye · Level 40</h1>
+  <div class="meta">Ziggurat Encampment (Act 3 town, area level 44) · League: Conquerors of Wraeclast (patch 1.0) · Captured 12 Dec 2026, 19:49</div>
+  <p class="verdict"><b>Verdict:</b> Your damage is fine (Lightning Arrow ~745 DPS). What's killing you is a small, glassy character: <b>685 life, only 44 energy shield, −3% lightning and 7% cold resistance</b>. You've died 10 times since the last report. About <b>10 exalted</b> of cheap gear and one free shrine fix most of this, and every swap keeps or raises your item rarity.</p>
+  <div class="grid2">
+    <div class="stat">Life <b>685</b> · ES <b>44</b> · Mana <b>289</b> · Spirit <b>160</b></div>
+    <div class="stat">Str <b>29</b> · Dex <b>203</b> · Int <b>28</b> · Evasion <b>16%</b> · Armour <b>4%</b></div>
+  </div>
+</header>
+
+<!-- 2. TOP 3 -->
+<h2>Do these 3 things next</h2>
+
+<div class="panel fix">
+  <div class="num">1</div>
+  <div>
+    <h3 style="margin-top:0">Fix lightning resistance: a free shrine plus a 3-exalted belt</h3>
+    <p><b>Why:</b> Lightning is at <span class="neg">−3%</span> against a 75% cap, and cold is at 7%. Your gear gives exactly +17% to both, and the sheet shows cold 17 → 7 and lightning 17 → −3. The only explanation that fits both numbers (and fire's 100 → 90) is this: the game has taken 20% for the two act bosses you've killed, and you have the Act 1 cold bonus and the Act 3 fire bonus, but <b>not the Act 2 lightning bonus</b>.</p>
+    <p><b>How:</b></p>
+    <ul>
+      <li><b>Free +10% lightning resistance:</b> waypoint back to Act 2, The Spires of Deshar, and click the <b>Sisters of Garukhan shrine</b>. Maxroll's 1.0 list of permanent campaign bonuses puts it there. I'm working this out from your numbers, so if the shrine is already used, nothing is lost.</li>
+      <li><span class="tile"><img src="assets/fammerman-2026-12-12_1952/gear-belt.png" alt="Belt"></span> <b>Buy the belt "Rift Bind" (Ornate Belt) for 3 exalted:</b> +62 life, +19% cold, +22% lightning, 4.4 life regen, and <b>2 charm slots</b>, so you keep all 3 charms. Your current Skull Lock belt has no life and no resistances. <a href="https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA5WRwWrDMAyG30XnUDq2XfoqowTVVlKBJqe2XFqC331KekkZG9QX2fp_fVjSDMXQaoHDDGkyTgoHSCqsBK1bRde-ZrD7RC6hRuhgYDHKD4Gjp6dCNabdI_SWDKUXHsi9V5RKC_6bnf2xd2rkgichLxxQCrXuH0pIEvtMhf0rGn4D3z5fBAqPZ1PW8WXqsR03rc-Q6dJvnpurXGVF4c07fm_NYcv8_nBnzGz3pw1o0qp8qesSAhqNKT87MAQqxbO7E4lBW84Pn-J1Bc0BAAA">Belt search</a>. Requires level 36.</li>
+      <li><b>Swap your Ruby Charm for a Topaz Charm.</b> The Ruby Charm gives fire resistance when you're hit by fire, but your fire is already over the cap (90%). A Topaz Charm does the same for lightning. Look for one at vendors or on trade; it should cost almost nothing.</li>
+    </ul>
+    <p class="small">Result: lightning goes from −3% to about +29%, or +39% with the shrine. Cold goes from 7% to 26%.</p>
+  </div>
+</div>
+
+<div class="panel fix">
+  <div class="num">2</div>
+  <div>
+    <h3 style="margin-top:0"><span class="tile"><img src="assets/fammerman-2026-12-12_1952/gear-boots.png" alt="Boots"></span> New boots for 1 exalted: movement speed, +83 life, and double the rarity</h3>
+    <p><b>Why:</b> Your Kraken Sole boots are item level 18. They have 0% movement speed, only +13 life and no resistances. You still haven't replaced them since the last report.</p>
+    <p><b>How:</b> buy <b>"Domination Pace" (Lizardscale Boots), 1 exalted:</b> 15% movement speed, +96 life, <b>14% rarity (yours: 7%)</b>, +17% lightning, +63 stun threshold. Requires level 33. <a href="https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA5WR3Y6DIBCF32Wujal_sfVVNg2hOtpJKFgYmjaGd1-0e6Gxu8lyA8M58wXmTOBYsnfQTGBGJqOhAaMVaYSQLGLUvibg14hRkrqDBHpSjPYtUBev8TkqaonTuUHkeXWoiqKu6uh9SOVxxt8osrNDpHbk5EVhbOylchiSH8ro0HcmfW-CDUslFPW4o-TVvynDlTXpQVh0FB-p2z01-4u6_WFxyuryeMrKfEc5foCcw3k1tAks3sWqXB3VQy0k-YSmLEKIsHnyv7ittMSvTXbaaK_p7pf4Wsk4GLt1SHsz3qYXY2K0YV7fOF1R1wUCAAA">Boots search with rarity</a>.<br>
+    If you'd rather have more resistance than speed, the other 1-exalted pair, <b>"Gloom Trail"</b>, has 10% movement speed, +83 life, 10% rarity, +25% lightning and +9% cold.</p>
+    <p class="small">You lose the old boots' +11 Dex, which doesn't matter: you have 203 Dex and Lightning Arrow needs 65.</p>
+  </div>
+</div>
+
+<div class="panel fix">
+  <div class="num">3</div>
+  <div>
+    <h3 style="margin-top:0"><span class="tile"><img src="assets/fammerman-2026-12-12_1952/gear-amulet.png" alt="Amulet"></span><span class="tile"><img src="assets/fammerman-2026-12-12_1952/gear-helmet.png" alt="Helmet"></span> Replace the level-8 amulet and the helmet that has no life (about 6 exalted)</h3>
+    <p><b>Why:</b> The Apocalypse Collar is item level 8 with only mana, mana regen and +6 Str. The Brood Glance helmet has no life at all, and its 20% fire is wasted because fire is already over the cap.</p>
+    <p><b>How:</b></p>
+    <ul>
+      <li><b>Amulet "Morbid Locket", ~5 exalted (1 chaos):</b> +69 life, +10% all elemental resistances, <b>12% rarity</b>, 11% of damage taken recouped as life. Requires level 30. <a href="https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA5WQ0WrDMAxF_0XPIdA2Y21-ZZSgJsoQKHZqy6Ul-N8np3tIGYPNL5Z0rw72XSAqaorQLuBnZe-gBe-EHUGuVtG0jwX0MZNJ6AaoYGRRCk-BBxvTfRbuWeuy0B1Ou_fmeNo1e_PeUBIV_MTGPhp04IgXIdsbUSLl6hsyR0qDr59Xp15ROuGRfkD2b_-kkNBErlSBItsbXf9H6jmfN99dINC127SbUm6yovAObXPI2WAls1_cAQPr4yV1511yfE1r8D0qffrw6sC-pxhtWuOUhBRyOV-US25zwwEAAA">Amulet search</a></li>
+      <li><b>Helmet "Beast Crown" (Visored Helm), 1 exalted:</b> +74 life, <b>14% rarity (yours: 13%)</b>, +20% cold. Requires level 26, and it's a Str/Dex base, so you should meet its requirements easily. <a href="https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA32Q3WrDMAyF30XXISxtYGtfZZSgxcomUOzUlktL8LtPSW9SutU3_jlHHz5nhqSoOcFxhjApBw9HCF7YE5RqFU37nEFvE5mE3kEFA4tSvAvs7HlKlF2o71unQVE64YHMe0HJtOBHNnb7ZlTHCb-EbHBASVSqF5Q-iOsiJbav-P4ZuHsFpOsk3LPWS45uf2je249D0-6eKM1flFM5baLOEOncba6bo1xkReHVEu5LMdjS1z_uiJH19tC4Dz57Pue19B6VvkN8dGAcQ471D8lICmVZv7clGIC8AQAA">Helmet search</a></li>
+    </ul>
+    <p class="small">Attribute check: without the old amulet's +6 Str you drop to 23 Str. That still lets you run 4 Str supports, and you use 2. Don't buy the Int-based helmets (Gold Circlet and the like) at your 28 Int; you probably can't wear them.</p>
+  </div>
+</div>
+
+<p class="panel"><b>All three together:</b> life goes from 685 to <b>about 970</b> (before any % life from your tree). Lightning goes from −3% to about <b>46%</b> (56% with the shrine), and cold from 7% to about <b>56%</b>. Fire stays capped at 75% (80% uncapped). Movement speed goes from 0% to 15%. <b>Rarity goes from 53% to 73%.</b> The cost is about 10 exalted.</p>
+
+<!-- 3. DEFENSES -->
+<h2>Defenses</h2>
+<div class="panel">
+  <div class="grid2">
+    <div class="stat">Life <b>685</b> <span class="small">(was 571 at level 31)</span><br><span class="small">Regen 7.7/s. Flask: 710 life over 3.5 s.</span></div>
+    <div class="stat">Energy shield <b>44</b> <span class="small">(was 112: you swapped the ES body armour for Enfolding Dawn's +100 Spirit)</span></div>
+    <div class="stat">Evasion <b>16%</b> chance · Armour <b>4%</b><br><span class="small">Town numbers. Wind Dancer (up to +30% evasion) and Ghost Dance only work in combat.</span></div>
+    <div class="stat">Item rarity total <b>53%</b><br><span class="small">Helmet 13 + left ring 11+7 + right ring 7 + gloves 8 + boots 7</span></div>
+  </div>
+
+  <h3>Resistances (cap 75%)</h3>
+  <div class="resrow"><span style="color:var(--fire)">Fire</span><div class="bar"><span style="width:75%;background:var(--fire)"></span><i class="cap" style="left:75%"></i></div><span class="rv ok">75% (90% uncapped)</span></div>
+  <div class="resrow"><span style="color:var(--cold)">Cold</span><div class="bar"><span style="width:7%;background:var(--cold)"></span><i class="cap" style="left:75%"></i></div><span class="rv warn">7%: 68 short</span></div>
+  <div class="resrow"><span style="color:var(--light)">Lightning</span><div class="bar"><span style="width:1%;background:var(--red)"></span><i class="cap" style="left:75%"></i></div><span class="rv neg">−3%: 78 short</span></div>
+  <div class="resrow"><span style="color:var(--chaos)">Chaos</span><div class="bar"><span style="width:0%;background:var(--chaos)"></span><i class="cap" style="left:75%"></i></div><span class="rv">0%: fine for the campaign</span></div>
+  <p class="small">The white line marks the 75% cap.</p>
+
+  <p><b>Next penalty:</b> each act boss permanently takes away another 10% of all elemental resistances, building to −60% by the end of the six acts. You're at −20% now, so beating the Act 3 boss takes you to −30%. If nothing changes, that puts lightning at <b>−13%</b> and cold at <b>−3%</b>. That's why fix #1 comes first. Act 4's Halls of the Dead trials then let you pick +5% fire, cold or lightning instead of an attribute; pick lightning and cold.</p>
+
+  <h3>Other gaps</h3>
+  <ul>
+    <li><b>Life flask:</b> the capture shows <b>0 of 75 charges</b>. Refill it at the town well before you go out. You've died right after zoning in several times.</li>
+    <li><b>Mana flask:</b> its "Aged" mod <i>removes 15% of the mana recovered from your life</i>, which costs you about 40 life per drink. Swap it for any Colossal mana flask without that line when you see one.</li>
+    <li><b>Stun:</b> the Stone Charm (can't be stunned) covers it. Domination Pace adds +63 stun threshold.</li>
+    <li><b>Chaos:</b> 0% is normal at this stage. Ignore it until you reach maps.</li>
+  </ul>
+</div>
+
+<!-- 4. DAMAGE -->
+<h2>Damage</h2>
+<div class="panel">
+  <div class="thumbs">
+    <a href="assets/fammerman-2026-12-12_1952/gems-1.jpg" target="_blank"><img src="assets/fammerman-2026-12-12_1952/gems-1.jpg" alt="Skill gems panel 1"></a>
+    <a href="assets/fammerman-2026-12-12_1952/gems-2.jpg" target="_blank"><img src="assets/fammerman-2026-12-12_1952/gems-2.jpg" alt="Skill gems panel 2"></a>
+    <a href="assets/fammerman-2026-12-12_1952/gems-3.jpg" target="_blank"><img src="assets/fammerman-2026-12-12_1952/gems-3.jpg" alt="Skill gems panel 3"></a>
+  </div>
+  <p class="small">Click a picture to open it full size. Support gem capacity: Str 2/5, Dex 10/40, Int 4/5. Each support needs 5 of its attribute, so you have room for 3 more Str, 30 more Dex and just <b>1 more Int</b> support.</p>
+
+  <div class="scroll"><table>
+    <tr><th></th><th>Skill (key)</th><th>Level</th><th>Supports (read from the tooltips)</th><th>Verdict</th></tr>
+    <tr><td><span class="tile"><img src="assets/fammerman-2026-12-12_1952/skill-LMB.png" alt="Lightning Arrow"></span></td><td><b>Lightning Arrow</b> (left mouse)<br><span class="small">DPS 745 · 20 mana</span></td><td>10</td><td>Chain II · Rapid Attacks I · Elemental Armament II</td><td>Good. It's full at 3 sockets. A <b>Greater Jeweller's Orb</b> adds a 4th, then put <b>Lightning Attunement</b> in it (25% of damage gained as extra lightning; costs 1 Dex slot, and you have 30 spare).</td></tr>
+    <tr><td><span class="tile"><img src="assets/fammerman-2026-12-12_1952/skill-Q.png" alt="Lightning Rod"></span></td><td><b>Lightning Rod</b> (Q)<br><span class="small">DPS 120</span></td><td>10</td><td>Multishot I · Lightning Attunement</td><td>Fine. Drop a few rods before bosses so your Lightning Arrow beams chain into them.</td></tr>
+    <tr><td><span class="tile"><img src="assets/fammerman-2026-12-12_1952/skill-RMB.png" alt="Barrage"></span></td><td><b>Barrage</b> (right mouse)</td><td>7</td><td>Perpetual Charge · Heightened Charges</td><td><span class="warn">Check this.</span> Both supports only do something when Barrage uses up <b>Frenzy Charges</b>. If you never see Frenzy Charges by your life globe, they do nothing. The (older, patch 0.4) Maxroll leveling guide uses cooldown and extra-use supports instead (Cooldown Recovery, Second Wind).</td></tr>
+    <tr><td><span class="tile"><img src="assets/fammerman-2026-12-12_1952/skill-E.png" alt="Voltaic Mark"></span></td><td><b>Voltaic Mark</b> (E)</td><td>9</td><td>Mark of Siphoning I · <i>empty</i></td><td><span class="warn">Swap.</span> Mark of Siphoning leeches mana from <b>physical</b> damage, but Lightning Arrow turns almost all physical damage into lightning, so it does close to nothing. Taking it out frees your last-but-one Int slot.</td></tr>
+    <tr><td></td><td><b>Herald of Thunder</b> (always on)<br><span class="small">DMG 121</span></td><td>10</td><td>Lightning Attunement · Shock · Elemental Armament II</td><td>Good setup. Shock helps it go off, because it needs kills on shocked enemies.</td></tr>
+    <tr><td></td><td><b>Wind Dancer</b> (always on)</td><td>6</td><td>Maim · Living Lightning I</td><td>Keep it: up to +30% more evasion.</td></tr>
+    <tr><td></td><td><b>Ghost Dance</b> (always on)</td><td>6</td><td>Precision I (+10 Spirit) · <i>empty</i></td><td>Keep it. It refills ES from your evasion when you're hit.</td></tr>
+    <tr><td></td><td>Spark</td><td>1</td><td>Shock Conduction I · Innervate</td><td>Not on your skill bar, so it's unused. Take these two supports out (it frees an Int slot). Innervate also <i>halves</i> shock chance, which works against Herald.</td></tr>
+    <tr><td></td><td>Bow Shot / Projected Mirage</td><td>10 / 10</td><td>none</td><td>Not on your bar. Ignore them.</td></tr>
+  </table></div>
+
+  <h3>Spirit (worked out from the gem panel, not the town HUD)</h3>
+  <p>Total <b>160</b>: 100 from Enfolding Dawn, plus 30 + 30 from campaign bosses. Reserved: Herald of Thunder 30, Ghost Dance 30 + 10 for Precision, Wind Dancer 30, which makes <b>at least 100</b>. Herald's two supports with 120% cost multipliers may push its reservation to about 43, so <b>roughly 45–60 Spirit is sitting unused</b>. Maxroll's 1.0 Lightning Arrow guide suggests <b>Tame Beast</b> for spare Spirit (a captured beast companion; one with a Haste aura is best). <b>Never take off Enfolding Dawn</b> without a replacement, or you lose 100 Spirit and all three buffs turn off.</p>
+
+  <h3>Weapon and quiver</h3>
+  <p><span class="tile"><img src="assets/fammerman-2026-12-12_1952/gear-weapon.png" alt="Widowhail"></span> <b>Widowhail</b> with a 225% roll makes your quiver's stats 3.25× as strong. Your <span class="tile"><img src="assets/fammerman-2026-12-12_1952/gear-quiver.png" alt="Quiver"></span> Skull Skewer quiver adds 1–21 lightning, 7–13 fire and 9% attack speed. With Widowhail that comes to about 3–68 lightning, 23–42 fire and 29% attack speed. Keep the bow.</p>
+  <p><b>Honest note on quivers:</b> the cheap 5-exalted quivers on trade (Skull Rod, Havoc Bolt) add <i>less</i> total flat damage than yours (about 16–18 average per hit against your 21). They only win on attack speed. The real upgrade is <b>Horror Dart</b> (~30 ex: 1–38 lightning, 12–20 cold, 3–5 fire, 11% attack speed), which is about double your flat damage. It needs <b>level 43</b>, so it's for later.</p>
+</div>
+
+<!-- 5. GEAR TABLE -->
+<h2>Gear, slot by slot</h2>
+<div class="panel scroll">
+<table>
+  <tr><th></th><th>Slot</th><th>Item</th><th>Call</th><th>Look for on the next one</th></tr>
+  <tr><td><span class="tile"><img src="assets/fammerman-2026-12-12_1952/gear-weapon.png" alt="Weapon"></span></td><td>Bow</td><td>Widowhail (225% quiver bonus)</td><td><span class="tag keep">Keep</span></td><td>Keep it until much later.</td></tr>
+  <tr><td><span class="tile"><img src="assets/fammerman-2026-12-12_1952/gear-quiver.png" alt="Quiver"></span></td><td>Quiver</td><td>Skull Skewer: 1–21 lightning, 7–13 fire, 9% attack speed, +16 Dex</td><td><span class="tag soon">Upgrade at 43</span></td><td>Flat lightning, cold or fire to attacks (as much as you can get, ideally 30+ average total) and 10%+ attack speed.</td></tr>
+  <tr><td><span class="tile"><img src="assets/fammerman-2026-12-12_1952/gear-helmet.png" alt="Helmet"></span></td><td>Helmet</td><td>Brood Glance: 13% rarity, +20% fire, evasion, mana, <b>no life</b></td><td><span class="tag now">Replace now</span></td><td>+60 life or more, 13%+ rarity, cold and/or lightning resistance. Str/Dex or Dex base.</td></tr>
+  <tr><td><span class="tile"><img src="assets/fammerman-2026-12-12_1952/gear-body.png" alt="Body"></span></td><td>Body</td><td>Enfolding Dawn: +100 Spirit, +13% all elemental resistances</td><td><span class="tag keep">Keep</span></td><td>It's your Spirit source. Don't swap it.</td></tr>
+  <tr><td><span class="tile"><img src="assets/fammerman-2026-12-12_1952/gear-amulet.png" alt="Amulet"></span></td><td>Amulet</td><td>Apocalypse Collar (item level 8): mana, +6 Str</td><td><span class="tag now">Replace now</span></td><td>Life, % all elemental resistances, rarity 8%+.</td></tr>
+  <tr><td><span class="tile"><img src="assets/fammerman-2026-12-12_1952/gear-ring-left.png" alt="Left ring"></span></td><td>Left ring</td><td>Corpse Band: 11% + 7% rarity, +4% all resistances, +16 Str</td><td><span class="tag keep">Keep</span></td><td>Your best rarity piece. Its +16 Str also covers your Str supports.</td></tr>
+  <tr><td><span class="tile"><img src="assets/fammerman-2026-12-12_1952/gear-ring-right.png" alt="Right ring"></span></td><td>Right ring</td><td>Brimstone Spiral: 39% fire total, +24 life, 7% rarity, +11 Int</td><td><span class="tag soon">Upgrade soon</span></td><td>Life, cold and lightning resistance, rarity, <b>and +10 Int or more</b>. Its +11 Int is what lets you run 4 Int supports; drop it and you'd fall to 3.</td></tr>
+  <tr><td><span class="tile"><img src="assets/fammerman-2026-12-12_1952/gear-gloves.png" alt="Gloves"></span></td><td>Gloves</td><td>Viper Touch: +74 life, 1–22 lightning, 8% rarity, +24% fire</td><td><span class="tag keep">Keep</span></td><td>Later: the same with cold or lightning resistance instead of fire.</td></tr>
+  <tr><td><span class="tile"><img src="assets/fammerman-2026-12-12_1952/gear-boots.png" alt="Boots"></span></td><td>Boots</td><td>Kraken Sole (item level 18): +13 life, 7% rarity, <b>0% movement speed</b></td><td><span class="tag now">Replace now</span></td><td>15%+ movement speed, +60 life or more, lightning resistance, 7%+ rarity.</td></tr>
+  <tr><td><span class="tile"><img src="assets/fammerman-2026-12-12_1952/gear-belt.png" alt="Belt"></span></td><td>Belt</td><td>Skull Lock: 2 charm slots, regen, thorns, no life or resistances</td><td><span class="tag now">Replace now</span></td><td><b>2 charm slots</b> (you run 3 charms), life, cold and lightning resistance.</td></tr>
+  <tr><td><span class="tile"><img src="assets/fammerman-2026-12-12_1952/gear-life-flask.png" alt="Life flask"></span></td><td>Life flask</td><td>Gargantuan, 710 life, 42% faster recovery</td><td><span class="tag keep">Keep</span></td><td>It was empty in the capture, so refill it.</td></tr>
+  <tr><td><span class="tile"><img src="assets/fammerman-2026-12-12_1952/gear-mana-flask.png" alt="Mana flask"></span></td><td>Mana flask</td><td>Colossal "Aged": costs life to drink</td><td><span class="tag soon">Upgrade soon</span></td><td>Any mana flask without "removes … from Life".</td></tr>
+  <tr><td><span class="tile"><img src="assets/fammerman-2026-12-12_1952/gear-charm-1.png" alt="Charm 1"></span></td><td>Charm 1</td><td>Ruby Charm (fire resistance when hit by fire)</td><td><span class="tag now">Swap</span></td><td>A <b>Topaz Charm</b>, the lightning version. Your fire is already capped.</td></tr>
+  <tr><td><span class="tile"><img src="assets/fammerman-2026-12-12_1952/gear-charm-2.png" alt="Charm 2"></span></td><td>Charm 2</td><td>Thawing Charm (freeze immunity)</td><td><span class="tag keep">Keep</span></td><td></td></tr>
+  <tr><td><span class="tile"><img src="assets/fammerman-2026-12-12_1952/gear-charm-3.png" alt="Charm 3"></span></td><td>Charm 3</td><td>Stone Charm (can't be stunned, +97 guard)</td><td><span class="tag keep">Keep</span></td><td></td></tr>
+</table>
+</div>
+
+<!-- 6. PASSIVES -->
+<h2>Skill points (passive tree and ascendancy)</h2>
+<div class="panel">
+  <div class="thumbs">
+    <a href="assets/fammerman-2026-12-12_1952/passives.jpg" target="_blank"><img src="assets/fammerman-2026-12-12_1952/passives.jpg" alt="Passive tree"></a>
+    <a href="assets/fammerman-2026-12-12_1952/passives-zoomed.jpg" target="_blank"><img src="assets/fammerman-2026-12-12_1952/passives-zoomed.jpg" alt="Passive tree zoomed out"></a>
+  </div>
+  <h3>What you've taken</h3>
+  <ul>
+    <li>Your path leaves the Ranger start (right side of the tree's centre) and runs right and down through the Dexterity area. It splits into three branches:
+      <ul>
+        <li>an upper loop that holds a <b>fire-coloured notable</b> and a <b>lightning-coloured wheel notable</b> with its small nodes;</li>
+        <li>a long branch to the right that ends in a <b>large green notable</b> (far right);</li>
+        <li>a short branch down to a <b>blue/yellow notable</b> (bottom).</li>
+      </ul>
+      There are also two short spurs to green Dex notables.</li>
+    <li>I <b>can't read the node names</b> from these screenshots (the tooltips aren't open), so I won't guess them.</li>
+    <li><b>Unspent points:</b> the "Skill Points" counter is partly covered by the FPS overlay. It looks like 0.</li>
+    <li><b>Please check:</b> both weapon sets show <code>10 (10)</code>. If that first number means <i>unspent</i> weapon-set points, you have 10 free passives waiting. In the tree, switch to weapon set I (the button in the top right) and spend them.</li>
+    <li><b>Ascendancy:</b> two Deadeye nodes are lit (first trial done) and Ascendancy Points shows 0. I can't read which node it is.</li>
+  </ul>
+
+  <h3>Next points, in order</h3>
+  <p class="small">Your tree search box works well for this; you last searched "quiv". The game highlights matching nodes, so take the highlighted ones closest to your path.</p>
+  <ol>
+    <li><b>The quiver node two steps below your fire-coloured notable</b> (top-right loop; it lit up for your "quiv" search). Any "increased bonuses from Equipped Quiver" stacks with Widowhail, which makes it one of your best damage points. 1–2 points.</li>
+    <li>Search <code>maximum life</code> and take the nearest highlighted small nodes, then the nearest life notable. Life is your biggest problem: 685 is low for Act 3. 3–4 points.</li>
+    <li>Search <code>lightning resistance</code> (then <code>elemental resistance</code>) and take anything within 2 steps of your path. You're 78% short on lightning. 2–3 points.</li>
+    <li>Search <code>evasion</code> and take the nearest evasion notable next to your Dex branches. It works with Wind Dancer and Ghost Dance, which both scale with evasion. 2–3 points.</li>
+    <li>After that, go back to damage: projectile, bow or lightning notables.</li>
+  </ol>
+
+  <h3>Ascendancy: next trial</h3>
+  <p>Your quest log shows <b>"The Trials of Chaos: find a use for the Inscribed Ultimatum"</b>, so you already have the key. Follow that quest marker in Act 3 to the Trial of Chaos to earn your next 2 points. Maxroll's 1.0 Lightning Arrow Deadeye order is:</p>
+  <ol>
+    <li><b>Gathering Winds</b> (from the Act 2 trial; probably what you already have). Using skills gives Tailwind stacks for movement speed, skill speed and evasion. You lose them when hit.</li>
+    <li><b>Point Blank</b> (next): projectiles deal more damage close to you. It can't be taken together with Far Shot. If you keep dying, <b>Wind Ward</b> (less damage taken per Tailwind stack) is a safer pick; read its in-game tooltip, because older guides give different numbers.</li>
+    <li><b>Endless Munitions</b> (Act 5 trial): +1 projectile.</li>
+  </ol>
+
+  <h3>Gem levels</h3>
+  <p>Lightning Arrow, Lightning Rod and Herald of Thunder are all at 10, the right level for 40. Put every Uncut Skill Gem of level 11 or higher into <b>Lightning Arrow first</b>, then Herald. Ghost Dance and Wind Dancer (level 6) and Barrage (level 7) are cheap to raise with lower uncut gems; more levels mean stronger evasion and ES recovery.</p>
+</div>
+
+<!-- 7. DEATHS -->
+<h2>How you're dying</h2>
+<div class="panel">
+  <p>The log shows <b>25 recent deaths</b>. <b>10 of them happened since the last report</b> (17:02–19:37 today). Area names are my best reading of the area codes:</p>
+  <ul>
+    <li><b>G3_3 (Jungle Ruins): 5 deaths in 3 minutes</b> (17:24–17:27). Back-to-back deaths like that mean a boss fight retried over and over. Mighty Silverfist lives there.</li>
+    <li><b>G2_12: 4 deaths in 9 minutes</b> (Act 2's last fight), plus <b>G2_5_2 three times</b>. Same pattern.</li>
+    <li><b>G3_2_2 (Matlan Waterways): 2 deaths 30 seconds apart</b> just before this capture, plus one each in G3_4, G3_5 and G3_7.</li>
+  </ul>
+  <p><b>What it means:</b> you're getting <b>burst down</b>, not worn down. You have 685 life with almost no ES, no movement speed, and −3% lightning resistance, while Act 3 throws plenty of lightning at you. Dying again within half a minute also suggests going back in with an empty flask (it showed 0 charges).</p>
+  <p><b>Play tips:</b></p>
+  <ul>
+    <li>Before a boss: refill your flask at the well, plant 2–3 Lightning Rods, press Voltaic Mark on the boss, then Barrage plus Lightning Arrow.</li>
+    <li>Keep moving and dodge-roll the big wind-ups. Wind Dancer's evasion stacks rebuild about every 1.4 s between hits.</li>
+    <li>Drink the life flask <i>early</i>, at about half life. It heals over 3.5 seconds, so drinking at 10% is too late.</li>
+    <li>If you die twice in a row to the same boss, stop and buy the cheap upgrades first. At these prices that's faster than retrying.</li>
+  </ul>
+</div>
+
+<!-- 8. COSTS -->
+<h2>What an upgrade costs</h2>
+<div class="panel scroll">
+  <p class="small">The prices come from the official trade site at 19:51–19:52 today. Each search ran twice, a minute apart. "Typical" is the middle price of the 10 cheapest listings. Rates used: <b>1 chaos = 5 exalted, 1 divine = 60 exalted</b>, 1 alchemy = 0.2 ex, 1 regal = 0.1 ex.</p>
+  <table>
+    <tr><th>Slot</th><th>Best pick</th><th>Its price</th><th>Check 1: cheapest / typical</th><th>Check 2: cheapest / typical</th><th>Steady?</th></tr>
+    <tr><td>Boots (with rarity)</td><td>Domination Pace</td><td>1 ex</td><td>1 / 3 ex (12 listed)</td><td>1 / 3 ex (12 listed)</td><td class="ok">Yes</td></tr>
+    <tr><td>Boots (no rarity, to compare)</td><td>Invasion Sole (+108 life, 20% movement speed)</td><td>~5 ex</td><td>5 / 5 ex (32)</td><td>5 / 5 ex (32)</td><td class="ok">Yes</td></tr>
+    <tr><td>Belt</td><td>Rift Bind</td><td>3 ex</td><td>3 / 10 ex (5)</td><td>3 / 10 ex (5)</td><td class="ok">Yes</td></tr>
+    <tr><td>Amulet</td><td>Morbid Locket</td><td>~5 ex (1 chaos)</td><td>5 / 5 ex (152)</td><td>5 / 5 ex (152)</td><td class="ok">Yes</td></tr>
+    <tr><td>Helmet</td><td>Beast Crown</td><td>1 ex</td><td>1 / 2 ex (20)</td><td>1 / 2 ex (20)</td><td class="ok">Yes</td></tr>
+    <tr><td>Quiver</td><td>Horror Dart (needs level 43)</td><td>~30 ex (6 chaos)</td><td>1 / 5 ex (23)</td><td>1 / 5 ex (23)</td><td class="ok">Yes</td></tr>
+  </table>
+  <p><b>In plain words:</b> exalted orbs are the game's everyday money, and a divine orb is worth 60 of them.</p>
+  <ul>
+    <li><b>Cheapest full set</b> (the cheapest listing in each search; boots, belt, amulet, helmet and quiver): 1 + 3 + 5 + 1 + 1 = <b>about 11 exalted</b>.</li>
+    <li><b>Realistic budget</b> (typical prices): 3 + 10 + 5 + 2 + 5 = <b>about 25 exalted</b>, well under half a divine.</li>
+    <li><b>My recommended picks:</b> boots 1 + belt 3 + amulet 5 + helmet 1 = <b>10 exalted now</b>. Add the Horror Dart quiver at level 43 and it's 40 exalted, about ⅔ of a divine.</li>
+  </ul>
+  <p class="small">Prices went up since this morning: a chaos was worth 2 ex then and 5 ex now, and a divine 40 then and 60 now. Items listed "1 chaos" now cost about 5 ex.</p>
+</div>
+
+<!-- 9. SHOPPING -->
+<h2>Shopping list</h2>
+<div class="panel">
+  <ul class="check">
+    <li><b>Free:</b> the Sisters of Garukhan shrine in Act 2, The Spires of Deshar (+10% lightning resistance), if you haven't clicked it.</li>
+    <li><b>Almost free:</b> a Topaz Charm to replace the Ruby Charm.</li>
+    <li>Boots, 1 ex · Helmet, 1 ex · Belt, 3 ex · Amulet, ~5 ex (details below)</li>
+    <li>Later: a Greater Jeweller's Orb for a 4th Lightning Arrow socket, and a quiver at level 43.</li>
+  </ul>
+
+  <h3>Boots: movement speed + life + lightning + rarity · <a href="https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA5WR3Y6DIBCF32Wujal_sfVVNg2hOtpJKFgYmjaGd1-0e6Gxu8lyA8M58wXmTOBYsnfQTGBGJqOhAaMVaYSQLGLUvibg14hRkrqDBHpSjPYtUBev8TkqaonTuUHkeXWoiqKu6uh9SOVxxt8osrNDpHbk5EVhbOylchiSH8ro0HcmfW-CDUslFPW4o-TVvynDlTXpQVh0FB-p2z01-4u6_WFxyuryeMrKfEc5foCcw3k1tAks3sWqXB3VQy0k-YSmLEKIsHnyv7ittMSvTXbaaK_p7pf4Wsk4GLt1SHsz3qYXY2K0YV7fOF1R1wUCAAA">see all on trade</a></h3>
+  <div class="listing"><img src="https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9Cb290cy9CYXNldHlwZXMvQm9vdHNEZXgwNSIsInciOjIsImgiOjIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/316987efab/BootsDex05.png" alt="Domination Pace"><div><b>Domination Pace</b>, 1 ex · level 33<br>15% movement speed · +96 life · <b>14% rarity</b> · +17% lightning · +63 stun threshold</div></div>
+  <div class="listing"><img src="https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9Cb290cy9CYXNldHlwZXMvQm9vdHNEZXhJbnQwMiIsInciOjIsImgiOjIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/2c646ce419/BootsDexInt02.png" alt="Gloom Trail"><div><b>Gloom Trail</b>, 1 ex · level 30<br>10% movement speed · +83 life · +71 mana · 10% rarity · +25% lightning · +9% cold</div></div>
+  <div class="listing"><img src="https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9Cb290cy9CYXNldHlwZXMvQm9vdHNTdHIwNSIsInciOjIsImgiOjIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/3bc62e552f/BootsStr05.png" alt="Maelström Goad"><div><b>Maelström Goad</b>, ~5 ex · level 33<br>20% movement speed · +25 life · 13% rarity · +16% lightning · armour</div></div>
+
+  <h3>Boots without rarity, to compare · <a href="https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA5WRQY7CMAxF7-J1VUFLhdSrjFAUWrdYCnFJHASqcvdxyyyKmFlMNkn8v5_inxmiWEkR2hl4EmIPLbB35BFysYqqfc0gzwlVsr6HAgZyguElUK9lfEyOOpJyaTBV1eyauj42R_XerUu44K-k7H2j1J6iPTvUxsG6iLn4oUwRU8_lazPCYp1xNOAHpf4_ZbyIJz-agJH0kb77pFa7X6infNrMO0PAm9lcN0d3dyvKPqA91DkrbAntD3ewgeT5Frtnnzzd0pp8ZwVHDu8OG66cQnlm1l_Jy_oGttM71sABAAA">see all on trade</a></h3>
+  <p class="small">Any of these loses the 7% rarity your current boots give, and costs more than Domination Pace, which already <i>adds</i> rarity. Only worth it if you want the most life.</p>
+  <div class="listing"><img src="https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9Cb290cy9CYXNldHlwZXMvQm9vdHNEZXgwNSIsInciOjIsImgiOjIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/316987efab/BootsDex05.png" alt="Invasion Sole"><div><b>Invasion Sole</b>, ~5 ex · level 37<br>20% movement speed · +108 life · +20% lightning · 13.4 life regen</div></div>
+  <div class="listing"><img src="https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9Cb290cy9CYXNldHlwZXMvQm9vdHNJbnQwNSIsInciOjIsImgiOjIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/2f27d465e1/BootsInt05.png" alt="Nemesis Sole"><div><b>Nemesis Sole</b>, ~5 ex · level 39<br>25% movement speed · +36 life · +29% lightning · +62 stun threshold</div></div>
+
+  <h3>Belt: life + cold + lightning · <a href="https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA5WRwWrDMAyG30XnUDq2XfoqowTVVlKBJqe2XFqC331KekkZG9QX2fp_fVjSDMXQaoHDDGkyTgoHSCqsBK1bRde-ZrD7RC6hRuhgYDHKD4Gjp6dCNabdI_SWDKUXHsi9V5RKC_6bnf2xd2rkgichLxxQCrXuH0pIEvtMhf0rGn4D3z5fBAqPZ1PW8WXqsR03rc-Q6dJvnpurXGVF4c07fm_NYcv8_nBnzGz3pw1o0qp8qesSAhqNKT87MAQqxbO7E4lBW84Pn-J1Bc0BAAA">see all on trade</a></h3>
+  <div class="listing"><img src="https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQmVsdHMvQmFzZXR5cGVzL0JlbHQwNiIsInciOjIsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/7784ff2f33/Belt06.png" alt="Rift Bind"><div><b>Rift Bind</b>, 3 ex · level 36<br><b>2 charm slots</b> · +62 life · +19% cold · +22% lightning · 4.4 regen · +173 armour</div></div>
+  <div class="listing"><img src="https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQmVsdHMvQmFzZXR5cGVzL0JlbHQwNCIsInciOjIsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/4a30ba13fb/Belt04.png" alt="Anarchy Girdle"><div><b>Anarchy Girdle</b>, 10 ex · level 30<br>2 charm slots · +83 life · +24% cold · +16% lightning · +75 stun threshold</div></div>
+  <p class="small">Skip Onslaught Leash and Foe Girdle: they have only 1 charm slot, so you'd lose a charm.</p>
+
+  <h3>Amulet: rarity + life + resistances · <a href="https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA5WQ0WrDMAxF_0XPIdA2Y21-ZZSgJsoQKHZqy6Ul-N8np3tIGYPNL5Z0rw72XSAqaorQLuBnZe-gBe-EHUGuVtG0jwX0MZNJ6AaoYGRRCk-BBxvTfRbuWeuy0B1Ou_fmeNo1e_PeUBIV_MTGPhp04IgXIdsbUSLl6hsyR0qDr59Xp15ROuGRfkD2b_-kkNBErlSBItsbXf9H6jmfN99dINC127SbUm6yovAObXPI2WAls1_cAQPr4yV1511yfE1r8D0qffrw6sC-pxhtWuOUhBRyOV-US25zwwEAAA">see all on trade</a></h3>
+  <div class="listing"><img src="https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQW11bGV0cy9CYXNldHlwZXMvUGVhcmxlc2NlbnRBbXVsZXQiLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/faa99c5286/PearlescentAmulet.png" alt="Morbid Locket"><div><b>Morbid Locket</b>, ~5 ex · level 30<br>+69 life · +10% all elemental resistances · <b>12% rarity</b> · 11% of damage recouped as life · 11% max ES</div></div>
+  <div class="listing"><img src="https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQW11bGV0cy9CYXNldHlwZXMvUGVhcmxlc2NlbnRBbXVsZXQiLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/faa99c5286/PearlescentAmulet.png" alt="Fate Beads"><div><b>Fate Beads</b>, ~5 ex · level 35<br>+15% all elemental resistances (9 + 6) · 12% rarity · +14 all attributes · +21 Dex. Has no life, but gives the most resistance, and its +14 Int/Str makes room for more supports.</div></div>
+  <div class="listing"><img src="https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQW11bGV0cy9CYXNldHlwZXMvUGVhcmxlc2NlbnRBbXVsZXQiLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/faa99c5286/PearlescentAmulet.png" alt="Brood Collar"><div><b>Brood Collar</b>, ~5 ex · level 35<br>+10% all elemental resistances · 12% rarity · +23 Str · 8.6 life regen</div></div>
+
+  <h3>Helmet: life + cold + rarity · <a href="https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA32Q3WrDMAyF30XXISxtYGtfZZSgxcomUOzUlktL8LtPSW9SutU3_jlHHz5nhqSoOcFxhjApBw9HCF7YE5RqFU37nEFvE5mE3kEFA4tSvAvs7HlKlF2o71unQVE64YHMe0HJtOBHNnb7ZlTHCb-EbHBASVSqF5Q-iOsiJbav-P4ZuHsFpOsk3LPWS45uf2je249D0-6eKM1flFM5baLOEOncba6bo1xkReHVEu5LMdjS1z_uiJH19tC4Dz57Pue19B6VvkN8dGAcQ471D8lICmVZv7clGIC8AQAA">see all on trade</a></h3>
+  <div class="listing"><img src="https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9IZWxtZXRzL0Jhc2V0eXBlcy9IZWxtZXRTdHJEZXgwMyIsInciOjIsImgiOjIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/388d8eea74/HelmetStrDex03.png" alt="Beast Crown"><div><b>Beast Crown</b> (Visored Helm), 1 ex · level 26<br>+74 life · <b>14% rarity</b> · +20% cold · 14% of armour also applies to elemental damage</div></div>
+  <div class="listing"><img src="https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9IZWxtZXRzL0Jhc2V0eXBlcy9IZWxtZXRJbnRTdHIwNSIsInciOjIsImgiOjIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/2ded003789/HelmetIntStr05.png" alt="Beast Dome"><div><b>Beast Dome</b> (Heavy Crown), 1 ex · level 36<br>+100 life · 14% rarity · +23% cold · +13 Int · armour/ES. <span class="warn">It's a Str/Int base: check the listing's Str and Int requirement against your 29 Str / 28 Int before you buy.</span></div></div>
+
+  <h3>Quiver (for level 43) · <a href="https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA3WQ3Q6CMAyF36XXxIgbangVY0iFaprMDfZDIMve3YE3GLVXbc_pl7YRnEcfHNQRTO_ZaKjBaMWaIBWrmLVLBD_3lCXUHRRwZ-XJvgXucpumXnHLfrcMNOWpklJWVXXM3hFVoAX_5MwuRaZ27PCmKA_eUTlKxU_K8VwKcdjL0xfk_INxTdfNXhEsDc2m3KRqVCsJJ6ilSCnDluP-uC1a9vPHe7TRQfMQ1g-16Olh7KcD7dMEuxsCj2QhLfECh6V5RWkBAAA">see all on trade</a></h3>
+  <div class="listing"><img src="https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUXVpdmVycy9CYXNldHlwZXMvUXVpdmVyRmlyZSIsInciOjIsImgiOjMsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/1e51a20db3/QuiverFire.png" alt="Horror Dart"><div><b>Horror Dart</b>, ~30 ex · <b>level 43</b><br>1–38 lightning · 12–20 cold · 3–5 fire · 11% attack speed: about double your current flat damage with Widowhail</div></div>
+  <div class="listing"><img src="https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUXVpdmVycy9CYXNldHlwZXMvUXVpdmVyVHdvUG9pbnQiLCJ3IjoyLCJoIjozLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/cca38d7cc5/QuiverTwoPoint.png" alt="Havoc Bolt"><div><b>Havoc Bolt</b>, ~5 ex · level 29<br>1–25 lightning · 3–7 cold · 13% attack speed · +17 Dex · +10 life per kill. A sidegrade: faster, slightly less flat damage.</div></div>
+</div>
+
+<!-- 10. SINCE LAST TIME -->
+<h2>Since last time (04:10 → 19:49 today)</h2>
+<div class="panel scroll">
+  <table>
+    <tr><th></th><th>Last time (level 31)</th><th>Now (level 40)</th></tr>
+    <tr><td>Life / ES / Mana</td><td>571 / 112 / 364</td><td><span class="ok">685</span> / <span class="neg">44</span> / 289</td></tr>
+    <tr><td>Spirit</td><td>30</td><td class="ok">160 (Enfolding Dawn +100, campaign +30)</td></tr>
+    <tr><td>Fire / Cold / Lightning</td><td>43 / −10 / −13</td><td class="ok">75 (90) / 7 / −3</td></tr>
+    <tr><td>Evasion / Armour</td><td>9% / 2%</td><td class="ok">16% / 4%</td></tr>
+    <tr><td>Str / Dex / Int</td><td>13 / 153 / 38</td><td>29 / 203 / 28</td></tr>
+    <tr><td>Item rarity total</td><td>39%</td><td class="ok">53%</td></tr>
+    <tr><td>Deaths in the log</td><td>19 shown</td><td class="neg">25 shown, 10 of them new</td></tr>
+  </table>
+  <ul>
+    <li><b>New gear:</b>
+      <ul>
+        <li>Enfolding Dawn body armour (replaced Bitterbloom).</li>
+        <li>Brood Glance helmet (+20% fire, 13% rarity).</li>
+        <li>Corpse Band left ring (+18% rarity, +4% all resistances, +16 Str).</li>
+        <li>Skull Lock belt (2 charm slots).</li>
+        <li>Gargantuan life flask (450 → 710 life).</li>
+        <li>Two new charms (Thawing and Stone).</li>
+        <li>Widowhail's rune changed from life leech to +15 life per kill.</li>
+      </ul>
+    </li>
+    <li><b>Gems:</b>
+      <ul>
+        <li>Lightning Arrow 9 → 10, Lightning Rod 7 → 10, Herald of Thunder 5 → 10.</li>
+        <li>Orb of Storms removed.</li>
+        <li>Voltaic Mark, Ghost Dance and Wind Dancer added.</li>
+      </ul>
+    </li>
+    <li><b>Still open from last time:</b> boots (still 0% movement speed), amulet, quiver. Cold and lightning are better but still far from the cap.</li>
+    <li>Trade prices roughly doubled: chaos 2 → 5 ex, divine 40 → 60 ex.</li>
+  </ul>
+</div>
+
+<!-- 11. SOURCES -->
+<h2>Sources</h2>
+<div class="panel">
+  <ul>
+    <li><a href="https://maxroll.gg/poe2/getting-started/permanent-stats-from-campaign">Maxroll: Permanent stats from the campaign</a>. Updated 12 Dec 2026 for 1.0 (six acts). Lists Act 1 +10% cold, Act 2 Spires of Deshar shrine +10% lightning, Act 3 Blackjaw +10% fire, Act 3 Ignagduk +30 Spirit, and the Act 4 trial choices.</li>
+    <li><a href="https://maxroll.gg/poe2/build-guides/lightning-arrow-deadeye">Maxroll: Lightning Arrow Deadeye</a>. The header says 1.0 (11 Dec 2026), but parts may still be from 0.5.3. Used for the ascendancy order, Wind Dancer, Ghost Dance and spare-Spirit ideas, and quiver advice.</li>
+    <li><a href="https://maxroll.gg/poe2/build-guides/twink-lightning-arrow-deadeye-leveling-guide">Maxroll: Twink LA Deadeye leveling</a>. Patch 0.4, archived (older). Used for the Barrage support ideas and the Widowhail/quiver notes.</li>
+    <li><a href="https://maxroll.gg/poe2/resources/deadeye-ascendancy">Maxroll: Deadeye ascendancy</a>. Notes that 1.0 changed only the wording of Gathering Winds. Node descriptions partly from older patches.</li>
+    <li><a href="https://www.poe-vault.com/poe2/news/path-of-exile-2-1-0-patch-notes-the-biggest-changes">PoE-Vault: 1.0 patch notes, biggest changes</a> and <a href="https://www.poe-vault.com/poe2/news/conquerors-of-wraeclast-in-the-path-of-exile-2-1-0-patch-notes-challenge-rewards-hardcore-and-ssf-leagues">Conquerors of Wraeclast league</a> (1.0, 11 Dec 2026).</li>
+    <li><a href="https://poe2wiki.net/wiki/Resistance">poe2wiki: Resistance</a>. A search summary says −10% per act boss, −60% total. <b>I couldn't open the page itself</b> (blocked), so the 75% cap and the per-act step weren't re-confirmed for 1.0. Your sheet's numbers fit a current −20% penalty.</li>
+    <li>The Mobalytics Deadeye leveling and resistance guides were blocked (HTTP 403) and weren't used.</li>
+    <li>Prices: the official trade searches linked above (pathofexile2.com/trade, Conquerors of Wraeclast, checked 19:51–19:52 on 12 Dec 2026).</li>
+  </ul>
+  <p class="small">Couldn't be read: passive and ascendancy node names (no tooltips in the screenshots), the exact unspent-points counter (covered by the FPS overlay), and the exact Spirit reservation with supports. The area names for the death codes are best guesses.</p>
+</div>
+
+</div>
+</body>
+</html>
