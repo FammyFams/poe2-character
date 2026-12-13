@@ -59,6 +59,35 @@ const chartData = Object.fromEntries(ids.map(id => [id, {
   hourly: hourly(id), marks: ownMarks(id), profile: profile.get(id) || null,
 }]));
 const newest = readings.reduce<Date | null>((m, r) => !m || r.time > m ? r.time : m, null);
+// Chaos per divine by league day (poe.ninja daily history of the divine's chaos pair), drawn at build time.
+const CD_DAYS = 60, CD_MAX = 30;
+const cdLeagues = [
+  { name: 'Forbidden Rites', color: 'var(--chart-1)', width: 1.5 },
+  { name: 'Runes of Aldur', color: 'var(--chart-2)', width: 1.5 },
+  { name: league, label: 'This league', color: 'var(--accent)', width: 2.5 },
+];
+const cdSeries = cdLeagues.map((l) => {
+  const pair = history.leagues?.[l.name]?.items?.divine?.pairs?.find((p: any) => p.id === 'chaos');
+  const pts = (pair?.history || []).slice().sort((a: any, b: any) => a.timestamp.localeCompare(b.timestamp))
+    .map((p: any, i: number) => ({ day: i + 1, v: +p.rate })).filter((p: any) => p.v > 0 && p.day <= CD_DAYS);
+  return { ...l, label: l.label || l.name, pts };
+}).filter((s) => s.pts.length);
+const cdNowHour = (cx.hours || []).slice().reverse().find((x: any) => x.p?.['currencyrerollrare|currencyaddmodtorare']?.[0] >= 3 && x.p?.['currencymodvalues|currencyaddmodtorare']?.[0] >= 3);
+const cdNow = cdNowHour ? (cdNowHour.p['currencymodvalues|currencyaddmodtorare'][1] / cdNowHour.p['currencymodvalues|currencyaddmodtorare'][0]) /
+  (cdNowHour.p['currencyrerollrare|currencyaddmodtorare'][1] / cdNowHour.p['currencyrerollrare|currencyaddmodtorare'][0]) : null;
+const CW = 1000, CH = 300, CL = 44, CR = 96, CT = 18, CB = 262;
+const cx_ = (d: number) => CL + (d - 1) / (CD_DAYS - 1) * (CW - CL - CR);
+const cy_ = (v: number) => CB - Math.min(v, CD_MAX) / CD_MAX * (CB - CT);
+const cdPath = (pts: any[]) => pts.map((p, i) => `${i ? 'L' : 'M'}${cx_(p.day).toFixed(1)},${cy_(p.v).toFixed(1)}`).join('');
+const cdAt = (name: string, day: number) => cdSeries.find((s) => s.name === name)?.pts.find((p: any) => p.day === day)?.v;
+const cdPast = cdSeries.filter((s) => s.name !== league);
+const cdLow = cdPast.map((s) => s.pts.reduce((a: any, b: any) => (b.v < a.v ? b : a)));
+const cdToday = Math.min(CD_DAYS, timing.leagueDay || cdSeries.find((s) => s.name === league)?.pts.length || 1);
+// end labels, nudged apart so they don't overlap
+const cdLabels = cdSeries.filter((s) => s.name !== league).map((s) => ({ s, y: cy_(s.pts.at(-1).v), x: cx_(s.pts.at(-1).day) })).sort((a, b) => a.y - b.y);
+for (let i = 1; i < cdLabels.length; i++) if (cdLabels[i].y - cdLabels[i - 1].y < 14) cdLabels[i].y = cdLabels[i - 1].y + 14;
+const r1c = (v: any) => v == null ? '–' : (+v).toFixed(1);
+
 const markdown = await createSatteriMarkdownProcessor();
 const prose = timingNote.trim() ? (await markdown.render(timingNote)).code.replaceAll('<table>', '<div class="scroll"><table>').replaceAll('</table>', '</table></div>') : '';
 const codexProse = codexNotes.trim() ? (await markdown.render(codexNotes)).code.replaceAll('<table>', '<div class="scroll"><table>').replaceAll('</table>', '</table></div>') : '';
@@ -90,6 +119,27 @@ const codexProse = codexNotes.trim() ? (await markdown.render(codexNotes)).code.
     <div class="ch"><h2 id="clock-title">League clock</h2><label class="control">Currency <select id="currency-select">{ids.map(id => <option value={id} selected={id === selected}>{chartData[id].name}</option>)}</select></label><label class="control" id="div-toggle" hidden><input type="checkbox" id="in-divines"/> in divines</label></div>
     {ids.length ? <><div class="chartwrap"><svg id="league-chart" class="chart" role="img" aria-label="League-day prices in exalted"><title>League clock</title></svg><div id="league-tip" class="tip" hidden></div></div></> : <p class="empty">No comparable league history yet.</p>}
   </section>
+
+  {cdSeries.length > 1 && <section class="panel" aria-labelledby="cd-title">
+    <div class="ch"><h2 id="cd-title">Chaos per divine, by league day</h2><span class="meta">How many Chaos Orbs one Divine buys · poe.ninja daily · fewer = Chaos worth more</span></div>
+    <div class="chartwrap"><svg class="chart" viewBox={`0 0 ${CW} ${CH}`} role="img"
+      aria-label={`Chaos per divine by league day. Past leagues: about ${r1c(cdAt('Forbidden Rites', 3))} and ${r1c(cdAt('Runes of Aldur', 3))} on day 3, ${r1c(cdAt('Forbidden Rites', 14))} and ${r1c(cdAt('Runes of Aldur', 14))} on day 14. This league: ${r1c(cdNow)} now.`}>
+      <rect x={cx_(10)} y={CT} width={cx_(14) - cx_(10)} height={CB - CT} fill="var(--raised)" />
+      <text x={(cx_(10) + cx_(14)) / 2} y={CT + 12} text-anchor="middle">swap window</text>
+      {[10, 20, 30].map((v) => <><line x1={CL} x2={CW - CR} y1={cy_(v)} y2={cy_(v)} stroke="var(--grid)" /><text x={CL - 8} y={cy_(v) + 4} text-anchor="end">{v}{v === CD_MAX ? '+' : ''}</text></>)}
+      <line x1={CL} x2={CW - CR} y1={CB} y2={CB} stroke="var(--grid)" />
+      {[1, 7, 14, 21, 28, 42, 60].map((d) => <text x={cx_(d)} y={CB + 22} text-anchor="middle">{d === 1 ? 'day 1' : d}</text>)}
+      <line x1={cx_(cdToday)} x2={cx_(cdToday)} y1={CT} y2={CB} stroke="var(--accent)" stroke-dasharray="3 3" />
+      <text class="lab" x={cx_(cdToday) + 6} y={CB - 8}>today, day {cdToday}</text>
+      {cdSeries.map((s) => <path d={cdPath(s.pts)} fill="none" stroke={s.color} stroke-width={s.width} stroke-linejoin="round" />)}
+      {cdSeries.map((s) => { const top = s.pts.reduce((a: any, b: any) => (b.v > a.v ? b : a)); return top.v > CD_MAX && <text class="lab" x={cx_(top.day) + 6} y={CT + 26}>{s.label} spiked to {top.v.toFixed(0)} on day {top.day}</text>; })}
+      {cdLow.map((p: any) => <><circle cx={cx_(p.day)} cy={cy_(p.v)} r="3" fill="var(--surface)" stroke="var(--chart-1)" /><text class="lab" x={cx_(p.day)} y={cy_(p.v) + 16} text-anchor="middle">low {p.v.toFixed(1)}</text></>)}
+      {cdNow != null && <><circle cx={cx_(cdToday)} cy={cy_(cdNow)} r="4" fill="var(--accent)" /><text class="lab" x={cx_(cdToday) + 8} y={cy_(cdNow) + 4}>This league, now {cdNow.toFixed(1)}</text></>}
+      {cdLabels.map(({ s, x, y }) => <text class="lab" x={x + 8} y={y + 4}>{s.label}</text>)}
+      {cdSeries.map((s) => s.pts.map((p: any) => <circle cx={cx_(p.day)} cy={cy_(p.v)} r="6" fill="transparent"><title>{s.label}, day {p.day}: {p.v.toFixed(1)} chaos per divine</title></circle>))}
+    </svg></div>
+    <p class="finding">Both past leagues started near {r1c(cdAt('Forbidden Rites', 1))} and {r1c(cdAt('Runes of Aldur', 1))} chaos per divine on day 1 (Runes of Aldur briefly spiked on days 3–5 when Chaos crashed), reached {r1c(cdAt('Forbidden Rites', 14))} and {r1c(cdAt('Runes of Aldur', 14))} by day 14, and bottomed at {cdLow.map((p: any) => `${p.v.toFixed(1)} (day ${p.day})`).join(' and ')} within the first {CD_DAYS} days; from week 3 to week 8 it stayed between about 7 and 11. This league is at {r1c(cdNow)} now, so Chaos would gain about 2× against divines if it follows them. Most of the move is done by day 14: swap Chaos into Divines around days 10–14. This league started with Chaos dearer than both (15.8 per divine on day 1 against about 25), so it may have less room to fall.</p>
+  </section>}
 
   <section class="panel" aria-labelledby="hour-title">
     <div class="ch"><h2 id="hour-title">Hour by hour</h2><span class="meta">Pacific time</span></div>

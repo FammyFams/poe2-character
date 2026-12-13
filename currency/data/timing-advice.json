@@ -1,21 +1,106 @@
 {
   "headline": "Don't buy in the morning to sell at night: once the league-wide climb is taken out, evenings are the cheap hours. What makes money now is getting out of Exalted before they lose more value.",
   "doNow": [
-    { "rank": 1, "title": "Stop holding Exalted Orbs", "detail": "Last night the divine went from 82.8 ex (8–10 pm) to 116.5 ex (8 am): anyone holding exalted lost 29% of their value against divines in one night. In both past leagues exalted lost 63% and 39% against divines between day 3 and day 7. Keep only what you need for the next upgrade.", "confidence": "high", "evidence": ["cx-conquerors-of-wraeclast.json 2026-12-12 20-22 / 2026-12-13 08 Pacific", "ninja-history.json"] },
-    { "rank": 2, "title": "Sell the crafting stock that falls, late morning", "detail": "Artificer's (−67% and −56% in divines, day 3 to 7), Gemcutter's Prism (−76%, −49%), Armourer's Scrap (−57%, −21%), Alchemy (−64%, −69%) and Whetstone (−40%, −39%) all fell in both past leagues. At 8 am prices a stash of 5 Prisms, 8 Artificer's, 5 Whetstones and 4 Alchemy is about 36 ex. Armourer's Scraps are worth using on your own gear; if you ever sell spares, 11 am–noon Pacific is the best time (that rule held on both past leagues after costs).", "confidence": "high", "evidence": ["ninja-history.json", "timing-stats.json Armourer's Scrap"] },
-    { "rank": 3, "title": "Turn that into Chaos Orbs, and hold them", "detail": "Chaos rose 97% and 224% in divines from day 3 to day 7 in the two past leagues, Annulment 108% and 180%, Greater Chaos 80% and 154%. 36 ex is about 6.5 Chaos at 5.5 ex. This league is tracking Forbidden Rites (36, 55, 103 ex per divine on days 1–3 vs 47, 67, 94), where Chaos went from 4.5 ex on day 3 to 24 ex on day 7.", "confidence": "medium", "evidence": ["ninja-history.json"] },
-    { "rank": 4, "title": "Buy in the evening, sell in the late morning", "detail": "Measured with the league-wide climb removed, buying 8–9 am and selling 8–10 pm lost money for 18 of 20 currencies, and the divine was lower in the evening than that morning on 13 of 13 days in Forbidden Rites. When you place orders, place buys around 8–10 pm Pacific and sells around 9 am–noon. For Chaos and Divine the time of day is a small effect, so don't wait days for it.", "confidence": "medium", "evidence": ["timing-stats.json"] },
-    { "rank": 5, "title": "Move into Divines around day 7–10", "detail": "In Forbidden Rites the divine reached 255 ex by day 7 and 456 by day 15, while Chaos kept rising until about day 14 (57 ex). Swap Chaos for Divines once Chaos stops gaining against divines, and keep Divines as savings.", "confidence": "medium", "evidence": ["ninja-history.json"] },
-    { "rank": 6, "title": "Check your open exchange order", "detail": "It is listed at a ratio of 1 : 3.50 while the market ratio on it shows 1 : 5.30. With prices rising it is unlikely to fill. Cancelling loses the gold you paid to place it, so decide whether to reprice near the market or leave it.", "confidence": "high", "evidence": ["in-game Currency Exchange, 2026-12-13 08:56 Pacific"] }
+    {
+      "rank": 1,
+      "title": "Stop holding Exalted Orbs",
+      "detail": "Last night the divine went from 82.8 ex (8–10 pm) to 116.5 ex (8 am): anyone holding exalted lost 29% of their value against divines in one night. In both past leagues exalted lost 63% and 39% against divines between day 3 and day 7. Keep only what you need for the next upgrade.",
+      "confidence": "high",
+      "evidence": [
+        "cx-conquerors-of-wraeclast.json 2026-12-12 20-22 / 2026-12-13 08 Pacific",
+        "ninja-history.json"
+      ]
+    },
+    {
+      "rank": 2,
+      "title": "Sell the crafting stock that falls, late morning",
+      "detail": "Artificer's (−67% and −56% in divines, day 3 to 7), Gemcutter's Prism (−76%, −49%), Armourer's Scrap (−57%, −21%), Alchemy (−64%, −69%) and Whetstone (−40%, −39%) all fell in both past leagues. At 8 am prices a stash of 5 Prisms, 8 Artificer's, 5 Whetstones and 4 Alchemy is about 36 ex. Armourer's Scraps are worth using on your own gear; if you ever sell spares, 11 am–noon Pacific is the best time (that rule held on both past leagues after costs).",
+      "confidence": "high",
+      "evidence": [
+        "ninja-history.json",
+        "timing-stats.json Armourer's Scrap"
+      ]
+    },
+    {
+      "rank": 3,
+      "title": "Turn that into Chaos Orbs, and hold them",
+      "detail": "Chaos rose 97% and 224% in divines from day 3 to day 7 in the two past leagues, Annulment 108% and 180%, Greater Chaos 80% and 154%. 36 ex is about 6.5 Chaos at 5.5 ex. This league is tracking Forbidden Rites (36, 55, 103 ex per divine on days 1–3 vs 47, 67, 94), where Chaos went from 4.5 ex on day 3 to 24 ex on day 7.",
+      "confidence": "medium",
+      "evidence": [
+        "ninja-history.json"
+      ]
+    },
+    {
+      "rank": 4,
+      "title": "Buy in the evening, sell in the late morning",
+      "detail": "Measured with the league-wide climb removed, buying 8–9 am and selling 8–10 pm lost money for 18 of 20 currencies, and the divine was lower in the evening than that morning on 13 of 13 days in Forbidden Rites. When you place orders, place buys around 8–10 pm Pacific and sells around 9 am–noon. For Chaos and Divine the time of day is a small effect, so don't wait days for it.",
+      "confidence": "medium",
+      "evidence": [
+        "timing-stats.json"
+      ]
+    },
+    {
+      "rank": 5,
+      "title": "Move into Divines around day 10–14",
+      "detail": "Chaos per divine fell from about 21–25 on day 3 to about 9–10 by day 14 in both past leagues, and bottomed near 8 around day 21. Most of the gain is done by day 14, so swap Chaos (and Annulments) into Divines on days 10–14. From day 21 to day 90 Divines beat Chaos (−43% and −19% against divines) and Annulment (−75%, −36%), so Divines are the savings from then on.",
+      "confidence": "medium",
+      "evidence": [
+        "ninja-history.json"
+      ]
+    },
+    {
+      "rank": 6,
+      "title": "Check your open exchange order",
+      "detail": "It is listed at a ratio of 1 : 3.50 while the market ratio on it shows 1 : 5.30. With prices rising it is unlikely to fill. Cancelling loses the gold you paid to place it, so decide whether to reprice near the market or leave it.",
+      "confidence": "high",
+      "evidence": [
+        "in-game Currency Exchange, 2026-12-13 08:56 Pacific"
+      ]
+    }
   ],
   "timeOfDay": {
     "verdict": "Buy-in-the-morning, sell-at-night only looks good because everything priced in exalted climbs all day (the exalted is losing value). With that climb removed, the evening price was below the morning price for most currencies: −2.5% on the median item (Codex), negative for 18 of 20 currencies (Claude). The rules that held when tested on a league they weren't picked from all buy in the evening and sell the next morning, except Uncut Skill Gems (level 20) and Omen of Amelioration, which do rise through the day.",
     "morningMovesToday": [
-      { "cur": "divine", "from": 102, "fromAt": "2026-12-13T13:15:01Z", "to": 116, "toAt": "2026-12-13T16:57:26Z", "pct": 13.7 },
-      { "cur": "annul", "from": 11, "fromAt": "2026-12-13T13:15:04Z", "to": 13.67, "toAt": "2026-12-13T16:57:29Z", "pct": 24.3 },
-      { "cur": "chaos", "from": 4.7, "fromAt": "2026-12-13T13:15:08Z", "to": 5.41, "toAt": "2026-12-13T16:57:32Z", "pct": 15.1 },
-      { "cur": "chance", "from": 5, "fromAt": "2026-12-13T13:15:22Z", "to": 7, "toAt": "2026-12-13T16:57:44Z", "pct": 40 },
-      { "cur": "regal", "from": 0.303, "fromAt": "2026-12-13T13:15:11Z", "to": 0.244, "toAt": "2026-12-13T16:57:35Z", "pct": -19.5 }
+      {
+        "cur": "divine",
+        "from": 102,
+        "fromAt": "2026-12-13T13:15:01Z",
+        "to": 116,
+        "toAt": "2026-12-13T16:57:26Z",
+        "pct": 13.7
+      },
+      {
+        "cur": "annul",
+        "from": 11,
+        "fromAt": "2026-12-13T13:15:04Z",
+        "to": 13.67,
+        "toAt": "2026-12-13T16:57:29Z",
+        "pct": 24.3
+      },
+      {
+        "cur": "chaos",
+        "from": 4.7,
+        "fromAt": "2026-12-13T13:15:08Z",
+        "to": 5.41,
+        "toAt": "2026-12-13T16:57:32Z",
+        "pct": 15.1
+      },
+      {
+        "cur": "chance",
+        "from": 5,
+        "fromAt": "2026-12-13T13:15:22Z",
+        "to": 7,
+        "toAt": "2026-12-13T16:57:44Z",
+        "pct": 40
+      },
+      {
+        "cur": "regal",
+        "from": 0.303,
+        "fromAt": "2026-12-13T13:15:11Z",
+        "to": 0.244,
+        "toAt": "2026-12-13T16:57:35Z",
+        "pct": -19.5
+      }
     ],
     "exaltInflationPctPerDay": 68.1,
     "needed": "Each league so far gives about 13 usable days, so these are two independent tests. Running currency\\refresh.ps1 fills in this league's hours; after day 7 the same rules can be checked on this league too."
