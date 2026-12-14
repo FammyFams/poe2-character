@@ -75,7 +75,7 @@ const cdSeries = cdLeagues.map((l) => {
 const cdNowHour = (cx.hours || []).slice().reverse().find((x: any) => x.p?.['currencyrerollrare|currencyaddmodtorare']?.[0] >= 3 && x.p?.['currencymodvalues|currencyaddmodtorare']?.[0] >= 3);
 const cdNow = cdNowHour ? (cdNowHour.p['currencymodvalues|currencyaddmodtorare'][1] / cdNowHour.p['currencymodvalues|currencyaddmodtorare'][0]) /
   (cdNowHour.p['currencyrerollrare|currencyaddmodtorare'][1] / cdNowHour.p['currencyrerollrare|currencyaddmodtorare'][0]) : null;
-const CW = 1000, CH = 300, CL = 44, CR = 96, CT = 18, CB = 262;
+const CW = 1000, CH = 300, CL = 44, CR = 150, CT = 18, CB = 262;
 const cx_ = (d: number) => CL + (d - 1) / (CD_DAYS - 1) * (CW - CL - CR);
 const cy_ = (v: number) => CB - Math.min(v, CD_MAX) / CD_MAX * (CB - CT);
 const cdPath = (pts: any[]) => pts.map((p, i) => `${i ? 'L' : 'M'}${cx_(p.day).toFixed(1)},${cy_(p.v).toFixed(1)}`).join('');
@@ -87,6 +87,42 @@ const cdToday = Math.min(CD_DAYS, timing.leagueDay || cdSeries.find((s) => s.nam
 const cdLabels = cdSeries.filter((s) => s.name !== league).map((s) => ({ s, y: cy_(s.pts.at(-1).v), x: cx_(s.pts.at(-1).day) })).sort((a, b) => a.y - b.y);
 for (let i = 1; i < cdLabels.length; i++) if (cdLabels[i].y - cdLabels[i - 1].y < 14) cdLabels[i].y = cdLabels[i - 1].y + 14;
 const r1c = (v: any) => v == null ? '–' : (+v).toFixed(1);
+
+// One build-time SVG builder keeps the three daily exchange charts in lockstep.
+const rateEsc = (v: any) => String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] || c));
+const rateNow = (key: string) => (h: any) => h.p?.[key]?.[0] >= 3 ? h.p[key][1] / h.p[key][0] : null;
+function buildRateChart(item: string, pairId: string, nowFrom: (h: any) => number | null, unit: string, log = false, max?: number, ticks = [10, 20, 30], low = false, nowAbove = false) {
+  const series = cdLeagues.map((l) => {
+    const pair = history.leagues?.[l.name]?.items?.[item]?.pairs?.find((p: any) => p.id === pairId);
+    const pts = (pair?.history || []).slice().sort((a: any, b: any) => a.timestamp.localeCompare(b.timestamp)).map((p: any, i: number) => ({ day: i + 1, v: +p.rate })).filter((p: any) => p.v > 0 && p.day <= CD_DAYS);
+    return { ...l, label: l.label || l.name, pts };
+  }).filter((s) => s.pts.length);
+  const hour = (cx.hours || []).slice().reverse().find((h: any) => nowFrom(h) != null);
+  const now = hour ? nowFrom(hour) : null;
+  const values = [...series.flatMap((s: any) => s.pts.map((p: any) => p.v)), ...(now == null ? [] : [now])];
+  const ceiling = max || Math.max(...values), floor = Math.min(...values);
+  const lo = Math.log(Math.max(Number.MIN_VALUE, floor * .85)), hi = Math.log(ceiling * 1.15);
+  const x = (d: number) => CL + (d - 1) / (CD_DAYS - 1) * (CW - CL - CR);
+  const y = (v: number) => log ? CB - (Math.log(Math.max(Number.MIN_VALUE, v)) - lo) / (hi - lo || 1) * (CB - CT) : CB - Math.min(v, ceiling) / ceiling * (CB - CT);
+  const path = (pts: any[]) => pts.map((p, i) => `${i ? 'L' : 'M'}${x(p.day).toFixed(1)},${y(p.v).toFixed(1)}`).join('');
+  const at = (leagueName: string, day: number) => series.find((s: any) => s.name === leagueName)?.pts.find((p: any) => p.day === day)?.v;
+  const past = series.filter((s: any) => s.name !== league);
+  const extrema = past.map((s: any) => s.pts.reduce((a: any, b: any) => low ? (b.v < a.v ? b : a) : (b.v > a.v ? b : a)));
+  const today = Math.min(CD_DAYS, timing.leagueDay || series.find((s: any) => s.name === league)?.pts.length || 1);
+  const labels = past.map((s: any) => ({ s, x: x(s.pts.at(-1).day), y: y(s.pts.at(-1).v) })).sort((a: any, b: any) => a.y - b.y);
+  for (let i = 1; i < labels.length; i++) if (labels[i].y - labels[i - 1].y < 14) labels[i].y = labels[i - 1].y + 14;
+  const extremaLabels = extrema.map((p: any) => ({ p, y: y(p.v) + 16 })).sort((a: any, b: any) => a.y - b.y);
+  for (let i = 1; i < extremaLabels.length; i++) if (extremaLabels[i].y - extremaLabels[i - 1].y < 14) extremaLabels[i].y = extremaLabels[i - 1].y + 14;
+  const grid = ticks.filter((v) => log ? v >= Math.exp(lo) && v <= Math.exp(hi) : v <= ceiling);
+  const svg = `<svg class="chart" viewBox="0 0 ${CW} ${CH}" role="img" aria-label="${rateEsc(unit)} by league day. Past leagues: about ${r1c(at('Forbidden Rites', 3))} and ${r1c(at('Runes of Aldur', 3))} on day 3, ${r1c(at('Forbidden Rites', 14))} and ${r1c(at('Runes of Aldur', 14))} on day 14. This league: ${r1c(now)} now."><rect x="${x(10)}" y="${CT}" width="${x(14) - x(10)}" height="${CB - CT}" fill="var(--raised)" /><text x="${(x(10) + x(14)) / 2}" y="${CT + 12}" text-anchor="middle">swap window</text>${grid.map((v) => `<line x1="${CL}" x2="${CW - CR}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)" /><text x="${CL - 8}" y="${y(v) + 4}" text-anchor="end">${v}${!log && v === ceiling ? '+' : ''}</text>`).join('')}<line x1="${CL}" x2="${CW - CR}" y1="${CB}" y2="${CB}" stroke="var(--grid)" />${[1, 7, 14, 21, 28, 42, 60].map((d) => `<text x="${x(d)}" y="${CB + 22}" text-anchor="middle">${d === 1 ? 'day 1' : d}</text>`).join('')}<line x1="${x(today)}" x2="${x(today)}" y1="${CT}" y2="${CB}" stroke="var(--accent)" stroke-dasharray="3 3" /><text class="lab" x="${x(today) + 6}" y="${CB - 8}">today, day ${today}</text>${series.map((s: any) => `<path d="${path(s.pts)}" fill="none" stroke="${s.color}" stroke-width="${s.width}" stroke-linejoin="round" />`).join('')}${!log ? series.map((s: any) => { const top = s.pts.reduce((a: any, b: any) => b.v > a.v ? b : a); return top.v > ceiling ? `<text class="lab" x="${x(top.day) + 6}" y="${CT + 26}">${rateEsc(s.label)} spiked to ${top.v.toFixed(0)} on day ${top.day}</text>` : ''; }).join('') : ''}${extremaLabels.map(({ p, y: ly }: any) => `<circle cx="${x(p.day)}" cy="${y(p.v)}" r="3" fill="var(--surface)" stroke="var(--chart-1)" /><text class="lab" x="${x(p.day)}" y="${ly}" text-anchor="middle">${low ? 'low' : 'high'} ${p.v.toFixed(1)}${low ? '' : ` day ${p.day}`}</text>`).join('')}${now != null ? `<circle cx="${x(today)}" cy="${y(now)}" r="4" fill="var(--accent)" /><text class="lab" x="${x(today) + 8}" y="${y(now) + (nowAbove ? -8 : 4)}">This league, now ${now.toFixed(1)}</text>` : ''}${labels.map(({ s, x: lx, y: ly }: any) => `<text class="lab" x="${lx + 8}" y="${ly + 4}">${rateEsc(s.label)}</text>`).join('')}${series.map((s: any) => s.pts.map((p: any) => `<circle cx="${x(p.day)}" cy="${y(p.v)}" r="6" fill="transparent"><title>${rateEsc(s.label)}, day ${p.day}: ${p.v.toFixed(1)} ${rateEsc(unit)}</title></circle>`).join('')).join('')}</svg>`;
+  return { series, now, at, extrema, svg };
+}
+const cdChart = buildRateChart('divine', 'chaos', (h) => {
+  const divine = rateNow('currencymodvalues|currencyaddmodtorare')(h), chaos = rateNow('currencyrerollrare|currencyaddmodtorare')(h);
+  return divine != null && chaos != null ? divine / chaos : null;
+}, 'chaos per divine', false, CD_MAX, [10, 20, 30], true);
+const exDivChart = buildRateChart('divine', 'exalted', rateNow('currencymodvalues|currencyaddmodtorare'), 'exalted per divine', true, undefined, [25, 50, 100, 200, 400, 800]);
+const exChaosChart = buildRateChart('chaos', 'exalted', rateNow('currencyrerollrare|currencyaddmodtorare'), 'exalted per chaos', true, undefined, [1, 2, 5, 10, 25, 50, 100], false, true);
 
 // "Holding" small multiples: value of 1 divine's worth bought on day 3, in divines, by league day (poe.ninja daily).
 const HOLD_IDS = ['chaos', 'annul', 'greater-chaos-orb', 'perfect-chaos-orb', 'exalted', 'greater-exalted-orb', 'perfect-exalted-orb',
@@ -153,30 +189,27 @@ const codexProse = codexNotes.trim() ? (await markdown.render(codexNotes)).code.
 
   {cdSeries.length > 1 && <section class="panel" aria-labelledby="cd-title">
     <div class="ch"><h2 id="cd-title">Chaos per divine, by league day</h2><span class="meta">How many Chaos Orbs one Divine buys · poe.ninja daily · fewer = Chaos worth more</span></div>
-    <div class="chartwrap"><svg class="chart" viewBox={`0 0 ${CW} ${CH}`} role="img"
-      aria-label={`Chaos per divine by league day. Past leagues: about ${r1c(cdAt('Forbidden Rites', 3))} and ${r1c(cdAt('Runes of Aldur', 3))} on day 3, ${r1c(cdAt('Forbidden Rites', 14))} and ${r1c(cdAt('Runes of Aldur', 14))} on day 14. This league: ${r1c(cdNow)} now.`}>
-      <rect x={cx_(10)} y={CT} width={cx_(14) - cx_(10)} height={CB - CT} fill="var(--raised)" />
-      <text x={(cx_(10) + cx_(14)) / 2} y={CT + 12} text-anchor="middle">swap window</text>
-      {[10, 20, 30].map((v) => <><line x1={CL} x2={CW - CR} y1={cy_(v)} y2={cy_(v)} stroke="var(--grid)" /><text x={CL - 8} y={cy_(v) + 4} text-anchor="end">{v}{v === CD_MAX ? '+' : ''}</text></>)}
-      <line x1={CL} x2={CW - CR} y1={CB} y2={CB} stroke="var(--grid)" />
-      {[1, 7, 14, 21, 28, 42, 60].map((d) => <text x={cx_(d)} y={CB + 22} text-anchor="middle">{d === 1 ? 'day 1' : d}</text>)}
-      <line x1={cx_(cdToday)} x2={cx_(cdToday)} y1={CT} y2={CB} stroke="var(--accent)" stroke-dasharray="3 3" />
-      <text class="lab" x={cx_(cdToday) + 6} y={CB - 8}>today, day {cdToday}</text>
-      {cdSeries.map((s) => <path d={cdPath(s.pts)} fill="none" stroke={s.color} stroke-width={s.width} stroke-linejoin="round" />)}
-      {cdSeries.map((s) => { const top = s.pts.reduce((a: any, b: any) => (b.v > a.v ? b : a)); return top.v > CD_MAX && <text class="lab" x={cx_(top.day) + 6} y={CT + 26}>{s.label} spiked to {top.v.toFixed(0)} on day {top.day}</text>; })}
-      {cdLow.map((p: any) => <><circle cx={cx_(p.day)} cy={cy_(p.v)} r="3" fill="var(--surface)" stroke="var(--chart-1)" /><text class="lab" x={cx_(p.day)} y={cy_(p.v) + 16} text-anchor="middle">low {p.v.toFixed(1)}</text></>)}
-      {cdNow != null && <><circle cx={cx_(cdToday)} cy={cy_(cdNow)} r="4" fill="var(--accent)" /><text class="lab" x={cx_(cdToday) + 8} y={cy_(cdNow) + 4}>This league, now {cdNow.toFixed(1)}</text></>}
-      {cdLabels.map(({ s, x, y }) => <text class="lab" x={x + 8} y={y + 4}>{s.label}</text>)}
-      {cdSeries.map((s) => s.pts.map((p: any) => <circle cx={cx_(p.day)} cy={cy_(p.v)} r="6" fill="transparent"><title>{s.label}, day {p.day}: {p.v.toFixed(1)} chaos per divine</title></circle>))}
-    </svg></div>
+    <div class="chartwrap enlarge-chart" role="button" tabindex="0" aria-label="Enlarge Chaos per divine chart" data-enlarge data-dialog-title="Chaos per divine, by league day" set:html={cdChart.svg}></div>
     <p class="finding">Both past leagues started near {r1c(cdAt('Forbidden Rites', 1))} and {r1c(cdAt('Runes of Aldur', 1))} chaos per divine on day 1 (Runes of Aldur briefly spiked on days 3–5 when Chaos crashed), reached {r1c(cdAt('Forbidden Rites', 14))} and {r1c(cdAt('Runes of Aldur', 14))} by day 14, and bottomed at {cdLow.map((p: any) => `${p.v.toFixed(1)} (day ${p.day})`).join(' and ')} within the first {CD_DAYS} days; from week 3 to week 8 it stayed between about 7 and 11. This league is at {r1c(cdNow)} now, so Chaos would gain about 2× against divines if it follows them. Most of the move is done by day 14: swap Chaos into Divines around days 10–14. This league started with Chaos dearer than both (15.8 per divine on day 1 against about 25), so it may have less room to fall.</p>
+  </section>}
+
+  {exDivChart.series.length > 1 && <section class="panel" aria-labelledby="ed-title">
+    <div class="ch"><h2 id="ed-title">Exalted per divine, by league day</h2><span class="meta">How many Exalted Orbs one Divine buys · poe.ninja daily · higher = Exalted worth less</span></div>
+    <div class="chartwrap enlarge-chart" role="button" tabindex="0" aria-label="Enlarge Exalted per divine chart" data-enlarge data-dialog-title="Exalted per divine, by league day" set:html={exDivChart.svg}></div>
+    <p class="finding">In Forbidden Rites, Exalted per Divine was {r1c(exDivChart.at('Forbidden Rites', 1))}, {r1c(exDivChart.at('Forbidden Rites', 3))}, {r1c(exDivChart.at('Forbidden Rites', 7))}, and {r1c(exDivChart.at('Forbidden Rites', 14))} on days 1, 3, 7, and 14; in Runes of Aldur it was {r1c(exDivChart.at('Runes of Aldur', 1))}, {r1c(exDivChart.at('Runes of Aldur', 3))}, {r1c(exDivChart.at('Runes of Aldur', 7))}, and {r1c(exDivChart.at('Runes of Aldur', 14))}. Their peaks were {exDivChart.extrema.map((p: any) => `${r1c(p.v)} on day ${p.day}`).join(' and ')}. This league is at {r1c(exDivChart.now)} now. Holding Exalted loses value fast in the first weeks.</p>
+  </section>}
+
+  {exChaosChart.series.length > 1 && <section class="panel" aria-labelledby="ec-title">
+    <div class="ch"><h2 id="ec-title">Exalted per chaos, by league day</h2><span class="meta">How many Exalted Orbs one Chaos costs · poe.ninja daily · higher = Exalted worth less</span></div>
+    <div class="chartwrap enlarge-chart" role="button" tabindex="0" aria-label="Enlarge Exalted per chaos chart" data-enlarge data-dialog-title="Exalted per chaos, by league day" set:html={exChaosChart.svg}></div>
+    <p class="finding">In Forbidden Rites, Exalted per Chaos was {r1c(exChaosChart.at('Forbidden Rites', 1))}, {r1c(exChaosChart.at('Forbidden Rites', 3))}, {r1c(exChaosChart.at('Forbidden Rites', 7))}, and {r1c(exChaosChart.at('Forbidden Rites', 14))} on days 1, 3, 7, and 14; in Runes of Aldur it was {r1c(exChaosChart.at('Runes of Aldur', 1))}, {r1c(exChaosChart.at('Runes of Aldur', 3))}, {r1c(exChaosChart.at('Runes of Aldur', 7))}, and {r1c(exChaosChart.at('Runes of Aldur', 14))}. Their peaks were {exChaosChart.extrema.map((p: any) => `${r1c(p.v)} on day ${p.day}`).join(' and ')}. This league is at {r1c(exChaosChart.now)} now. The same story holds against Chaos: keeping Exalted loses value fast in the first weeks.</p>
   </section>}
 
   {holds.length > 0 && <section class="panel" aria-labelledby="hold-title">
     <div class="ch"><h2 id="hold-title">What holding each currency did</h2><span class="meta">1 divine's worth bought on day 3, valued in divines by league day · above the dashed line beat holding divines · log scale · poe.ninja daily</span></div>
     <p class="legend hold-legend"><span><i style="background:var(--chart-1)"></i>Forbidden Rites</span><span><i style="background:var(--chart-2)"></i>Runes of Aldur</span><span><i style="background:var(--accent)"></i>This league so far</span><span>Sorted by how well they did by day 14</span></p>
     <div class="holds">{holds.map((h: any) => (
-      <figure>
+      <figure role="button" tabindex="0" aria-label={`Enlarge ${h.name} chart`} data-enlarge data-hold-chart>
         <figcaption><span class="cur">{h.icon && <img class="ic xs" src={h.icon} alt="" />}<b>{h.name}</b></span>
           <span class="nums">day 14 {h.d14.map((v: any, i: number) => <span class:list={[v == null ? 'muted' : v >= 1 ? 'pos' : 'neg']}>{xFmt(v)}{i === 0 ? ' / ' : ''}</span>)} · day 60 {h.d60.map((v: any, i: number) => <span class:list={[v == null ? 'muted' : v >= 1 ? 'pos' : 'neg']}>{xFmt(v)}{i === 0 ? ' / ' : ''}</span>)}</span></figcaption>
         <svg class="chart" viewBox={`0 0 ${HW} ${HH}`} role="img" aria-label={`${h.name}: one divine's worth from day 3 was worth ${xFmt(h.d14[0])} and ${xFmt(h.d14[1])} divines by day 14, ${xFmt(h.d60[0])} and ${xFmt(h.d60[1])} by day 60 (Forbidden Rites, Runes of Aldur).`}>
@@ -191,6 +224,15 @@ const codexProse = codexNotes.trim() ? (await markdown.render(codexNotes)).code.
     </div>
     <p class="note">Read: ×2 means one divine's worth bought on day 3 was worth two divines then; ×0.5 means half a divine. The shaded band is days 10–14, the swap window. Exalted is the price of the Exalted Orb itself against divines, i.e. what keeping exalted costs. Values outside ×0.125–×16 are drawn at the edge. Runes of Aldur's Chaos looks huge because Chaos crashed to 66 per divine on that league's day 3, so buying then was a steal.</p>
   </section>}
+
+  <dialog id="chart-dialog" class="chart-dialog" aria-labelledby="chart-dialog-title">
+    <button class="dialog-close" type="button" aria-label="Close">×</button>
+    <div class="dialog-content">
+      <div class="dialog-caption" id="chart-dialog-title"></div>
+      <div class="dialog-chart"></div>
+      <p class="legend hold-legend dialog-legend" hidden><span><i style="background:var(--chart-1)"></i>Forbidden Rites</span><span><i style="background:var(--chart-2)"></i>Runes of Aldur</span><span><i style="background:var(--accent)"></i>This league so far</span></p>
+    </div>
+  </dialog>
 
   <section class="panel" aria-labelledby="hour-title">
     <div class="ch"><h2 id="hour-title">Hour by hour</h2><span class="meta">Pacific time</span></div>
@@ -220,14 +262,57 @@ const codexProse = codexNotes.trim() ? (await markdown.render(codexNotes)).code.
   function hourProfile(){const svg=document.querySelector('#hour-profile'),d=data.chartData[id],p=d?.profile;if(!svg)return;if(!p){svg.innerHTML='';document.querySelector('#morning').textContent='No comparable hourly profile yet.';return}const W=svg.clientWidth||700,H=190,L=32,R=12,T=18,B=152,X=h=>L+h/24*(W-L-R),max=Math.max(1,...[...(p.byHourPct||[]),...(p.byHourNow||[])].map(Math.abs).filter(Number)),Y=v=>T+(max-v)/(max*2)*(B-T);let s=`<rect x="${X(9)}" y="${T}" width="${X(15)-X(9)}" height="${B-T}" fill="var(--raised)"/><rect x="${X(17)}" y="${T}" width="${X(23)-X(17)}" height="${B-T}" fill="var(--raised)"/><line x1="${L}" x2="${W-R}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--grid)"/>`;(p.byHourPct||[]).forEach((v,h)=>{if(v==null)return;const y=Y(v),z=Y(0);s+=`<rect x="${X(h)+1}" y="${Math.min(y,z)}" width="${Math.max(2,X(h+1)-X(h)-2)}" height="${Math.abs(z-y)}" fill="var(--chart-2)"/>`});const now=(p.byHourNow||[]).map((v,h)=>v==null?null:{day:h,rate:v}).filter(Boolean);s+=`<path d="${path(now,X,Y)}" fill="none" stroke="var(--accent)" stroke-width="2"/>`;(p.volumeShareByHour||[]).forEach((v,h)=>s+=`<rect x="${X(h)}" y="${B-v/Math.max(...p.volumeShareByHour)*18}" width="${X(h+1)-X(h)}" height="${v/Math.max(...p.volumeShareByHour)*18}" fill="var(--soft)" opacity=".2"/>`);[0,6,12,18,24].forEach(h=>s+=`<text x="${X(h)}" y="${H-6}" text-anchor="middle">${h===0||h===24?'12 am':h===12?'12 pm':h<12?h+' am':(h-12)+' pm'}</text>`);s+=`<text x="${L-4}" y="${Y(max)+4}" text-anchor="end">+${max.toFixed(0)}%</text><text x="${L-4}" y="${Y(0)+4}" text-anchor="end">0</text><text x="${L-4}" y="${Y(-max)+4}" text-anchor="end">−${max.toFixed(0)}%</text><text x="${(X(9)+X(15))/2}" y="${T-5}" text-anchor="middle">EU evening</text><text x="${(X(17)+X(23))/2}" y="${T-5}" text-anchor="middle">NA evening</text>`;const lab=(h,t)=>{const v=p.byHourPct[h];if(v==null)return;s+=`<text class="lab" x="${X(h+.5)}" y="${v>=0?Y(v)-5:Y(v)+13}" text-anchor="middle">${t}</text>`};lab(p.cheapestHours?.[0],'cheapest');lab(p.dearestHours?.[0],'dearest');svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=s;const m=p.morningToNight||{},unit=divines&&id!=='divine'?' divines':' exalted';document.querySelector('#morning').textContent=`Buying 8–10 am, selling 8–11 pm: median ${m.medianPct==null?'–':(m.medianPct>=0?'+':'')+m.medianPct+'%'} in exalted${m.medianPctInDivines!=null?', '+(m.medianPctInDivines>=0?'+':'')+m.medianPctInDivines+'% in divines':''}, up on ${m.wins??'–'} of ${m.days??'–'} days${m.detrendedPct!=null?'; with the league-wide climb removed: '+(m.detrendedPct>=0?'+':'')+m.detrendedPct+'%':''}. ${p.verdict||''}`;}
   function current(){const svg=document.querySelector('#hour-current'),d=data.chartData[id];if(!svg||!d)return;const pts=d.hourly.filter(x=>x[1]>0).map(x=>({day:x[0],rate:x[1]}));if(!pts.length){svg.innerHTML='';return}const W=svg.clientWidth||700,H=190,L=40,R=12,T=16,B=154,mn=Math.min(...pts.map(x=>x.rate)),mx=Math.max(...pts.map(x=>x.rate)),X=x=>L+(x-pts[0].day)/(pts.at(-1).day-pts[0].day||1)*(W-L-R),Y=v=>B-(v-mn*.98)/(mx*1.02-mn*.98||1)*(B-T);let s=`<path d="${path(pts,X,Y)}" fill="none" stroke="var(--accent)" stroke-width="2"/>`;d.marks.forEach(([t,v,src])=>{if(v>0)s+=src==='ingame'?`<circle cx="${X(t)}" cy="${Y(v)}" r="3" fill="var(--chart-1)"/>`:`<circle cx="${X(t)}" cy="${Y(v)}" r="3" fill="var(--surface)" stroke="var(--chart-1)"/>`});s+=`<text x="${L-4}" y="${Y(mx)+4}" text-anchor="end">${mx.toPrecision(3)}</text><text x="${L-4}" y="${Y(mn)+4}" text-anchor="end">${mn.toPrecision(3)}</text>`;s+=`<text x="${L}" y="${H-6}">${new Date(pts[0].day).toLocaleDateString(undefined,{month:'short',day:'numeric'})}</text><text x="${W-R}" y="${H-6}" text-anchor="end">now · exalted</text>`;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=s;}
   function draw(){divines=toggle?.checked||false;root.hidden=id==='divine';clock();hourProfile();current();document.querySelector('#verdict').textContent=[data.timeOfDay?.verdict, data.timeOfDay?.needed].filter(Boolean).join(' ');}
-  sel?.addEventListener('change',()=>{id=sel.value;draw()});toggle?.addEventListener('change',draw);new ResizeObserver(draw).observe(document.querySelector('main'));document.querySelector('#league-chart')?.addEventListener('pointermove',e=>{const svg=e.currentTarget, box=svg.getBoundingClientRect(), day=Math.max(1,Math.min(21,Math.round(1+(e.clientX-box.left-40)/(box.width-56)*20))), d=data.chartData[id], values=[data.league,...data.pastLeagues].map(l=>{const p=(d.histories[l]||[]).find(x=>x.day===day);return p?`${l}: ${p.rate.toPrecision(4)} ex`:null}).filter(Boolean); const tip=document.querySelector('#league-tip');if(values.length){tip.hidden=false;tip.textContent=`Day ${day} · ${values.join(' · ')}`;tip.style.left=`${Math.max(8,e.clientX-box.left-80)}px`;tip.style.top=`${Math.max(4,e.clientY-box.top-35)}px`}});draw();
+  sel?.addEventListener('change',()=>{id=sel.value;draw()});toggle?.addEventListener('change',draw);new ResizeObserver(draw).observe(document.querySelector('main'));document.querySelector('#league-chart')?.addEventListener('pointermove',e=>{const svg=e.currentTarget, box=svg.getBoundingClientRect(), day=Math.max(1,Math.min(21,Math.round(1+(e.clientX-box.left-40)/(box.width-56)*20))), d=data.chartData[id], values=[data.league,...data.pastLeagues].map(l=>{const p=(d.histories[l]||[]).find(x=>x.day===day);return p?`${l}: ${p.rate.toPrecision(4)} ex`:null}).filter(Boolean); const tip=document.querySelector('#league-tip');if(values.length){tip.hidden=false;tip.textContent=`Day ${day} · ${values.join(' · ')}`;tip.style.left=`${Math.max(8,e.clientX-box.left-80)}px`;tip.style.top=`${Math.max(4,e.clientY-box.top-35)}px`}});
+
+  const dialog = document.querySelector('#chart-dialog');
+  const dialogChart = dialog?.querySelector('.dialog-chart');
+  const dialogCaption = dialog?.querySelector('.dialog-caption');
+  const dialogLegend = dialog?.querySelector('.dialog-legend');
+  const closeDialog = dialog?.querySelector('.dialog-close');
+  let chartOpener;
+  const sizeDialogText = () => {
+    const svg = dialogChart?.querySelector('svg');
+    const width = svg?.viewBox?.baseVal?.width;
+    if (!svg || !width) return;
+    const scale = svg.getBoundingClientRect().width / width;
+    if (!scale) return;
+    svg.querySelectorAll('text').forEach((text) => { text.style.fontSize = `${13 / scale}px`; });
+    svg.querySelectorAll('text.lab').forEach((text) => { text.style.fontSize = `${14 / scale}px`; });
+  };
+  const openChart = (target) => {
+    const svg = target.querySelector('svg');
+    if (!svg || !dialog || !dialogChart || !dialogCaption) return;
+    chartOpener = target;
+    dialogChart.replaceChildren(svg.cloneNode(true));
+    dialogChart.querySelector('svg')?.classList.add('dialog-svg');
+    const caption = target.querySelector('figcaption');
+    dialogCaption.replaceChildren(caption ? caption.cloneNode(true) : Object.assign(document.createElement('h2'), { textContent: target.dataset.dialogTitle || target.getAttribute('aria-label') }));
+    if (dialogLegend) dialogLegend.hidden = !target.hasAttribute('data-hold-chart');
+    dialog.showModal();
+    requestAnimationFrame(sizeDialogText);
+    closeDialog?.focus();
+  };
+  document.querySelectorAll('[data-enlarge]').forEach((target) => {
+    target.addEventListener('click', () => openChart(target));
+    target.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openChart(target); }
+    });
+  });
+  closeDialog?.addEventListener('click', () => dialog?.close());
+  dialog?.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
+  new ResizeObserver(sizeDialogText).observe(dialogChart);
+  dialog?.addEventListener('close', () => { chartOpener?.focus(); chartOpener = undefined; });
+  draw();
 </script>
 
 <style>
-  .panel,.action { background:var(--surface); border-radius:var(--radius); margin:0 0 var(--gap); min-width:0; } .action h2 { margin:0; padding:16px 20px 8px; font-size:16px; font-weight:600; }.action ol { margin:0; padding:0 20px 10px 44px; }.action li { padding:10px 0 12px 4px; border-top:1px solid var(--rule); }.action strong,.action span,.action small { display:block; }.action span { color:var(--soft); margin-top:2px; }.action small { color:var(--muted); margin-top:3px; }.action li::marker { color:var(--accent); font-weight:600; }.control { color:var(--muted); font-size:12px; display:flex; align-items:center; gap:7px; }.control select { background:var(--ground); color:var(--text); border:1px solid var(--control); border-radius:3px; padding:4px 24px 4px 7px; font:inherit; }.control input { accent-color:var(--accent); }.chartwrap { position:relative; padding:6px 12px 12px; }.chart { display:block; width:100%; height:auto; overflow:visible; }.chart :global(text) { fill:var(--muted); font:11px "Public Sans",system-ui,sans-serif; }.chart :global(.lab) { fill:var(--soft); paint-order:stroke; stroke:var(--surface); stroke-width:3px; }.tip { position:absolute; background:var(--raised); border:1px solid var(--control); padding:5px 7px; font-size:12px; pointer-events:none; }.empty { margin:0; padding:16px 20px 20px; color:var(--muted); }.finding { margin:0; padding:0 20px 13px; color:var(--soft); }.legend { display:flex; gap:14px; flex-wrap:wrap; margin:0; padding:0 20px 13px; color:var(--muted); font-size:12px; }.reader { max-width:70ch; font-size:16px; color:#d2d2d5; line-height:1.65; overflow-wrap:anywhere; }.reader :global(h2) { color:var(--text); font-size:21px; margin:42px 0 14px; padding-top:22px; border-top:1px solid var(--control); }.reader :global(h3) { color:var(--text); font-size:18px; margin:30px 0 8px; }.reader :global(strong) { color:var(--text); }.reader :global(.scroll) { overflow-x:auto; }.reader :global(th),.reader :global(td) { white-space:normal; vertical-align:top; }.cautions { max-width:70ch; }.cautions h2 { font-size:18px; }.cautions li { color:var(--soft); margin:6px 0; } @media(max-width:640px){.ch { padding-left:16px;padding-right:16px; }.control { width:100%; }.chartwrap { padding-left:4px;padding-right:4px; }.chart :global(text) { font-size:10px; }.action ol { padding-left:38px; }.reader { font-size:15px; }}
+  .panel,.action { background:var(--surface); border-radius:var(--radius); margin:0 0 var(--gap); min-width:0; } .action h2 { margin:0; padding:16px 20px 8px; font-size:16px; font-weight:600; }.action ol { margin:0; padding:0 20px 10px 44px; }.action li { padding:10px 0 12px 4px; border-top:1px solid var(--rule); }.action strong,.action span,.action small { display:block; }.action span { color:var(--soft); margin-top:2px; }.action small { color:var(--muted); margin-top:3px; }.action li::marker { color:var(--accent); font-weight:600; }.control { color:var(--muted); font-size:12px; display:flex; align-items:center; gap:7px; }.control select { background:var(--ground); color:var(--text); border:1px solid var(--control); border-radius:3px; padding:4px 24px 4px 7px; font:inherit; }.control input { accent-color:var(--accent); }.chartwrap { position:relative; padding:6px 12px 12px; }.chart { display:block; width:100%; height:auto; overflow:visible; }:global(.chart text) { fill:var(--muted); font:11px "Public Sans",system-ui,sans-serif; }:global(.chart .lab) { fill:var(--soft); paint-order:stroke; stroke:var(--surface); stroke-width:3px; }.tip { position:absolute; background:var(--raised); border:1px solid var(--control); padding:5px 7px; font-size:12px; pointer-events:none; }.empty { margin:0; padding:16px 20px 20px; color:var(--muted); }.finding { margin:0; padding:0 20px 13px; color:var(--soft); }.legend { display:flex; gap:14px; flex-wrap:wrap; margin:0; padding:0 20px 13px; color:var(--muted); font-size:12px; }.reader { max-width:70ch; font-size:16px; color:#d2d2d5; line-height:1.65; overflow-wrap:anywhere; }.reader :global(h2) { color:var(--text); font-size:21px; margin:42px 0 14px; padding-top:22px; border-top:1px solid var(--control); }.reader :global(h3) { color:var(--text); font-size:18px; margin:30px 0 8px; }.reader :global(strong) { color:var(--text); }.reader :global(.scroll) { overflow-x:auto; }.reader :global(th),.reader :global(td) { white-space:normal; vertical-align:top; }.cautions { max-width:70ch; }.cautions h2 { font-size:18px; }.cautions li { color:var(--soft); margin:6px 0; } @media(max-width:640px){.ch { padding-left:16px;padding-right:16px; }.control { width:100%; }.chartwrap { padding-left:4px;padding-right:4px; }:global(.chart text) { font-size:10px; }.action ol { padding-left:38px; }.reader { font-size:15px; }}
   .tw { overflow-x:auto; } .panel { overflow:hidden; }
   .holds { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:1px; background:var(--rule); border-top:1px solid var(--rule); border-bottom:1px solid var(--rule); }
   .holds figure { margin:0; background:var(--surface); padding:12px 14px 6px; min-width:0; }
+  .holds figure,.enlarge-chart { cursor:pointer; outline:1px solid transparent; outline-offset:-1px; transition:outline-color 140ms ease, background-color 140ms ease; }
+  .holds figure:hover,.enlarge-chart:hover { outline-color:var(--accent); background-color:var(--hover); }
+  .holds figure:focus-visible,.enlarge-chart:focus-visible { outline-color:var(--accent); outline-offset:-1px; }
   .holds figcaption { display:flex; flex-direction:column; gap:2px; font-size:12px; margin-bottom:4px; }
   .holds figcaption b { font-weight:600; font-size:13px; } .holds .nums { color:var(--muted); font-variant-numeric:tabular-nums; }
   .hold-legend { padding-top:0; } .hold-legend i { display:inline-block; width:14px; height:2px; vertical-align:middle; margin-right:6px; }
@@ -238,5 +323,15 @@ const codexProse = codexNotes.trim() ? (await markdown.render(codexNotes)).code.
   .two ul { margin:0; padding-left:1.2em; color:var(--soft); line-height:1.55; } .two li { margin:5px 0; }
   .two .how { margin:12px 0 0; color:var(--muted); font-size:12px; line-height:1.5; } .two .how b { color:var(--soft); font-weight:500; }
   .codex { margin-top:28px; } .codex summary { cursor:pointer; color:var(--soft); font-size:15px; padding:10px 0; border-top:1px solid var(--control); } .codex summary:hover { color:var(--text); }
+  .chart-dialog { width:min(90vw,1200px); height:75vh; max-height:calc(100dvh - 32px); padding:0; color:var(--text); background:var(--surface); border:1px solid var(--control); border-radius:var(--radius); box-shadow:var(--shadow); }
+  .chart-dialog::backdrop { background:rgba(0,0,0,.78); }
+  .chart-dialog[open] { animation:chart-dialog-in 140ms ease-out; }
+  .dialog-content { display:flex; flex-direction:column; height:100%; padding:22px 28px 20px; }
+  .dialog-caption { flex:none; padding-right:48px; }.dialog-caption figcaption { display:flex; flex-direction:column; gap:3px; font-size:14px; }.dialog-caption figcaption b,.dialog-caption h2 { margin:0; font-size:18px; font-weight:600; }.dialog-caption .nums { color:var(--muted); font-variant-numeric:tabular-nums; }
+  .dialog-chart { flex:1; min-height:0; display:flex; align-items:center; }.dialog-chart :global(.dialog-svg) { display:block; width:100%; max-height:100%; height:auto; overflow:visible; }.dialog-chart :global(.dialog-svg .lab) { stroke:var(--surface); stroke-width:3px; paint-order:stroke; }
+  .dialog-legend { flex:none; padding:12px 0 0; }.dialog-close { position:absolute; z-index:1; top:10px; right:10px; width:40px; height:40px; color:var(--text); font-size:30px; line-height:1; border:1px solid var(--control); border-radius:3px; }.dialog-close:hover { border-color:var(--accent); color:var(--accent); }
+  @keyframes chart-dialog-in { from { opacity:0; } to { opacity:1; } }
+  @media(prefers-reduced-motion:reduce) { .holds figure,.enlarge-chart { transition:none; }.chart-dialog[open] { animation:none; } }
+  @media(max-width:640px) { .chart-dialog { width:calc(100vw - 16px); height:calc(100dvh - 16px); max-height:none; }.dialog-content { padding:18px 16px 14px; }.dialog-caption { padding-right:44px; }.dialog-close { top:8px; right:8px; } }
   @media(max-width:900px){ .two .cols { grid-template-columns:1fr; } }
 </style>
