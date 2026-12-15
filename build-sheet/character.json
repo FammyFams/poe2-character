@@ -1,37 +1,37 @@
 {
- "_about": "Kingsmarch, Act 4 (G4_town). Stats and equipped rolls from the coach capture. Levels include global bonuses. Hotbar costs include supports. Socket order follows the Skills panel.",
+ "_about": "Gear, hotbar costs and defences captured in Canal Hideout. Gem levels from level 64. Tree and support layout archived from level 51.",
  "name": "Fammerman",
- "level": 51,
+ "level": 65,
  "ascendancy": "Deadeye",
- "act": "Act 4",
+ "act": "Endgame / Canal Hideout",
  "stats": {
-  "Life": 986,
-  "Energy shield": 44,
-  "Mana": 326,
-  "Strength": 33,
-  "Dexterity": 149,
-  "Intelligence": 33,
-  "Armour": "16%",
-  "Evasion": "15%",
+  "Life": 1218,
+  "Energy shield": 57,
+  "Mana": 430,
+  "Strength": 58,
+  "Dexterity": 135,
+  "Intelligence": 66,
+  "Armour": "3%",
+  "Evasion": "22%",
   "Block": "0%",
-  "Item rarity": "75%"
+  "Item rarity": "84%"
  },
  "spirit": {
-  "used": 160,
-  "total": 160
+  "used": 158,
+  "total": 200
  },
  "resistances": [
   [
    "Fire",
-   75
+   61
   ],
   [
    "Cold",
-   39
+   75
   ],
   [
    "Lightning",
-   21
+   75
   ],
   [
    "Chaos",
@@ -43,12 +43,12 @@
   {
    "key": "LMB",
    "skill": "Lightning Arrow",
-   "mana": 30,
+   "mana": 38,
    "main": true,
-   "gem_level": 13,
+   "gem_level": 16,
    "supports_socketed": 4,
-   "timing": "0.45 s attack",
-   "base_level": 11,
+   "timing": "0.41 s attack",
+   "base_level": 14,
    "stats": [
     "The projectile converts 80% of physical damage to lightning and cannot chain.",
     "Beams convert 100% and chain twice before supports.",
@@ -58,24 +58,24 @@
   {
    "key": "RMB",
    "skill": "Barrage",
-   "mana": 40,
-   "gem_level": 10,
+   "mana": 53,
+   "gem_level": 13,
    "supports_socketed": 2,
    "timing": "0.67 s cast · 2 s cooldown",
    "stats": [
     "Two repeats plus one per Frenzy Charge spent.",
     "Repeats deal 50% less damage.",
-    "Adds 510% of the empowered attack time to cooldown, capped at 30 seconds."
+    "Adds 480% of the empowered attack time to cooldown, capped at 30 seconds."
    ]
   },
   {
    "key": "Q",
    "skill": "Lightning Rod",
-   "mana": 20,
-   "gem_level": 13,
-   "supports_socketed": 3,
-   "timing": "0.41 s attack",
-   "base_level": 11,
+   "mana": 31,
+   "gem_level": 16,
+   "supports_socketed": 4,
+   "timing": "0.38 s attack",
+   "base_level": 14,
    "stats": [
     "Converts all physical damage to lightning.",
     "Up to 10 rods with a 2 metre burst radius.",
@@ -85,14 +85,14 @@
   {
    "key": "E",
    "skill": "Voltaic Mark",
-   "mana": 46,
-   "gem_level": 9,
-   "supports_socketed": 1,
+   "mana": 67,
+   "gem_level": 14,
+   "supports_socketed": 2,
    "timing": "0.50 s use · 0.50 s cooldown",
    "stats": [
-    "Mark lasts 8 seconds and increases Electrocute buildup by 29%.",
+    "Mark lasts 8 seconds and increases Electrocute buildup by 32%.",
     "Hit the primed target to Electrocute it.",
-    "Gain 30% extra lightning damage for 10 seconds."
+    "Gain extra lightning damage for 10 seconds on activation."
    ]
   }
  ],
@@ -252,27 +252,22 @@
  "jeweller_tip": "Lightning Arrow already has four supports, up from three at level 40. Save your currency for defences. For bosses, use Voltaic Mark → Lightning Rod → Barrage → Lightning Arrow. One of each costs 136 of 326 mana before recovery.",
  "upgrades": [
   {
-   "icons": [
-    "Ruby Charm",
-    "Thawing Charm"
-   ],
-   "title": "Replace the Ruby Charm first",
-   "text": "Fire already reaches 75% without the charm. Check the stash for a lightning resistance charm to use on lightning hits. Keep freeze protection. Temporary resistance still leaves a gap between triggers."
+   "icons": [],
+   "title": "Finish fire resistance with one Desert Rune",
+   "text": "Beast March already adds 14% fire resistance. Use an Artificer’s Orb to add a socket to Wrath Guardian, then insert a 14% Desert Rune. That brings fire to 75% and keeps the extra cold resistance.",
+   "image": "equipped/gear-helmet.png"
   },
   {
-   "icons": [
-    "Lizardscale Boots"
-   ],
-   "title": "Add permanent lightning resistance on boots",
-   "text": "Pandemonium Sole has no life or resistances. Look for level 51 or lower, 20%+ movement speed, 15%+ rarity and 25%+ lightning resistance. That takes lightning from 21% to 46%. Prefer life or cold if cheap. Check Dexterity requirements before losing 10 Dex."
+   "icons": [],
+   "title": "Check the charm slots",
+   "text": "The game marked Silver Charm inactive. Ruby Charm currently helps against fire hits. Once fire is capped, look for a charm that covers another threat. Keep Thawing Charm for freeze protection.",
+   "image": "equipped/gear-charm-3.png"
   },
   {
-   "icons": [
-    "Swathed Cap",
-    "Ruby Ring"
-   ],
-   "title": "Add cold resistance and life on a helmet",
-   "text": "Aim for 13%+ rarity, 15%+ fire and 20%+ cold. That keeps fire capped and brings cold to 59%. Prefer life if affordable. Check the loss of 62 mana and 9 Dex. Keep Brimstone Spiral for now. Its Intelligence helps support five Int links that need 25 Int total. Removing it leaves 41% fire with the current helmet and costs 11 Int and 7% rarity."
+   "icons": [],
+   "title": "Keep Doom Rod and Gloom Charm for now",
+   "text": "Widowhail boosts the quiver’s 16% attack speed and three added damage rolls. The amulet supplies two projectile levels, 56 life and two resistances. Check life and chaos resistance first on future gear.",
+   "image": "equipped/gear-quiver.png"
   }
  ],
  "gear": [
@@ -283,12 +278,16 @@
    "wiki": "Widowhail",
    "rolls": [
     [
-     "Physical Damage: 6-9",
+     "Quality: +20%",
+     ""
+    ],
+    [
+     "Physical Damage: 7-11",
      ""
     ],
     [
      "Lightning Damage: 2-50 (lightning)",
-     "key"
+     ""
     ],
     [
      "Critical Hit Chance: 5.00%",
@@ -307,98 +306,105 @@
      ""
     ],
     [
+     "Item Level: 22",
+     ""
+    ],
+    [
      "Adds 2 to 50 Lightning Damage (rune)",
-     "key"
+     ""
     ],
     [
      "225% increased bonuses gained from Equipped Quiver",
      "key"
     ]
-   ]
+   ],
+   "image": "equipped/gear-weapon.png"
   },
   {
    "slot": "Quiver",
-   "name": "Brood Flight",
+   "name": "Doom Rod",
    "rarity": "rare",
-   "wiki": "Toxic Quiver",
+   "wiki": "Primed Quiver",
    "rolls": [
     [
-     "Requires: Level 39",
+     "Requires: Level 52",
      ""
     ],
     [
-     "15% increased Magnitude of Poison you inflict",
+     "Item Level: 75",
      ""
     ],
     [
-     "Adds 1 to 32 Lightning damage to Attacks",
+     "7% increased Attack Speed",
      "key"
     ],
     [
-     "+192 to Accuracy Rating",
-     ""
-    ],
-    [
-     "27% increased Damage with Bow Skills",
+     "Adds 1 to 49 Lightning damage to Attacks",
      "key"
     ],
     [
-     "Gain 7 Mana per enemy killed",
+     "Adds 2 to 4 Physical Damage to Attacks",
      ""
     ],
     [
-     "13% increased Attack Speed",
+     "Adds 13 to 20 Fire damage to Attacks",
      "key"
     ],
     [
-     "23% increased Critical Hit Chance for Attacks",
+     "9% increased Attack Speed",
+     "key"
+    ],
+    [
+     "15% increased Critical Hit Chance for Attacks",
      ""
     ]
-   ]
+   ],
+   "image": "equipped/gear-quiver.png"
   },
   {
    "slot": "Helmet",
-   "name": "Brood Glance",
+   "name": "Wrath Guardian",
    "rarity": "rare",
-   "wiki": "Swathed Cap",
+   "wiki": "Woven Cap",
    "rolls": [
     [
-     "Evasion Rating: 171",
+     "Evasion Rating: 296",
      ""
     ],
     [
-     "Requires: Level 26, 38 Dex",
+     "Requires: Level 65, 91 Dex",
      ""
     ],
     [
-     "+53 to maximum Mana",
+     "Item Level: 67",
      ""
     ],
     [
-     "19% increased Evasion Rating",
-     ""
-    ],
-    [
-     "+9 to maximum Mana",
-     ""
-    ],
-    [
-     "16% increased Evasion Rating",
-     ""
-    ],
-    [
-     "+20% to Fire Resistance",
+     "16% increased Rarity of Items found",
      "key"
     ],
     [
-     "13% increased Rarity of Items found",
+     "+54 to maximum Mana",
+     ""
+    ],
+    [
+     "+44 to Accuracy Rating",
+     ""
+    ],
+    [
+     "15% increased Light Radius",
+     ""
+    ],
+    [
+     "+26% to Fire Resistance",
      "key"
     ],
     [
-     "+9 to Dexterity",
-     ""
+     "+34% to Cold Resistance",
+     "key"
     ]
-   ]
+   ],
+   "image": "equipped/gear-helmet.png"
   },
   {
    "slot": "Chest",
@@ -415,15 +421,23 @@
      ""
     ],
     [
-     "Requires: Level 15",
+     "Requires: Level 30",
      ""
     ],
     [
-     "1 rune socket",
+     "2 rune sockets",
+     ""
+    ],
+    [
+     "Item Level: 24",
      ""
     ],
     [
      "+14% to Cold Resistance (rune)",
+     "key"
+    ],
+    [
+     "+18% to Lightning Resistance (rune)",
      "key"
     ],
     [
@@ -442,7 +456,8 @@
      "Gain no inherent bonus from Intelligence — Unscalable Value",
      ""
     ]
-   ]
+   ],
+   "image": "equipped/gear-body.png"
   },
   {
    "slot": "Amulet",
@@ -452,6 +467,10 @@
    "rolls": [
     [
      "Requires: Level 40",
+     ""
+    ],
+    [
+     "Item Level: 51",
      ""
     ],
     [
@@ -482,87 +501,90 @@
      "+2 to Level of all Projectile Skills",
      "key"
     ]
-   ]
+   ],
+   "image": "equipped/gear-amulet.png"
   },
   {
    "slot": "Left ring",
-   "name": "Corpse Band",
+   "name": "Rage Twirl",
    "rarity": "rare",
-   "wiki": "Iron Ring",
+   "wiki": "Sapphire Ring",
    "rolls": [
     [
-     "Requires: Level 17",
+     "Requires: Level 48",
      ""
     ],
     [
-     "Adds 1 to 4 Physical Damage to Attacks",
+     "Item Level: 71",
      ""
     ],
     [
-     "11% increased Rarity of Items found",
+     "+21% to Cold Resistance",
      "key"
     ],
     [
-     "+14 to maximum Mana",
-     ""
-    ],
-    [
-     "Adds 1 to 5 Lightning damage to Attacks",
+     "16% increased Rarity of Items found",
      "key"
     ],
     [
-     "+4% to all Elemental Resistances",
-     "key"
-    ],
-    [
-     "+16 to Strength",
+     "+15 to Intelligence",
      ""
     ],
     [
-     "7% increased Rarity of Items found",
+     "+20 to Strength",
+     ""
+    ],
+    [
+     "+33% to Lightning Resistance",
      "key"
     ]
-   ]
+   ],
+   "image": "equipped/gear-ring-left.png"
   },
   {
    "slot": "Right ring",
-   "name": "Brimstone Spiral",
+   "name": "Phoenix Knuckle",
    "rarity": "rare",
-   "wiki": "Ruby Ring",
+   "wiki": "Lazuli Ring",
    "rolls": [
     [
-     "Requires: Level 8",
+     "Requires: Level 53",
      ""
     ],
     [
-     "+29% to Fire Resistance",
+     "Item Level: 75",
+     ""
+    ],
+    [
+     "+29 to maximum Mana",
+     ""
+    ],
+    [
+     "12% increased Rarity of Items found",
      "key"
     ],
     [
-     "11% increased Fire Damage",
+     "+383 to Accuracy Rating",
      ""
     ],
     [
-     "+24 to maximum Life",
-     "key"
-    ],
-    [
-     "Adds 3 to 8 Fire damage to Attacks",
+     "28% increased Lightning Damage",
      ""
     ],
     [
-     "+11 to Intelligence",
+     "+29 to Intelligence",
      ""
     ],
     [
-     "7% increased Rarity of Items found",
-     "key"
+     "+26 to Strength",
+     ""
     ],
     [
-     "+10% to Fire Resistance",
+     "+34% to Fire Resistance",
      "key"
     ]
-   ]
+   ],
+   "image": "equipped/gear-ring-right.png"
   },
   {
    "slot": "Gloves",
@@ -575,8 +597,20 @@
      ""
     ],
     [
-     "Requires: Level 28, 22 Int",
+     "Requires: Level 30, 22 Int",
      ""
+    ],
+    [
+     "1 rune socket",
+     ""
+    ],
+    [
+     "Item Level: 37",
+     ""
+    ],
+    [
+     "+18% to Lightning Resistance (rune)",
+     "key"
     ],
     [
      "+74 to maximum Life",
@@ -594,139 +628,160 @@
      "+24% to Fire Resistance",
      "key"
     ]
-   ]
+   ],
+   "image": "equipped/gear-gloves.png"
   },
   {
    "slot": "Boots",
-   "name": "Pandemonium Sole",
+   "name": "Beast March",
    "rarity": "rare",
-   "wiki": "Lizardscale Boots",
+   "wiki": "Embroidered Boots",
    "rolls": [
     [
-     "Evasion Rating: 182",
+     "Evasion Rating: 209",
      ""
     ],
     [
-     "Requires: Level 33, 45 Dex",
+     "Requires: Level 61, 64 Dex",
      ""
     ],
     [
-     "23% increased Evasion Rating",
+     "1 rune socket",
      ""
     ],
     [
-     "+40 to Stun Threshold",
+     "Item Level: 66",
      ""
     ],
     [
-     "31% increased Evasion Rating",
-     ""
-    ],
-    [
-     "20% increased Movement Speed",
+     "+14% to Fire Resistance (rune)",
      "key"
     ],
     [
-     "+10 to Dexterity",
+     "25% increased Movement Speed",
+     "key"
+    ],
+    [
+     "20% reduced Attribute Requirements",
      ""
     ],
     [
-     "15% increased Rarity of Items found",
+     "+31% to Cold Resistance",
+     "key"
+    ],
+    [
+     "18% increased Rarity of Items found",
      "key"
     ]
-   ]
+   ],
+   "image": "equipped/gear-boots.png"
   },
   {
    "slot": "Belt",
-   "name": "Horror Harness",
+   "name": "Wrath Buckle",
    "rarity": "rare",
-   "wiki": "Plate Belt",
+   "wiki": "Long Belt",
    "rolls": [
     [
-     "Requires: Level 36",
+     "Requires: Level 56",
      ""
     ],
     [
-     "+173 to Armour",
+     "Item Level: 80",
      ""
     ],
     [
-     "Has 2 Charm Slots",
+     "17% increased Charm Effect Duration",
      ""
     ],
     [
-     "+118 to maximum Life",
+     "Has 1 Charm Slot",
+     ""
+    ],
+    [
+     "+156 to maximum Life",
      "key"
     ],
     [
-     "+15% to Lightning Resistance",
+     "Flasks gain 0.4 charges per Second",
+     ""
+    ],
+    [
+     "+37 to maximum Mana",
+     ""
+    ],
+    [
+     "+36% to Lightning Resistance",
      "key"
     ],
     [
-     "+5 to Strength",
-     ""
-    ],
-    [
-     "7% increased Flask Charges gained",
-     ""
+     "1 Life Regeneration per second",
+     "key"
     ]
-   ]
+   ],
+   "image": "equipped/gear-belt.png"
   },
   {
    "slot": "Life Flask",
-   "name": "Compact Transcendent Life Flask of the Copious",
+   "name": "Simmering Ultimate Life Flask of the Plentiful",
    "rarity": "magic",
-   "wiki": "Transcendent Life Flask",
+   "wiki": "Ultimate Life Flask",
    "rolls": [
     [
-     "Recovers 1243 Life over 4 Seconds",
+     "Recovers 920 Life over 3 Seconds",
+     "key"
+    ],
+    [
+     "Consumes 10 of 107 Charges on use",
      ""
     ],
     [
-     "Consumes 10 of 98 Charges on use",
+     "Requires: Level 60",
      ""
     ],
     [
-     "Requires: Level 50",
+     "Item Level: 62",
      ""
     ],
     [
-     "48% increased Amount Recovered",
+     "22% of Recovery applied Instantly",
      ""
     ],
     [
-     "31% increased maximum Charges",
+     "43% increased maximum Charges",
      ""
     ]
-   ]
+   ],
+   "image": "equipped/gear-life-flask.png"
   },
   {
    "slot": "Mana Flask",
-   "name": "Full-bodied Gargantuan Mana Flask of the Copious",
+   "name": "Persistent Ultimate Mana Flask",
    "rarity": "magic",
-   "wiki": "Gargantuan Mana Flask",
+   "wiki": "Ultimate Mana Flask",
    "rolls": [
     [
-     "Recovers 281 Mana over 2 Seconds",
+     "Recovers 310 Mana over 3 Seconds",
      ""
     ],
     [
-     "Consumes 10 of 102 Charges on use",
+     "Consumes 10 of 75 Charges on use",
      ""
     ],
     [
-     "Requires: Level 40",
+     "Requires: Level 60",
      ""
     ],
     [
-     "52% increased Amount Recovered",
+     "Item Level: 61",
      ""
     ],
     [
-     "37% increased maximum Charges",
+     "71% more Recovery if used while on Low Mana",
      ""
     ]
-   ]
+   ],
+   "image": "equipped/gear-mana-flask.png"
   },
   {
    "slot": "Charm 1",
@@ -751,6 +806,10 @@
      ""
     ],
     [
+     "Item Level: 11",
+     ""
+    ],
+    [
      "Used when you take Fire damage from a Hit",
      ""
     ],
@@ -762,7 +821,8 @@
      "22% Chance to gain a charge when you kill an enemy",
      ""
     ]
-   ]
+   ],
+   "image": "equipped/gear-charm-1.png"
   },
   {
    "slot": "Charm 2",
@@ -787,6 +847,10 @@
      ""
     ],
     [
+     "Item Level: 38",
+     ""
+    ],
+    [
      "Used when you become Frozen",
      ""
     ],
@@ -798,7 +862,8 @@
      "37% increased maximum Charges",
      ""
     ]
-   ]
+   ],
+   "image": "equipped/gear-charm-2.png"
   },
   {
    "slot": "Charm 3",
@@ -806,6 +871,10 @@
    "rarity": "normal",
    "wiki": "Silver Charm",
    "rolls": [
+    [
+     "Inactive. The game ignores this charm.",
+     "key"
+    ],
     [
      "Lasts 3 Seconds",
      ""
@@ -826,7 +895,8 @@
      "Used when you are affected by a Slow",
      ""
     ]
-   ]
+   ],
+   "image": "equipped/gear-charm-3.png"
   }
  ],
  "ideas": [
@@ -866,10 +936,10 @@
   "Maxroll",
   "Poe-Vault"
  ],
- "gems_note": "R, T and F are empty. Gloom Charm adds two projectile levels to Lightning Arrow, Lightning Rod and Spark. The bar shows supported mana costs. The HUD shows 0 of 160 Spirit free.",
- "captured": "2026-12-13 05:25",
- "resistance_note": "Fire is 80% uncapped, just five points over 75%. Lightning needs 54 points and cold needs 36. Keep Gloom Charm (+28 cold, +19 lightning), Enfolding Dawn (+13 to all elements and a +14 cold rune) and Horror Harness (+15 lightning). After the boot and helmet targets, you still need 29 lightning and 16 cold. Keep at least 75% item rarity across gear. Keep Brood Flight and Widowhail. The bow multiplies the quiver’s 1–32 lightning, 27% bow damage and 13% attack speed by 3.25.",
- "deaths": "Of the last 25, 20 were in Act 3, four in Act 4 and one in Conquerors_GoblinCamp. Seven were in G3_14, including six in under five minutes. Early Act 4 had two in G4_1_2 and one in G4_1_1. The log records locations only, so the damage types are unknown.",
+ "gems_note": "Costs and timings are from level 65. Gem levels and socket counts are from the level 64 capture. Supports were not rechecked.",
+ "captured": "2026-12-14 22:14",
+ "resistance_note": "Before the cap, cold is 91% and lightning is 77%. Fire needs 14 more points. Chaos resistance is still zero.",
+ "deaths": "Four deaths in Arid Plains between 21:24 and 21:27 on December 14. The log gives no damage type.",
  "support_capacity": {
   "Str": [
    4,

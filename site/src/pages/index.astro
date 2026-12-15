@@ -11,19 +11,19 @@ const level = meta.level ? `, level ${meta.level}` : '';
 const build = [meta.skill, meta.ascendancy].filter(Boolean).join(' ');
 const tiles = [
   {
+    title: 'Build sheet', path: 'build-sheet/', updated: meta.build,
+    description: 'Current gear, resistances and upgrades',
+    fact: `${build || meta.name || 'Character'}${level}`,
+  },
+  {
     title: 'Coach report', path: reports[0] && `reports/${reports[0]}`, updated: meta.report,
-    description: 'What to upgrade next',
-    fact: reports[0] ? `${meta.name}${level}` : 'No report yet',
+    description: 'Previous gear and market analysis',
+    fact: reports[0] ? meta.name : 'No report yet',
   },
   {
     title: 'Currency', path: 'currency/', updated: meta.currency,
     description: 'Trade site vs. in-game prices',
     fact: best ? `${shortName(best.id)} ${signed(best.per)} ex each` : 'No clear trade right now',
-  },
-  {
-    title: 'Build sheet', path: 'build-sheet/', updated: meta.build,
-    description: 'Skills, supports and gear',
-    fact: `${build || meta.name || 'Character'}${level}`,
   },
   {
     title: 'Market timing', path: 'timing/', updated: (timing as any).generatedAt,

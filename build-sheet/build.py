@@ -110,12 +110,13 @@ def wiki_link(page, text):
 def header():
     stats = "".join(f'<div class="stat"><b>{v}</b><span>{esc(k)}</span></div>' for k, v in ME["stats"].items())
     sp = ME["spirit"]
-    stats += f'<div class="stat warn"><b>{sp["used"]} / {sp["total"]}</b><span>Spirit used</span></div>'
+    stats += f'<div class="stat"><b>{sp["used"]} / {sp["total"]}</b><span>Spirit used</span></div>'
     return f"""<header>
   {img(PASSIVES['extra_icons'].get('deadeye'), 'portrait', 'Deadeye portrait')}
   <div>
     <h1>{esc(ME['name'])}</h1>
     <div class="sub">Level {ME['level']} {esc(ME['ascendancy'])} · {esc(ME['act'])} · <span class="bolt">Lightning Arrow</span> bow</div>
+    <div class="sub">Captured {esc(ME["captured"])} Pacific</div>
     <div class="stats">{stats}</div>
   </div>
 </header>"""
@@ -143,7 +144,7 @@ def supports_section():
     <p class="muted small">{esc(plan['tag'])}</p>
   </div>""")
     capacity = " · ".join(f"{k} {used}/{total}" for k, (used, total) in ME["support_capacity"].items())
-    return f"""<h2><span class="n">1</span>Skills and socketed gems</h2>
+    return f"""<h2>Skills and socketed gems · level 51 archive</h2>
 <p class="muted small">Support capacity used · {esc(capacity)}</p>
 <div class="grid3">{''.join(cards)}</div>
 <div class="tip"><div>{esc(ME['jeweller_tip'])}</div></div>"""
@@ -153,7 +154,7 @@ def tree_section():
     tree = ME["passives"]
     src = esc(tree["image"])
     sets = esc(" · II ".join(tree["weapon_sets"]))
-    return f"""<h2><span class="n">2</span>Passive tree and Deadeye</h2>
+    return f"""<h2>Passive tree and Deadeye · level 51 archive</h2>
 <p>Unspent points · {tree['skill_points_free']} passive · {tree['ascendancy_points_free']} ascendancy · Weapon sets I {sets}</p>
 <a href="{src}"><img src="{src}" style="width:100%;height:auto" loading="lazy" alt="Level 51 allocated paths in gold. Open full size"></a>
 {ideas_section([i for i in ME["ideas"] if i.get("section") == "tree"])}"""
@@ -163,13 +164,16 @@ def upgrades_section():
     lis = []
     for u in ME["upgrades"]:
         icons = "".join(img(icon_for(r)) for r in u["icons"])
-        lis.append(f'<li><div class="icons">{icons}</div><div><div class="t">{esc(u["title"])}</div><div class="d">{esc(u["text"])}</div></div></li>')
-    return f'<h2><span class="n">3</span>Upgrade next</h2>\n<ol class="up">{"".join(lis)}</ol>'
+        if u.get("image"):
+            icons = f'<img class="ic" src="{esc(u["image"])}" alt="">'
+        link = f' <a class="wl" href="{esc(u["url"])}">Trade search</a>' if u.get("url") else ""
+        lis.append(f'<li><div class="icons">{icons}</div><div><div class="t">{esc(u["title"])}</div><div class="d">{esc(u["text"])}{link}</div></div></li>')
+    return f'<h2>Upgrade next</h2>\n<ol class="up">{"".join(lis)}</ol>'
 
 
 def resist_section():
     data = json.dumps(ME["resistances"])
-    return f"""<h2><span class="n">4</span>Resistances</h2>
+    return f"""<h2>Resistances</h2>
 <div class="card"><div class="res" id="res"></div></div>
 <p class="muted small">{esc(ME['resistance_note'])}</p>
 <p><b>Recent deaths</b> · {esc(ME['deaths'])}</p>
@@ -184,7 +188,7 @@ def resist_section():
     row.className = "res-row";
     row.innerHTML = `<div class="lbl">${{name}}</div>
       <div class="track">
-        <div class="fill" style="left:${{a}}%;width:${{Math.max(b - a, .6)}}%;background:${{v < 0 ? "var(--red)" : COL[name]}}"></div>
+        <div class="fill" style="left:${{a}}%;width:${{b - a}}%;background:${{v < 0 ? "var(--red)" : COL[name]}}"></div>
         <div class="zero" style="left:${{pos(0)}}%"></div>
         <div class="cap" style="left:${{pos(CAP)}}%">${{i === 0 ? '<span class="cap-lbl">' + CAP + '% cap</span>' : ""}}</div>
       </div>
@@ -207,18 +211,19 @@ def skillbar_section():
         lvl = ""
         if b.get("gem_level"):
             n = b.get("supports_socketed", 0)
-            lvl = f'<div class="lv">Level {b["gem_level"]} · {n} support{"s" if n != 1 else ""} socketed</div>'
+            lvl = f'<div class="lv">Level {b["gem_level"]} · {n} support socket{"s" if n != 1 else ""}</div>'
         slots.append(f"""<div class="slot{' main' if b.get('main') else ''}"><span class="k">{esc(b['key'])}</span>{img(s['icon'])}
       <div class="nm">{wiki_link(s['page'], s['name'])}</div>{lvl}<div class="ds">{esc(s['desc'])}</div>{cost}
       <div class="tg">{esc(s['tags'])}</div>{'<ul class="sk">' + stats + '</ul>' if stats else ''}</div>""")
     note = f'<p class="muted small">{esc(ME["gems_note"])}</p>' if ME.get("gems_note") else ""
-    return f'<h2><span class="n">5</span>Skill bar</h2>\n{note}<div class="bar">{"".join(slots)}</div>'
+    return f'<h2>Skill bar</h2>\n{note}<div class="bar">{"".join(slots)}</div>'
 
 
 def gear_section():
     cards = []
     for g in ME["gear"]:
         w = item(g["wiki"])
+        icon = f'<img class="ic lg" src="{esc(g["image"])}" alt="">' if g.get("image") else img(w["icon"], "ic lg")
         rolls = "".join(f'<li class="{c}">{esc(t)}</li>' for t, c in g["rolls"])
         wiki = []
         if g["rarity"] == "unique":
@@ -231,11 +236,11 @@ def gear_section():
         if w["req"]:
             wiki.append("Requires " + esc(", ".join(w["req"])))
         base_line = f'{esc(w["name"] if g["rarity"] != "unique" else (w["base_item"] or ""))} · {esc(g["rarity"])}'
-        cards.append(f"""<div class="item {g['rarity']}">{img(w['icon'], 'ic lg')}<div>
+        cards.append(f"""<div class="item {g['rarity']}">{icon}<div>
     <div class="slotname">{esc(g['slot'])}</div><h3>{esc(g['name'])}</h3><div class="base">{base_line}</div>
     <ul>{rolls}</ul>
     {f'<div class="wiki"><span>{wiki_link(w["page"], "Wiki")}</span> ' + '<br>'.join(wiki) + '</div>' if wiki else ''}</div></div>""")
-    return f'<h2><span class="n">6</span>Gear</h2>\n<p class="muted small">Coloured lines are your rolls, read from the game. The grey "Wiki" box is the wiki\'s data for the item or its base type.</p>\n<div class="gear">{"".join(cards)}</div>'
+    return f'<h2>Gear</h2>\n<p class="muted small">Coloured lines are your rolls, read from the game. The grey "Wiki" box is the wiki\'s data for the item or its base type.</p>\n<div class="gear">{"".join(cards)}</div>'
 
 
 def conductivity_note(s):
@@ -277,7 +282,7 @@ def footer():
   Build plan and guide ideas from community guides by <b>{'</b> and <b>'.join(map(esc, ME['credits']))}</b>.
   Skill, gem and item data and icons from the <a href="https://www.poe2wiki.net">poe2wiki.net</a> data API (Cargo tables),
   fetched {esc(SOURCES['fetched'])} into <code>wiki-data\\</code>.
-  Character stats and item rolls captured {esc(ME['captured'])}. Path of Exile 2 is a game by Grinding Gear Games.
+  Character stats, equipment icons and item rolls captured {esc(ME['captured'])}. Path of Exile 2 is a game by Grinding Gear Games.
 </footer>"""
 
 
@@ -288,18 +293,30 @@ def main():
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(ME['name'])} | Lightning Arrow {esc(ME['ascendancy'])}</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&amp;display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="wrap">
+<nav><a href="../">Fammerman’s PoE2</a><a href="#gear">Gear</a><a href="#skills">Skills</a><a href="#archive">Archive</a></nav>
+<script>
+  function showArchive() {{
+    if (location.hash === "#archive") document.getElementById("archive").open = true;
+  }}
+  addEventListener("hashchange", showArchive);
+  addEventListener("DOMContentLoaded", showArchive);
+</script>
 {header()}
+{resist_section()}
+{upgrades_section()}
+<section id="gear">{gear_section()}</section>
+<section id="skills">{skillbar_section()}</section>
+<details id="archive">
+<summary>Level 51 archive · supports and passive tree</summary>
 {supports_section()}
 {tree_section()}
-{upgrades_section()}
-{resist_section()}
-{skillbar_section()}
-{gear_section()}
-<h2><span class="n">7</span>Optional gem swaps</h2>
+</details>
+<h2>Optional gem swaps</h2>
 {ideas_section([i for i in ME["ideas"] if i.get("section") != "tree"])}
 {footer()}
 </div>
