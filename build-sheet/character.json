@@ -1,29 +1,29 @@
 {
- "_about": "Gear, hotbar costs and defences captured in Canal Hideout. Gem levels from level 64. Tree and support layout archived from level 51.",
+ "_about": "Level 71 in Canal Hideout. Current equipment, hotbar, skill panels and passive tree. The collapsible archive preserves the level 51 support notes and tree.",
  "name": "Fammerman",
- "level": 65,
+ "level": 71,
  "ascendancy": "Deadeye",
  "act": "Endgame / Canal Hideout",
  "stats": {
-  "Life": 1218,
+  "Life": 1478,
   "Energy shield": 57,
-  "Mana": 430,
+  "Mana": 554,
   "Strength": 58,
-  "Dexterity": 135,
+  "Dexterity": 146,
   "Intelligence": 66,
-  "Armour": "3%",
-  "Evasion": "22%",
+  "Armour": "2%",
+  "Evasion": "26%",
   "Block": "0%",
   "Item rarity": "84%"
  },
  "spirit": {
-  "used": 158,
+  "used": 186,
   "total": 200
  },
  "resistances": [
   [
    "Fire",
-   61
+   75
   ],
   [
    "Cold",
@@ -43,13 +43,14 @@
   {
    "key": "LMB",
    "skill": "Lightning Arrow",
-   "mana": 38,
+   "mana": 34,
    "main": true,
    "gem_level": 16,
    "supports_socketed": 4,
    "timing": "0.41 s attack",
    "base_level": 14,
    "stats": [
+    "7,618 DPS in the hideout",
     "The projectile converts 80% of physical damage to lightning and cannot chain.",
     "Beams convert 100% and chain twice before supports.",
     "Up to three extra targets within 3.2 metres."
@@ -59,13 +60,13 @@
    "key": "RMB",
    "skill": "Barrage",
    "mana": 53,
-   "gem_level": 13,
+   "gem_level": 14,
    "supports_socketed": 2,
    "timing": "0.67 s cast · 2 s cooldown",
    "stats": [
     "Two repeats plus one per Frenzy Charge spent.",
     "Repeats deal 50% less damage.",
-    "Adds 480% of the empowered attack time to cooldown, capped at 30 seconds."
+    "Adds 470% of the empowered attack time to cooldown, capped at 30 seconds."
    ]
   },
   {
@@ -74,9 +75,10 @@
    "mana": 31,
    "gem_level": 16,
    "supports_socketed": 4,
-   "timing": "0.38 s attack",
+   "timing": "0.39 s attack",
    "base_level": 14,
    "stats": [
+    "4,460 DPS in the hideout",
     "Converts all physical damage to lightning.",
     "Up to 10 rods with a 2 metre burst radius.",
     "Each lasts 20 seconds or eight chains."
@@ -253,40 +255,36 @@
  "upgrades": [
   {
    "icons": [],
-   "title": "Finish fire resistance with one Desert Rune",
-   "text": "Beast March already adds 14% fire resistance. Use an Artificer’s Orb to add a socket to Wrath Guardian, then insert a 14% Desert Rune. That brings fire to 75% and keeps the extra cold resistance.",
-   "image": "equipped/gear-helmet.png"
+   "title": "Look for chaos resistance without losing life",
+   "text": "Viper Touch supplies 74 life, 24% fire resistance and 18% lightning resistance. Match those defences across your gear before swapping. Chaos is still at 0%.",
+   "image": "equipped/gear-gloves.png"
   },
   {
    "icons": [],
-   "title": "Check the charm slots",
-   "text": "The game marked Silver Charm inactive. Ruby Charm currently helps against fire hits. Once fire is capped, look for a charm that covers another threat. Keep Thawing Charm for freeze protection.",
-   "image": "equipped/gear-charm-3.png"
+   "title": "Improve Carrion Arch first",
+   "text": "Both sockets are filled. The bow has no quality yet. Blacksmith’s Whetstones improve its physical damage while keeping 30 mana per kill and 7.32% physical life leech.",
+   "image": "equipped/gear-weapon.png"
   },
   {
    "icons": [],
-   "title": "Keep Doom Rod and Gloom Charm for now",
-   "text": "Widowhail boosts the quiver’s 16% attack speed and three added damage rolls. The amulet supplies two projectile levels, 56 life and two resistances. Check life and chaos resistance first on future gear.",
+   "title": "Compare new quivers against 7,618 DPS",
+   "text": "Doom Rod adds 16% attack speed and 44.5 average damage per hit before modifiers. Compare Lightning Arrow with the same buffs and check mana costs if a replacement adds skill levels.",
    "image": "equipped/gear-quiver.png"
   }
  ],
  "gear": [
   {
    "slot": "Bow",
-   "name": "Widowhail",
-   "rarity": "unique",
-   "wiki": "Widowhail",
+   "name": "Carrion Arch",
+   "rarity": "rare",
+   "wiki": "Ironwood Shortbow",
    "rolls": [
     [
-     "Quality: +20%",
+     "Physical Damage: 57-105",
      ""
     ],
     [
-     "Physical Damage: 7-11",
-     ""
-    ],
-    [
-     "Lightning Damage: 2-50 (lightning)",
+     "Elemental Damage: 21-36 (fire), 3-173 (lightning)",
      ""
     ],
     [
@@ -294,11 +292,11 @@
      ""
     ],
     [
-     "Attacks per Second: 1.20",
+     "Attacks per Second: 1.45",
      ""
     ],
     [
-     "Requires: Level 30",
+     "Requires: Level 67, 134 Dex",
      ""
     ],
     [
@@ -306,16 +304,40 @@
      ""
     ],
     [
-     "Item Level: 22",
+     "Item Level: 70",
      ""
     ],
     [
-     "Adds 2 to 50 Lightning Damage (rune)",
-     ""
-    ],
-    [
-     "225% increased bonuses gained from Equipped Quiver",
+     "Adds 2 to 60 Lightning Damage (rune)",
      "key"
+    ],
+    [
+     "Adds 21 to 36 Fire Damage",
+     ""
+    ],
+    [
+     "Adds 1 to 113 Lightning Damage",
+     "key"
+    ],
+    [
+     "38% increased Physical Damage",
+     ""
+    ],
+    [
+     "+90 to Accuracy Rating",
+     ""
+    ],
+    [
+     "16% increased Attack Speed",
+     "key"
+    ],
+    [
+     "Gain 30 Mana per enemy killed",
+     "key"
+    ],
+    [
+     "Leeches 7.32% of Physical Damage as Life",
+     ""
     ]
    ],
    "image": "equipped/gear-weapon.png"
@@ -368,7 +390,11 @@
    "wiki": "Woven Cap",
    "rolls": [
     [
-     "Evasion Rating: 296",
+     "Quality: +16%",
+     ""
+    ],
+    [
+     "Evasion Rating: 343",
      ""
     ],
     [
@@ -376,8 +402,16 @@
      ""
     ],
     [
+     "1 rune socket",
+     ""
+    ],
+    [
      "Item Level: 67",
      ""
+    ],
+    [
+     "+14% to Fire Resistance (rune)",
+     "key"
     ],
     [
      "16% increased Rarity of Items found",
@@ -386,6 +420,10 @@
     [
      "+54 to maximum Mana",
      ""
+    ],
+    [
+     "+159 to maximum Life",
+     "key"
     ],
     [
      "+44 to Accuracy Rating",
@@ -527,6 +565,14 @@
      "key"
     ],
     [
+     "Adds 7 to 15 Physical Damage to Attacks",
+     ""
+    ],
+    [
+     "+29 to maximum Life",
+     "key"
+    ],
+    [
      "+15 to Intelligence",
      ""
     ],
@@ -638,7 +684,7 @@
    "wiki": "Embroidered Boots",
    "rolls": [
     [
-     "Evasion Rating: 209",
+     "Evasion Rating: 301",
      ""
     ],
     [
@@ -660,6 +706,14 @@
     [
      "25% increased Movement Speed",
      "key"
+    ],
+    [
+     "+94 to maximum Mana",
+     ""
+    ],
+    [
+     "44% increased Evasion Rating",
+     ""
     ],
     [
      "20% reduced Attribute Requirements",
@@ -892,6 +946,10 @@
      ""
     ],
     [
+     "Item Level: 48",
+     ""
+    ],
+    [
      "Used when you are affected by a Slow",
      ""
     ]
@@ -936,10 +994,10 @@
   "Maxroll",
   "Poe-Vault"
  ],
- "gems_note": "Costs and timings are from level 65. Gem levels and socket counts are from the level 64 capture. Supports were not rechecked.",
- "captured": "2026-12-14 22:14",
- "resistance_note": "Before the cap, cold is 91% and lightning is 77%. Fire needs 14 more points. Chaos resistance is still zero.",
- "deaths": "Four deaths in Arid Plains between 21:24 and 21:27 on December 14. The log gives no damage type.",
+ "gems_note": "Hideout tooltips with Carrion Arch and Doom Rod. Lightning Arrow and Lightning Rod each gain two levels from Gloom Charm. One mark, one rod, Barrage and one Lightning Arrow cost 185 of 554 mana before recovery.",
+ "captured": "2026-12-15 07:07",
+ "resistance_note": "Uncapped totals are 75% fire, 91% cold and 77% lightning. Losing any fire resistance or more than two points of lightning takes you below the cap.",
+ "deaths": "Four deaths in Hidden Grotto between 06:01 and 06:34 on December 15. The log does not identify the damage type.",
  "support_capacity": {
   "Str": [
    4,

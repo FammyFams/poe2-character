@@ -311,6 +311,13 @@ def main():
 {upgrades_section()}
 <section id="gear">{gear_section()}</section>
 <section id="skills">{skillbar_section()}</section>
+<h2>Level 71 skill sockets</h2>
+<p class="muted small">Open a panel to see each socket. Ghost Dance and Voltaic Mark each have one free support socket.</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px"><a style="flex:1 1 265px" href="skills-71-0.jpg"><img loading="lazy" style="width:100%;height:auto" src="skills-71-0.jpg" alt="Bow Shot, Lightning Arrow, Lightning Rod and Herald of Ice"></a>
+<a style="flex:1 1 265px" href="skills-71-1.jpg"><img loading="lazy" style="width:100%;height:auto" src="skills-71-1.jpg" alt="Herald of Thunder, Projected Mirage and Barrage"></a>
+<a style="flex:1 1 265px" href="skills-71-2.jpg"><img loading="lazy" style="width:100%;height:auto" src="skills-71-2.jpg" alt="Wind Dancer, Ghost Dance and Voltaic Mark"></a></div>
+<h2>Level 71 passive tree</h2>
+<a href="tree-71.jpg"><img src="tree-71.jpg" loading="lazy" style="width:100%;height:auto" alt="Deadeye passive tree with allocated paths in gold"></a>
 <details id="archive">
 <summary>Level 51 archive · supports and passive tree</summary>
 {supports_section()}
