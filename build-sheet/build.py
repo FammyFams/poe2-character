@@ -74,7 +74,7 @@ def support(name):
 
 def item(name):
     if name not in ITEMS:
-        return dict(name=name, icon=None, base=[], implicit=[], req=[])
+        return dict(name=name, icon=None, base=[], implicit=[], explicit=[], base_item="", req=[], page="")
     e = ITEMS[name]
     it = e["item"]
     base = []
@@ -227,19 +227,21 @@ def gear_section():
         rolls = "".join(f'<li class="{c}">{esc(t)}</li>' for t, c in g["rolls"])
         wiki = []
         if g["rarity"] == "unique":
-            wiki.append(f"Base: {esc(w['base_item'] or '')}" + (f" ({'; '.join(map(esc, w['base']))})" if w["base"] else ""))
-            wiki += [esc(x) for x in w["explicit"]]
+            if w.get("base_item") or w["base"]:
+                wiki.append(f"Base: {esc(w.get('base_item') or '')}" + (f" ({'; '.join(map(esc, w['base']))})" if w["base"] else ""))
+            wiki += [esc(x) for x in w.get("explicit", [])]
         else:
             if w["base"]:
                 wiki.append(esc("; ".join(w["base"])))
             wiki += [f"Implicit: {esc(x)}" for x in w["implicit"]]
         if w["req"]:
             wiki.append("Requires " + esc(", ".join(w["req"])))
-        base_line = f'{esc(w["name"] if g["rarity"] != "unique" else (w["base_item"] or ""))} · {esc(g["rarity"])}'
+        base_name = w["name"] if g["rarity"] != "unique" else (w.get("base_item") or g.get("base") or "")
+        base_line = f'{esc(base_name)} · {esc(g["rarity"])}'
         cards.append(f"""<div class="item {g['rarity']}">{icon}<div>
     <div class="slotname">{esc(g['slot'])}</div><h3>{esc(g['name'])}</h3><div class="base">{base_line}</div>
     <ul>{rolls}</ul>
-    {f'<div class="wiki"><span>{wiki_link(w["page"], "Wiki")}</span> ' + '<br>'.join(wiki) + '</div>' if wiki else ''}</div></div>""")
+    {f'<div class="wiki"><span>{wiki_link(w["page"], "Wiki")}</span> ' + '<br>'.join(wiki) + '</div>' if (wiki and w.get("page")) else ''}</div></div>""")
     return f'<h2>Gear</h2>\n<p class="muted small">Coloured lines are your rolls, read from the game. The grey "Wiki" box is the wiki\'s data for the item or its base type.</p>\n<div class="gear">{"".join(cards)}</div>'
 
 
@@ -311,13 +313,13 @@ def main():
 {upgrades_section()}
 <section id="gear">{gear_section()}</section>
 <section id="skills">{skillbar_section()}</section>
-<h2>Level 71 skill sockets</h2>
-<p class="muted small">Open a panel to see each socket. Ghost Dance and Voltaic Mark each have one free support socket.</p>
-<div style="display:flex;flex-wrap:wrap;gap:12px"><a style="flex:1 1 265px" href="skills-71-0.jpg"><img loading="lazy" style="width:100%;height:auto" src="skills-71-0.jpg" alt="Bow Shot, Lightning Arrow, Lightning Rod and Herald of Ice"></a>
-<a style="flex:1 1 265px" href="skills-71-1.jpg"><img loading="lazy" style="width:100%;height:auto" src="skills-71-1.jpg" alt="Herald of Thunder, Projected Mirage and Barrage"></a>
-<a style="flex:1 1 265px" href="skills-71-2.jpg"><img loading="lazy" style="width:100%;height:auto" src="skills-71-2.jpg" alt="Wind Dancer, Ghost Dance and Voltaic Mark"></a></div>
-<h2>Level 71 passive tree</h2>
-<a href="tree-71.jpg"><img src="tree-71.jpg" loading="lazy" style="width:100%;height:auto" alt="Deadeye passive tree with allocated paths in gold"></a>
+<h2>Level 73 skill sockets</h2>
+<p class="muted small">Open a panel to see each socket. Support capacity used: Str 7/13, Dex 11/35, Int 4/12. Barrage, Attrition and Voltaic Mark each have one free support socket.</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px"><a style="flex:1 1 265px" href="skills-73-0.jpg"><img loading="lazy" style="width:100%;height:auto" src="skills-73-0.jpg" alt="Bow Shot, Lightning Arrow, Lightning Rod and Herald of Thunder"></a>
+<a style="flex:1 1 265px" href="skills-73-1.jpg"><img loading="lazy" style="width:100%;height:auto" src="skills-73-1.jpg" alt="Lightning Rod, Herald of Thunder, Projected Mirage and Barrage"></a>
+<a style="flex:1 1 265px" href="skills-73-2.jpg"><img loading="lazy" style="width:100%;height:auto" src="skills-73-2.jpg" alt="Projected Mirage, Barrage, Wind Dancer, Attrition and Voltaic Mark"></a></div>
+<h2>Level 73 passive tree</h2>
+<a href="tree-73.jpg"><img src="tree-73.jpg" loading="lazy" style="width:100%;height:auto" alt="Deadeye level 73 passive tree with allocated paths in gold"></a>
 <details id="archive">
 <summary>Level 51 archive · supports and passive tree</summary>
 {supports_section()}

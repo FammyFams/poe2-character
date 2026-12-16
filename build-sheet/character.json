@@ -1,23 +1,23 @@
 {
- "_about": "Level 71 in Canal Hideout. Current equipment, hotbar, skill panels and passive tree. The collapsible archive preserves the level 51 support notes and tree.",
+ "_about": "Level 73 in Canal Hideout. Current equipment (Death's Harp, Behemoth Spire, Dire Talons, Viper Shackle), hotbar, skill panels and passive tree. The collapsible archive preserves the level 51 support notes and tree.",
  "name": "Fammerman",
- "level": 71,
+ "level": 73,
  "ascendancy": "Deadeye",
  "act": "Endgame / Canal Hideout",
  "stats": {
-  "Life": 1478,
-  "Energy shield": 57,
-  "Mana": 554,
-  "Strength": 58,
-  "Dexterity": 146,
-  "Intelligence": 66,
+  "Life": 1516,
+  "Energy shield": 34,
+  "Mana": 585,
+  "Strength": 68,
+  "Dexterity": 176,
+  "Intelligence": 61,
   "Armour": "2%",
-  "Evasion": "26%",
+  "Evasion": "30%",
   "Block": "0%",
-  "Item rarity": "84%"
+  "Item rarity": "91%"
  },
  "spirit": {
-  "used": 186,
+  "used": 196,
   "total": 200
  },
  "resistances": [
@@ -43,15 +43,15 @@
   {
    "key": "LMB",
    "skill": "Lightning Arrow",
-   "mana": 34,
+   "mana": 38,
    "main": true,
-   "gem_level": 16,
+   "gem_level": 17,
    "supports_socketed": 4,
-   "timing": "0.41 s attack",
-   "base_level": 14,
+   "timing": "0.50 s attack",
+   "base_level": 15,
    "stats": [
-    "7,618 DPS in the hideout",
-    "The projectile converts 80% of physical damage to lightning and cannot chain.",
+    "3,323 DPS in the hideout (Death's Harp +380% surpassing extra projectiles; Projected Mirage at 1,720 DPS)",
+    "Quality +20% · 216% attack damage; projectile converts 80% of physical damage to lightning.",
     "Beams convert 100% and chain twice before supports.",
     "Up to three extra targets within 3.2 metres."
    ]
@@ -59,12 +59,12 @@
   {
    "key": "RMB",
    "skill": "Barrage",
-   "mana": 53,
+   "mana": 28,
    "gem_level": 14,
    "supports_socketed": 2,
-   "timing": "0.67 s cast · 2 s cooldown",
+   "timing": "0.67 s cast · 1.43 s cooldown",
    "stats": [
-    "Two repeats plus one per Frenzy Charge spent.",
+    "Two repeats plus one per Frenzy Charge spent (3 sockets total, 1 open).",
     "Repeats deal 50% less damage.",
     "Adds 470% of the empowered attack time to cooldown, capped at 30 seconds."
    ]
@@ -72,13 +72,13 @@
   {
    "key": "Q",
    "skill": "Lightning Rod",
-   "mana": 31,
-   "gem_level": 16,
+   "mana": 34,
+   "gem_level": 17,
    "supports_socketed": 4,
-   "timing": "0.39 s attack",
-   "base_level": 14,
+   "timing": "0.47 s attack",
+   "base_level": 15,
    "stats": [
-    "4,460 DPS in the hideout",
+    "1,683 DPS in the hideout · Quality +20%",
     "Converts all physical damage to lightning.",
     "Up to 10 rods with a 2 metre burst radius.",
     "Each lasts 20 seconds or eight chains."
@@ -89,12 +89,12 @@
    "skill": "Voltaic Mark",
    "mana": 67,
    "gem_level": 14,
-   "supports_socketed": 2,
+   "supports_socketed": 1,
    "timing": "0.50 s use · 0.50 s cooldown",
    "stats": [
-    "Mark lasts 8 seconds and increases Electrocute buildup by 32%.",
+    "Mark lasts 8 seconds and increases Electrocute buildup by 32% (2 sockets total, 1 open).",
     "Hit the primed target to Electrocute it.",
-    "Gain extra lightning damage for 10 seconds on activation."
+    "Gain 30% extra lightning damage for 10 seconds on activation."
    ]
   }
  ],
@@ -255,36 +255,34 @@
  "upgrades": [
   {
    "icons": [],
-   "title": "Look for chaos resistance without losing life",
-   "text": "Viper Touch supplies 74 life, 24% fire resistance and 18% lightning resistance. Match those defences across your gear before swapping. Chaos is still at 0%.",
+   "title": "Upgrade boots for +80–142 Life and 30% Move Speed",
+   "text": "Beast March has 0 Life while cold resistance is 16% over cap (91%). Ambush March (10 ex Instant Buyout: 30% MS, +142 Life, 16% Rarity, +16% Cold, Req L70 / 51 Dex / 51 Int — add a 14% Desert Rune) or Behemoth Track (4 ex: 25% MS, 293 Evasion, +83 Life, 17% Rarity, +24% Cold) fit your stats.",
+   "image": "equipped/gear-boots.png",
+   "url": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA31Ry2oDMQz8laKzCU2Tpk2u-YQeSzCqrRCBX9jasGXxv9e7S8hCQn2R0GhmxHiAIihdgcMAMQnHAAcoZLqMP46gqglv8PcA8puooRgsKDizE8ozwLaNU6HOxtVcNAeTCQtZ7eOVPAXRJRGNzCu6jkY_z81s81qreiohUdBpx2d6IK23bwo89lN351OfHBuW1Xiz3uzXH9vPfdt45O9u9N3_7iY6qzMVborBPDlkKXSqJ3UL6XjB7Mm-fF0ilWVcLcaMlvRisGhTZjOrT6Lv6v4p1GNbs1DH9weufi7stwEAAA"
+  },
+  {
+   "icons": [],
+   "title": "Socket Dire Talons for Chaos Resistance or Evasion",
+   "text": "Dire Talons caps Fire (76%) and Lightning (86%) without a rune. Use an Artificer's Orb and socket Chaos Resistance to get off 0% Chaos, or an Iron Rune for more Evasion.",
    "image": "equipped/gear-gloves.png"
   },
   {
    "icons": [],
-   "title": "Improve Carrion Arch first",
-   "text": "Both sockets are filled. The bow has no quality yet. Blacksmith’s Whetstones improve its physical damage while keeping 30 mana per kill and 7.32% physical life leech.",
+   "title": "176 Dex now unlocks 149+ Dex Cavalry Bows",
+   "text": "Dexterity jumped from 146 to 176 at level 73. If you ever want to test a high-DPS rare bow against Death's Harp's +380% surpassing projectiles, high-tier Cavalry Bows are now wearable.",
    "image": "equipped/gear-weapon.png"
-  },
-  {
-   "icons": [],
-   "title": "Compare new quivers against 7,618 DPS",
-   "text": "Doom Rod adds 16% attack speed and 44.5 average damage per hit before modifiers. Compare Lightning Arrow with the same buffs and check mana costs if a replacement adds skill levels.",
-   "image": "equipped/gear-quiver.png"
   }
  ],
  "gear": [
   {
    "slot": "Bow",
-   "name": "Carrion Arch",
-   "rarity": "rare",
-   "wiki": "Ironwood Shortbow",
+   "name": "Death's Harp",
+   "rarity": "unique",
+   "wiki": "Death's Harp",
+   "base": "Dualstring Bow",
    "rolls": [
     [
-     "Physical Damage: 57-105",
-     ""
-    ],
-    [
-     "Elemental Damage: 21-36 (fire), 3-173 (lightning)",
+     "Physical Damage: 19-35",
      ""
     ],
     [
@@ -292,15 +290,11 @@
      ""
     ],
     [
-     "Attacks per Second: 1.45",
+     "Attacks per Second: 1.15",
      ""
     ],
     [
-     "Requires: Level 67, 134 Dex",
-     ""
-    ],
-    [
-     "2 rune sockets",
+     "Requires: Level 28, 52 Dex",
      ""
     ],
     [
@@ -308,35 +302,27 @@
      ""
     ],
     [
-     "Adds 2 to 60 Lightning Damage (rune)",
+     "Bow Attacks have +50% Surpassing chance to fire an additional Projectile (implicit)",
      "key"
     ],
     [
-     "Adds 21 to 36 Fire Damage",
+     "+21% to Critical Damage Bonus",
      ""
     ],
     [
-     "Adds 1 to 113 Lightning Damage",
+     "Gain 30 Life per enemy killed",
      "key"
     ],
     [
-     "38% increased Physical Damage",
-     ""
-    ],
-    [
-     "+90 to Accuracy Rating",
-     ""
-    ],
-    [
-     "16% increased Attack Speed",
+     "Gain 17 Mana per enemy killed",
      "key"
     ],
     [
-     "Gain 30 Mana per enemy killed",
+     "Bow Attacks have +330% Surpassing chance to fire an additional Projectile",
      "key"
     ],
     [
-     "Leeches 7.32% of Physical Damage as Life",
+     "Projectile Attacks with this weapon advance Death's Chords",
      ""
     ]
    ],
@@ -344,40 +330,44 @@
   },
   {
    "slot": "Quiver",
-   "name": "Doom Rod",
+   "name": "Behemoth Spire",
    "rarity": "rare",
-   "wiki": "Primed Quiver",
+   "wiki": "Visceral Quiver",
    "rolls": [
     [
-     "Requires: Level 52",
+     "Requires: Level 64",
      ""
     ],
     [
-     "Item Level: 75",
+     "Item Level: 71",
      ""
     ],
     [
-     "7% increased Attack Speed",
-     "key"
-    ],
-    [
-     "Adds 1 to 49 Lightning damage to Attacks",
-     "key"
-    ],
-    [
-     "Adds 2 to 4 Physical Damage to Attacks",
+     "26% increased Critical Hit Chance for Attacks (implicit)",
      ""
     ],
     [
-     "Adds 13 to 20 Fire damage to Attacks",
+     "Adds 10 to 15 Cold damage to Attacks",
+     ""
+    ],
+    [
+     "Adds 9 to 16 Physical Damage to Attacks",
+     ""
+    ],
+    [
+     "Adds 2 to 47 Lightning damage to Attacks",
      "key"
     ],
     [
-     "9% increased Attack Speed",
+     "13% increased Attack Speed",
      "key"
     ],
     [
-     "15% increased Critical Hit Chance for Attacks",
+     "14% increased Critical Damage Bonus for Attack Damage",
+     ""
+    ],
+    [
+     "17% increased Critical Hit Chance for Attacks",
      ""
     ]
    ],
@@ -634,44 +624,44 @@
   },
   {
    "slot": "Gloves",
-   "name": "Viper Touch",
+   "name": "Dire Talons",
    "rarity": "rare",
-   "wiki": "Stitched Gloves",
+   "wiki": "Grand Bracers",
    "rolls": [
     [
-     "Energy Shield: 18",
-     ""
-    ],
-    [
-     "Requires: Level 30, 22 Int",
-     ""
-    ],
-    [
-     "1 rune socket",
-     ""
-    ],
-    [
-     "Item Level: 37",
-     ""
-    ],
-    [
-     "+18% to Lightning Resistance (rune)",
+     "Evasion Rating: 202",
      "key"
     ],
     [
-     "+74 to maximum Life",
+     "Requires: Level 70, 87 Dex",
+     ""
+    ],
+    [
+     "Item Level: 70",
+     ""
+    ],
+    [
+     "+323 to Accuracy Rating",
+     ""
+    ],
+    [
+     "30% increased Evasion Rating",
+     ""
+    ],
+    [
+     "+85 to maximum Life (+28 hybrid + 57 flat)",
      "key"
     ],
     [
-     "Adds 1 to 22 Lightning damage to Attacks",
+     "15% increased Rarity of Items found",
      "key"
     ],
     [
-     "8% increased Rarity of Items found",
+     "+25% to Fire Resistance",
      "key"
     ],
     [
-     "+24% to Fire Resistance",
+     "+25% to Lightning Resistance",
      "key"
     ]
    ],
@@ -732,45 +722,45 @@
   },
   {
    "slot": "Belt",
-   "name": "Wrath Buckle",
+   "name": "Viper Shackle",
    "rarity": "rare",
-   "wiki": "Long Belt",
+   "wiki": "Mail Belt",
    "rolls": [
     [
-     "Requires: Level 56",
+     "Requires: Level 57",
      ""
     ],
     [
-     "Item Level: 80",
+     "Item Level: 77",
      ""
     ],
     [
-     "17% increased Charm Effect Duration",
+     "12% reduced Flask Charges used (implicit)",
      ""
     ],
     [
-     "Has 1 Charm Slot",
-     ""
-    ],
-    [
-     "+156 to maximum Life",
+     "Has 2 Charm Slots",
      "key"
     ],
     [
-     "Flasks gain 0.4 charges per Second",
+     "+58 to maximum Mana",
      ""
     ],
     [
-     "+37 to maximum Mana",
+     "+139 to maximum Life",
+     "key"
+    ],
+    [
+     "+38% to Lightning Resistance",
+     "key"
+    ],
+    [
+     "21.9 Life Regeneration per second",
+     "key"
+    ],
+    [
+     "22% reduced Flask Charges used",
      ""
-    ],
-    [
-     "+36% to Lightning Resistance",
-     "key"
-    ],
-    [
-     "1 Life Regeneration per second",
-     "key"
     ]
    ],
    "image": "equipped/gear-belt.png"
@@ -926,7 +916,7 @@
    "wiki": "Silver Charm",
    "rolls": [
     [
-     "Inactive. The game ignores this charm.",
+     "Active (2/2 uses with Viper Shackle's 2 charm slots)",
      "key"
     ],
     [
@@ -994,22 +984,22 @@
   "Maxroll",
   "Poe-Vault"
  ],
- "gems_note": "Hideout tooltips with Carrion Arch and Doom Rod. Lightning Arrow and Lightning Rod each gain two levels from Gloom Charm. One mark, one rod, Barrage and one Lightning Arrow cost 185 of 554 mana before recovery.",
- "captured": "2026-12-15 07:07",
- "resistance_note": "Uncapped totals are 75% fire, 91% cold and 77% lightning. Losing any fire resistance or more than two points of lightning takes you below the cap.",
- "deaths": "Four deaths in Hidden Grotto between 06:01 and 06:34 on December 15. The log does not identify the damage type.",
+ "gems_note": "Hideout tooltips with Death's Harp (+380% surpassing extra projectiles) and Behemoth Spire. Lightning Arrow and Lightning Rod are Level 17 (15 + 2 from Gloom Charm) at 20% quality; Projected Mirage is Level 15 (1,720 DPS), Herald of Thunder Level 15 (949 damage), Attrition Level 15, Wind Dancer Level 6. Active Spirit: 196/200 (4 free).",
+ "captured": "2026-12-15 22:51",
+ "resistance_note": "Uncapped totals are 76% fire, 91% cold and 86% lightning (0% chaos). Dire Talons and Viper Shackle added +9% lightning buffer and +7% gear rarity; all three charms are now active.",
+ "deaths": "Two recent deaths on December 15 evening (MapSteppe at 22:20 and MapLoftySummit at 22:38) before equipping Dire Talons and Viper Shackle. Chaos resistance is still 0%.",
  "support_capacity": {
   "Str": [
-   4,
-   6
+   7,
+   13
   ],
   "Dex": [
    11,
-   29
+   35
   ],
   "Int": [
-   5,
-   6
+   4,
+   12
   ]
  },
  "passives": {
