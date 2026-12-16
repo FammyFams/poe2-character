@@ -1,24 +1,24 @@
 {
- "_about": "Level 73 in Canal Hideout. Current equipment (Death's Harp, Behemoth Spire, Dire Talons, Viper Shackle), hotbar, skill panels and passive tree. The collapsible archive preserves the level 51 support notes and tree.",
+ "_about": "Level 76 in Canal Hideout. Current equipment (Carrion Arch for bosses in weapon set II, Armageddon Ward, Demon Road, Gloom Charm instilled with Electrifying Nature), skill panels and passive tree. The collapsible archive preserves the level 51 support notes and tree.",
  "name": "Fammerman",
- "level": 73,
+ "level": 76,
  "ascendancy": "Deadeye",
  "act": "Endgame / Canal Hideout",
  "stats": {
-  "Life": 1516,
-  "Energy shield": 34,
-  "Mana": 585,
+  "Life": 1830,
+  "Energy shield": 0,
+  "Mana": 627,
   "Strength": 68,
-  "Dexterity": 176,
+  "Dexterity": 192,
   "Intelligence": 61,
-  "Armour": "2%",
-  "Evasion": "30%",
+  "Armour": "20%",
+  "Evasion": "41%",
   "Block": "0%",
-  "Item rarity": "91%"
+  "Item rarity": "about 73%"
  },
  "spirit": {
-  "used": 196,
-  "total": 200
+  "used": 136,
+  "total": 145
  },
  "resistances": [
   [
@@ -50,10 +50,7 @@
    "timing": "0.50 s attack",
    "base_level": 15,
    "stats": [
-    "3,323 DPS in the hideout (Death's Harp +380% surpassing extra projectiles; Projected Mirage at 1,720 DPS)",
-    "Quality +20% · 216% attack damage; projectile converts 80% of physical damage to lightning.",
-    "Beams convert 100% and chain twice before supports.",
-    "Up to three extra targets within 3.2 metres."
+    "10,944 DPS in the hideout with Carrion Arch (weapon set II); 3,323 with Death's Harp at level 73, before its extra arrows."
    ]
   },
   {
@@ -78,10 +75,8 @@
    "timing": "0.47 s attack",
    "base_level": 15,
    "stats": [
-    "1,683 DPS in the hideout · Quality +20%",
-    "Converts all physical damage to lightning.",
-    "Up to 10 rods with a 2 metre burst radius.",
-    "Each lasts 20 seconds or eight chains."
+    "5,860 DPS in the hideout with Carrion Arch · Quality +20%",
+    "Converts all physical damage to lightning."
    ]
   },
   {
@@ -255,34 +250,47 @@
  "upgrades": [
   {
    "icons": [],
-   "title": "Upgrade boots for +80–142 Life and 30% Move Speed",
-   "text": "Beast March has 0 Life while cold resistance is 16% over cap (91%). Ambush March (10 ex Instant Buyout: 30% MS, +142 Life, 16% Rarity, +16% Cold, Req L70 / 51 Dex / 51 Int — add a 14% Desert Rune) or Behemoth Track (4 ex: 25% MS, 293 Evasion, +83 Life, 17% Rarity, +24% Cold) fit your stats.",
-   "image": "equipped/gear-boots.png",
-   "url": "https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA31Ry2oDMQz8laKzCU2Tpk2u-YQeSzCqrRCBX9jasGXxv9e7S8hCQn2R0GhmxHiAIihdgcMAMQnHAAcoZLqMP46gqglv8PcA8puooRgsKDizE8ozwLaNU6HOxtVcNAeTCQtZ7eOVPAXRJRGNzCu6jkY_z81s81qreiohUdBpx2d6IK23bwo89lN351OfHBuW1Xiz3uzXH9vPfdt45O9u9N3_7iY6qzMVborBPDlkKXSqJ3UL6XjB7Mm-fF0ilWVcLcaMlvRisGhTZjOrT6Lv6v4p1GNbs1DH9weufi7stwEAAA"
+   "title": "Swap Attrition for Projected Mirage?",
+   "text": "Spirit is 136/145. Projected Mirage added about 1,720 DPS at level 73; Attrition only helps against rares and bosses the longer the fight lasts. Herald of Thunder, Attrition and Wind Dancer each reserve 30 Spirit before supports.",
+   "image": "equipped/gear-body.png"
   },
   {
    "icons": [],
-   "title": "Socket Dire Talons for Chaos Resistance or Evasion",
-   "text": "Dire Talons caps Fire (76%) and Lightning (86%) without a rune. Use an Artificer's Orb and socket Chaos Resistance to get off 0% Chaos, or an Iron Rune for more Evasion.",
-   "image": "equipped/gear-gloves.png"
-  },
-  {
-   "icons": [],
-   "title": "176 Dex now unlocks 149+ Dex Cavalry Bows",
-   "text": "Dexterity jumped from 146 to 176 at level 73. If you ever want to test a high-DPS rare bow against Death's Harp's +380% surpassing projectiles, high-tier Cavalry Bows are now wearable.",
+   "title": "Fill Carrion Arch's second rune socket",
+   "text": "One socket holds a Storm rune (adds 2 to 60 lightning). A second Greater Storm Rune adds more lightning, which Electrifying Nature boosts. Four Blacksmith's Whetstones take it from 16% to 20% quality.",
    "image": "equipped/gear-weapon.png"
+  },
+  {
+   "icons": [],
+   "title": "Quiver with +1 to all projectile skills",
+   "text": "Storm Impaler (Sacral Quiver, about 10 chaos): 3–53 lightning, +1 projectile levels, 14% attack speed. Behemoth Spire is already decent, so this is a small gain.",
+   "image": "equipped/gear-quiver.png"
+  },
+  {
+   "icons": [],
+   "title": "Get off 0% chaos resistance",
+   "text": "A chaos resistance rune or gear with chaos resistance is the last open resistance.",
+   "image": "equipped/gear-gloves.png"
   }
  ],
  "gear": [
   {
    "slot": "Bow",
-   "name": "Death's Harp",
-   "rarity": "unique",
-   "wiki": "Death's Harp",
-   "base": "Dualstring Bow",
+   "name": "Carrion Arch",
+   "rarity": "rare",
+   "wiki": "Ironwood Shortbow",
+   "base": "Ironwood Shortbow",
    "rolls": [
     [
-     "Physical Damage: 19-35",
+     "Quality: +16%",
+     ""
+    ],
+    [
+     "Physical Damage: 66-122",
+     ""
+    ],
+    [
+     "Elemental Damage: 21-36 (fire), 3-173 (lightning)",
      ""
     ],
     [
@@ -290,11 +298,15 @@
      ""
     ],
     [
-     "Attacks per Second: 1.15",
+     "Attacks per Second: 1.45",
      ""
     ],
     [
-     "Requires: Level 28, 52 Dex",
+     "Requires: Level 67, 134 Dex",
+     ""
+    ],
+    [
+     "Sockets: S S",
      ""
     ],
     [
@@ -302,28 +314,36 @@
      ""
     ],
     [
-     "Bow Attacks have +50% Surpassing chance to fire an additional Projectile (implicit)",
+     "Adds 2 to 60 Lightning Damage (rune)",
      "key"
     ],
     [
-     "+21% to Critical Damage Bonus",
+     "Adds 21 to 36 Fire Damage",
      ""
     ],
     [
-     "Gain 30 Life per enemy killed",
+     "Adds 1 to 113 Lightning Damage",
      "key"
     ],
     [
-     "Gain 17 Mana per enemy killed",
-     "key"
-    ],
-    [
-     "Bow Attacks have +330% Surpassing chance to fire an additional Projectile",
-     "key"
-    ],
-    [
-     "Projectile Attacks with this weapon advance Death's Chords",
+     "38% increased Physical Damage",
      ""
+    ],
+    [
+     "+90 to Accuracy Rating",
+     ""
+    ],
+    [
+     "16% increased Attack Speed",
+     "key"
+    ],
+    [
+     "Gain 30 Mana per enemy killed",
+     ""
+    ],
+    [
+     "Leeches 7.32% of Physical Damage as Life",
+     "key"
     ]
    ],
    "image": "equipped/gear-weapon.png"
@@ -333,6 +353,7 @@
    "name": "Behemoth Spire",
    "rarity": "rare",
    "wiki": "Visceral Quiver",
+   "base": "Visceral Quiver",
    "rolls": [
     [
      "Requires: Level 64",
@@ -343,7 +364,7 @@
      ""
     ],
     [
-     "26% increased Critical Hit Chance for Attacks (implicit)",
+     "26% increased Critical Hit Chance for Attacks",
      ""
     ],
     [
@@ -378,21 +399,22 @@
    "name": "Wrath Guardian",
    "rarity": "rare",
    "wiki": "Woven Cap",
+   "base": "Woven Cap",
    "rolls": [
     [
-     "Quality: +16%",
+     "Quality: +20%",
      ""
     ],
     [
-     "Evasion Rating: 343",
-     ""
+     "Evasion Rating: 355",
+     "key"
     ],
     [
      "Requires: Level 65, 91 Dex",
      ""
     ],
     [
-     "1 rune socket",
+     "Sockets: S",
      ""
     ],
     [
@@ -436,53 +458,66 @@
   },
   {
    "slot": "Chest",
-   "name": "Enfolding Dawn",
-   "rarity": "unique",
-   "wiki": "Enfolding Dawn",
+   "name": "Armageddon Ward",
+   "rarity": "rare",
+   "wiki": "Lamellar Mail",
+   "base": "Lamellar Mail",
    "rolls": [
     [
-     "Armour: 41",
+     "Quality: +20%",
      ""
     ],
     [
-     "Energy Shield: 26",
-     ""
-    ],
-    [
-     "Requires: Level 30",
-     ""
-    ],
-    [
-     "2 rune sockets",
-     ""
-    ],
-    [
-     "Item Level: 24",
-     ""
-    ],
-    [
-     "+14% to Cold Resistance (rune)",
+     "Armour: 477",
      "key"
     ],
     [
-     "+18% to Lightning Resistance (rune)",
+     "Evasion Rating: 432",
      "key"
     ],
     [
-     "62% increased Armour and Energy Shield",
+     "Requires: Level 54, 48 Str, 48 Dex",
      ""
     ],
     [
-     "+100 to Spirit",
-     "key"
-    ],
-    [
-     "+13% to all Elemental Resistances",
-     "key"
-    ],
-    [
-     "Gain no inherent bonus from Intelligence — Unscalable Value",
+     "Sockets: S S",
      ""
+    ],
+    [
+     "Item Level: 54",
+     ""
+    ],
+    [
+     "28% increased Armour, Evasion and Energy Shield (rune)",
+     ""
+    ],
+    [
+     "16% increased Cooldown Recovery Rate",
+     ""
+    ],
+    [
+     "+132 to maximum Life",
+     "key"
+    ],
+    [
+     "+45 to Spirit",
+     "key"
+    ],
+    [
+     "45% increased Armour and Evasion",
+     ""
+    ],
+    [
+     "+23% to Fire Resistance",
+     "key"
+    ],
+    [
+     "+26% to Lightning Resistance",
+     "key"
+    ],
+    [
+     "+20% to Cold Resistance",
+     "key"
     ]
    ],
    "image": "equipped/gear-body.png"
@@ -492,6 +527,7 @@
    "name": "Gloom Charm",
    "rarity": "rare",
    "wiki": "Azure Amulet",
+   "base": "Azure Amulet",
    "rolls": [
     [
      "Requires: Level 40",
@@ -500,6 +536,10 @@
     [
      "Item Level: 51",
      ""
+    ],
+    [
+     "Allocates Electrifying Nature",
+     "key"
     ],
     [
      "22% increased Mana Regeneration Rate",
@@ -537,6 +577,7 @@
    "name": "Rage Twirl",
    "rarity": "rare",
    "wiki": "Sapphire Ring",
+   "base": "Sapphire Ring",
    "rolls": [
     [
      "Requires: Level 48",
@@ -582,6 +623,7 @@
    "name": "Phoenix Knuckle",
    "rarity": "rare",
    "wiki": "Lazuli Ring",
+   "base": "Lazuli Ring",
    "rolls": [
     [
      "Requires: Level 53",
@@ -605,7 +647,7 @@
     ],
     [
      "28% increased Lightning Damage",
-     ""
+     "key"
     ],
     [
      "+29 to Intelligence",
@@ -627,9 +669,10 @@
    "name": "Dire Talons",
    "rarity": "rare",
    "wiki": "Grand Bracers",
+   "base": "Grand Bracers",
    "rolls": [
     [
-     "Evasion Rating: 202",
+     "Evasion Rating: 229",
      "key"
     ],
     [
@@ -637,7 +680,15 @@
      ""
     ],
     [
+     "Sockets: S",
+     ""
+    ],
+    [
      "Item Level: 70",
+     ""
+    ],
+    [
+     "18% increased Armour, Evasion and Energy Shield (rune)",
      ""
     ],
     [
@@ -649,7 +700,11 @@
      ""
     ],
     [
-     "+85 to maximum Life (+28 hybrid + 57 flat)",
+     "+28 to maximum Life",
+     "key"
+    ],
+    [
+     "+57 to maximum Life",
      "key"
     ],
     [
@@ -669,28 +724,33 @@
   },
   {
    "slot": "Boots",
-   "name": "Beast March",
+   "name": "Demon Road",
    "rarity": "rare",
-   "wiki": "Embroidered Boots",
+   "wiki": "Cavalry Boots",
+   "base": "Cavalry Boots",
    "rolls": [
     [
-     "Evasion Rating: 301",
+     "Quality: +2%",
      ""
     ],
     [
-     "Requires: Level 61, 64 Dex",
+     "Evasion Rating: 311",
+     "key"
+    ],
+    [
+     "Requires: Level 70, 74 Dex",
      ""
     ],
     [
-     "1 rune socket",
+     "Sockets: S",
      ""
     ],
     [
-     "Item Level: 66",
+     "Item Level: 71",
      ""
     ],
     [
-     "+14% to Fire Resistance (rune)",
+     "+18% to Fire Resistance (rune)",
      "key"
     ],
     [
@@ -698,24 +758,24 @@
      "key"
     ],
     [
-     "+94 to maximum Mana",
+     "+146 to maximum Life",
+     "key"
+    ],
+    [
+     "+72 to Evasion Rating",
      ""
     ],
     [
-     "44% increased Evasion Rating",
+     "+35% to Cold Resistance",
+     "key"
+    ],
+    [
+     "+169 to Stun Threshold",
      ""
     ],
     [
      "20% reduced Attribute Requirements",
      ""
-    ],
-    [
-     "+31% to Cold Resistance",
-     "key"
-    ],
-    [
-     "18% increased Rarity of Items found",
-     "key"
     ]
    ],
    "image": "equipped/gear-boots.png"
@@ -725,6 +785,7 @@
    "name": "Viper Shackle",
    "rarity": "rare",
    "wiki": "Mail Belt",
+   "base": "Mail Belt",
    "rolls": [
     [
      "Requires: Level 57",
@@ -735,7 +796,7 @@
      ""
     ],
     [
-     "12% reduced Flask Charges used (implicit)",
+     "12% reduced Flask Charges used",
      ""
     ],
     [
@@ -751,12 +812,16 @@
      "key"
     ],
     [
+     "27 to 36 Physical Thorns damage",
+     ""
+    ],
+    [
      "+38% to Lightning Resistance",
      "key"
     ],
     [
      "21.9 Life Regeneration per second",
-     "key"
+     ""
     ],
     [
      "22% reduced Flask Charges used",
@@ -769,11 +834,11 @@
    "slot": "Life Flask",
    "name": "Simmering Ultimate Life Flask of the Plentiful",
    "rarity": "magic",
-   "wiki": "Ultimate Life Flask",
+   "wiki": "Simmering Ultimate Life Flask of the Plentiful",
    "rolls": [
     [
      "Recovers 920 Life over 3 Seconds",
-     "key"
+     ""
     ],
     [
      "Consumes 10 of 107 Charges on use",
@@ -802,7 +867,7 @@
    "slot": "Mana Flask",
    "name": "Persistent Ultimate Mana Flask",
    "rarity": "magic",
-   "wiki": "Ultimate Mana Flask",
+   "wiki": "Persistent Ultimate Mana Flask",
    "rolls": [
     [
      "Recovers 310 Mana over 3 Seconds",
@@ -831,7 +896,7 @@
    "slot": "Charm 1",
    "name": "Investigator's Ruby Charm of the Medic",
    "rarity": "magic",
-   "wiki": "Ruby Charm",
+   "wiki": "Investigator's Ruby Charm of the Medic",
    "rolls": [
     [
      "Lasts 4.60 Seconds",
@@ -872,7 +937,7 @@
    "slot": "Charm 2",
    "name": "Soaked Thawing Charm of the Copious",
    "rarity": "magic",
-   "wiki": "Thawing Charm",
+   "wiki": "Soaked Thawing Charm of the Copious",
    "rolls": [
     [
      "Lasts 3 Seconds",
@@ -915,10 +980,6 @@
    "rarity": "normal",
    "wiki": "Silver Charm",
    "rolls": [
-    [
-     "Active (2/2 uses with Viper Shackle's 2 charm slots)",
-     "key"
-    ],
     [
      "Lasts 3 Seconds",
      ""
@@ -985,9 +1046,9 @@
   "Poe-Vault"
  ],
  "gems_note": "Hideout tooltips with Death's Harp (+380% surpassing extra projectiles) and Behemoth Spire. Lightning Arrow and Lightning Rod are Level 17 (15 + 2 from Gloom Charm) at 20% quality; Projected Mirage is Level 15 (1,720 DPS), Herald of Thunder Level 15 (949 damage), Attrition Level 15, Wind Dancer Level 6. Active Spirit: 196/200 (4 free).",
- "captured": "2026-12-15 22:51",
- "resistance_note": "Uncapped totals are 76% fire, 91% cold and 86% lightning (0% chaos). Dire Talons and Viper Shackle added +9% lightning buffer and +7% gear rarity; all three charms are now active.",
- "deaths": "Two recent deaths on December 15 evening (MapSteppe at 22:20 and MapLoftySummit at 22:38) before equipping Dire Talons and Viper Shackle. Chaos resistance is still 0%.",
+ "captured": "2026-12-16 02:01",
+ "resistance_note": "Uncapped totals are 90% fire, 88% cold and 81% lightning (0% chaos). Armageddon Ward (+132 life, +45 Spirit, two iron runes) and Demon Road (+146 life, Greater Desert Rune for fire) took life from 1,516 to 1,830, armour from 2% to 20% and evasion from 30% to 41%.",
+ "deaths": "Three deaths in the two hours after the new chest and boots (MapCenotes 00:53, MapDecay 01:22, MapRazedFields 01:50 on December 16), against 23 on December 15. Chaos resistance is still 0%.",
  "support_capacity": {
   "Str": [
    7,

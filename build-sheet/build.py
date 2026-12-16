@@ -313,13 +313,13 @@ def main():
 {upgrades_section()}
 <section id="gear">{gear_section()}</section>
 <section id="skills">{skillbar_section()}</section>
-<h2>Level 73 skill sockets</h2>
-<p class="muted small">Open a panel to see each socket. Support capacity used: Str 7/13, Dex 11/35, Int 4/12. Barrage, Attrition and Voltaic Mark each have one free support socket.</p>
-<div style="display:flex;flex-wrap:wrap;gap:12px"><a style="flex:1 1 265px" href="skills-73-0.jpg"><img loading="lazy" style="width:100%;height:auto" src="skills-73-0.jpg" alt="Bow Shot, Lightning Arrow, Lightning Rod and Herald of Thunder"></a>
-<a style="flex:1 1 265px" href="skills-73-1.jpg"><img loading="lazy" style="width:100%;height:auto" src="skills-73-1.jpg" alt="Lightning Rod, Herald of Thunder, Projected Mirage and Barrage"></a>
-<a style="flex:1 1 265px" href="skills-73-2.jpg"><img loading="lazy" style="width:100%;height:auto" src="skills-73-2.jpg" alt="Projected Mirage, Barrage, Wind Dancer, Attrition and Voltaic Mark"></a></div>
-<h2>Level 73 passive tree</h2>
-<a href="tree-73.jpg"><img src="tree-73.jpg" loading="lazy" style="width:100%;height:auto" alt="Deadeye level 73 passive tree with allocated paths in gold"></a>
+<h2>Level 76 skill sockets</h2>
+<p class="muted small">Open a panel to see each socket. Support capacity used: Str 7/13, Dex 11/38, Int 4/12. DPS shown for weapon set II (Carrion Arch): Lightning Arrow 10,944, Lightning Rod 5,860, Herald of Thunder 2,322 per hit. Projected Mirage is off to fit the 145 Spirit from Armageddon Ward.</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px"><a style="flex:1 1 265px" href="skills-76-0.jpg"><img loading="lazy" style="width:100%;height:auto" src="skills-76-0.jpg" alt="Bow Shot, Lightning Arrow, Lightning Rod and Herald of Thunder"></a>
+<a style="flex:1 1 265px" href="skills-76-1.jpg"><img loading="lazy" style="width:100%;height:auto" src="skills-76-1.jpg" alt="Skill gems panel, middle"></a>
+<a style="flex:1 1 265px" href="skills-76-2.jpg"><img loading="lazy" style="width:100%;height:auto" src="skills-76-2.jpg" alt="Skill gems panel, bottom: Wind Dancer, Attrition, Voltaic Mark and Barrage"></a></div>
+<h2>Level 76 passive tree</h2>
+<a href="tree-76.jpg"><img src="tree-76.jpg" loading="lazy" style="width:100%;height:auto" alt="Deadeye level 76 passive tree with allocated paths in gold"></a>
 <details id="archive">
 <summary>Level 51 archive · supports and passive tree</summary>
 {supports_section()}

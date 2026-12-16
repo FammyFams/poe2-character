@@ -10,7 +10,7 @@
       "stats": [ { "text": "Adds # to # Lightning damage to Attacks", "min": 10 },
                  { "text": "#% increased Attack Speed", "min": 5 } ] } ]
   "text" is the stat as the trade site writes it (pseudo stats like "+#% total to Cold Resistance" work too), or give "id".
-  Optional per search: "maxStr"/"maxDex"/"maxInt" (only items you can wear), "type" (base type), "uniqueName", "maxPrice" (in exalted), "status" ("online" default, or "any").
+  Optional per search: "maxStr"/"maxDex"/"maxInt" (only items you can wear), "type" (base type), "minEv" (minimum evasion rating on the item), "minDps" (minimum total weapon DPS), "uniqueName", "maxPrice" (in exalted), "status" ("online" default, or "any").
 #>
 param(
   [string]$Searches = (Join-Path (Split-Path -Parent $MyInvocation.MyCommand.Path) 'last-run\searches.json'),
@@ -145,6 +145,10 @@ function Get-Query($q) {
   if ($null -ne $q.maxDex) { $rf.dex = @{ max = [int]$q.maxDex } }
   if ($null -ne $q.maxInt) { $rf.int = @{ max = [int]$q.maxInt } }
   if ($rf.Count)   { $qf.req_filters = @{ filters = $rf } }
+  $ef = @{}
+  if ($q.minEv)    { $ef.ev  = @{ min = [int]$q.minEv } }
+  if ($q.minDps)   { $ef.dps = @{ min = [int]$q.minDps } }
+  if ($ef.Count)   { $qf.equipment_filters = @{ filters = $ef } }
   if ($q.maxPrice) { $qf.trade_filters = @{ filters = @{ price = @{ max = $q.maxPrice; option = 'exalted' } } } }
   $status = if ($q.status) { $q.status } else { 'online' }
   $query = @{ status = @{ option = $status }; stats = @(@{ type = 'and'; filters = $filters }); filters = $qf }
@@ -228,6 +232,8 @@ for ($n = 0; $n -lt $list.Count; $n++) {
       $mods += (Clean $m.description) + $(if ($tier) { " ($tier)" } else { '' })
     }
     $nm = (@($i.name, $i.typeLine) | Where-Object { $_ }) -join ', '
+    # weapons: the trade site's own DPS numbers (total / physical / elemental)
+    if ($i.extended.dps) { $nm += " · DPS $([int]$i.extended.dps) (phys $([int]$i.extended.pdps), ele $([int]$i.extended.edps))" }
     [void]$md.AppendLine("| $price | $exs | $nm ($($i.rarity), ilvl $($i.ilvl)) | $lvl | $(($mods -join '<br>') -replace '\|', '/') | $($i.icon) |")
   }
   [void]$md.AppendLine()
