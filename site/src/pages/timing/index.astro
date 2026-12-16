@@ -1,7 +1,9 @@
 ---
-import { holdouts, scores } from '../../lib/forecast-backtest.mjs';
-import { daily } from '../../lib/forecast.mjs';
+import { holdouts, scores, beatsFlat, HORIZONS } from '../../lib/forecast-backtest.mjs';
+import { daily, MODELS } from '../../lib/forecast.mjs';
 import { makePlot, summary, render } from '../../lib/forecast-chart.mjs';
+import { PAST, EX, DIV, CHAOS, pairSeries } from '../../lib/past-leagues.mjs';
+import cxDailyRaw from '../../data/cx-daily-lite.json';
 import metadata from '../../data/history.json';
 import Site from '../../layouts/Site.astro';
 import timingRaw from '../../data/timing.json';
@@ -20,8 +22,15 @@ const pastLeagues = ['Forbidden Rites', 'Runes of Aldur'];
 const history: any = ninjaHistory || {};
 const cx: any = cxRaw || {};
 const overview: any = ninjaOverview || {};
-const checks=holdouts(history.leagues);
-const [astraError,opusError,flatError]=scores(checks);
+const cxDaily: any = cxDailyRaw || {};
+// Older leagues (not on poe.ninja any more) come from GGG's hourly exchange feed, sampled daily.
+const extraLeagues = PAST.filter(l => !pastLeagues.includes(l) && cxDaily.leagues?.[l]);
+const checks=holdouts(cxDaily);
+const errors=scores(checks);
+const modelList=MODELS.map(m=>m.meta);
+const beat=Object.fromEntries(modelList.map(m=>[m.key,beatsFlat(checks,m.key)]));
+const byHorizon: any[]=HORIZONS.map(h=>({h,...scores(checks.filter(r=>r.h===h))}));
+const testedLeagues=[...new Set(checks.map(r=>r.league))];
 const hour = (h: number) => `${((h + 11) % 12) + 1} ${h < 12 ? 'am' : 'pm'}`;
 const fmt = (v: any, suffix = '') => v == null || !Number.isFinite(+v) ? '–' : `${fx(+v)}${suffix}`;
 const when = (v: any) => v ? new Date(v).toISOString() : undefined;
@@ -60,9 +69,10 @@ function hourly(id: string) {
 function ownMarks(id: string) {
   return readings.filter(r => r.cur === id).slice(-72).map(r => [r.time.getTime(), r.src === 'ingame' ? gameMid(r) : typical(r.ask), r.src]);
 }
+const ggg = (id: string, l: string) => metaOf[id] ? pairSeries(cxDaily, l, metaOf[id], EX, 5).filter(p => p.day <= 21) : [];
 const chartData = Object.fromEntries(ids.map(id => [id, {
   name: allItems[id]?.name || name(id), unit: profile.get(id)?.unit || 'exalted',
-  histories: Object.fromEntries([league, ...pastLeagues].map(l => [l, historySeries(id, l)])),
+  histories: Object.fromEntries([...[league, ...pastLeagues].map(l => [l, historySeries(id, l)]), ...extraLeagues.map(l => [l, ggg(id, l)])]),
   hourly: hourly(id), marks: ownMarks(id), profile: profile.get(id) || null,
 }]));
 const CD_DAYS = 60;
@@ -73,7 +83,10 @@ function ratePlot(item:string, quote:string, key:string, unit:string, invert=fal
   const hour=(cx.hours||[]).slice().reverse().find((h:any)=>h.p[key]?.[invert?1:0]>=3 && h.p[key][invert?0:1]>0);
   const pair=hour?.p[key];
   const now=pair ? pair[invert?0:1]/pair[invert?1:0] : null;
-  const plot=makePlot(series,currentDay,CD_DAYS,unit,start,now,!invert);
+  const ids: Record<string,string> = {divine:DIV,chaos:CHAOS,exalted:EX};
+  const past=[...pastLeagues.map((l,i)=>({name:l,points:series[i+1]})),
+    ...extraLeagues.map(l=>({name:l,points:pairSeries(cxDaily,l,ids[item],ids[quote])}))];
+  const plot=makePlot(series,currentDay,CD_DAYS,unit,start,now,!invert,past);
   const highs=plot.series.slice(1).map((points:any[])=>points.reduce((best,p)=>!best||p.rate>best.rate?p:best,null));
   return {plot,highs,series,now,hour:hour?.h,stamp:hour?utc(hour.h*1000):'unavailable'};
 }
@@ -126,19 +139,23 @@ const codexProse = codexNotes.trim() ? (await markdown.render(codexNotes)).code.
   <section class="predictions">
     <div class="keys">
       <label><input id="predictions" type="checkbox" checked /> Show predictions</label>
-      <span class="astra">Astra 6.3</span><span class="opus">Opus 5.5</span><span class="range">Historical scenarios</span>
+      {modelList.map(m => <span class={m.key}>{m.label}</span>)}<span class="range">Past leagues, from today</span>
     </div>
-    <div class="check">Median error in past leagues · Astra {astraError}% · Opus {opusError}% · unchanged price {flatError}%</div>
+    <div class="check">Median error in {testedLeagues.length} past leagues · {modelList.map(m => `${m.label} ${errors[m.key]}%`).join(' · ')} · unchanged price {errors.flat}% · hover a chart for each day</div>
     <details><summary>How the forecasts and backtest work</summary>
-      <p>We tested {checks.length.toLocaleString('en-US')} overlapping forecasts across the three exchange rates. Each test used one past league as history and only prices known up to the forecast day in the other. We then switched leagues. We measured absolute percentage errors against daily prices 1, 3, 7, 14 and 30 days later. This tests daily anchors, while the exchange charts use hourly anchors.</p>
-      <p>The two dashed lines show formulas designed by GPT-6.3 Astra and Claude Opus 5.5. Both start at the gold hourly price on the exchange charts and the latest daily price on the League Clock. Each peak is the highest future daily estimate shown, through day 60 or day 21 on the clock. Dates use Pacific time.</p>
-      <p>The shading replays the two past leagues from the same league day, using three-day medians scaled to today’s price and limited to ¼–4×. It shows two historical paths, with no probability attached. Either forecast can fall outside it.</p>
-      <p>Astra averages the two percentage moves in log space and adds fading momentum. Opus gives history less weight when the leagues disagree and dampens sudden jumps. Only two leagues are available. A flat price can beat either model.</p>
+      <p>Each line is a formula written by one AI: {modelList.map((m,i) => <><b class={m.key}>{m.by}</b>: {m.method}{i < modelList.length-1 ? ' ' : ''}</>)}</p>
+      <p>History: {[...pastLeagues, ...extraLeagues].join(', ')}. poe.ninja only keeps the last two leagues, so the older ones come from GGG's public hourly exchange feed, four hours sampled per league day. Forecasts start at the gold hourly price on the exchange charts and the latest daily price on the League Clock. Each peak is the highest future daily estimate shown, through day 60 or day 21 on the clock. Dates use Pacific time.</p>
+      <p>Backtest: {checks.length.toLocaleString('en-US')} overlapping forecasts of the three exchange rates. Each past league was forecast from days 4 to 55 using only its own prices up to that day and the other past leagues as history, then compared with the actual price 1, 3, 7, 14 and 30 days later.</p>
+      <div class="scroll"><table class="errors"><thead><tr><th>Days ahead</th>{modelList.map(m => <th class="n">{m.label}</th>)}<th class="n">Unchanged</th></tr></thead><tbody>
+        {byHorizon.map(r => <tr><td>{r.h}</td>{modelList.map(m => <td class:list={['n', +r[m.key] < +r.flat ? 'pos' : '']}>{r[m.key]}%</td>)}<td class="n">{r.flat}%</td></tr>)}
+        <tr><td>Beat unchanged</td>{modelList.map(m => <td class="n">{beat[m.key]}% of the time</td>)}<td></td></tr>
+      </tbody></table></div>
+      <p>The shading replays every past league from the same league day, using three-day medians scaled to today’s price and limited to ¼–4×. It shows what happened before, with no probability attached. Any forecast can fall outside it.</p>
     </details>
   </section>
   <section class="panel clock" aria-labelledby="clock-title">
     <div class="ch"><h2 id="clock-title">League clock</h2><label class="control">Currency <select id="currency-select">{ids.map(id => <option value={id} selected={id === selected}>{chartData[id].name}</option>)}</select></label><label class="control" id="div-toggle" hidden><input type="checkbox" id="in-divines"/> in divines</label></div>
-    {ids.length ? <><div class="chartwrap"><div id="league-chart"></div><div id="league-tip" class="tip" hidden></div></div></> : <p class="empty">No comparable league history yet.</p>}
+    {ids.length ? <><div class="chartwrap"><div id="league-chart"></div></div></> : <p class="empty">No comparable league history yet.</p>}
     <div class="history-key"><span>Conquerors</span><span>Forbidden Rites</span><span>Runes of Aldur</span></div>
     <div class="peaks" id="clock-peaks"></div>
   </section>
@@ -227,10 +244,10 @@ const codexProse = codexNotes.trim() ? (await markdown.render(codexNotes)).code.
   <footer class="site"><span>Data: GGG Currency Exchange feed (hourly), poe.ninja (daily), pathofexile.com trade and the in-game exchange read off the screen.</span><span>Hourly prices: GGG Currency Exchange feed.</span></footer>
 </Site>
 
-<script type="application/json" id="timing-data" set:html={JSON.stringify({ ratePlots, start, chartData, league, pastLeagues, today: currentDay, timeOfDay: timing.timeOfDay || {} })}></script>
+<script type="application/json" id="timing-data" set:html={JSON.stringify({ ratePlots, start, chartData, league, pastLeagues, extraLeagues, today: currentDay, timeOfDay: timing.timeOfDay || {} })}></script>
 
 <script>
-  import { makePlot, render, summary, readDay } from '../../lib/forecast-chart.mjs';
+  import { makePlot, render, summary, detail, dayAt, hoverMarks } from '../../lib/forecast-chart.mjs';
   const data = JSON.parse(document.querySelector('#timing-data')?.textContent || '{}');
   const sel = document.querySelector('#currency-select'); const toggle = document.querySelector('#in-divines');
   const root = document.querySelector('#div-toggle'); let id = sel?.value; let divines = false;
@@ -238,40 +255,76 @@ const codexProse = codexNotes.trim() ? (await markdown.render(codexNotes)).code.
   const path = (pts, X, Y) => pts.filter(p => p.rate > 0).map((p,i) => `${i?'L':'M'}${X(p.day).toFixed(1)},${Y(p.rate).toFixed(1)}`).join('');
   const show = document.querySelector('#predictions');
   const clockBox = document.querySelector('#league-chart');
-  const tip = document.querySelector('#league-tip');
   const rates = document.querySelectorAll('[data-rate]');
+  const plots = new WeakMap();
   let clockPlot;
+  // Draw a chart and remember which plot it shows, for the hover panel.
+  function paint(box, plot, width, height=0) {
+    box.innerHTML=render(plot,width,show.checked,height);
+    const svg=box.querySelector('svg');
+    if(svg) plots.set(svg,plot);
+    return svg;
+  }
   function clock() {
     if(!clockBox || !data.chartData[id]) return;
-    tip.hidden=true;
+    hideTip();
     const convert=divines && id!=='divine';
-    const series=[data.league,...data.pastLeagues].map(l=>{
-      const raw=data.chartData[id].histories[l];
+    const inUnit=l=>{
+      const raw=data.chartData[id].histories[l] || [];
       if(!convert) return raw;
-      const dv=new Map(data.chartData.divine.histories[l].map(p=>[p.day,p.rate]));
+      const dv=new Map((data.chartData.divine.histories[l] || []).map(p=>[p.day,p.rate]));
       return raw.filter(p=>dv.has(p.day)).map(p=>({day:p.day,rate:p.rate/dv.get(p.day)}));
-    });
-    clockPlot=makePlot(series,data.today,21,convert?'Divine':'Ex',data.start,null);
-    clockBox.innerHTML=render(clockPlot,clockBox.clientWidth,show.checked);
+    };
+    const series=[data.league,...data.pastLeagues].map(inUnit);
+    const past=[...data.pastLeagues,...(data.extraLeagues||[])].map(l=>({name:l,points:inUnit(l)})).filter(p=>p.points.length);
+    clockPlot=makePlot(series,data.today,21,convert?'Divine':'Ex',data.start,null,true,past);
+    paint(clockBox,clockPlot,clockBox.clientWidth);
     document.querySelector('#clock-peaks').innerHTML=summary(clockPlot);
   }
   function drawRates() {
-    rates.forEach(box=>{
-      box.innerHTML=render(data.ratePlots[box.dataset.rate],box.clientWidth-24,show.checked);
-    });
+    rates.forEach(box=>paint(box,data.ratePlots[box.dataset.rate],box.clientWidth-24));
   }
   show.addEventListener('change',()=>{clock();drawRates()});
   new ResizeObserver(drawRates).observe(document.querySelector('main'));
-  clockBox?.addEventListener('pointermove',e=>{
-    const day=Number(e.target.dataset?.day);
-    if(!day){tip.hidden=true;return}
-    tip.textContent=readDay(clockPlot,day,show.checked);
+
+  // Hover panel: crosshair, dots on every line and each day's prices. Works with mouse, pen and touch drags.
+  const tip = document.createElement('div');
+  tip.className='hover-tip'; tip.hidden=true; tip.setAttribute('role','status');
+  document.body.append(tip);
+  let hovered;
+  function hideTip(){
+    tip.hidden=true;
+    hovered?.querySelector('.hover-layer')?.replaceChildren();
+    hovered=undefined;
+  }
+  function onPointer(e){
+    const svg=e.target.closest?.('svg[data-hover]');
+    const plot=svg && plots.get(svg);
+    if(!plot){ if(hovered) hideTip(); return; }
+    if(hovered && hovered!==svg) hideTip();
+    hovered=svg;
+    const day=dayAt(plot,svg,e.clientX);
+    svg.querySelector('.hover-layer').innerHTML=hoverMarks(plot,svg,day);
+    const host=svg.closest('dialog') || document.body;
+    if(tip.parentElement!==host) host.append(tip);
+    tip.innerHTML=detail(plot,day,svg.dataset.enabled==='1');
     tip.hidden=false;
-    const box=clockBox.getBoundingClientRect();
-    tip.style.left=Math.max(6,Math.min(box.width-tip.offsetWidth+6,e.clientX-box.left-80))+'px';
-    tip.style.top=Math.max(4,e.clientY-box.top-tip.offsetHeight-6)+'px';
-  });
-  clockBox?.addEventListener('pointerleave',()=>tip.hidden=true);
+    const w=tip.offsetWidth, h=tip.offsetHeight;
+    let x, y;
+    if(innerWidth<600){
+      // Phones: keep the chart under the finger visible; put the panel above the chart, or below it.
+      const box=svg.getBoundingClientRect();
+      x=Math.max(8,Math.min(innerWidth-w-8,e.clientX-w/2));
+      y=box.top-h-8>=8 ? box.top-h-8 : Math.min(innerHeight-h-8,box.bottom+8);
+    } else {
+      x=e.clientX+16; if(x+w>innerWidth-8) x=Math.max(8,e.clientX-16-w);
+      y=Math.max(8,Math.min(innerHeight-h-8,e.clientY-h/2));
+    }
+    tip.style.left=x+'px'; tip.style.top=y+'px';
+  }
+  document.addEventListener('pointermove',onPointer);
+  document.addEventListener('pointerdown',onPointer);
+  addEventListener('scroll',()=>{ if(hovered) hideTip(); },{passive:true});
   function hourProfile(){const svg=document.querySelector('#hour-profile'),d=data.chartData[id],p=d?.profile;if(!svg)return;if(!p){svg.innerHTML='';document.querySelector('#morning').textContent='No comparable hourly profile yet.';return}const W=svg.clientWidth||700,H=190,L=32,R=12,T=18,B=152,X=h=>L+h/24*(W-L-R),max=Math.max(1,...[...(p.byHourPct||[]),...(p.byHourNow||[])].map(Math.abs).filter(Number)),Y=v=>T+(max-v)/(max*2)*(B-T);let s=`<rect x="${X(9)}" y="${T}" width="${X(15)-X(9)}" height="${B-T}" fill="var(--raised)"/><rect x="${X(17)}" y="${T}" width="${X(23)-X(17)}" height="${B-T}" fill="var(--raised)"/><line x1="${L}" x2="${W-R}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--grid)"/>`;(p.byHourPct||[]).forEach((v,h)=>{if(v==null)return;const y=Y(v),z=Y(0);s+=`<rect x="${X(h)+1}" y="${Math.min(y,z)}" width="${Math.max(2,X(h+1)-X(h)-2)}" height="${Math.abs(z-y)}" fill="var(--chart-2)"/>`});const now=(p.byHourNow||[]).map((v,h)=>v==null?null:{day:h,rate:v}).filter(Boolean);s+=`<path d="${path(now,X,Y)}" fill="none" stroke="var(--accent)" stroke-width="2"/>`;(p.volumeShareByHour||[]).forEach((v,h)=>s+=`<rect x="${X(h)}" y="${B-v/Math.max(...p.volumeShareByHour)*18}" width="${X(h+1)-X(h)}" height="${v/Math.max(...p.volumeShareByHour)*18}" fill="var(--soft)" opacity=".2"/>`);[0,6,12,18,24].forEach(h=>s+=`<text x="${X(h)}" y="${H-6}" text-anchor="middle">${h===0||h===24?'12 am':h===12?'12 pm':h<12?h+' am':(h-12)+' pm'}</text>`);s+=`<text x="${L-4}" y="${Y(max)+4}" text-anchor="end">+${max.toFixed(0)}%</text><text x="${L-4}" y="${Y(0)+4}" text-anchor="end">0</text><text x="${L-4}" y="${Y(-max)+4}" text-anchor="end">−${max.toFixed(0)}%</text><text x="${(X(9)+X(15))/2}" y="${T-5}" text-anchor="middle">EU evening</text><text x="${(X(17)+X(23))/2}" y="${T-5}" text-anchor="middle">NA evening</text>`;const lab=(h,t)=>{const v=p.byHourPct[h];if(v==null)return;s+=`<text class="lab" x="${X(h+.5)}" y="${v>=0?Y(v)-5:Y(v)+13}" text-anchor="middle">${t}</text>`};lab(p.cheapestHours?.[0],'cheapest');lab(p.dearestHours?.[0],'dearest');svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=s;const m=p.morningToNight||{},unit=divines&&id!=='divine'?' divines':' exalted';document.querySelector('#morning').textContent=`Buying 8–10 am, selling 8–11 pm: median ${m.medianPct==null?'–':(m.medianPct>=0?'+':'')+m.medianPct+'%'} in exalted${m.medianPctInDivines!=null?', '+(m.medianPctInDivines>=0?'+':'')+m.medianPctInDivines+'% in divines':''}, up on ${m.wins??'–'} of ${m.days??'–'} days${m.detrendedPct!=null?'; with the league-wide climb removed: '+(m.detrendedPct>=0?'+':'')+m.detrendedPct+'%':''}. ${p.verdict||''}`;}
   function current(){const svg=document.querySelector('#hour-current'),d=data.chartData[id];if(!svg||!d)return;const pts=d.hourly.filter(x=>x[1]>0).map(x=>({day:x[0],rate:x[1]}));if(!pts.length){svg.innerHTML='';return}const W=svg.clientWidth||700,H=190,L=40,R=12,T=16,B=154,mn=Math.min(...pts.map(x=>x.rate)),mx=Math.max(...pts.map(x=>x.rate)),X=x=>L+(x-pts[0].day)/(pts.at(-1).day-pts[0].day||1)*(W-L-R),Y=v=>B-(v-mn*.98)/(mx*1.02-mn*.98||1)*(B-T);let s=`<path d="${path(pts,X,Y)}" fill="none" stroke="var(--accent)" stroke-width="2"/>`;d.marks.forEach(([t,v,src])=>{if(v>0)s+=src==='ingame'?`<circle cx="${X(t)}" cy="${Y(v)}" r="3" fill="var(--chart-1)"/>`:`<circle cx="${X(t)}" cy="${Y(v)}" r="3" fill="var(--surface)" stroke="var(--chart-1)"/>`});s+=`<text x="${L-4}" y="${Y(mx)+4}" text-anchor="end">${mx.toPrecision(3)}</text><text x="${L-4}" y="${Y(mn)+4}" text-anchor="end">${mn.toPrecision(3)}</text>`;s+=`<text x="${L}" y="${H-6}">${new Date(pts[0].day).toLocaleDateString(undefined,{month:'short',day:'numeric'})}</text><text x="${W-R}" y="${H-6}" text-anchor="end">now · exalted</text>`;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=s;}
   function draw(){divines=toggle?.checked||false;root.hidden=id==='divine';clock();hourProfile();current();document.querySelector('#verdict').textContent=[data.timeOfDay?.verdict, data.timeOfDay?.needed].filter(Boolean).join(' ');}
@@ -285,8 +338,7 @@ const codexProse = codexNotes.trim() ? (await markdown.render(codexNotes)).code.
   let chartOpener;
   const sizeDialogText = () => {
     if(dialog.open && chartOpener?.hasAttribute('data-rate')){
-      dialogChart.innerHTML=render(data.ratePlots[chartOpener.dataset.rate],dialogChart.clientWidth,show.checked,dialogChart.clientHeight);
-      dialogChart.querySelector('svg').classList.add('dialog-svg');
+      paint(dialogChart,data.ratePlots[chartOpener.dataset.rate],dialogChart.clientWidth,dialogChart.clientHeight)?.classList.add('dialog-svg');
       return;
     }
     const svg = dialogChart?.querySelector('svg');
@@ -324,7 +376,7 @@ const codexProse = codexNotes.trim() ? (await markdown.render(codexNotes)).code.
   closeDialog?.addEventListener('click', () => dialog?.close());
   dialog?.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
   new ResizeObserver(sizeDialogText).observe(dialogChart);
-  dialog?.addEventListener('close', () => { chartOpener?.focus(); chartOpener = undefined; dialogChart.replaceChildren(); dialogCaption.replaceChildren(); });
+  dialog?.addEventListener('close', () => { hideTip(); document.body.append(tip); chartOpener?.focus(); chartOpener = undefined; dialogChart.replaceChildren(); dialogCaption.replaceChildren(); });
   draw();
 </script>
 
@@ -350,6 +402,26 @@ const codexProse = codexNotes.trim() ? (await markdown.render(codexNotes)).code.
   :global(.opus) {color:#edcaff}
   :global(.astra)::before {border-top:2px dashed currentColor}
   :global(.opus)::before {border-top:2px dotted currentColor}
+  :global(.neon) {color:#72d3e6}
+  :global(.neon)::before {content:"";display:inline-block;vertical-align:middle;width:24px;margin-right:7px;border-top:2px dashed currentColor}
+  .predictions b {font-weight:600}
+  .errors {border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums;margin:4px 0 10px}
+  .errors th,.errors td {padding:5px 14px 5px 0;border-bottom:1px solid var(--rule);text-align:left;white-space:nowrap}
+  .errors .n {text-align:right}
+  .errors .pos {color:var(--text);font-weight:600}
+  :global(svg[data-hover]) {touch-action:pan-y}
+  :global(.hover-tip) {position:fixed;z-index:20;pointer-events:none;background:var(--raised);border:1px solid var(--control);border-radius:3px;padding:8px 10px 9px;font-size:12px;line-height:1.45;color:var(--soft);font-variant-numeric:tabular-nums;max-width:min(330px,calc(100vw - 16px));box-shadow:0 6px 18px #0008}
+  :global(.hover-tip .tip-head) {display:flex;gap:6px;align-items:baseline;color:var(--muted);padding-bottom:5px;margin-bottom:4px;border-bottom:1px solid var(--control)}
+  :global(.hover-tip .tip-head b) {color:var(--text)}
+  :global(.hover-tip .tip-head span) {margin-left:auto;padding-left:12px}
+  :global(.hover-tip .tip-grid) {display:grid;grid-template-columns:auto auto auto;gap:1px 12px;align-items:center}
+  :global(.hover-tip .k) {white-space:nowrap}
+  :global(.hover-tip .v) {color:var(--text);text-align:right;font-weight:600;white-space:nowrap}
+  :global(.hover-tip .x) {color:var(--muted);white-space:nowrap}
+  :global(.hover-tip .sep) {grid-column:1/-1;color:var(--muted);margin-top:5px;font-size:11px}
+  :global(.hover-tip i) {display:inline-block;vertical-align:middle;width:14px;margin-right:6px}
+  :global(.hover-tip i.band) {height:8px;background:#b68aff45}
+  :global(.hover-tip i.off) {border-top:2px dotted var(--muted)}
   .range::before {border:0;height:10px;background:#b68aff45}
   :global(.estimate strong) {margin-left:6px;color:var(--text)}
   :global(main:has(#predictions:not(:checked)) .peaks),.keys:has(input:not(:checked)) span {display:none}

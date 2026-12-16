@@ -1,32 +1,47 @@
-import {daily, project, median} from './forecast.mjs';
+// Leave-one-league-out backtest. For each past league, forecast it from days 4..55 using only its own prices up to
+// the forecast day and the other past leagues as history, then compare with what happened 1, 3, 7, 14 and 30 days later.
+import { project, median, MODELS } from './forecast.mjs';
+import { PAST, RATES, pairSeries } from './past-leagues.mjs';
 
-export function holdouts(leagues) {
-  const past=['Forbidden Rites','Runes of Aldur'];
-  const errors=[];
-  for (const [item,quote] of [['divine','chaos'],['divine','exalted'],['chaos','exalted']]) {
-    const series=past.map(l=>{
-      const pairs=leagues?.[l]?.items?.[item]?.pairs || [];
-      const h=pairs.find(p=>p.id===quote)?.history || [];
-      return daily(h,Math.min(...h.map(p=>Date.parse(p.timestamp))));
-    });
-    for (const [i,target] of series.entries()){
-      // Only the other league is visible beyond d. Test days overlap.
-      for(let d=4;d<=55;d++){
-        const observed=target.filter(p=>p.day<=d);
-        const last=observed.at(-1)?.rate;
-        const result=project([observed,series[1-i]],60,last,d);
-        for(const h of [1,3,7,14,30]){
-          if(d+h>60) continue;
-          const actual=target.find(p=>p.day===d+h)?.rate;
-          if(!actual || !result[h] || observed.at(-1)?.day!==d) continue;
-          const {astra,opus}=result[h];
-          errors.push({item,quote,h,errors:[astra,opus,last].map(v=>100*Math.abs(v/actual-1))});
+export const HORIZONS = [1, 3, 7, 14, 30];
+
+export function holdouts(cxDaily, { pairs = RATES, leagues = PAST, models = MODELS, from = 4, to = 55, minQuote = 0 } = {}) {
+  const keys = models.map(m => m.meta.key);
+  const rows = [];
+  for (const [item, quote] of pairs) {
+    const all = Object.fromEntries(leagues.map(l => [l, pairSeries(cxDaily, l, item, quote, minQuote)]));
+    for (const target of leagues) {
+      const series = all[target];
+      const others = leagues.filter(l => l !== target).map(l => all[l]).filter(s => s.length);
+      if (series.length < 10 || others.length < 2) continue;
+      const byDay = new Map(series.map(p => [p.day, p.rate]));
+      for (let d = from; d <= to; d++) {
+        if (!byDay.has(d)) continue;
+        const observed = series.filter(p => p.day <= d);
+        const last = byDay.get(d);
+        const result = project([observed], 60, last, d, others, models);
+        if (!result.length) continue;
+        for (const h of HORIZONS) {
+          const actual = byDay.get(d + h);
+          const p = result.find(p => p.day === d + h);
+          if (!actual || !p) continue;
+          const log = {};
+          for (const k of keys) log[k] = Math.log(p[k] / actual);
+          log.flat = Math.log(last / actual);
+          rows.push({ item, quote, league: target, d, h, log });
         }
       }
     }
   }
-  return errors;
+  return rows;
 }
-export function scores(rows) {
-  return [0,1,2].map(i=>median(rows.map(r=>r.errors[i])).toFixed(1));
+
+// Median absolute percentage error per model (and 'flat' = unchanged price), as strings with one decimal.
+export function scores(rows, keys = [...MODELS.map(m => m.meta.key), 'flat']) {
+  return Object.fromEntries(keys.map(k => [k, rows.length ? (100 * median(rows.map(r => Math.abs(Math.exp(r.log[k]) - 1)))).toFixed(1) : '–']));
+}
+// Share of forecasts closer to the actual price than the unchanged price was.
+export function beatsFlat(rows, key) {
+  const n = rows.filter(r => Math.abs(r.log[key]) < Math.abs(r.log.flat)).length;
+  return rows.length ? Math.round(100 * n / rows.length) : 0;
 }

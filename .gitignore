@@ -15,3 +15,7 @@ currency/data/refresh.log
 currency/data/cx-forbidden-rites.json
 currency/data/cx-runes-of-aldur.json
 currency/data/*.tmp
+# five past leagues sampled daily from GGG's feed (21 MB, with HC); the site reads the committed cx-daily-lite.json
+# re-download / rebuild: node currency/fetch-cx-daily.mjs, then --lite
+currency/data/cx-daily.json
+currency/data/cx-daily.*.json

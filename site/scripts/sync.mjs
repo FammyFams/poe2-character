@@ -46,7 +46,7 @@ for (const f of ['readings.json', 'static.json', 'history.json']) {
 }
 // Timing is an additive analysis: collectors can arrive independently, so a missing
 // feed must leave the page quietly empty rather than stop Pages from building.
-for (const f of ['timing.json', 'timing-stats.json', 'cx-names.json', 'ninja-history.json', 'ninja-overview.json', 'cx-conquerors-of-wraeclast.json']) {
+for (const f of ['timing.json', 'timing-stats.json', 'cx-names.json', 'ninja-history.json', 'ninja-overview.json', 'cx-conquerors-of-wraeclast.json', 'cx-daily-lite.json']) {
   const from = join(repo, 'currency', 'data', f);
   if (existsSync(from)) cpSync(from, join(data, f));
   else {
