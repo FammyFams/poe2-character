@@ -4,6 +4,12 @@ import meta from '../data/meta.json';
 import reports from '../data/reports.json';
 import { trades, shortName, signed } from '../lib/market';
 import timing from '../data/timing.json';
+import ninjaHistory from '../data/ninja-history.json';
+
+// Market timing changes whenever the market data is refreshed (forecasts rebuild from it), not only when the
+// written analysis changes, so show whichever is newer.
+const newest = (...dates: (string | undefined)[]) => dates.filter(Boolean).sort((a, b) => Date.parse(b!) - Date.parse(a!))[0];
+const timingUpdated = newest((timing as any).generatedAt, (ninjaHistory as any).fetched);
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
 const best = trades.find((trade) => trade.sure === 'ok');
@@ -26,8 +32,8 @@ const tiles = [
     fact: best ? `${shortName(best.id)} ${signed(best.per)} ex each` : 'No clear trade right now',
   },
   {
-    title: 'Market timing', path: 'timing/', updated: (timing as any).generatedAt,
-    description: 'Morning vs night, what to do now',
+    title: 'Market timing', path: 'timing/', updated: timingUpdated,
+    description: 'Price forecasts from three AIs, morning vs night',
     fact: (timing as any).doNow?.[0]?.title || 'No analysis yet',
   },
 ];

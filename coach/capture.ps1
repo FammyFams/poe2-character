@@ -1,4 +1,4 @@
-<#
+﻿<#
   PoE2 Coach - capture step. Reads your character out of the running game into coach\last-run\.
 
   What it does (only while the "Path of Exile 2" window is really in front; it stops otherwise):
@@ -60,7 +60,7 @@ public static class W {
 [void][W]::SetProcessDPIAware()
 
 $Here    = Split-Path -Parent $MyInvocation.MyCommand.Path
-$GameDir = 'A:\SteamLibrary\steamapps\common\Path of Exile 2'
+$GameDir = 'C:\Program Files (x86)\Steam\steamapps\common\Path of Exile 2'
 $LogPath = Join-Path $GameDir 'logs\Client.txt'
 $Out     = Join-Path $Here 'last-run'
 
