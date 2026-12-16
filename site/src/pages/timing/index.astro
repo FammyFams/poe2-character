@@ -58,40 +58,20 @@ const chartData = Object.fromEntries(ids.map(id => [id, {
   histories: Object.fromEntries([league, ...pastLeagues].map(l => [l, historySeries(id, l)])),
   hourly: hourly(id), marks: ownMarks(id), profile: profile.get(id) || null,
 }]));
-const newest = readings.reduce<Date | null>((m, r) => !m || r.time > m ? r.time : m, null);
-// Chaos per divine by league day (poe.ninja daily history of the divine's chaos pair), drawn at build time.
-const CD_DAYS = 60, CD_MAX = 30;
+const CD_DAYS = 60;
+const currentDay = historySeries('divine', league).at(-1)?.day || 1;
 const cdLeagues = [
   { name: 'Forbidden Rites', color: 'var(--chart-1)', width: 1.5 },
   { name: 'Runes of Aldur', color: 'var(--chart-2)', width: 1.5 },
   { name: league, label: 'This league', color: 'var(--accent)', width: 2.5 },
 ];
-const cdSeries = cdLeagues.map((l) => {
-  const pair = history.leagues?.[l.name]?.items?.divine?.pairs?.find((p: any) => p.id === 'chaos');
-  const pts = (pair?.history || []).slice().sort((a: any, b: any) => a.timestamp.localeCompare(b.timestamp))
-    .map((p: any, i: number) => ({ day: i + 1, v: +p.rate })).filter((p: any) => p.v > 0 && p.day <= CD_DAYS);
-  return { ...l, label: l.label || l.name, pts };
-}).filter((s) => s.pts.length);
-const cdNowHour = (cx.hours || []).slice().reverse().find((x: any) => x.p?.['currencyrerollrare|currencyaddmodtorare']?.[0] >= 3 && x.p?.['currencymodvalues|currencyaddmodtorare']?.[0] >= 3);
-const cdNow = cdNowHour ? (cdNowHour.p['currencymodvalues|currencyaddmodtorare'][1] / cdNowHour.p['currencymodvalues|currencyaddmodtorare'][0]) /
-  (cdNowHour.p['currencyrerollrare|currencyaddmodtorare'][1] / cdNowHour.p['currencyrerollrare|currencyaddmodtorare'][0]) : null;
 const CW = 1000, CH = 300, CL = 44, CR = 150, CT = 18, CB = 262;
-const cx_ = (d: number) => CL + (d - 1) / (CD_DAYS - 1) * (CW - CL - CR);
-const cy_ = (v: number) => CB - Math.min(v, CD_MAX) / CD_MAX * (CB - CT);
-const cdPath = (pts: any[]) => pts.map((p, i) => `${i ? 'L' : 'M'}${cx_(p.day).toFixed(1)},${cy_(p.v).toFixed(1)}`).join('');
-const cdAt = (name: string, day: number) => cdSeries.find((s) => s.name === name)?.pts.find((p: any) => p.day === day)?.v;
-const cdPast = cdSeries.filter((s) => s.name !== league);
-const cdLow = cdPast.map((s) => s.pts.reduce((a: any, b: any) => (b.v < a.v ? b : a)));
-const cdToday = Math.min(CD_DAYS, timing.leagueDay || cdSeries.find((s) => s.name === league)?.pts.length || 1);
-// end labels, nudged apart so they don't overlap
-const cdLabels = cdSeries.filter((s) => s.name !== league).map((s) => ({ s, y: cy_(s.pts.at(-1).v), x: cx_(s.pts.at(-1).day) })).sort((a, b) => a.y - b.y);
-for (let i = 1; i < cdLabels.length; i++) if (cdLabels[i].y - cdLabels[i - 1].y < 14) cdLabels[i].y = cdLabels[i - 1].y + 14;
 const r1c = (v: any) => v == null ? '–' : (+v).toFixed(1);
 
 // One build-time SVG builder keeps the three daily exchange charts in lockstep.
 const rateEsc = (v: any) => String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] || c));
 const rateNow = (key: string) => (h: any) => h.p?.[key]?.[0] >= 3 ? h.p[key][1] / h.p[key][0] : null;
-function buildRateChart(item: string, pairId: string, nowFrom: (h: any) => number | null, unit: string, log = false, max?: number, ticks = [10, 20, 30], low = false, nowAbove = false) {
+function buildRateChart(item: string, pairId: string, nowFrom: (h: any) => number | null, unit: string, log = false, ticks = [10, 20, 30], low = false, nowAbove = false) {
   const series = cdLeagues.map((l) => {
     const pair = history.leagues?.[l.name]?.items?.[item]?.pairs?.find((p: any) => p.id === pairId);
     const pts = (pair?.history || []).slice().sort((a: any, b: any) => a.timestamp.localeCompare(b.timestamp)).map((p: any, i: number) => ({ day: i + 1, v: +p.rate })).filter((p: any) => p.v > 0 && p.day <= CD_DAYS);
@@ -100,7 +80,7 @@ function buildRateChart(item: string, pairId: string, nowFrom: (h: any) => numbe
   const hour = (cx.hours || []).slice().reverse().find((h: any) => nowFrom(h) != null);
   const now = hour ? nowFrom(hour) : null;
   const values = [...series.flatMap((s: any) => s.pts.map((p: any) => p.v)), ...(now == null ? [] : [now])];
-  const ceiling = max || Math.max(...values), floor = Math.min(...values);
+  const ceiling = log ? Math.max(...values) : Math.max(30, Math.ceil(Math.max(...values) / 10) * 10), floor = Math.min(...values);
   const lo = Math.log(Math.max(Number.MIN_VALUE, floor * .85)), hi = Math.log(ceiling * 1.15);
   const x = (d: number) => CL + (d - 1) / (CD_DAYS - 1) * (CW - CL - CR);
   const y = (v: number) => log ? CB - (Math.log(Math.max(Number.MIN_VALUE, v)) - lo) / (hi - lo || 1) * (CB - CT) : CB - Math.min(v, ceiling) / ceiling * (CB - CT);
@@ -108,21 +88,22 @@ function buildRateChart(item: string, pairId: string, nowFrom: (h: any) => numbe
   const at = (leagueName: string, day: number) => series.find((s: any) => s.name === leagueName)?.pts.find((p: any) => p.day === day)?.v;
   const past = series.filter((s: any) => s.name !== league);
   const extrema = past.map((s: any) => s.pts.reduce((a: any, b: any) => low ? (b.v < a.v ? b : a) : (b.v > a.v ? b : a)));
-  const today = Math.min(CD_DAYS, timing.leagueDay || series.find((s: any) => s.name === league)?.pts.length || 1);
+  const today = Math.min(CD_DAYS, currentDay);
   const labels = past.map((s: any) => ({ s, x: x(s.pts.at(-1).day), y: y(s.pts.at(-1).v) })).sort((a: any, b: any) => a.y - b.y);
   for (let i = 1; i < labels.length; i++) if (labels[i].y - labels[i - 1].y < 14) labels[i].y = labels[i - 1].y + 14;
   const extremaLabels = extrema.map((p: any) => ({ p, y: y(p.v) + 16 })).sort((a: any, b: any) => a.y - b.y);
   for (let i = 1; i < extremaLabels.length; i++) if (extremaLabels[i].y - extremaLabels[i - 1].y < 14) extremaLabels[i].y = extremaLabels[i - 1].y + 14;
-  const grid = ticks.filter((v) => log ? v >= Math.exp(lo) && v <= Math.exp(hi) : v <= ceiling);
-  const svg = `<svg class="chart" viewBox="0 0 ${CW} ${CH}" role="img" aria-label="${rateEsc(unit)} by league day. Past leagues: about ${r1c(at('Forbidden Rites', 3))} and ${r1c(at('Runes of Aldur', 3))} on day 3, ${r1c(at('Forbidden Rites', 14))} and ${r1c(at('Runes of Aldur', 14))} on day 14. This league: ${r1c(now)} now."><rect x="${x(10)}" y="${CT}" width="${x(14) - x(10)}" height="${CB - CT}" fill="var(--raised)" /><text x="${(x(10) + x(14)) / 2}" y="${CT + 12}" text-anchor="middle">swap window</text>${grid.map((v) => `<line x1="${CL}" x2="${CW - CR}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)" /><text x="${CL - 8}" y="${y(v) + 4}" text-anchor="end">${v}${!log && v === ceiling ? '+' : ''}</text>`).join('')}<line x1="${CL}" x2="${CW - CR}" y1="${CB}" y2="${CB}" stroke="var(--grid)" />${[1, 7, 14, 21, 28, 42, 60].map((d) => `<text x="${x(d)}" y="${CB + 22}" text-anchor="middle">${d === 1 ? 'day 1' : d}</text>`).join('')}<line x1="${x(today)}" x2="${x(today)}" y1="${CT}" y2="${CB}" stroke="var(--accent)" stroke-dasharray="3 3" /><text class="lab" x="${x(today) + 6}" y="${CB - 8}">today, day ${today}</text>${series.map((s: any) => `<path d="${path(s.pts)}" fill="none" stroke="${s.color}" stroke-width="${s.width}" stroke-linejoin="round" />`).join('')}${!log ? series.map((s: any) => { const top = s.pts.reduce((a: any, b: any) => b.v > a.v ? b : a); return top.v > ceiling ? `<text class="lab" x="${x(top.day) + 6}" y="${CT + 26}">${rateEsc(s.label)} spiked to ${top.v.toFixed(0)} on day ${top.day}</text>` : ''; }).join('') : ''}${extremaLabels.map(({ p, y: ly }: any) => `<circle cx="${x(p.day)}" cy="${y(p.v)}" r="3" fill="var(--surface)" stroke="var(--chart-1)" /><text class="lab" x="${x(p.day)}" y="${ly}" text-anchor="middle">${low ? 'low' : 'high'} ${p.v.toFixed(1)}${low ? '' : ` day ${p.day}`}</text>`).join('')}${now != null ? `<circle cx="${x(today)}" cy="${y(now)}" r="4" fill="var(--accent)" /><text class="lab" x="${x(today) + 8}" y="${y(now) + (nowAbove ? -8 : 4)}">This league, now ${now.toFixed(1)}</text>` : ''}${labels.map(({ s, x: lx, y: ly }: any) => `<text class="lab" x="${lx + 8}" y="${ly + 4}">${rateEsc(s.label)}</text>`).join('')}${series.map((s: any) => s.pts.map((p: any) => `<circle cx="${x(p.day)}" cy="${y(p.v)}" r="6" fill="transparent"><title>${rateEsc(s.label)}, day ${p.day}: ${p.v.toFixed(1)} ${rateEsc(unit)}</title></circle>`).join('')).join('')}</svg>`;
-  return { series, now, at, extrema, svg };
+  const grid = (log ? ticks : Array.from({ length: ceiling / 10 }, (_, i) => (i + 1) * 10)).filter((v) => log ? v >= Math.exp(lo) && v <= Math.exp(hi) : v <= ceiling);
+  const svg = `<svg class="chart" viewBox="0 0 ${CW} ${CH}" role="img" aria-label="${rateEsc(unit)} by league day. Past leagues: about ${r1c(at('Forbidden Rites', 3))} and ${r1c(at('Runes of Aldur', 3))} on day 3, ${r1c(at('Forbidden Rites', 14))} and ${r1c(at('Runes of Aldur', 14))} on day 14. Hourly average: ${r1c(now)}.">${grid.map((v) => `<line x1="${CL}" x2="${CW - CR}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)" /><text x="${CL - 8}" y="${y(v) + 4}" text-anchor="end">${v}</text>`).join('')}<line x1="${CL}" x2="${CW - CR}" y1="${CB}" y2="${CB}" stroke="var(--grid)" />${[1, 7, 14, 21, 28, 42, 60].map((d) => `<text x="${x(d)}" y="${CB + 22}" text-anchor="middle">${d === 1 ? 'day 1' : d}</text>`).join('')}<line x1="${x(today)}" x2="${x(today)}" y1="${CT}" y2="${CB}" stroke="var(--accent)" stroke-dasharray="3 3" /><text class="lab" x="${x(today) + 6}" y="${CB - 8}">day ${today}</text>${series.map((s: any) => `<path d="${path(s.pts)}" fill="none" stroke="${s.color}" stroke-width="${s.width}" stroke-linejoin="round" />`).join('')}${extremaLabels.map(({ p, y: ly }: any) => `<circle cx="${x(p.day)}" cy="${y(p.v)}" r="3" fill="var(--surface)" stroke="var(--chart-1)" /><text class="lab" x="${x(p.day)}" y="${ly}" text-anchor="middle">${low ? 'low' : 'high'} ${p.v.toFixed(1)}${low ? '' : ` day ${p.day}`}</text>`).join('')}${now != null ? `<circle cx="${x(today)}" cy="${y(now)}" r="4" fill="var(--accent)" /><text class="lab" x="${x(today) + 8}" y="${y(now) + (nowAbove ? -8 : 4)}">Hourly avg ${now.toFixed(1)}</text>` : ''}${labels.map(({ s, x: lx, y: ly }: any) => `<text class="lab" x="${lx + 8}" y="${ly + 4}">${rateEsc(s.label)}</text>`).join('')}${series.map((s: any) => s.pts.map((p: any) => `<circle cx="${x(p.day)}" cy="${y(p.v)}" r="6" fill="transparent"><title>${rateEsc(s.label)}, day ${p.day}: ${p.v.toFixed(1)} ${rateEsc(unit)}</title></circle>`).join('')).join('')}</svg>`;
+  return { series, now, at, extrema, svg, hour: hour?.h, stamp: hour ? utc(hour.h * 1000) : 'unavailable' };
 }
+// Direct GGG pair volumes are [Chaos, Divine]. The other two charts use [item, Exalted].
 const cdChart = buildRateChart('divine', 'chaos', (h) => {
-  const divine = rateNow('currencymodvalues|currencyaddmodtorare')(h), chaos = rateNow('currencyrerollrare|currencyaddmodtorare')(h);
-  return divine != null && chaos != null ? divine / chaos : null;
-}, 'chaos per divine', false, CD_MAX, [10, 20, 30], true);
-const exDivChart = buildRateChart('divine', 'exalted', rateNow('currencymodvalues|currencyaddmodtorare'), 'exalted per divine', true, undefined, [25, 50, 100, 200, 400, 800]);
-const exChaosChart = buildRateChart('chaos', 'exalted', rateNow('currencyrerollrare|currencyaddmodtorare'), 'exalted per chaos', true, undefined, [1, 2, 5, 10, 25, 50, 100], false, true);
+  const p = h.p?.['currencyrerollrare|currencymodvalues'];
+  return p?.[1] >= 3 && p[0] > 0 ? p[0] / p[1] : null;
+}, 'chaos per divine', false, [], true);
+const exDivChart = buildRateChart('divine', 'exalted', rateNow('currencymodvalues|currencyaddmodtorare'), 'exalted per divine', true, [25, 50, 100, 200, 400, 800]);
+const exChaosChart = buildRateChart('chaos', 'exalted', rateNow('currencyrerollrare|currencyaddmodtorare'), 'exalted per chaos', true, [1, 2, 5, 10, 25, 50, 100], false, true);
 
 // "Holding" small multiples: value of 1 divine's worth bought on day 3, in divines, by league day (poe.ninja daily).
 const HOLD_IDS = ['chaos', 'annul', 'greater-chaos-orb', 'perfect-chaos-orb', 'exalted', 'greater-exalted-orb', 'perfect-exalted-orb',
@@ -161,15 +142,36 @@ const codexProse = codexNotes.trim() ? (await markdown.render(codexNotes)).code.
 ---
 <Site title="Market timing · Fammerman's PoE2" current="timing">
   <header class="title">
-    <div><h1>Market timing</h1><p>{timing.headline || 'How prices move by day and by hour in Path of Exile 2.'}</p></div>
-    <div class="stamp"><span>Analysis <b>{utc(timing.generatedAt)}</b></span><br/><span>Newest reading <b>{newest ? utc(newest) : 'none'}</b></span></div>
+    <div><h1>Market timing</h1><p>{league} · {r1c(cdChart.now)} Chaos per Divine · {r1c(exDivChart.now)} Exalted per Divine · {r1c(exChaosChart.now)} Exalted per Chaos</p></div>
+    <div class="stamp"><span>GGG hour starting <b>{cdChart.stamp}</b></span><br/><span>Daily data fetched <b>{utc(history.fetched)}</b></span></div>
   </header>
 
-  {timing.doNow?.length > 0 && <section class="action" aria-labelledby="now"><h2 id="now">Do this now</h2><ol>{[...timing.doNow].sort((a: any, b: any) => a.rank - b.rank).map((x: any) => <li><strong>{x.title}</strong><span>{x.detail}</span><small>{x.confidence} confidence</small></li>)}</ol></section>}
+  <section class="panel clock" aria-labelledby="clock-title">
+    <div class="ch"><h2 id="clock-title">League clock</h2><label class="control">Currency <select id="currency-select">{ids.map(id => <option value={id} selected={id === selected}>{chartData[id].name}</option>)}</select></label><label class="control" id="div-toggle" hidden><input type="checkbox" id="in-divines"/> in divines</label></div>
+    {ids.length ? <><div class="chartwrap"><svg id="league-chart" class="chart" role="img" aria-label="League-day prices in exalted"><title>League clock</title></svg><div id="league-tip" class="tip" hidden></div></div></> : <p class="empty">No comparable league history yet.</p>}
+  </section>
+
+  {cdChart.series.length > 1 && <section class="panel" aria-labelledby="cd-title">
+    <div class="ch"><h2 id="cd-title">Chaos per divine, by league day</h2><span class="meta">How many Chaos Orbs one Divine buys · poe.ninja daily · fewer = Chaos worth more</span></div>
+    <div class="chartwrap enlarge-chart" role="button" tabindex="0" aria-label="Enlarge Chaos per divine chart" data-enlarge data-dialog-title="Chaos per divine, by league day" set:html={cdChart.svg}></div>
+    <p class="finding"><a href={`https://web.poecdn.com/api/currency-exchange/poe2/${cdChart.hour}`}>GGG</a> recorded {r1c(cdChart.now)} Chaos per Divine in the hour starting {cdChart.stamp}. The gold dot shows the average from direct trades. The line shows daily poe.ninja prices. A higher rate means each Chaos buys less of a Divine. The exchange quote can change within the hour.</p>
+  </section>}
+
+  {exDivChart.series.length > 1 && <section class="panel" aria-labelledby="ed-title">
+    <div class="ch"><h2 id="ed-title">Exalted per divine, by league day</h2><span class="meta">How many Exalted Orbs one Divine buys · poe.ninja daily · higher = Exalted worth less</span></div>
+    <div class="chartwrap enlarge-chart" role="button" tabindex="0" aria-label="Enlarge Exalted per divine chart" data-enlarge data-dialog-title="Exalted per divine, by league day" set:html={exDivChart.svg}></div>
+    <p class="finding">In Forbidden Rites, Exalted per Divine was {r1c(exDivChart.at('Forbidden Rites', 1))}, {r1c(exDivChart.at('Forbidden Rites', 3))}, {r1c(exDivChart.at('Forbidden Rites', 7))}, and {r1c(exDivChart.at('Forbidden Rites', 14))} on days 1, 3, 7, and 14; in Runes of Aldur it was {r1c(exDivChart.at('Runes of Aldur', 1))}, {r1c(exDivChart.at('Runes of Aldur', 3))}, {r1c(exDivChart.at('Runes of Aldur', 7))}, and {r1c(exDivChart.at('Runes of Aldur', 14))}. Their peaks were {exDivChart.extrema.map((p: any) => `${r1c(p.v)} on day ${p.day}`).join(' and ')}. GGG hourly average starting {exDivChart.stamp} was {r1c(exDivChart.now)}. Holding Exalted loses value fast in the first weeks.</p>
+  </section>}
+
+  {exChaosChart.series.length > 1 && <section class="panel" aria-labelledby="ec-title">
+    <div class="ch"><h2 id="ec-title">Exalted per chaos, by league day</h2><span class="meta">How many Exalted Orbs one Chaos costs · poe.ninja daily · higher = Exalted worth less</span></div>
+    <div class="chartwrap enlarge-chart" role="button" tabindex="0" aria-label="Enlarge Exalted per chaos chart" data-enlarge data-dialog-title="Exalted per chaos, by league day" set:html={exChaosChart.svg}></div>
+    <p class="finding">In Forbidden Rites, Exalted per Chaos was {r1c(exChaosChart.at('Forbidden Rites', 1))}, {r1c(exChaosChart.at('Forbidden Rites', 3))}, {r1c(exChaosChart.at('Forbidden Rites', 7))}, and {r1c(exChaosChart.at('Forbidden Rites', 14))} on days 1, 3, 7, and 14; in Runes of Aldur it was {r1c(exChaosChart.at('Runes of Aldur', 1))}, {r1c(exChaosChart.at('Runes of Aldur', 3))}, {r1c(exChaosChart.at('Runes of Aldur', 7))}, and {r1c(exChaosChart.at('Runes of Aldur', 14))}. Their peaks were {exChaosChart.extrema.map((p: any) => `${r1c(p.v)} on day ${p.day}`).join(' and ')}. GGG hourly average starting {exChaosChart.stamp} was {r1c(exChaosChart.now)}. The same story holds against Chaos: keeping Exalted loses value fast in the first weeks.</p>
+  </section>}
 
   {timing.analyses?.length > 0 && <section class="two" aria-labelledby="two-title">
-    <h2 id="two-title">Two analyses, same data</h2>
-    <p class="soft lead">Claude and Codex each worked through the hourly exchange data on their own. Their findings side by side, then where they agree and where they differ.</p>
+    <details><summary id="two-title">Opening-week analysis · {utc(timing.generatedAt)}</summary>
+    <p class="soft lead">These early estimates predate the latest trades. The two previous leagues give too little evidence to pick a day to swap Chaos for Divines.</p>
     <div class="cols">{timing.analyses.map((a: any) => <article>
       <h3>{a.by} <span class="muted">· {a.model}</span></h3>
       <p class="head">{a.headline}</p>
@@ -180,29 +182,7 @@ const codexProse = codexNotes.trim() ? (await markdown.render(codexNotes)).code.
       <div><h3>Both found</h3><ul>{timing.agreement.agree.map((p: string) => <li>{p}</li>)}</ul></div>
       <div><h3>Where they differ</h3><ul>{timing.agreement.differ.map((p: string) => <li>{p}</li>)}</ul></div>
     </div>}
-  </section>}
-
-  <section class="panel clock" aria-labelledby="clock-title">
-    <div class="ch"><h2 id="clock-title">League clock</h2><label class="control">Currency <select id="currency-select">{ids.map(id => <option value={id} selected={id === selected}>{chartData[id].name}</option>)}</select></label><label class="control" id="div-toggle" hidden><input type="checkbox" id="in-divines"/> in divines</label></div>
-    {ids.length ? <><div class="chartwrap"><svg id="league-chart" class="chart" role="img" aria-label="League-day prices in exalted"><title>League clock</title></svg><div id="league-tip" class="tip" hidden></div></div></> : <p class="empty">No comparable league history yet.</p>}
-  </section>
-
-  {cdSeries.length > 1 && <section class="panel" aria-labelledby="cd-title">
-    <div class="ch"><h2 id="cd-title">Chaos per divine, by league day</h2><span class="meta">How many Chaos Orbs one Divine buys · poe.ninja daily · fewer = Chaos worth more</span></div>
-    <div class="chartwrap enlarge-chart" role="button" tabindex="0" aria-label="Enlarge Chaos per divine chart" data-enlarge data-dialog-title="Chaos per divine, by league day" set:html={cdChart.svg}></div>
-    <p class="finding">Both past leagues started near {r1c(cdAt('Forbidden Rites', 1))} and {r1c(cdAt('Runes of Aldur', 1))} chaos per divine on day 1 (Runes of Aldur briefly spiked on days 3–5 when Chaos crashed), reached {r1c(cdAt('Forbidden Rites', 14))} and {r1c(cdAt('Runes of Aldur', 14))} by day 14, and bottomed at {cdLow.map((p: any) => `${p.v.toFixed(1)} (day ${p.day})`).join(' and ')} within the first {CD_DAYS} days; from week 3 to week 8 it stayed between about 7 and 11. This league is at {r1c(cdNow)} now, so Chaos would gain about 2× against divines if it follows them. Most of the move is done by day 14: swap Chaos into Divines around days 10–14. This league started with Chaos dearer than both (15.8 per divine on day 1 against about 25), so it may have less room to fall.</p>
-  </section>}
-
-  {exDivChart.series.length > 1 && <section class="panel" aria-labelledby="ed-title">
-    <div class="ch"><h2 id="ed-title">Exalted per divine, by league day</h2><span class="meta">How many Exalted Orbs one Divine buys · poe.ninja daily · higher = Exalted worth less</span></div>
-    <div class="chartwrap enlarge-chart" role="button" tabindex="0" aria-label="Enlarge Exalted per divine chart" data-enlarge data-dialog-title="Exalted per divine, by league day" set:html={exDivChart.svg}></div>
-    <p class="finding">In Forbidden Rites, Exalted per Divine was {r1c(exDivChart.at('Forbidden Rites', 1))}, {r1c(exDivChart.at('Forbidden Rites', 3))}, {r1c(exDivChart.at('Forbidden Rites', 7))}, and {r1c(exDivChart.at('Forbidden Rites', 14))} on days 1, 3, 7, and 14; in Runes of Aldur it was {r1c(exDivChart.at('Runes of Aldur', 1))}, {r1c(exDivChart.at('Runes of Aldur', 3))}, {r1c(exDivChart.at('Runes of Aldur', 7))}, and {r1c(exDivChart.at('Runes of Aldur', 14))}. Their peaks were {exDivChart.extrema.map((p: any) => `${r1c(p.v)} on day ${p.day}`).join(' and ')}. This league is at {r1c(exDivChart.now)} now. Holding Exalted loses value fast in the first weeks.</p>
-  </section>}
-
-  {exChaosChart.series.length > 1 && <section class="panel" aria-labelledby="ec-title">
-    <div class="ch"><h2 id="ec-title">Exalted per chaos, by league day</h2><span class="meta">How many Exalted Orbs one Chaos costs · poe.ninja daily · higher = Exalted worth less</span></div>
-    <div class="chartwrap enlarge-chart" role="button" tabindex="0" aria-label="Enlarge Exalted per chaos chart" data-enlarge data-dialog-title="Exalted per chaos, by league day" set:html={exChaosChart.svg}></div>
-    <p class="finding">In Forbidden Rites, Exalted per Chaos was {r1c(exChaosChart.at('Forbidden Rites', 1))}, {r1c(exChaosChart.at('Forbidden Rites', 3))}, {r1c(exChaosChart.at('Forbidden Rites', 7))}, and {r1c(exChaosChart.at('Forbidden Rites', 14))} on days 1, 3, 7, and 14; in Runes of Aldur it was {r1c(exChaosChart.at('Runes of Aldur', 1))}, {r1c(exChaosChart.at('Runes of Aldur', 3))}, {r1c(exChaosChart.at('Runes of Aldur', 7))}, and {r1c(exChaosChart.at('Runes of Aldur', 14))}. Their peaks were {exChaosChart.extrema.map((p: any) => `${r1c(p.v)} on day ${p.day}`).join(' and ')}. This league is at {r1c(exChaosChart.now)} now. The same story holds against Chaos: keeping Exalted loses value fast in the first weeks.</p>
+    </details>
   </section>}
 
   {holds.length > 0 && <section class="panel" aria-labelledby="hold-title">
@@ -214,7 +194,6 @@ const codexProse = codexNotes.trim() ? (await markdown.render(codexNotes)).code.
           <span class="nums">day 14 {h.d14.map((v: any, i: number) => <span class:list={[v == null ? 'muted' : v >= 1 ? 'pos' : 'neg']}>{xFmt(v)}{i === 0 ? ' / ' : ''}</span>)} · day 60 {h.d60.map((v: any, i: number) => <span class:list={[v == null ? 'muted' : v >= 1 ? 'pos' : 'neg']}>{xFmt(v)}{i === 0 ? ' / ' : ''}</span>)}</span></figcaption>
         <svg class="chart" viewBox={`0 0 ${HW} ${HH}`} role="img" aria-label={`${h.name}: one divine's worth from day 3 was worth ${xFmt(h.d14[0])} and ${xFmt(h.d14[1])} divines by day 14, ${xFmt(h.d60[0])} and ${xFmt(h.d60[1])} by day 60 (Forbidden Rites, Runes of Aldur).`}>
           {[0.25, 0.5, 2, 4, 8].map((v) => <><line x1={HL} x2={HW - HR} y1={hy(v)} y2={hy(v)} stroke="var(--grid)" /><text x={HL - 4} y={hy(v) + 3} text-anchor="end">×{v}</text></>)}
-          <rect x={hx(10)} y={HT} width={hx(14) - hx(10)} height={HB - HT} fill="var(--raised)" opacity=".7" />
           <line x1={HL} x2={HW - HR} y1={hy(1)} y2={hy(1)} stroke="var(--soft)" stroke-dasharray="4 3" /><text x={HL - 4} y={hy(1) + 3} text-anchor="end">×1</text>
           {[3, 14, 30, 60].map((d) => <text x={hx(d)} y={HB + 16} text-anchor="middle">{d === 3 ? 'day 3' : d}</text>)}
           {h.lines.map((l: any) => <path d={holdPath(l.pts)} fill="none" stroke={l.color} stroke-width={l.width} stroke-linejoin="round" />)}
@@ -222,7 +201,7 @@ const codexProse = codexNotes.trim() ? (await markdown.render(codexNotes)).code.
         </svg>
       </figure>))}
     </div>
-    <p class="note">Read: ×2 means one divine's worth bought on day 3 was worth two divines then; ×0.5 means half a divine. The shaded band is days 10–14, the swap window. Exalted is the price of the Exalted Orb itself against divines, i.e. what keeping exalted costs. Values outside ×0.125–×16 are drawn at the edge. Runes of Aldur's Chaos looks huge because Chaos crashed to 66 per divine on that league's day 3, so buying then was a steal.</p>
+    <p class="note">Read: ×2 means one divine's worth bought on day 3 was worth two divines then; ×0.5 means half a divine. Exalted is the price of the Exalted Orb itself against divines, i.e. what keeping exalted costs. Values outside ×0.125–×16 are drawn at the edge. Runes of Aldur's Chaos looks huge because Chaos crashed to 66 per divine on that league's day 3, so buying then was a steal.</p>
   </section>}
 
   <dialog id="chart-dialog" class="chart-dialog" aria-labelledby="chart-dialog-title">
@@ -242,15 +221,15 @@ const codexProse = codexNotes.trim() ? (await markdown.render(codexNotes)).code.
   {timing.tested?.length > 0 && <section class="panel" aria-labelledby="tested-title"><div class="ch"><h2 id="tested-title">Buy and sell hours, tested</h2><span class="meta">Picked on one past league, checked on the other · Pacific time · % after removing the league-wide climb</span></div><div class="tw"><table><thead><tr><th>Currency</th><th>Picked on Forbidden Rites, checked on Runes of Aldur</th><th>Picked on Runes of Aldur, checked on Forbidden Rites</th><th class="n">Trading cost</th><th>Result</th></tr></thead><tbody>{[...timing.tested].sort((a: any, b: any) => (b.verdict === 'real edge after costs' ? 1 : 0) - (a.verdict === 'real edge after costs' ? 1 : 0)).map((t: any) => <tr><td><span class="cur">{icon(t.cur) && <img class="ic" src={icon(t.cur)} alt=""/>}<span>{t.name}</span></span></td>{t.rules.map((r: any) => <td>{hour(r.buy)} → {hour(r.sell)}{r.overnight ? ' next day' : ''} <span class:list={['n', r.mean > 0 ? 'pos' : 'neg']}>{signed(r.mean)}%</span> <span class="s">up {r.up}/{r.n} days{r.p != null ? `, p ${r.p < 0.001 ? '<0.001' : r.p.toFixed(3)}` : ''}</span></td>)}<td class="n">{!t.costPct ? '–' : `${fx(t.costPct)}%`}</td><td class:list={[t.verdict === 'real edge after costs' ? '' : 'muted']}>{t.verdict}</td></tr>)}</tbody></table></div><p class="note">{timing.statsMethod}</p></section>}
 
   {timing.curves?.length > 0 &&<section class="panel"><div class="ch"><h2>How past leagues went from day 3</h2></div><div class="tw"><table><thead><tr><th>Currency</th>{pastLeagues.map(x => <th class="n">{x}<br/>day 3→7</th>)}{pastLeagues.map(x => <th class="n">{x}<br/>day 3→14</th>)}<th>Read</th><th>Note</th></tr></thead><tbody>{timing.curves.map((x: any) => <tr><td><span class="cur">{icon(x.cur) && <img class="ic" src={icon(x.cur)} alt=""/>}<span>{x.name || name(x.cur)}</span></span></td>{pastLeagues.map(l => <td class:list={['n', x.pastDay3to7Pct?.[l] >= 0 ? 'pos' : 'neg']}>{x.pastDay3to7Pct?.[l] == null ? '–' : signed(x.pastDay3to7Pct[l]) + '%'}</td>)}{pastLeagues.map(l => <td class:list={['n', x.pastDay3to14Pct?.[l] >= 0 ? 'pos' : 'neg']}>{x.pastDay3to14Pct?.[l] == null ? '–' : signed(x.pastDay3to14Pct[l]) + '%'}</td>)}<td>{x.verdict}</td><td class="soft">{x.note}</td></tr>)}</tbody></table></div></section>}
-  {timing.movers?.length > 0 && <section class="panel"><div class="ch"><h2>What's moving now</h2></div><div class="tw"><table><thead><tr><th>Category</th><th>Name</th><th class="n">7-day</th><th class="n">Value</th><th class="n">Volume / day</th><th>Note</th></tr></thead><tbody>{timing.movers.map((x: any) => <tr><td>{x.category}</td><td><span class="cur">{allItems[x.id]?.image && <img class="ic" src={allItems[x.id].image} alt=""/>}<span>{x.name}</span></span></td><td class:list={['n', x.change7dPct >= 0 ? 'pos' : 'neg']}>{signed(x.change7dPct)}%</td><td class="n">{fmt(x.valueDiv, ' div')}</td><td class="n">{fmt(x.volumeDiv, ' div')}</td><td class="soft">{x.note}</td></tr>)}</tbody></table></div></section>}
-  {timing.gaps?.length > 0 && <section class="panel"><div class="ch"><h2>In-game vs trade site</h2></div><div class="tw"><table><thead><tr><th>Currency</th><th class="n">In-game</th><th class="n">Trade site</th><th>At</th><th>Note</th></tr></thead><tbody>{timing.gaps.map((x: any) => <tr><td>{x.cur}</td><td class="n">{fmt(x.ingame)}</td><td class="n">{fmt(x.trade)}</td><td>{x.at}</td><td class="soft">{x.note}</td></tr>)}</tbody></table></div></section>}
-  {prose && <section class="reader" set:html={prose} />}
+  {timing.movers?.length > 0 && <section class="panel"><div class="ch"><h2>Movers · {utc(timing.generatedAt)}</h2></div><div class="tw"><table><thead><tr><th>Category</th><th>Name</th><th class="n">7-day</th><th class="n">Value</th><th class="n">Volume / day</th><th>Note</th></tr></thead><tbody>{timing.movers.map((x: any) => <tr><td>{x.category}</td><td><span class="cur">{allItems[x.id]?.image && <img class="ic" src={allItems[x.id].image} alt=""/>}<span>{x.name}</span></span></td><td class:list={['n', x.change7dPct >= 0 ? 'pos' : 'neg']}>{signed(x.change7dPct)}%</td><td class="n">{fmt(x.valueDiv, ' div')}</td><td class="n">{fmt(x.volumeDiv, ' div')}</td><td class="soft">{x.note}</td></tr>)}</tbody></table></div></section>}
+  {timing.gaps?.length > 0 && <section class="panel"><div class="ch"><h2>In-game vs trade site · {utc(timing.generatedAt)}</h2></div><div class="tw"><table><thead><tr><th>Currency</th><th class="n">In-game</th><th class="n">Trade site</th><th>At</th><th>Note</th></tr></thead><tbody>{timing.gaps.map((x: any) => <tr><td>{x.cur}</td><td class="n">{fmt(x.ingame)}</td><td class="n">{fmt(x.trade)}</td><td>{x.at}</td><td class="soft">{x.note}</td></tr>)}</tbody></table></div></section>}
+  {prose && <details class="reader"><summary>Original market notes · {utc(timing.generatedAt)}</summary><div set:html={prose} /></details>}
   {codexProse && <details class="reader codex"><summary>Codex's full write-up (GPT-6.3 Astra)</summary><div set:html={codexProse} /></details>}
   {timing.cautions?.length > 0 && <section class="cautions"><h2>Keep in mind</h2><ul>{timing.cautions.map((x: string) => <li>{x}</li>)}</ul></section>}
   <footer class="site"><span>Data: GGG Currency Exchange feed (hourly), poe.ninja (daily), pathofexile.com trade and the in-game exchange read off the screen.</span><span>Hourly prices: GGG Currency Exchange feed.</span></footer>
 </Site>
 
-<script type="application/json" id="timing-data" set:html={JSON.stringify({ chartData, league, pastLeagues, today: timing.leagueDay || 1, timeOfDay: timing.timeOfDay || {} })}></script>
+<script type="application/json" id="timing-data" set:html={JSON.stringify({ chartData, league, pastLeagues, today: currentDay, timeOfDay: timing.timeOfDay || {} })}></script>
 
 <script>
   const data = JSON.parse(document.querySelector('#timing-data')?.textContent || '{}');
@@ -258,7 +237,7 @@ const codexProse = codexNotes.trim() ? (await markdown.render(codexNotes)).code.
   const root = document.querySelector('#div-toggle'); let id = sel?.value; let divines = false;
   const esc = (s) => String(s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
   const path = (pts, X, Y) => pts.filter(p => p.rate > 0).map((p,i) => `${i?'L':'M'}${X(p.day).toFixed(1)},${Y(p.rate).toFixed(1)}`).join('');
-  function clock() { const svg = document.querySelector('#league-chart'); if (!svg || !data.chartData[id]) return; const d=data.chartData[id], W=svg.clientWidth||700,H=270,L=40,R=16,T=24,B=238; const raw=[data.league,...data.pastLeagues].map(l=>[l,(d.histories[l]||[]).filter(p=>p.day<=21)]); const series=raw.map(([l,pts])=>[l, divines&&id!=='divine' ? pts.map(p=>{const q=(data.chartData.divine?.histories[l]||[]).find(x=>x.day===p.day);return {...p,rate:q?.rate?p.rate/q.rate:p.rate}}) : pts]); const vals=series.flatMap(x=>x[1].map(p=>p.rate)); if(!vals.length){svg.innerHTML='';return} const mx=Math.max(...vals),mn=Math.min(...vals), lo=Math.log(mn*.85),hi=Math.log(mx*1.15), X=x=>L+(x-1)/20*(W-L-R), Y=v=>B-(Math.log(v)-lo)/(hi-lo)*(B-T); svg.setAttribute('viewBox',`0 0 ${W} ${H}`); let s=''; [mn,mx].forEach(v=>s+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--grid)"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end">${v.toPrecision(3)}</text>`); const today=Math.min(21,data.today||1); s+=`<line x1="${X(today)}" x2="${X(today)}" y1="${T}" y2="${B}" stroke="var(--accent)" stroke-dasharray="3 3"/><text x="${X(today)}" y="14" text-anchor="middle" class="lab">today, day ${today}</text>`; series.forEach(([l,pts],i)=>{const c=i===0?'var(--accent)':i===1?'var(--chart-1)':'var(--chart-2)';s+=`<path d="${path(pts,X,Y)}" fill="none" stroke="${c}" stroke-width="${i?'1.5':'2.5'}"/><text x="${W-R}" y="${Y(pts.at(-1)?.rate||mn)-5}" text-anchor="end" class="lab">${esc(i?l:'This league')}</text>`}); s+=`<text x="${L}" y="${H-7}">day 1</text><text x="${W-R}" y="${H-7}" text-anchor="end">day 21 · ${divines&&id!=='divine'?'divines':'exalted'}</text>`; svg.innerHTML=s; svg.setAttribute('aria-label',`${d.name} by league day; current league in gold, past leagues compared`); }
+  function clock() { const svg = document.querySelector('#league-chart'); if (!svg || !data.chartData[id]) return; const d=data.chartData[id], W=svg.clientWidth||700,H=270,L=40,R=16,T=24,B=238; const raw=[data.league,...data.pastLeagues].map(l=>[l,(d.histories[l]||[]).filter(p=>p.day<=21)]); const series=raw.map(([l,pts])=>[l, divines&&id!=='divine' ? pts.map(p=>{const q=(data.chartData.divine?.histories[l]||[]).find(x=>x.day===p.day);return {...p,rate:q?.rate?p.rate/q.rate:p.rate}}) : pts]); const vals=series.flatMap(x=>x[1].map(p=>p.rate)); if(!vals.length){svg.innerHTML='';return} const mx=Math.max(...vals),mn=Math.min(...vals), lo=Math.log(mn*.85),hi=Math.log(mx*1.15), X=x=>L+(x-1)/20*(W-L-R), Y=v=>B-(Math.log(v)-lo)/(hi-lo)*(B-T); svg.setAttribute('viewBox',`0 0 ${W} ${H}`); let s=''; [mn,mx].forEach(v=>s+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--grid)"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end">${v.toPrecision(3)}</text>`); const today=Math.min(21,data.today||1); s+=`<line x1="${X(today)}" x2="${X(today)}" y1="${T}" y2="${B}" stroke="var(--accent)" stroke-dasharray="3 3"/><text x="${X(today)}" y="14" text-anchor="middle" class="lab">day ${today}</text>`; series.forEach(([l,pts],i)=>{const c=i===0?'var(--accent)':i===1?'var(--chart-1)':'var(--chart-2)';s+=`<path d="${path(pts,X,Y)}" fill="none" stroke="${c}" stroke-width="${i?'1.5':'2.5'}"/><text x="${W-R}" y="${Y(pts.at(-1)?.rate||mn)-5}" text-anchor="end" class="lab">${esc(i?l:'This league')}</text>`}); s+=`<text x="${L}" y="${H-7}">day 1</text><text x="${W-R}" y="${H-7}" text-anchor="end">day 21 · ${divines&&id!=='divine'?'divines':'exalted'}</text>`; svg.innerHTML=s; svg.setAttribute('aria-label',`${d.name} by league day; current league in gold, past leagues compared`); }
   function hourProfile(){const svg=document.querySelector('#hour-profile'),d=data.chartData[id],p=d?.profile;if(!svg)return;if(!p){svg.innerHTML='';document.querySelector('#morning').textContent='No comparable hourly profile yet.';return}const W=svg.clientWidth||700,H=190,L=32,R=12,T=18,B=152,X=h=>L+h/24*(W-L-R),max=Math.max(1,...[...(p.byHourPct||[]),...(p.byHourNow||[])].map(Math.abs).filter(Number)),Y=v=>T+(max-v)/(max*2)*(B-T);let s=`<rect x="${X(9)}" y="${T}" width="${X(15)-X(9)}" height="${B-T}" fill="var(--raised)"/><rect x="${X(17)}" y="${T}" width="${X(23)-X(17)}" height="${B-T}" fill="var(--raised)"/><line x1="${L}" x2="${W-R}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--grid)"/>`;(p.byHourPct||[]).forEach((v,h)=>{if(v==null)return;const y=Y(v),z=Y(0);s+=`<rect x="${X(h)+1}" y="${Math.min(y,z)}" width="${Math.max(2,X(h+1)-X(h)-2)}" height="${Math.abs(z-y)}" fill="var(--chart-2)"/>`});const now=(p.byHourNow||[]).map((v,h)=>v==null?null:{day:h,rate:v}).filter(Boolean);s+=`<path d="${path(now,X,Y)}" fill="none" stroke="var(--accent)" stroke-width="2"/>`;(p.volumeShareByHour||[]).forEach((v,h)=>s+=`<rect x="${X(h)}" y="${B-v/Math.max(...p.volumeShareByHour)*18}" width="${X(h+1)-X(h)}" height="${v/Math.max(...p.volumeShareByHour)*18}" fill="var(--soft)" opacity=".2"/>`);[0,6,12,18,24].forEach(h=>s+=`<text x="${X(h)}" y="${H-6}" text-anchor="middle">${h===0||h===24?'12 am':h===12?'12 pm':h<12?h+' am':(h-12)+' pm'}</text>`);s+=`<text x="${L-4}" y="${Y(max)+4}" text-anchor="end">+${max.toFixed(0)}%</text><text x="${L-4}" y="${Y(0)+4}" text-anchor="end">0</text><text x="${L-4}" y="${Y(-max)+4}" text-anchor="end">−${max.toFixed(0)}%</text><text x="${(X(9)+X(15))/2}" y="${T-5}" text-anchor="middle">EU evening</text><text x="${(X(17)+X(23))/2}" y="${T-5}" text-anchor="middle">NA evening</text>`;const lab=(h,t)=>{const v=p.byHourPct[h];if(v==null)return;s+=`<text class="lab" x="${X(h+.5)}" y="${v>=0?Y(v)-5:Y(v)+13}" text-anchor="middle">${t}</text>`};lab(p.cheapestHours?.[0],'cheapest');lab(p.dearestHours?.[0],'dearest');svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=s;const m=p.morningToNight||{},unit=divines&&id!=='divine'?' divines':' exalted';document.querySelector('#morning').textContent=`Buying 8–10 am, selling 8–11 pm: median ${m.medianPct==null?'–':(m.medianPct>=0?'+':'')+m.medianPct+'%'} in exalted${m.medianPctInDivines!=null?', '+(m.medianPctInDivines>=0?'+':'')+m.medianPctInDivines+'% in divines':''}, up on ${m.wins??'–'} of ${m.days??'–'} days${m.detrendedPct!=null?'; with the league-wide climb removed: '+(m.detrendedPct>=0?'+':'')+m.detrendedPct+'%':''}. ${p.verdict||''}`;}
   function current(){const svg=document.querySelector('#hour-current'),d=data.chartData[id];if(!svg||!d)return;const pts=d.hourly.filter(x=>x[1]>0).map(x=>({day:x[0],rate:x[1]}));if(!pts.length){svg.innerHTML='';return}const W=svg.clientWidth||700,H=190,L=40,R=12,T=16,B=154,mn=Math.min(...pts.map(x=>x.rate)),mx=Math.max(...pts.map(x=>x.rate)),X=x=>L+(x-pts[0].day)/(pts.at(-1).day-pts[0].day||1)*(W-L-R),Y=v=>B-(v-mn*.98)/(mx*1.02-mn*.98||1)*(B-T);let s=`<path d="${path(pts,X,Y)}" fill="none" stroke="var(--accent)" stroke-width="2"/>`;d.marks.forEach(([t,v,src])=>{if(v>0)s+=src==='ingame'?`<circle cx="${X(t)}" cy="${Y(v)}" r="3" fill="var(--chart-1)"/>`:`<circle cx="${X(t)}" cy="${Y(v)}" r="3" fill="var(--surface)" stroke="var(--chart-1)"/>`});s+=`<text x="${L-4}" y="${Y(mx)+4}" text-anchor="end">${mx.toPrecision(3)}</text><text x="${L-4}" y="${Y(mn)+4}" text-anchor="end">${mn.toPrecision(3)}</text>`;s+=`<text x="${L}" y="${H-6}">${new Date(pts[0].day).toLocaleDateString(undefined,{month:'short',day:'numeric'})}</text><text x="${W-R}" y="${H-6}" text-anchor="end">now · exalted</text>`;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=s;}
   function draw(){divines=toggle?.checked||false;root.hidden=id==='divine';clock();hourProfile();current();document.querySelector('#verdict').textContent=[data.timeOfDay?.verdict, data.timeOfDay?.needed].filter(Boolean).join(' ');}
