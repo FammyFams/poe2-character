@@ -9,19 +9,13 @@
 </head>
 <body>
 <div class="wrap">
-<nav><a href="../">Fammerman’s PoE2</a><a href="#gear">Gear</a><a href="#skills">Skills</a><a href="#archive">Archive</a></nav>
-<script>
-  function showArchive() {
-    if (location.hash === "#archive") document.getElementById("archive").open = true;
-  }
-  addEventListener("hashchange", showArchive);
-  addEventListener("DOMContentLoaded", showArchive);
-</script>
+<nav aria-label="Build sheet"><a href="../">Fammerman’s PoE2</a><a href="#gear">Gear</a><a href="#skills">Skills</a><a href="#tree">Tree</a><a href="#archive">Archive</a></nav>
+<nav class="characters" aria-label="Characters"><a href="index.html" aria-current="page">Deadeye · Fammerman</a><a href="titan.html">Titan · urmomsixsevendabdab</a></nav>
 <header>
   <img class="portrait" src="../wiki-data/icons/deadeye.png" alt="Deadeye portrait">
   <div>
     <h1>Fammerman</h1>
-    <div class="sub">Level 76 Deadeye · Endgame / Canal Hideout · <span class="bolt">Lightning Arrow</span> bow</div>
+    <div class="sub">Level 76 Deadeye · Endgame / Canal Hideout · <span class="bolt">Lightning Arrow bow</span></div>
     <div class="sub">Captured 2026-12-16 02:01 Pacific</div>
     <div class="stats"><div class="stat"><b>1830</b><span>Life</span></div><div class="stat"><b>0</b><span>Energy shield</span></div><div class="stat"><b>627</b><span>Mana</span></div><div class="stat"><b>68</b><span>Strength</span></div><div class="stat"><b>192</b><span>Dexterity</span></div><div class="stat"><b>61</b><span>Intelligence</span></div><div class="stat"><b>20%</b><span>Armour</span></div><div class="stat"><b>41%</b><span>Evasion</span></div><div class="stat"><b>0%</b><span>Block</span></div><div class="stat"><b>about 73%</b><span>Item rarity</span></div><div class="stat"><b>136 / 145</b><span>Spirit used</span></div></div>
   </div>
@@ -56,7 +50,7 @@
 <h2>Upgrade next</h2>
 <ol class="up"><li><div class="icons"><img class="ic" src="equipped/gear-body.png" alt=""></div><div><div class="t">Swap Attrition for Projected Mirage?</div><div class="d">Spirit is 136/145. Projected Mirage added about 1,720 DPS at level 73; Attrition only helps against rares and bosses the longer the fight lasts. Herald of Thunder, Attrition and Wind Dancer each reserve 30 Spirit before supports.</div></div></li><li><div class="icons"><img class="ic" src="equipped/gear-weapon.png" alt=""></div><div><div class="t">Fill Carrion Arch&#x27;s second rune socket</div><div class="d">One socket holds a Storm rune (adds 2 to 60 lightning). A second Greater Storm Rune adds more lightning, which Electrifying Nature boosts. Four Blacksmith&#x27;s Whetstones take it from 16% to 20% quality.</div></div></li><li><div class="icons"><img class="ic" src="equipped/gear-quiver.png" alt=""></div><div><div class="t">Quiver with +1 to all projectile skills</div><div class="d">Storm Impaler (Sacral Quiver, about 10 chaos): 3–53 lightning, +1 projectile levels, 14% attack speed. Behemoth Spire is already decent, so this is a small gain.</div></div></li><li><div class="icons"><img class="ic" src="equipped/gear-gloves.png" alt=""></div><div><div class="t">Get off 0% chaos resistance</div><div class="d">A chaos resistance rune or gear with chaos resistance is the last open resistance.</div></div></li></ol>
 <section id="gear"><h2>Gear</h2>
-<p class="muted small">Coloured lines are your rolls, read from the game. The grey "Wiki" box is the wiki's data for the item or its base type.</p>
+<p class="muted small">Coloured lines show your rolls. Grey text gives the wiki data for the item or its base type.</p>
 <div class="gear"><div class="item rare"><img class="ic lg" src="equipped/gear-weapon.png" alt=""><div>
     <div class="slotname">Bow</div><h3>Carrion Arch</h3><div class="base">Ironwood Shortbow · rare</div>
     <ul><li class="">Quality: +16%</li><li class="">Physical Damage: 66-122</li><li class="">Elemental Damage: 21-36 (fire), 3-173 (lightning)</li><li class="">Critical Hit Chance: 5.00%</li><li class="">Attacks per Second: 1.45</li><li class="">Requires: Level 67, 134 Dex</li><li class="">Sockets: S S</li><li class="">Item Level: 70</li><li class="key">Adds 2 to 60 Lightning Damage (rune)</li><li class="">Adds 21 to 36 Fire Damage</li><li class="key">Adds 1 to 113 Lightning Damage</li><li class="">38% increased Physical Damage</li><li class="">+90 to Accuracy Rating</li><li class="key">16% increased Attack Speed</li><li class="">Gain 30 Mana per enemy killed</li><li class="key">Leeches 7.32% of Physical Damage as Life</li></ul>
@@ -103,6 +97,7 @@
     <div class="slotname">Charm 3</div><h3>Silver Charm</h3><div class="base">Silver Charm · normal</div>
     <ul><li class="">Lasts 3 Seconds</li><li class="">Consumes 20 of 40 Charges on use</li><li class="">Your speed is unaffected by Slows</li><li class="">Requires: Level 10</li><li class="">Item Level: 48</li><li class="">Used when you are affected by a Slow</li></ul>
     </div></div></div></section>
+
 <section id="skills"><h2>Skill bar</h2>
 <p class="muted small">Hideout tooltips with Death&#x27;s Harp (+380% surpassing extra projectiles) and Behemoth Spire. Lightning Arrow and Lightning Rod are Level 17 (15 + 2 from Gloom Charm) at 20% quality; Projected Mirage is Level 15 (1,720 DPS), Herald of Thunder Level 15 (949 damage), Attrition Level 15, Wind Dancer Level 6. Active Spirit: 196/200 (4 free).</p><div class="bar"><div class="slot main"><span class="k">LMB</span><img class="ic" src="../wiki-data/icons/lightning_arrow.png" alt="">
       <div class="nm"><a class="wl" href="https://www.poe2wiki.net/wiki/Lightning_Arrow">Lightning Arrow</a></div><div class="lv">Level 17 · 4 support sockets</div><div class="ds">Fire a charged arrow at the target. On hitting an enemy or wall, the arrow will fire Chaining Lightning beams at nearby enemies.</div><div class="ds">38 mana · 0.50 s attack</div>
@@ -114,11 +109,18 @@
       <div class="nm"><a class="wl" href="https://www.poe2wiki.net/wiki/Voltaic_Mark">Voltaic Mark</a></div><div class="lv">Level 14 · 1 support socket</div><div class="ds">Mark a target, making them more susceptible to being Electrocuted. When the Marked target is Electrocuted, the Mark Activates, granting a Buff which gives extra Lightning damage and Consuming the Mark. Marking another target while you have the Buff will remove the Buff.</div><div class="ds">67 mana · 0.50 s use · 0.50 s cooldown</div>
       <div class="tg">Mark · Buff · Lightning · Duration</div><ul class="sk"><li>Mark lasts 8 seconds and increases Electrocute buildup by 32% (2 sockets total, 1 open).</li><li>Hit the primed target to Electrocute it.</li><li>Gain 30% extra lightning damage for 10 seconds on activation.</li></ul></div></div></section>
 <h2>Level 76 skill sockets</h2>
+<script>
+  function showArchive() {
+    if (location.hash === "#archive") document.getElementById("archive").open = true;
+  }
+  addEventListener("hashchange", showArchive);
+  addEventListener("DOMContentLoaded", showArchive);
+</script>
 <p class="muted small">Open a panel to see each socket. Support capacity used: Str 7/13, Dex 11/38, Int 4/12. DPS shown for weapon set II (Carrion Arch): Lightning Arrow 10,944, Lightning Rod 5,860, Herald of Thunder 2,322 per hit. Projected Mirage is off to fit the 145 Spirit from Armageddon Ward.</p>
 <div style="display:flex;flex-wrap:wrap;gap:12px"><a style="flex:1 1 265px" href="skills-76-0.jpg"><img loading="lazy" style="width:100%;height:auto" src="skills-76-0.jpg" alt="Bow Shot, Lightning Arrow, Lightning Rod and Herald of Thunder"></a>
 <a style="flex:1 1 265px" href="skills-76-1.jpg"><img loading="lazy" style="width:100%;height:auto" src="skills-76-1.jpg" alt="Skill gems panel, middle"></a>
 <a style="flex:1 1 265px" href="skills-76-2.jpg"><img loading="lazy" style="width:100%;height:auto" src="skills-76-2.jpg" alt="Skill gems panel, bottom: Wind Dancer, Attrition, Voltaic Mark and Barrage"></a></div>
-<h2>Level 76 passive tree</h2>
+<h2 id="tree">Level 76 passive tree</h2>
 <a href="tree-76.jpg"><img src="tree-76.jpg" loading="lazy" style="width:100%;height:auto" alt="Deadeye level 76 passive tree with allocated paths in gold"></a>
 <details id="archive">
 <summary>Level 51 archive · supports and passive tree</summary>

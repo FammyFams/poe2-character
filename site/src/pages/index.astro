@@ -1,8 +1,7 @@
 ---
 import Site from '../layouts/Site.astro';
 import meta from '../data/meta.json';
-import reports from '../data/reports.json';
-import { trades, shortName, signed } from '../lib/market';
+import { trades, shortName, signed, lastGame, lastTrade } from '../lib/market';
 import timing from '../data/timing.json';
 import ninjaHistory from '../data/ninja-history.json';
 
@@ -13,23 +12,16 @@ const timingUpdated = newest((timing as any).generatedAt, (ninjaHistory as any).
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
 const best = trades.find((trade) => trade.sure === 'ok');
-const level = meta.level ? `, level ${meta.level}` : '';
-const build = [meta.skill, meta.ascendancy].filter(Boolean).join(' ');
 const tiles = [
+  ...meta.builds.map(({ name, level, ascendancy, path, skill, updated }) => ({
+    title: ascendancy + ' build', path, updated,
+    description: name,
+    fact: [skill, 'Level ' + level].filter(Boolean).join(' · '),
+  })),
   {
-    title: 'Build sheet', path: 'build-sheet/', updated: meta.build,
-    description: 'Current gear, resistances and upgrades',
-    fact: `${build || meta.name || 'Character'}${level}`,
-  },
-  {
-    title: 'Coach report', path: reports[0] && `reports/${reports[0]}`, updated: meta.report,
-    description: 'Previous gear and market analysis',
-    fact: reports[0] ? meta.name : 'No report yet',
-  },
-  {
-    title: 'Currency', path: 'currency/', updated: meta.currency,
+    title: 'Currency', path: 'currency/', updated: newest(lastTrade?.toISOString(), lastGame?.toISOString()),
     description: 'Trade site vs. in-game prices',
-    fact: best ? `${shortName(best.id)} ${signed(best.per)} ex each` : 'No clear trade right now',
+    fact: best ? `${shortName(best.id)} gap ${signed(best.per)} ex each` : 'No clear trade right now',
   },
   {
     title: 'Market timing', path: 'timing/', updated: timingUpdated,
@@ -39,7 +31,7 @@ const tiles = [
 ];
 ---
 <Site title="Fammerman's PoE2" current="home">
-  <nav class="tiles" aria-label="Character and markets">
+  <nav class="tiles" aria-label="Build sheets and markets">
     {tiles.map(({ title, path, description, fact, updated }) => (
       <a href={path ? base + path : undefined}>
         <h2>{title}</h2>
@@ -96,6 +88,7 @@ const tiles = [
     text-decoration: none;
     background: var(--surface);
     font-size: 15px;
+    overflow-wrap: anywhere;
   }
   .tiles a:is(:hover, :focus-visible) {
     background: var(--raised);

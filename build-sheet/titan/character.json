@@ -1,0 +1,707 @@
+{
+  "name": "urmomsixsevendabdab",
+  "level": 76,
+  "ascendancy": "Titan",
+  "act": "Endgame / Canal Hideout",
+  "captured": "2026-12-19 12:51",
+  "portrait": "titan/portrait.png",
+  "build": "Sunder & Earthshatter",
+  "stats": {
+    "Life": 1636,
+    "Energy shield": 56,
+    "Mana": 711,
+    "Strength": 150,
+    "Dexterity": 42,
+    "Intelligence": 69,
+    "Armour": "76%",
+    "Evasion": "3%",
+    "Block": "33%",
+    "Item rarity": "51%"
+  },
+  "spirit": {
+    "used": 30,
+    "total": 60
+  },
+  "resistances": [
+    [
+      "Fire",
+      75
+    ],
+    [
+      "Cold",
+      72
+    ],
+    [
+      "Lightning",
+      73
+    ],
+    [
+      "Chaos",
+      49
+    ]
+  ],
+  "res_cap": 75,
+  "resistance_note": "Fire reaches 111% before the cap. Cold needs 3 more points and lightning needs 2 to reach 75%.",
+  "deaths": "8 on December 19 by 12:51 PM Pacific, including two in Forge and one in Mausoleum since noon.",
+  "capacity": "Str 11/30 · Dex 5/8 · Int 5/13",
+  "skills": [
+    {
+      "skill": "Sunder",
+      "level": 16,
+      "weapon_set": "I",
+      "supports": "4/4",
+      "metric": "14,798 damage",
+      "key": "LMB"
+    },
+    {
+      "skill": "Earthshatter",
+      "level": 17,
+      "weapon_set": "I",
+      "supports": "4/4",
+      "metric": "5,187 DPS",
+      "key": "E"
+    },
+    {
+      "skill": "Molten Forge",
+      "level": 17,
+      "weapon_set": "I",
+      "supports": "2/2",
+      "metric": "6,682 DPS",
+      "key": "MMB"
+    },
+    {
+      "skill": "Infernal Cry",
+      "level": 17,
+      "weapon_set": "I",
+      "supports": "3/3",
+      "metric": null,
+      "key": "R"
+    },
+    {
+      "skill": "Raise Shield",
+      "level": 17,
+      "weapon_set": "I",
+      "supports": "0/4",
+      "metric": "4,445 damage",
+      "key": "Q"
+    },
+    {
+      "skill": "Herald of Ash",
+      "level": 13,
+      "weapon_set": "I",
+      "supports": "4/4",
+      "metric": "22 damage",
+      "key": null
+    },
+    {
+      "skill": "Magma Barrier",
+      "level": 6,
+      "weapon_set": "I",
+      "supports": "0/2",
+      "metric": null,
+      "key": null
+    },
+    {
+      "skill": "Mace Strike",
+      "level": 17,
+      "weapon_set": "I",
+      "supports": "0/4",
+      "metric": "10,394 DPS",
+      "key": null
+    },
+    {
+      "skill": "Shroud",
+      "level": 8,
+      "weapon_set": "II",
+      "supports": "3/3",
+      "metric": "49 damage",
+      "key": "RMB"
+    },
+    {
+      "skill": "Dagger Stab",
+      "level": 17,
+      "weapon_set": "II",
+      "supports": "1/4",
+      "metric": "610 DPS",
+      "key": null
+    }
+  ],
+  "gear": [
+    {
+      "slot": "Weapon",
+      "name": "Gale Blow",
+      "rarity": "rare",
+      "base": "Flanged Mace",
+      "wiki": "Flanged Mace",
+      "image": "titan/gear-weapon.png",
+      "rolls": [
+        [
+          "Quality: +20%",
+          ""
+        ],
+        [
+          "Physical Damage: 217-356",
+          "key"
+        ],
+        [
+          "Fire Damage: 10-14",
+          ""
+        ],
+        [
+          "Critical Hit Chance: 5.00%",
+          ""
+        ],
+        [
+          "Attacks per Second: 1.45",
+          ""
+        ],
+        [
+          "18% increased Physical Damage (rune)",
+          ""
+        ],
+        [
+          "152% increased Physical Damage",
+          ""
+        ],
+        [
+          "Adds 10 to 14 Fire Damage",
+          ""
+        ],
+        [
+          "Adds 19 to 38 Physical Damage",
+          ""
+        ],
+        [
+          "Gain 7 Life per enemy killed",
+          ""
+        ],
+        [
+          "Causes 45% increased Stun Buildup",
+          ""
+        ],
+        [
+          "Leeches 5.07% of Physical Damage as Mana",
+          ""
+        ]
+      ]
+    },
+    {
+      "slot": "Shield",
+      "name": "Chernobog's Pillar",
+      "rarity": "unique",
+      "base": "Blacksteel Tower Shield",
+      "wiki": "Chernobog's Pillar",
+      "image": "titan/gear-quiver.png",
+      "rolls": [
+        [
+          "Quality: +20%",
+          ""
+        ],
+        [
+          "Block chance: 26%",
+          ""
+        ],
+        [
+          "Armour: 548",
+          ""
+        ],
+        [
+          "+13% to Chaos Resistance (rune)",
+          "key"
+        ],
+        [
+          "Grants Skill: Raise Shield",
+          ""
+        ],
+        [
+          "138% increased Armour",
+          ""
+        ],
+        [
+          "Gain 1% of damage as Fire damage per 1% Chance to Block",
+          "key"
+        ],
+        [
+          "+35% to Fire Resistance",
+          "key"
+        ],
+        [
+          "+23% to Chaos Resistance",
+          "key"
+        ],
+        [
+          "+189 to Stun Threshold",
+          ""
+        ]
+      ]
+    },
+    {
+      "slot": "Helmet",
+      "name": "Entropy Halo",
+      "rarity": "rare",
+      "base": "Guardian Greathelm",
+      "wiki": "Guardian Greathelm",
+      "image": "titan/gear-helmet.png",
+      "rolls": [
+        [
+          "Armour: 892",
+          ""
+        ],
+        [
+          "+14% to Fire Resistance (rune)",
+          "key"
+        ],
+        [
+          "16% increased Rarity of Items found",
+          "key"
+        ],
+        [
+          "97% increased Armour",
+          ""
+        ],
+        [
+          "+147 to Armour",
+          ""
+        ],
+        [
+          "+21% to Cold Resistance",
+          "key"
+        ],
+        [
+          "+29% to Fire Resistance",
+          "key"
+        ],
+        [
+          "+30 to Intelligence",
+          ""
+        ]
+      ]
+    },
+    {
+      "slot": "Body Armour",
+      "name": "Eagle Pelt",
+      "rarity": "rare",
+      "base": "Glorious Plate",
+      "wiki": "Glorious Plate",
+      "image": "titan/gear-body.png",
+      "rolls": [
+        [
+          "Quality: +20%",
+          ""
+        ],
+        [
+          "Armour: 1589",
+          ""
+        ],
+        [
+          "18% increased Armour, Evasion and Energy Shield (rune)",
+          ""
+        ],
+        [
+          "+13% to Chaos Resistance (rune)",
+          "key"
+        ],
+        [
+          "Skills generate 4 Glory when you Warcry",
+          ""
+        ],
+        [
+          "68% increased Armour",
+          ""
+        ],
+        [
+          "+157 to maximum Life",
+          "key"
+        ],
+        [
+          "+245 to Armour",
+          ""
+        ],
+        [
+          "+34% to Lightning Resistance",
+          "key"
+        ],
+        [
+          "30% reduced Attribute Requirements",
+          ""
+        ],
+        [
+          "+26% to Cold Resistance",
+          "key"
+        ]
+      ]
+    },
+    {
+      "slot": "Amulet",
+      "name": "Fate Rosary",
+      "rarity": "rare",
+      "base": "Pearlescent Amulet",
+      "wiki": "Pearlescent Amulet",
+      "image": "titan/gear-amulet.png",
+      "rolls": [
+        [
+          "+9% to all Elemental Resistances",
+          "key"
+        ],
+        [
+          "50% increased Armour",
+          ""
+        ],
+        [
+          "+56 to maximum Energy Shield",
+          ""
+        ],
+        [
+          "34% increased Evasion Rating",
+          ""
+        ],
+        [
+          "15% increased Rarity of Items found",
+          "key"
+        ],
+        [
+          "2.8 Life Regeneration per second",
+          ""
+        ],
+        [
+          "+2 to Level of all Minion Skills",
+          ""
+        ]
+      ]
+    },
+    {
+      "slot": "Ring (left)",
+      "name": "Beast Gyre",
+      "rarity": "rare",
+      "base": "Sapphire Ring",
+      "wiki": "Sapphire Ring",
+      "image": "titan/gear-ring-left.png",
+      "rolls": [
+        [
+          "+23% to Cold Resistance",
+          "key"
+        ],
+        [
+          "8% increased Rarity of Items found",
+          "key"
+        ],
+        [
+          "+109 to maximum Life",
+          "key"
+        ],
+        [
+          "+31 to maximum Mana",
+          ""
+        ],
+        [
+          "Gain 18 Mana per enemy killed",
+          ""
+        ],
+        [
+          "+27 to Intelligence",
+          ""
+        ],
+        [
+          "Leech 7.63% of Physical Attack Damage as Life",
+          ""
+        ]
+      ]
+    },
+    {
+      "slot": "Ring (right)",
+      "name": "Victory Coil",
+      "rarity": "rare",
+      "base": "Topaz Ring",
+      "wiki": "Topaz Ring",
+      "image": "titan/gear-ring-right.png",
+      "rolls": [
+        [
+          "+27% to Lightning Resistance",
+          "key"
+        ],
+        [
+          "Adds 4 to 9 Physical Damage to Attacks",
+          ""
+        ],
+        [
+          "14% increased Chaos Damage",
+          ""
+        ],
+        [
+          "+106 to Accuracy Rating",
+          ""
+        ],
+        [
+          "21% increased Mana Regeneration Rate",
+          ""
+        ],
+        [
+          "12% increased Rarity of Items found",
+          "key"
+        ],
+        [
+          "+6% to Cold Resistance",
+          "key"
+        ]
+      ]
+    },
+    {
+      "slot": "Gloves",
+      "name": "Foe Paw",
+      "rarity": "rare",
+      "base": "Ornate Gauntlets",
+      "wiki": "Ornate Gauntlets",
+      "image": "titan/gear-gloves.png",
+      "rolls": [
+        [
+          "Armour: 152",
+          ""
+        ],
+        [
+          "Evasion Rating: 135",
+          ""
+        ],
+        [
+          "+18% to Cold Resistance (rune)",
+          "key"
+        ],
+        [
+          "+68 to Armour",
+          ""
+        ],
+        [
+          "+58 to Evasion Rating",
+          ""
+        ],
+        [
+          "Adds 2 to 7 Physical Damage to Attacks",
+          ""
+        ],
+        [
+          "+92 to maximum Mana",
+          ""
+        ],
+        [
+          "+12% to Fire Resistance",
+          "key"
+        ],
+        [
+          "+20% to Lightning Resistance",
+          "key"
+        ],
+        [
+          "12% increased Attack Speed",
+          "key"
+        ]
+      ]
+    },
+    {
+      "slot": "Boots",
+      "name": "Corruption March",
+      "rarity": "rare",
+      "base": "Totemic Greaves",
+      "wiki": "Totemic Greaves",
+      "image": "titan/gear-boots.png",
+      "rolls": [
+        [
+          "Armour: 389",
+          ""
+        ],
+        [
+          "+18% to Fire Resistance (rune)",
+          "key"
+        ],
+        [
+          "30% increased Movement Speed",
+          "key"
+        ],
+        [
+          "63% increased Armour",
+          ""
+        ],
+        [
+          "6% increased Armour",
+          ""
+        ],
+        [
+          "+12 to Stun Threshold",
+          ""
+        ],
+        [
+          "48% reduced Freeze Duration on you",
+          ""
+        ],
+        [
+          "+19% to Cold Resistance",
+          "key"
+        ],
+        [
+          "30% reduced Attribute Requirements",
+          ""
+        ]
+      ]
+    },
+    {
+      "slot": "Belt",
+      "name": "Pandemonium Harness",
+      "rarity": "rare",
+      "base": "Wide Belt",
+      "wiki": "Wide Belt",
+      "image": "titan/gear-belt.png",
+      "rolls": [
+        [
+          "27% increased Flask Charges gained",
+          ""
+        ],
+        [
+          "Has 2 Charm Slots",
+          ""
+        ],
+        [
+          "+82 to maximum Mana",
+          ""
+        ],
+        [
+          "+122 to maximum Life",
+          "key"
+        ],
+        [
+          "69 to 107 Physical Thorns damage",
+          ""
+        ],
+        [
+          "+33% to Lightning Resistance",
+          "key"
+        ],
+        [
+          "+39% to Fire Resistance",
+          "key"
+        ],
+        [
+          "28.6 Life Regeneration per second",
+          ""
+        ]
+      ]
+    },
+    {
+      "slot": "Life Flask",
+      "name": "Abundant Gargantuan Life Flask of the Apprentice",
+      "rarity": "magic",
+      "base": "Life Flask",
+      "wiki": "Life Flask",
+      "image": "titan/gear-life-flask.png",
+      "rolls": [
+        [
+          "Quality: +10%",
+          ""
+        ],
+        [
+          "Recovers 1226 Life over 5 Seconds",
+          ""
+        ],
+        [
+          "Consumes 8 of 75 Charges on use",
+          ""
+        ],
+        [
+          "57% increased Amount Recovered",
+          ""
+        ],
+        [
+          "16% reduced Charges per use",
+          ""
+        ]
+      ]
+    },
+    {
+      "slot": "Mana Flask",
+      "name": "Compact Gargantuan Mana Flask of the Endless",
+      "rarity": "magic",
+      "base": "Mana Flask",
+      "wiki": "Mana Flask",
+      "image": "titan/gear-mana-flask.png",
+      "rolls": [
+        [
+          "Quality: +17%",
+          ""
+        ],
+        [
+          "Recovers 325 Mana over 2 Seconds",
+          ""
+        ],
+        [
+          "Consumes 10 of 75 Charges on use",
+          ""
+        ],
+        [
+          "50% increased Amount Recovered",
+          ""
+        ],
+        [
+          "46% increased Charges gained",
+          ""
+        ]
+      ]
+    },
+    {
+      "slot": "Charm 1",
+      "name": "Sapphire Charm",
+      "rarity": "normal",
+      "base": "Charm",
+      "wiki": "Charm",
+      "image": "titan/gear-charm-1.png",
+      "rolls": [
+        [
+          "Lasts 4 Seconds",
+          ""
+        ],
+        [
+          "Consumes 20 of 40 Charges on use",
+          ""
+        ],
+        [
+          "+25% to Cold Resistance",
+          "key"
+        ],
+        [
+          "Used when you take Cold damage from a Hit",
+          ""
+        ]
+      ]
+    },
+    {
+      "slot": "Charm 2",
+      "name": "Tidebound Thawing Charm of the Apprentice",
+      "rarity": "magic",
+      "base": "Charm",
+      "wiki": "Charm",
+      "image": "titan/gear-charm-2.png",
+      "rolls": [
+        [
+          "Lasts 3 Seconds",
+          ""
+        ],
+        [
+          "Consumes 33 of 40 Charges on use",
+          ""
+        ],
+        [
+          "Grants Immunity to Freeze",
+          ""
+        ],
+        [
+          "Used when you become Frozen",
+          ""
+        ],
+        [
+          "Recover 83 Mana when Used",
+          ""
+        ],
+        [
+          "17% reduced Charges per use",
+          ""
+        ]
+      ]
+    }
+  ]
+}

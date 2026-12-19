@@ -1,7 +1,7 @@
 ---
 import Site from '../../layouts/Site.astro';
 import { ids, quote, trades, tradeable, name, icon, shortName, fx, signed, ratio, typical, TYPICAL_OF, TRADE_URL, LEAGUE,
-  lastTrade, lastGame, HOLD, history, readings, gameMid } from '../../lib/market';
+  lastTrade, lastGame, HOLD, history, marketHistory, gameMid } from '../../lib/market';
 
 const utc = (d: Date) => d.toLocaleString('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'UTC', hour12: false }) + ' UTC';
 const DAY = 864e5;
@@ -12,11 +12,11 @@ const leagueStart = new Date(cow.start);
 const builtAt = new Date();
 const dayNo = Math.max(1, Math.ceil((+builtAt - +leagueStart) / DAY));
 const best = trades.find((x) => x.sure === 'ok');
-const bq = best ? quote(best.id) : null;
 
 // ---------- two markets ----------
-const lo = Math.log(0.04), hi = Math.log(260);
-const SX = (v: number) => ((Math.log(Math.max(0.04, Math.min(260, v))) - lo) / (hi - lo)) * 100;
+const maxPrice = Math.max(260, ...ids.flatMap(id => [quote(id).buy ?? 0, quote(id).gm ?? 0])) * 1.05;
+const lo = Math.log(0.04), hi = Math.log(maxPrice);
+const SX = (v: number) => ((Math.log(Math.max(0.04, v)) - lo) / (hi - lo)) * 100;
 const ticks = [0.1, 1, 10, 100];
 const rows = ids.map(quote).sort((a, b) => {
   const k = (q: typeof a) => (q.gap != null ? 1e6 + q.gap : q.value ?? -1);
@@ -25,7 +25,7 @@ const rows = ids.map(quote).sort((a, b) => {
 const maxStock = (q: ReturnType<typeof quote>) => Math.max(1, ...(q.t?.ask.slice(0, 5).map((o) => o.s ?? 0) ?? []), ...(q.t?.bid.slice(0, 5).map((o) => o.s ?? 0) ?? []));
 
 // ---------- past leagues chart ----------
-const dvR = readings.filter((r) => r.cur === 'divine'), useGame = dvR.some((r) => r.src === 'ingame');
+const dvR = marketHistory.filter((r) => r.cur === 'divine'), useGame = dvR.some((r) => r.src === 'ingame');
 const cowPts = dvR.filter((r) => !useGame || r.src === 'ingame').map((r) => ({ x: Math.max(0, (+r.time - +leagueStart) / DAY), y: (r.src === 'ingame' ? gameMid(r) : typical(r.ask)) ?? 0 })).filter((p) => p.y > 0).sort((a, b) => a.x - b.x);
 const S = [
   { id: 'cow', name: 'This league', color: 'var(--accent)', w: 2.5, dash: '', pts: cowPts },
@@ -167,14 +167,14 @@ const m = history.moves, dd = m.rows.find((r: any) => r.id === 'divine'), dvx = 
     <div>
       <h1>Currency</h1>
       <p><a href="../timing/">Market timing: what to do right now</a></p>
-      {best && bq ? (
-        <p>{name(best.id)}s sell for <b>{fx(bq.gm)} ex</b> in-game and typically cost <b>{fx(bq.buy)}</b> on the trade site: <b>{signed(best.per)} ex</b> each. {LEAGUE}, day {dayNo}.</p>
+      {best ? (
+        <p>{name(best.id)} has a price gap of <b>{signed(best.per)} ex</b> each. {LEAGUE}, day {dayNo}.</p>
       ) : <p>{LEAGUE}, day {dayNo}. No trade clears the gap in the latest readings.</p>}
     </div>
     <a href={import.meta.env.BASE_URL.replace(/\/$/, '') + '/strategies/'}>Strategies</a>
     <div class="stamp">
       Trade site {lastTrade ? <><b><time datetime={lastTrade.toISOString()} data-f="hm">{utc(lastTrade)}</time></b> · <time datetime={lastTrade.toISOString()} data-f="rel"></time></> : '–'}<br>
-      In-game {lastGame ? <><b><time datetime={lastGame.toISOString()} data-f="hm">{utc(lastGame)}</time></b> · <time datetime={lastGame.toISOString()} data-f="rel"></time></> : '–'}
+      Exchange {lastGame ? <><b><time datetime={lastGame.toISOString()} data-f="hm">{utc(lastGame)}</time></b> · <time datetime={lastGame.toISOString()} data-f="rel"></time></> : '–'}
     </div>
   </div>
 
@@ -183,8 +183,8 @@ const m = history.moves, dd = m.rows.find((r: any) => r.id === 'divine'), dvx = 
       <div class="ch"><h2 id="mk-h">Two markets</h2><span class="meta">Exalted Orbs per 1. Trade site = typical of the {TYPICAL_OF} cheapest listings, so one AFK troll can't set it</span>
         <span class="end legend">
           <span><svg width="12" height="12" viewBox="0 0 12 12"><circle cx="6" cy="6" r="4" fill="none" stroke="var(--chart-1)" stroke-width="1.5"/></svg>Trade site, typical</span>
-          <span><svg width="12" height="12" viewBox="0 0 12 12"><circle cx="6" cy="6" r="4" fill="var(--chart-1)"/></svg>In-game market</span>
-          <span><svg width="18" height="12" viewBox="0 0 18 12"><line x1="1" y1="6" x2="17" y2="6" stroke="var(--accent)" stroke-width="2"/></svg>Gap you can trade</span>
+          <span><svg width="12" height="12" viewBox="0 0 12 12"><circle cx="6" cy="6" r="4" fill="var(--chart-1)"/></svg>In-game hourly average</span>
+          <span><svg width="18" height="12" viewBox="0 0 18 12"><line x1="1" y1="6" x2="17" y2="6" stroke="var(--accent)" stroke-width="2"/></svg>Price gap</span>
         </span></div>
       <div class="tw"><table id="mk">
         <thead><tr>
@@ -197,11 +197,12 @@ const m = history.moves, dd = m.rows.find((r: any) => r.id === 'divine'), dvx = 
         {rows.map((q, i) => {
           const ok = tradeable(q), t = q.t, mx = maxStock(q);
           return (
-            <tbody class:list={['pair', { extra: i >= 10 }]} hidden={i >= 10} data-name={name(q.id)} data-buy={q.buy ?? -1} data-gm={q.gm ?? q.value ?? -1} data-gap={q.gap != null ? 1e6 + q.gap : q.value ?? -1}>
+            <tbody class:list={['pair', { extra: i >= 10 }]} hidden={i >= 10} data-name={name(q.id)} data-buy={q.buy ?? -1} data-gm={q.gm ?? -1} data-gap={q.gap != null ? 1e6 + q.gap : q.value ?? -1}>
               <tr class="r" tabindex="0" aria-expanded="false">
                 <td class="c-cur"><span class="cur">{icon(q.id) ? <img class="ic" src={icon(q.id)} alt="" loading="lazy" /> : <span class="noic" />}<span class="nm">{name(q.id)}</span></span></td>
-                <td class="n c-tr">{q.buy != null ? <>{fx(q.buy)}<span class="s">{q.sellers < 3 ? `${q.sellers} seller${q.sellers === 1 ? '' : 's'}` : (q.sellers >= 8 ? '8+ sellers' : `${q.sellers} sellers`)}</span></> : <span class="dash">no sellers</span>}</td>
-                <td class="n c-ig">{q.gm != null ? ratio(q.gm) : <span class="dash">–</span>}</td>
+                <td class="n c-tr">{q.buy != null ? <>{fx(q.buy)}<span class="s">{q.sellers < 3 ? `${q.sellers} seller${q.sellers === 1 ? '' : 's'}` : (q.sellers >= 8 ? '8+ sellers' : `${q.sellers} sellers`)}</span></> : <span class="dash">{q.t ? 'no sellers' : '–'}</span>}</td>
+                <td class="n c-ig">{q.gm != null ? ratio(q.gm) : <span class="dash">–</span>}
+                  {q.g?.viaDivine && <span class="s">via {fx(q.g.viaDivine)} div</span>}</td>
                 <td class="strip"><svg aria-hidden="true">
                   {ticks.map((v) => <line x1={`${SX(v)}%`} x2={`${SX(v)}%`} y1="4" y2="18" stroke="var(--grid)" />)}
                   {q.buy != null && q.gm != null && <line x1={`${SX(Math.min(q.buy, q.gm))}%`} x2={`${SX(Math.max(q.buy, q.gm))}%`} y1="11" y2="11" stroke={ok ? 'var(--accent)' : 'var(--control)'} stroke-width="2" />}
@@ -220,9 +221,9 @@ const m = history.moves, dd = m.rows.find((r: any) => r.id === 'divine'), dvx = 
                     <div><h3>Buyers on the trade site: what you get for 1</h3><div class="side buy">
                       {t.bid.length ? t.bid.slice(0, 6).map((o) => <><span class="q r-al">wants {o.s ?? '–'}</span><span class="bar" style={`width:${Math.max(3, (o.s ?? 0) / mx * 100)}%`}></span><span class="px">{fx(o.r)}</span></>) : <span class="dash full">Nobody is buying for exalted.</span>}
                     </div></div>
-                    <p>Typical price = median of the {Math.min(TYPICAL_OF, t.ask.length)} cheapest listings{t.ask[0] && q.buy != null && t.ask[0].r < q.buy ? `; the cheapest (${fx(t.ask[0].r)}) may be AFK` : ''}. Trade site read <time datetime={t.time.toISOString()} data-f="dt">{utc(t.time)}</time>{q.g && <> · in-game {ratio(q.gm)} read <time datetime={q.g.time.toISOString()} data-f="dt">{utc(q.g.time)}</time></>} · <a href={TRADE_URL} target="_blank" rel="noopener">Open the trade site's exchange</a></p>
+                    <p>Typical price = median of the {Math.min(TYPICAL_OF, t.ask.length)} cheapest listings{t.ask[0] && q.buy != null && t.ask[0].r < q.buy ? `; the cheapest (${fx(t.ask[0].r)}) may be AFK` : ''}. Trade site read <time datetime={t.time.toISOString()} data-f="dt">{utc(t.time)}</time>{q.g && <> · in-game {ratio(q.gm)} {q.g.note === 'GGG hourly average' ? 'averaged over the hour ending' : 'read'} <time datetime={q.g.time.toISOString()} data-f="dt">{utc(q.g.time)}</time></>} · <a href={TRADE_URL} target="_blank" rel="noopener">Open the trade site's exchange</a></p>
                   </div>
-                ) : <p class="muted">No trade-site listings were read for this one.</p>}
+                ) : <p class="muted">No recent trade-site reading.{q.g?.viaDivine && <> Converted from {q.g.viaDivine.toFixed(2)} Divines using the same hour’s exchange rate.</>}{q.g && <> Exchange data through <time datetime={q.g.time.toISOString()} data-f="dt">{utc(q.g.time)}</time>.</>}</p>}
               </td></tr>
             </tbody>
           );
@@ -232,7 +233,7 @@ const m = history.moves, dd = m.rows.find((r: any) => r.id === 'divine'), dvx = 
     </section>
 
     <section class="card c4" aria-labelledby="tr-h">
-      <div class="ch"><h2 id="tr-h">Trades to make</h2><span class="meta">ranked by profit · <a href={TRADE_URL} target="_blank" rel="noopener">trade site</a></span></div>
+      <div class="ch"><h2 id="tr-h">Trades to check</h2><span class="meta">estimated gaps · <a href={TRADE_URL} target="_blank" rel="noopener">trade site</a></span></div>
       <ol class="tl">
         {trades.length ? trades.map((x, i) => (
           <li class:list={{ extra: i >= 5 }} hidden={i >= 5}>
@@ -298,7 +299,7 @@ const m = history.moves, dd = m.rows.find((r: any) => r.id === 'divine'), dvx = 
 
   <footer class="site">
     <span>Built <time datetime={builtAt.toISOString()} data-f="dt">{utc(builtAt)}</time>.</span>
-    <span>Refresh trade-site prices: <code>powershell -File currency\scan.ps1</code>, then push. In-game prices are read off the exchange screen. Read-only: nothing here messages anyone.</span>
+    <span>GGG’s Currency Exchange feed gives the average price of completed trades in the hour ending at the time shown. A newer manual reading takes precedence. The table omits prices more than three hours behind the latest update.</span>
   </footer>
 </Site>
 

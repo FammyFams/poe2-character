@@ -2,11 +2,13 @@
 import readingsJson from '../data/readings.json';
 import staticJson from '../data/static.json';
 import historyJson from '../data/history.json';
+import exchange from '../data/cx-conquerors-of-wraeclast.json';
+import names from '../data/cx-names.json';
 
 export type Offer = { r: number; s: number | null };
 export type Reading = {
   t: string; src: 'trade' | 'ingame'; scan?: string; cur: string;
-  ask: Offer[]; bid: Offer[]; mkt?: number; note?: string;
+  ask: Offer[]; bid: Offer[]; mkt?: number; note?: string; viaDivine?: number;
   time: Date; lowAsk: Offer[]; highBid: Offer[];
 };
 
@@ -50,10 +52,39 @@ export function typical(list: Offer[], n = TYPICAL_OF): number | null {
   return lowMedian(kept.length ? kept : xs);
 }
 
+// GGG reports completed trades in each UTC hour. Compare the hourly average with
+// listings, without adding synthetic order-book entries to the manual history.
+type Hour = { h: number; p: Record<string, number[]> };
+const hours: Hour[] = (exchange as { hours?: Hour[] }).hours ?? [];
+const tracked = new Set(readings.map(r => r.cur));
+export const marketHistory = [...readings];
+const pairs = Object.entries(names).filter(([, item]) =>
+  typeof item !== 'string' && item.id && tracked.has(item.id));
+function exchangeRate(p: Hour['p'], key: string, base: string) {
+  const direct = p[key + '|' + base], reverse = p[base + '|' + key];
+  const units = direct?.[0] ?? reverse?.[1], paid = direct?.[1] ?? reverse?.[0];
+  return units > 0 && paid > 0 ? paid / units : undefined;
+}
+for (const { h, p } of hours) {
+  const time = new Date((h + 3600) * 1000);
+  const divine = exchangeRate(p, 'currencymodvalues', 'currencyaddmodtorare');
+  for (const [key, item] of pairs) {
+    if (typeof item === 'string' || !item.id) continue;
+    const ex = exchangeRate(p, key, 'currencyaddmodtorare');
+    // High-value items often trade only in Divines. Convert using the same hour.
+    const viaDivine = !ex && divine ? exchangeRate(p, key, 'currencymodvalues') : undefined;
+    const mkt = ex ?? (viaDivine && divine ? viaDivine * divine : undefined);
+    if (!mkt) continue;
+    marketHistory.push({ t: time.toISOString(), time, src: 'ingame', cur: item.id,
+      mkt, viaDivine, note: 'GGG hourly average', ask: [], bid: [], lowAsk: [], highBid: [] });
+  }
+}
+// Keep past readings in charts, but don't mix old prices into the newest snapshot.
+const snapshot = marketHistory.reduce((latest, r) => Math.max(latest, +r.time), 0);
 function latest(cur: string, src: 'trade' | 'ingame') {
   let b: Reading | null = null;
-  for (const r of readings) if (r.cur === cur && r.src === src && (!b || r.time > b.time)) b = r;
-  return b;
+  for (const r of marketHistory) if (r.cur === cur && r.src === src && (!b || r.time > b.time)) b = r;
+  return b && snapshot - +b.time <= 3 * 3600e3 ? b : null;
 }
 export const gameMid = (g: Reading | null) => !g ? null : g.mkt != null ? +g.mkt
   : g.ask[0] && g.bid[0] ? (g.ask[0].r + g.bid[0].r) / 2 : (g.ask[0] ?? g.bid[0])?.r ?? null;
@@ -72,7 +103,7 @@ export function quote(id: string): Quote {
   const value = id === 'exalted' ? 1 : gm ?? (buy != null && sell != null ? (buy + sell) / 2 : buy ?? sell);
   const time = [t?.time, g?.time].filter(Boolean).sort((a, b) => +b! - +a!)[0] ?? null;
   return (Q[id] = { id, t, g, cheapest: t?.ask[0]?.r ?? null, buy, sell, gm, sellers: t?.ask.length ?? 0, buyers: t?.bid.length ?? 0,
-    atBuy, value, time, gap: buy != null && gm != null ? gm - buy : null });
+    atBuy, value, time, gap: buy != null && gm != null && !g?.viaDivine ? gm - buy : null });
 }
 export const ids = [...new Set(readings.map((r) => r.cur))].filter((id) => id !== 'exalted');
 /** A gap worth trading: at least 3% and at least 2 ex in total at the typical price. */
@@ -96,7 +127,7 @@ export type Trade = { id: string; per: number; qty: number | null; sure: 'ok' | 
 export const trades: Trade[] = [];
 for (const id of ids) {
   const q = quote(id), t = q.t, g = q.g;
-  if (t && g && q.gm != null) {
+  if (t && g && !g.viaDivine && q.gm != null) {
     const apart = Math.abs(+t.time - +g.time) / 3600e3, note = apart > 1 ? ` Readings are ${apart.toFixed(1)} h apart.` : '';
     const at = new Date(Math.min(+t.time, +g.time));
     if (tradeable(q))
@@ -117,7 +148,7 @@ const rank = { ok: 0, maybe: 1, bait: 2 };
 trades.sort((a, b) => rank[a.sure] - rank[b.sure] || b.per * (b.qty || 1) - a.per * (a.qty || 1));
 
 export const lastTrade = readings.filter((r) => r.src === 'trade').reduce<Date | null>((m, r) => (!m || r.time > m ? r.time : m), null);
-export const lastGame = readings.filter((r) => r.src === 'ingame').reduce<Date | null>((m, r) => (!m || r.time > m ? r.time : m), null);
+export const lastGame = marketHistory.filter((r) => r.src === 'ingame').reduce<Date | null>((m, r) => (!m || r.time > m ? r.time : m), null);
 
 // ---------- what to hold ----------
 export const HOLD: [string, string[], string][] = [

@@ -1,5 +1,4 @@
-"""Builds index.html from the local wiki data (..\wiki-data\*.json, fetched from the poe2wiki.net data API by
-fetch_wiki.py) and character.json (what was read from the game, plus the guides' plan).
+"""Build index.html and titan.html from the two character.json snapshots and local wiki data.
 
     python build.py
 """
@@ -17,7 +16,9 @@ def load(name, folder=DATA):
 SKILLS, SUPPORTS, ITEMS = load("skills.json"), load("supports.json"), load("items.json")
 PASSIVES = load("passives.json")
 SOURCES = load("sources.json")
-ME = load("character.json", HERE)
+DEADEYE = load("character.json", HERE)
+TITAN = load("titan/character.json", HERE)
+SHEETS = [("index.html", DEADEYE), ("titan.html", TITAN)]
 esc = html.escape
 
 
@@ -107,16 +108,28 @@ def wiki_link(page, text):
 
 # ---------------------------------------------------------------- sections
 
-def header():
-    stats = "".join(f'<div class="stat"><b>{v}</b><span>{esc(k)}</span></div>' for k, v in ME["stats"].items())
-    sp = ME["spirit"]
+def navigation(me):
+    links = []
+    for path, character in SHEETS:
+        selected = ' aria-current="page"' if me is character else ""
+        links.append(f'<a href="{path}"{selected}>{esc(character["ascendancy"])} · {esc(character["name"])}</a>')
+    archive = '<a href="#archive">Archive</a>' if me is DEADEYE else ""
+    return f"""<nav aria-label="Build sheet"><a href="../">Fammerman’s PoE2</a><a href="#gear">Gear</a><a href="#skills">Skills</a><a href="#tree">Tree</a>{archive}</nav>
+<nav class="characters" aria-label="Characters">{''.join(links)}</nav>"""
+
+
+def header(me):
+    stats = "".join(f'<div class="stat"><b>{v}</b><span>{esc(k)}</span></div>' for k, v in me["stats"].items())
+    sp = me["spirit"]
     stats += f'<div class="stat"><b>{sp["used"]} / {sp["total"]}</b><span>Spirit used</span></div>'
+    portrait = (f'<img class="portrait" src="{esc(me["portrait"])}" alt="Titan portrait">'
+                if "portrait" in me else img(PASSIVES['extra_icons'].get('deadeye'), 'portrait', 'Deadeye portrait'))
     return f"""<header>
-  {img(PASSIVES['extra_icons'].get('deadeye'), 'portrait', 'Deadeye portrait')}
+  {portrait}
   <div>
-    <h1>{esc(ME['name'])}</h1>
-    <div class="sub">Level {ME['level']} {esc(ME['ascendancy'])} · {esc(ME['act'])} · <span class="bolt">Lightning Arrow</span> bow</div>
-    <div class="sub">Captured {esc(ME["captured"])} Pacific</div>
+    <h1>{esc(me['name'])}</h1>
+    <div class="sub">Level {me['level']} {esc(me['ascendancy'])} · {esc(me['act'])} · <span class="bolt">{esc(me.get("build", "Lightning Arrow bow"))}</span></div>
+    <div class="sub">Captured {esc(me["captured"])} Pacific</div>
     <div class="stats">{stats}</div>
   </div>
 </header>"""
@@ -125,7 +138,7 @@ def header():
 def supports_section():
     cards = []
     tiers = {t["name"]: t for entry in SUPPORTS.values() for t in entry["tiers"]}
-    for plan in ME["support_plan"]:
+    for plan in DEADEYE["support_plan"]:
         name = plan["skill"]
         s = skill(name) if name in SKILLS else {}
         title = wiki_link(s["page"], name) if s else esc(name)
@@ -143,26 +156,26 @@ def supports_section():
     {''.join(rows)}
     <p class="muted small">{esc(plan['tag'])}</p>
   </div>""")
-    capacity = " · ".join(f"{k} {used}/{total}" for k, (used, total) in ME["support_capacity"].items())
+    capacity = " · ".join(f"{k} {used}/{total}" for k, (used, total) in DEADEYE["support_capacity"].items())
     return f"""<h2>Skills and socketed gems · level 51 archive</h2>
 <p class="muted small">Support capacity used · {esc(capacity)}</p>
 <div class="grid3">{''.join(cards)}</div>
-<div class="tip"><div>{esc(ME['jeweller_tip'])}</div></div>"""
+<div class="tip"><div>{esc(DEADEYE['jeweller_tip'])}</div></div>"""
 
 
 def tree_section():
-    tree = ME["passives"]
+    tree = DEADEYE["passives"]
     src = esc(tree["image"])
     sets = esc(" · II ".join(tree["weapon_sets"]))
     return f"""<h2>Passive tree and Deadeye · level 51 archive</h2>
 <p>Unspent points · {tree['skill_points_free']} passive · {tree['ascendancy_points_free']} ascendancy · Weapon sets I {sets}</p>
 <a href="{src}"><img src="{src}" style="width:100%;height:auto" loading="lazy" alt="Level 51 allocated paths in gold. Open full size"></a>
-{ideas_section([i for i in ME["ideas"] if i.get("section") == "tree"])}"""
+{ideas_section([i for i in DEADEYE["ideas"] if i.get("section") == "tree"])}"""
 
 
 def upgrades_section():
     lis = []
-    for u in ME["upgrades"]:
+    for u in DEADEYE["upgrades"]:
         icons = "".join(img(icon_for(r)) for r in u["icons"])
         if u.get("image"):
             icons = f'<img class="ic" src="{esc(u["image"])}" alt="">'
@@ -171,14 +184,14 @@ def upgrades_section():
     return f'<h2>Upgrade next</h2>\n<ol class="up">{"".join(lis)}</ol>'
 
 
-def resist_section():
-    data = json.dumps(ME["resistances"])
+def resist_section(me):
+    data = json.dumps(me["resistances"])
     return f"""<h2>Resistances</h2>
 <div class="card"><div class="res" id="res"></div></div>
-<p class="muted small">{esc(ME['resistance_note'])}</p>
-<p><b>Recent deaths</b> · {esc(ME['deaths'])}</p>
+<p class="muted small">{esc(me['resistance_note'])}</p>
+<p><b>Recent deaths</b> · {esc(me['deaths'])}</p>
 <script>
-  const RES = {data}, CAP = {ME['res_cap']}, LO = -25, HI = 100;
+  const RES = {data}, CAP = {me['res_cap']}, LO = -25, HI = 100;
   const COL = {{Fire: "#ff8a4c", Cold: "#7fc8ff", Lightning: "#49d9ff", Chaos: "#c47cff"}};
   const pos = v => ((v - LO) / (HI - LO)) * 100;
   const box = document.getElementById("res");
@@ -204,7 +217,7 @@ def resist_section():
 
 def skillbar_section():
     slots = []
-    for b in ME["skill_bar"]:
+    for b in DEADEYE["skill_bar"]:
         s = skill(b["skill"])
         stats = "".join(f"<li>{esc(x)}</li>" for x in b["stats"])
         cost = f'<div class="ds">{b["mana"]} mana · {esc(b["timing"])}</div>'
@@ -215,13 +228,13 @@ def skillbar_section():
         slots.append(f"""<div class="slot{' main' if b.get('main') else ''}"><span class="k">{esc(b['key'])}</span>{img(s['icon'])}
       <div class="nm">{wiki_link(s['page'], s['name'])}</div>{lvl}<div class="ds">{esc(s['desc'])}</div>{cost}
       <div class="tg">{esc(s['tags'])}</div>{'<ul class="sk">' + stats + '</ul>' if stats else ''}</div>""")
-    note = f'<p class="muted small">{esc(ME["gems_note"])}</p>' if ME.get("gems_note") else ""
+    note = f'<p class="muted small">{esc(DEADEYE["gems_note"])}</p>' if DEADEYE.get("gems_note") else ""
     return f'<h2>Skill bar</h2>\n{note}<div class="bar">{"".join(slots)}</div>'
 
 
-def gear_section():
+def gear_section(me):
     cards = []
-    for g in ME["gear"]:
+    for g in me["gear"]:
         w = item(g["wiki"])
         icon = f'<img class="ic lg" src="{esc(g["image"])}" alt="">' if g.get("image") else img(w["icon"], "ic lg")
         rolls = "".join(f'<li class="{c}">{esc(t)}</li>' for t, c in g["rolls"])
@@ -242,11 +255,13 @@ def gear_section():
     <div class="slotname">{esc(g['slot'])}</div><h3>{esc(g['name'])}</h3><div class="base">{base_line}</div>
     <ul>{rolls}</ul>
     {f'<div class="wiki"><span>{wiki_link(w["page"], "Wiki")}</span> ' + '<br>'.join(wiki) + '</div>' if (wiki and w.get("page")) else ''}</div></div>""")
-    return f'<h2>Gear</h2>\n<p class="muted small">Coloured lines are your rolls, read from the game. The grey "Wiki" box is the wiki\'s data for the item or its base type.</p>\n<div class="gear">{"".join(cards)}</div>'
+    note = ("Weapon set I · Gale Blow and Chernobog’s Pillar. Item rolls include socketed runes."
+            if me is TITAN else "Coloured lines show your rolls. Grey text gives the wiki data for the item or its base type.")
+    return f'<h2>Gear</h2>\n<p class="muted small">{note}</p>\n<div class="gear">{"".join(cards)}</div>'
 
 
 def conductivity_note(s):
-    have = ME["stats"]["Intelligence"]
+    have = DEADEYE["stats"]["Intelligence"]
     rows = [(int(l["level"]), int(l["intelligence_requirement"] or 0)) for l in s["levels"] if l.get("intelligence_requirement") is not None]
     ok = max((lv for lv, need in rows if need <= have), default=None)
     nxt = next(((lv, need) for lv, need in rows if need > have), None)
@@ -281,26 +296,40 @@ def ideas_section(ideas):
 
 def footer():
     return f"""<footer>
-  Build plan and guide ideas from community guides by <b>{'</b> and <b>'.join(map(esc, ME['credits']))}</b>.
+  Build plan and guide ideas from community guides by <b>{'</b> and <b>'.join(map(esc, DEADEYE['credits']))}</b>.
   Skill, gem and item data and icons from the <a href="https://www.poe2wiki.net">poe2wiki.net</a> data API (Cargo tables),
   fetched {esc(SOURCES['fetched'])} into <code>wiki-data\\</code>.
-  Character stats, equipment icons and item rolls captured {esc(ME['captured'])}. Path of Exile 2 is a game by Grinding Gear Games.
+  Character stats, equipment icons and item rolls captured {esc(DEADEYE['captured'])}. Path of Exile 2 is a game by Grinding Gear Games.
 </footer>"""
 
 
-def main():
-    page = f"""<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{esc(ME['name'])} | Lightning Arrow {esc(ME['ascendancy'])}</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&amp;display=swap">
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-<div class="wrap">
-<nav><a href="../">Fammerman’s PoE2</a><a href="#gear">Gear</a><a href="#skills">Skills</a><a href="#archive">Archive</a></nav>
+def titan_sections(me):
+    rows = []
+    for s in me["skills"]:
+        rows.append(f"""<tr><th scope="row">{esc(s['skill'])}</th><td>{esc(s['key'] or '–')}</td>
+<td>{esc(s['weapon_set'])}</td><td>{s['level']}</td><td>{esc(s['supports'])}</td><td>{esc(s['metric'] or '–')}</td></tr>""")
+    labels = ["Mace Strike, Dagger Stab, Raise Shield and Sunder",
+              "Shroud, Earthshatter and Infernal Cry", "Herald of Ash, Molten Forge and Magma Barrier"]
+    panels = ''.join(f'<a href="titan/gems-{i}.jpg"><img loading="lazy" src="titan/gems-{i}.jpg" alt="{label}"></a>'
+                     for i, label in enumerate(labels, 1))
+    return f"""<section id="skills">
+<h2>Skills and sockets</h2>
+<p>Support capacity used · {esc(me['capacity'])}</p>
+<div class="skill-list"><table>
+<thead><tr><th>Skill</th><th>Key</th><th>Set</th><th>Level</th><th>Filled</th><th>In hideout</th></tr></thead>
+<tbody>{''.join(rows)}</tbody></table></div>
+<p class="muted small">Filled sockets count support gems. Open a panel to see each gem.</p>
+<div class="panels">{panels}</div></section>
+<h2 id="tree">Level {me['level']} passive tree</h2>
+<p class="muted small">No unspent passive or ascendancy points. The black area covers game chat.</p>
+<a href="titan/passives-zoomed.jpg"><img class="tree" src="titan/passives-zoomed.jpg" loading="lazy" alt="Titan passive tree and ascendancy with allocated paths in gold"></a>
+<footer>Captured in Path of Exile 2 on {esc(me['captured'])} Pacific. Game by Grinding Gear Games.</footer>"""
+
+
+def deadeye_sections():
+    return f"""
+<section id="skills">{skillbar_section()}</section>
+<h2>Level 76 skill sockets</h2>
 <script>
   function showArchive() {{
     if (location.hash === "#archive") document.getElementById("archive").open = true;
@@ -308,17 +337,11 @@ def main():
   addEventListener("hashchange", showArchive);
   addEventListener("DOMContentLoaded", showArchive);
 </script>
-{header()}
-{resist_section()}
-{upgrades_section()}
-<section id="gear">{gear_section()}</section>
-<section id="skills">{skillbar_section()}</section>
-<h2>Level 76 skill sockets</h2>
 <p class="muted small">Open a panel to see each socket. Support capacity used: Str 7/13, Dex 11/38, Int 4/12. DPS shown for weapon set II (Carrion Arch): Lightning Arrow 10,944, Lightning Rod 5,860, Herald of Thunder 2,322 per hit. Projected Mirage is off to fit the 145 Spirit from Armageddon Ward.</p>
 <div style="display:flex;flex-wrap:wrap;gap:12px"><a style="flex:1 1 265px" href="skills-76-0.jpg"><img loading="lazy" style="width:100%;height:auto" src="skills-76-0.jpg" alt="Bow Shot, Lightning Arrow, Lightning Rod and Herald of Thunder"></a>
 <a style="flex:1 1 265px" href="skills-76-1.jpg"><img loading="lazy" style="width:100%;height:auto" src="skills-76-1.jpg" alt="Skill gems panel, middle"></a>
 <a style="flex:1 1 265px" href="skills-76-2.jpg"><img loading="lazy" style="width:100%;height:auto" src="skills-76-2.jpg" alt="Skill gems panel, bottom: Wind Dancer, Attrition, Voltaic Mark and Barrage"></a></div>
-<h2>Level 76 passive tree</h2>
+<h2 id="tree">Level 76 passive tree</h2>
 <a href="tree-76.jpg"><img src="tree-76.jpg" loading="lazy" style="width:100%;height:auto" alt="Deadeye level 76 passive tree with allocated paths in gold"></a>
 <details id="archive">
 <summary>Level 51 archive · supports and passive tree</summary>
@@ -326,14 +349,38 @@ def main():
 {tree_section()}
 </details>
 <h2>Optional gem swaps</h2>
-{ideas_section([i for i in ME["ideas"] if i.get("section") != "tree"])}
-{footer()}
+{ideas_section([i for i in DEADEYE["ideas"] if i.get("section") != "tree"])}
+{footer()}"""
+
+
+def main():
+    for path, me in SHEETS:
+        plan = upgrades_section() if me is DEADEYE else ""
+        details = deadeye_sections() if me is DEADEYE else titan_sections(me)
+        page = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(me['name'])} | {esc(me.get('build', 'Lightning Arrow'))} {esc(me['ascendancy'])}</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+{navigation(me)}
+{header(me)}
+{resist_section(me)}
+{plan}
+<section id="gear">{gear_section(me)}</section>
+{details}
 </div>
 </body>
 </html>
 """
-    open(os.path.join(HERE, "index.html"), "w", encoding="utf8").write(page)
-    print("wrote index.html")
+        with open(os.path.join(HERE, path), "w", encoding="utf8") as out:
+            out.write(page)
+        print("wrote", path)
 
 
 if __name__ == "__main__":

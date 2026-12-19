@@ -1,6 +1,5 @@
 // Runs before every build and dev start (npm "prebuild"/"predev").
-// The coach reports and the build sheet are made by their own tools (coach/analyze.ps1, build-sheet/build.py), so they
-// are copied into public/ unchanged. The currency data the pages read at build time is copied into src/data/.
+// Copy the generated build sheets to public/ and market data to src/data/.
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -15,22 +14,14 @@ function copyDir(from, to, filter = () => true) {
   cpSync(from, to, { recursive: true, filter: (src) => statSync(src).isDirectory() || filter(src) });
 }
 
-copyDir(join(repo, 'reports'), join(pub, 'reports'));
+// Remove old copies from local builds. The original reports stay in the repo.
+rmSync(join(pub, 'reports'), { recursive: true, force: true });
+rmSync(join(pub, 'latest.html'), { force: true });
 copyDir(join(repo, 'build-sheet'), join(pub, 'build-sheet'), (f) => !/\.(py|pyc)$/.test(f));
 copyDir(join(repo, 'wiki-data', 'icons'), join(pub, 'wiki-data', 'icons'));
 
-// latest.html keeps its old address: it forwards to the newest report
-// This standalone Node process parses the PC's local timestamps in Pacific time,
-// including daylight saving time, even when the Actions runner uses UTC.
+// Capture timestamps are Pacific time even on a UTC build runner.
 process.env.TZ = 'America/Los_Angeles';
-const pattern = /^(.+)-(\d{4}-\d{2}-\d{2})_(\d{2})(\d{2})\.html$/;
-const reports = existsSync(join(repo, 'reports'))
-  ? readdirSync(join(repo, 'reports')).filter((f) => pattern.test(f))
-      .sort((a, b) => b.slice(-20).localeCompare(a.slice(-20))) : [];
-if (reports[0]) {
-  writeFileSync(join(pub, 'latest.html'),
-    `<!DOCTYPE html><meta charset="utf-8"><title>Latest coach report</title><meta http-equiv="refresh" content="0; url=reports/${reports[0]}"><a href="reports/${reports[0]}">Latest coach report</a>`);
-}
 
 const data = join(site, 'src', 'data');
 mkdirSync(data, { recursive: true });
@@ -60,33 +51,22 @@ else {
   console.warn('sync: currency/strategies/timing.md not found; timing prose omitted');
   writeFileSync(join(data, 'timing.md'), '');
 }
-writeFileSync(join(data, 'reports.json'), JSON.stringify(reports));
+rmSync(join(data, 'reports.json'), { force: true });
 
 const readJson = (file) => JSON.parse(readFileSync(file, 'utf8').replace(/^\uFEFF/, ''));
-const sheet = join(repo, 'build-sheet', 'character.json');
-const character = existsSync(sheet) ? readJson(sheet) : {};
-const [, who, date, hour, minute] = reports[0]?.match(pattern) ?? [];
-const report = date ? new Date(`${date}T${hour}:${minute}`).toISOString() : null;
-const captured = [character.captured, character.updated, character.updatedAt]
-  .filter((value) => typeof value === 'string')
-  .map((value) => Date.parse(value.replace(' ', 'T')))
-  .find(Number.isFinite);
-const newest = readJson(join(data, 'readings.json')).reduce((latest, { t }) => {
-  const time = Date.parse(t);
-  return time > latest ? time : latest;
-}, -Infinity);
-const meta = {
-  report,
-  currency: Number.isFinite(newest) ? new Date(newest).toISOString() : null,
-  build: captured == null ? report : new Date(captured).toISOString(),
-  name: character.name ?? who,
-  level: character.level,
-  skill: character.skill_bar?.find((entry) => entry.main)?.skill,
-  ascendancy: character.ascendancy,
-};
+const builds = [
+  { file: 'titan/character.json', path: 'build-sheet/titan.html' },
+  { file: 'character.json', path: 'build-sheet/' },
+].map(({ file, path }) => {
+  const character = readJson(join(repo, 'build-sheet', file));
+  const { name, level, ascendancy, captured } = character;
+  const skill = character.build ?? character.skill_bar?.find(entry => entry.main)?.skill;
+  return { name, level, ascendancy, path, skill, updated: new Date(captured.replace(' ', 'T')).toISOString() };
+});
+const meta = { builds };
 const metaFile = join(data, 'meta.json');
 const serialized = JSON.stringify(meta, null, 2);
 if (!existsSync(metaFile) || readFileSync(metaFile, 'utf8') !== serialized) {
   writeFileSync(metaFile, serialized);
 }
-console.log(`sync: ${reports.length} reports, build sheet, icons and currency data copied`);
+console.log('sync: build sheets, icons and currency data copied');
