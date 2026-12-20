@@ -11,6 +11,7 @@
     --gold: #e2b85a;
     --unique: #d5803a;
     --rare: #e8d36a;
+    --magic: #8f9cff;
     --red: #ff6b6b;
     --good: #6fe3a5;
   }
@@ -112,7 +113,7 @@
   .item h3 { font-size: 17px; }
   .item.unique h3 { color: var(--unique); }
   .item.rare h3 { color: var(--rare); }
-  .item.magic h3 { color: #8f9cff; }
+  .item.magic h3 { color: var(--magic); }
   .item .base { font-size: 12px; color: var(--muted); }
   .item ul { margin: 6px 0 0; padding: 0; list-style: none; font-size: 13.5px; }
   .item li { padding: 1px 0; }
@@ -208,4 +209,43 @@ summary { cursor: pointer; color: var(--cyan); font-size: 17px; }
   .skill-list th, .skill-list td { padding: 10px 3px; }
   .skill-list th:first-child, .skill-list td:last-child { white-space: normal; }
   header h1 { overflow-wrap: anywhere; }
+}
+
+/* Titan guide */
+.guide :is(section, h3) { scroll-margin-top: 20px; }
+.guide :is(h1, h2, .sub) { text-wrap: balance; }
+.guide main a { color: var(--cyan2); }
+.guide a { text-underline-offset: 3px; }
+.guide a:hover { color: var(--gold); }
+.guide a:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+.guide .tree { cursor: zoom-in; }
+.guide p { max-width: 80ch; }
+.guide header .muted { margin-top: 4px; font-size: 14px; }
+.guide #crafting h3 { margin-top: 28px; font-size: 20px; }
+.craft-links { display: flex; flex-wrap: wrap; gap: 10px 24px; }
+.guide a[href="#white"] { color: var(--text); }
+.guide :is(#blue, a[href="#blue"]) { color: var(--magic); }
+.guide :is(#yellow, a[href="#yellow"]) { color: var(--rare); }
+.craft-steps { margin: 8px 0 12px; }
+.craft-steps > div {
+  display: grid;
+  grid-template-columns: 25% 1fr;
+  gap: 24px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+.craft-steps dt { font-weight: 600; }
+.craft-steps dd { max-width: 80ch; margin: 0; color: var(--muted); line-height: 1.6; }
+.guide .item { align-items: center; padding-top: 0; }
+.guide .stats { display: flex; justify-content: start; gap: 8px 24px; }
+@media (max-width: 640px) {
+  .guide h2 { font-size: 21px; line-height: 1.25; }
+  .craft-links { display: grid; grid-template-columns: repeat(2, 1fr); }
+  .craft-steps > div { grid-template-columns: 1fr; gap: 4px; }
+  .guide .stats { flex-direction: column; }
+  .guide .stat { display: flex; align-items: baseline; gap: 8px; }
+  .guide .stat b { min-width: 8ch; font-size: 16px; }
+}
+@media (max-width: 370px) {
+  .guide nav:first-child a:first-child { flex-basis: 100%; }
 }
