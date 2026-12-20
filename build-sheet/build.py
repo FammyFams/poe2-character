@@ -114,7 +114,8 @@ def navigation(me):
         selected = ' aria-current="page"' if me is character else ""
         links.append(f'<a href="{path}"{selected}>{esc(character["ascendancy"])} · {esc(character["name"])}</a>')
     archive = '<a href="#archive">Archive</a>' if me is DEADEYE else ""
-    return f"""<nav aria-label="Build sheet"><a href="../">Fammerman’s PoE2</a><a href="#gear">Gear</a><a href="#skills">Skills</a><a href="#tree">Tree</a>{archive}</nav>
+    guide = '<a href="titan-guide.html">Build guide</a>' if me is TITAN else ""
+    return f"""<nav aria-label="Build sheet"><a href="../">Fammerman’s PoE2</a><a href="#gear">Gear</a><a href="#skills">Skills</a><a href="#tree">Tree</a>{archive}{guide}</nav>
 <nav class="characters" aria-label="Characters">{''.join(links)}</nav>"""
 
 
