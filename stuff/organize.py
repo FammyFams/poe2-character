@@ -6,7 +6,8 @@ from pathlib import Path
 import time
 
 from game import Game, clipboard, occupied, header, check, screen, center
-from items import identify
+from items import identify, describe
+from stacking import apply_merge, consolidate, inventory
 from arrange import cells, schedule, switches, occupied_map
 
 OUT=Path(__file__).resolve().parent/'local'
@@ -16,11 +17,29 @@ def save(name,values):
     tmp.write_text(json.dumps(values,ensure_ascii=False,indent=1),encoding='utf8')
     tmp.replace(OUT/name)
 
+def scan_slots(game, tab):
+    # A tab label can appear before its contents. Require two matching grids.
+    previous = None
+    frame = game.panel(tab)
+    for _ in range(8):
+        check(header(frame) == tab, 'Wrong tab during scan')
+        try:
+            slots = [p for p in range(144*tab, 144*(tab+1)) if occupied(frame,p)]
+        except RuntimeError:
+            previous = None
+        else:
+            if previous == slots:
+                return slots
+            previous = slots
+        time.sleep(.13)
+        frame = game.panel()
+    raise RuntimeError('Unstable grid on tab %d' % (tab+1))
+
+
 def scan(game,name='scan.json'):
     cells={}
     for tab in range(4):
-        frame=game.panel(tab)
-        slots=[i for i in range(144*tab,144*(tab+1)) if occupied(frame,i)]
+        slots = scan_slots(game, tab)
         print('Stuff',tab+1,'-',len(slots),'occupied cells',flush=True)
         for i,pos in enumerate(slots):
             if i and i%30==0:
@@ -63,6 +82,71 @@ def verify_board(frame,tab,board):
     for p in range(144*tab,144*(tab+1)):
         check(occupied(frame,p)==(p in board),'Unexpected contents at '+address(p))
 
+
+def merge_stacks(game, data, moves, result):
+    """Verify both ends before pickup and read back both counts after placement."""
+    board = dict(data)
+
+    def inspect(pos):
+        verify_board(game.panel(pos // 144), pos // 144, board)
+        check(game.read(pos) == board[pos], 'Stack changed at ' + address(pos))
+
+    for index, move in enumerate(moves, 1):
+        s, d = move.source, move.dest
+        a, b = s // 144, d // 144
+        print('Merge %d/%d  %s -> %s  %d units' %
+              (index, len(moves), address(s), address(d), move.amount), flush=True)
+        inspect(d)
+        inspect(s)
+        updated = dict(board)
+        apply_merge(updated, move)
+        game.carry = True
+        game.click(center(s))
+        del board[s]
+        verify_board(game.panel(), a, board)
+        if a != b:
+            verify_board(game.panel(b), b, board)
+        game.click(center(d))
+        # When a stack overflows, return the remainder to its original cell.
+        # Some clients may already have returned it. Never click a filled cell.
+        frame = game.panel()
+        if move.left:
+            if a != b:
+                verify_board(frame, b, board)
+                frame = game.panel(a)
+            check(header(frame) == a, 'Unexpected tab after combining')
+            if not occupied(frame, s):
+                verify_board(frame, a, board)
+                game.click(center(s))
+                frame = game.panel()
+            verify_board(frame, a, updated)
+        else:
+            verify_board(frame, b, updated)
+        board = updated
+        if move.left:
+            inspect(s)
+        inspect(d)
+        if a != b and not move.left:
+            verify_board(game.panel(a), a, board)
+        game.carry = False
+        with (OUT/'progress.txt').open('a', encoding='utf-8') as log:
+            log.write('Merge %s -> %s (%d units, %d left, %d combined)\n' %
+                      (address(s), address(d), move.amount, move.left, move.total))
+    check(board == result, 'Unexpected stack results')
+
+
+def preview_merges(data):
+    merged, merges = consolidate(data)
+    summary_rows = []
+    for move in merges:
+        name = describe(data[move.source])[1]
+        summary_rows.append(dict(item=name, source=address(move.source),
+                                 destination=address(move.dest), transferred=move.amount,
+                                 source_left=move.left, destination_total=move.total))
+    save('merges.json', summary_rows)
+    print(len(merges), 'merges;', len(data)-len(merged), 'cells freed.')
+    return merged, merges
+
 def execute(game,items,steps):
     board=occupied_map(items,{i:i for i in items})
     active_tab=None
@@ -100,10 +184,11 @@ def expected(items,targets):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('mode',choices=['scan','plan','sort'],nargs='?',default='plan')
+    parser.add_argument('mode',choices=['scan','plan','stack','sort'],nargs='?',default='plan')
     mode=parser.parse_args().mode
     if mode=='plan':
-        prepare(load_scan(),0)
+        merged, _ = preview_merges(load_scan())
+        prepare(merged,0)
         return
     print('PoE2 automation risks account penalties. Open Stuff 1 2 3 4, empty cursor, clear search.')
     print('Mouse and Ctrl+C in 5 seconds. Hold F12 or move mouse to stop.',flush=True)
@@ -113,14 +198,24 @@ def main():
         with clipboard():
             game.enter()
             data=scan(game)
-            items,targets,steps=prepare(data,game.original)
-            if mode=='sort' and steps:
-                (OUT/'progress.txt').write_text('',encoding='utf-8')
-                execute(game,items,steps)
+            merged, merges = preview_merges(data)
+            steps = []
+            if mode != 'stack':
+                items, targets, steps = prepare(merged, game.original)
+            if mode in ('stack','sort') and (merges or steps):
+                (OUT/'progress.txt').write_text('', encoding='utf-8')
+                merge_stacks(game, data, merges, merged)
+                wanted = merged
+                if steps:
+                    execute(game, items, steps)
+                    wanted = expected(items, targets)
                 print('Verifying contents of all four tabs...')
-                after=scan(game,'after.json')
-                check(after==expected(items,targets),'Final item text differs. Review before rerunning.')
-                print('Verified all items in their target slots.')
+                after = scan(game, 'after.json')
+                check(inventory(after) == inventory(data), 'Item totals differ. Review the scans.')
+                check(after == wanted, 'Final item text differs. Review before rerunning.')
+                print('Verified all quantities and item positions.')
+            elif mode in ('stack','sort'):
+                print('Nothing to change.')
     finally:
         game.finish()
 
