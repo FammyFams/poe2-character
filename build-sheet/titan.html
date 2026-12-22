@@ -15,17 +15,17 @@
   <img class="portrait" src="titan/portrait.png" alt="Titan portrait">
   <div>
     <h1>urmomsixsevendabdab</h1>
-    <div class="sub">Level 76 Titan · Endgame / Canal Hideout · <span class="bolt">Sunder &amp; Earthshatter</span></div>
-    <div class="sub">Captured 2026-12-19 12:51 Pacific</div>
-    <div class="stats"><div class="stat"><b>1636</b><span>Life</span></div><div class="stat"><b>56</b><span>Energy shield</span></div><div class="stat"><b>711</b><span>Mana</span></div><div class="stat"><b>150</b><span>Strength</span></div><div class="stat"><b>42</b><span>Dexterity</span></div><div class="stat"><b>69</b><span>Intelligence</span></div><div class="stat"><b>76%</b><span>Armour</span></div><div class="stat"><b>3%</b><span>Evasion</span></div><div class="stat"><b>33%</b><span>Block</span></div><div class="stat"><b>51%</b><span>Item rarity</span></div><div class="stat"><b>30 / 60</b><span>Spirit used</span></div></div>
+    <div class="sub">Level 90 Titan · Endgame / Canal Hideout · <span class="bolt">Sunder &amp; Earthshatter</span></div>
+    <div class="sub">Captured 2026-12-21 17:51 Pacific</div>
+    <div class="stats"><div class="stat"><b>2349</b><span>Life</span></div><div class="stat"><b>0</b><span>Energy shield</span></div><div class="stat"><b>673</b><span>Mana</span></div><div class="stat"><b>208</b><span>Strength</span></div><div class="stat"><b>42</b><span>Dexterity</span></div><div class="stat"><b>69</b><span>Intelligence</span></div><div class="stat"><b>78%</b><span>Armour</span></div><div class="stat"><b>0%</b><span>Evasion</span></div><div class="stat"><b>41%</b><span>Block</span></div><div class="stat"><b>54%</b><span>Item rarity</span></div><div class="stat"><b>90 / 100</b><span>Spirit used</span></div></div>
   </div>
 </header>
 <h2>Resistances</h2>
 <div class="card"><div class="res" id="res"></div></div>
-<p class="muted small">Fire reaches 111% before the cap. Cold needs 3 more points and lightning needs 2 to reach 75%.</p>
-<p><b>Recent deaths</b> · 8 on December 19 by 12:51 PM Pacific, including two in Forge and one in Mausoleum since noon.</p>
+<p class="muted small">Fire needs 11 more points to reach 75%. Cold is exactly at the cap. Lightning is 89% before the cap.</p>
+<p><b>Recent deaths</b> · One on December 21 by 5:51 PM Pacific, in Seepage at 2:10 AM.</p>
 <script>
-  const RES = [["Fire", 75], ["Cold", 72], ["Lightning", 73], ["Chaos", 49]], CAP = 75, LO = -25, HI = 100;
+  const RES = [["Fire", 64], ["Cold", 75], ["Lightning", 75], ["Chaos", 49]], CAP = 75, LO = -25, HI = 100;
   const COL = {Fire: "#ff8a4c", Cold: "#7fc8ff", Lightning: "#49d9ff", Chaos: "#c47cff"};
   const pos = v => ((v - LO) / (HI - LO)) * 100;
   const box = document.getElementById("res");
@@ -49,72 +49,76 @@
 </script>
 
 <section id="gear"><h2>Gear</h2>
-<p class="muted small">Weapon set I · Gale Blow and Chernobog’s Pillar. Item rolls include socketed runes.</p>
-<div class="gear"><div class="item rare"><img class="ic lg" src="titan/gear-weapon.png" alt=""><div>
-    <div class="slotname">Weapon</div><h3>Gale Blow</h3><div class="base">Flanged Mace · rare</div>
-    <ul><li class="">Quality: +20%</li><li class="key">Physical Damage: 217-356</li><li class="">Fire Damage: 10-14</li><li class="">Critical Hit Chance: 5.00%</li><li class="">Attacks per Second: 1.45</li><li class="">18% increased Physical Damage (rune)</li><li class="">152% increased Physical Damage</li><li class="">Adds 10 to 14 Fire Damage</li><li class="">Adds 19 to 38 Physical Damage</li><li class="">Gain 7 Life per enemy killed</li><li class="">Causes 45% increased Stun Buildup</li><li class="">Leeches 5.07% of Physical Damage as Mana</li></ul>
+<p class="muted small">Weapon set I · Phoenix Smasher and Chernobog&#x27;s Pillar. Item rolls include socketed runes.</p>
+<div class="gear"><div class="item rare"><img class="ic lg" src="titan/gear-phoenix-smasher.png" alt=""><div>
+    <div class="slotname">Weapon</div><h3>Phoenix Smasher</h3><div class="base">Marauding Mace · rare</div>
+    <ul><li class="">Quality: +20%</li><li class="key">Physical Damage: 267-475</li><li class="">Critical Hit Chance: 5.00%</li><li class="">Attacks per Second: 1.53</li><li class="">18% increased Physical Damage (rune)</li><li class="">Breaks 246 Armour on Hit</li><li class="">Adds 31 to 61 Physical Damage</li><li class="">138% increased Physical Damage</li><li class="">15% reduced Attack Speed</li><li class="">37% increased Physical Damage</li><li class="">+92 to Accuracy Rating</li><li class="">+25% to Critical Damage Bonus</li><li class="">Causes 74% increased Stun Buildup</li><li class="">24% increased Attack Speed</li><li class="">Fractured Item</li></ul>
     </div></div><div class="item unique"><img class="ic lg" src="titan/gear-quiver.png" alt=""><div>
     <div class="slotname">Shield</div><h3>Chernobog&#x27;s Pillar</h3><div class="base">Blacksteel Tower Shield · unique</div>
     <ul><li class="">Quality: +20%</li><li class="">Block chance: 26%</li><li class="">Armour: 548</li><li class="key">+13% to Chaos Resistance (rune)</li><li class="">Grants Skill: Raise Shield</li><li class="">138% increased Armour</li><li class="key">Gain 1% of damage as Fire damage per 1% Chance to Block</li><li class="key">+35% to Fire Resistance</li><li class="key">+23% to Chaos Resistance</li><li class="">+189 to Stun Threshold</li></ul>
     </div></div><div class="item rare"><img class="ic lg" src="titan/gear-helmet.png" alt=""><div>
     <div class="slotname">Helmet</div><h3>Entropy Halo</h3><div class="base">Guardian Greathelm · rare</div>
-    <ul><li class="">Armour: 892</li><li class="key">+14% to Fire Resistance (rune)</li><li class="key">16% increased Rarity of Items found</li><li class="">97% increased Armour</li><li class="">+147 to Armour</li><li class="key">+21% to Cold Resistance</li><li class="key">+29% to Fire Resistance</li><li class="">+30 to Intelligence</li></ul>
+    <ul><li class="">Quality: +20%</li><li class="">Armour: 1169</li><li class="">18% increased Armour, Evasion and Energy Shield (rune)</li><li class="key">16% increased Rarity of Items found</li><li class="">97% increased Armour</li><li class="">+147 to Armour</li><li class="key">+21% to Cold Resistance</li><li class="key">+29% to Fire Resistance</li><li class="">+30 to Intelligence</li></ul>
     </div></div><div class="item rare"><img class="ic lg" src="titan/gear-body.png" alt=""><div>
     <div class="slotname">Body Armour</div><h3>Eagle Pelt</h3><div class="base">Glorious Plate · rare</div>
     <ul><li class="">Quality: +20%</li><li class="">Armour: 1589</li><li class="">18% increased Armour, Evasion and Energy Shield (rune)</li><li class="key">+13% to Chaos Resistance (rune)</li><li class="">Skills generate 4 Glory when you Warcry</li><li class="">68% increased Armour</li><li class="key">+157 to maximum Life</li><li class="">+245 to Armour</li><li class="key">+34% to Lightning Resistance</li><li class="">30% reduced Attribute Requirements</li><li class="key">+26% to Cold Resistance</li></ul>
     </div></div><div class="item rare"><img class="ic lg" src="titan/gear-amulet.png" alt=""><div>
-    <div class="slotname">Amulet</div><h3>Fate Rosary</h3><div class="base">Pearlescent Amulet · rare</div>
-    <ul><li class="key">+9% to all Elemental Resistances</li><li class="">50% increased Armour</li><li class="">+56 to maximum Energy Shield</li><li class="">34% increased Evasion Rating</li><li class="key">15% increased Rarity of Items found</li><li class="">2.8 Life Regeneration per second</li><li class="">+2 to Level of all Minion Skills</li></ul>
-    </div></div><div class="item rare"><img class="ic lg" src="titan/gear-ring-left.png" alt=""><div>
+    <div class="slotname">Amulet</div><h3>Havoc Heart</h3><div class="base">Crimson Amulet · rare</div>
+    <ul><li class="key">Allocates Honed Blade</li><li class="">2.3 Life Regeneration per second</li><li class="key">+61 to maximum Life</li><li class="key">12% increased Rarity of Items found</li><li class="">+139 to Accuracy Rating</li><li class="key">+2 to Level of all Melee Skills</li><li class="key">+6% to all Elemental Resistances</li><li class="">11% of Damage taken Recouped as Mana</li></ul>
+    <div class="wiki"><span><a class="wl" href="https://www.poe2wiki.net/wiki/Crimson_Amulet">Wiki</a></span> Implicit: (2-4) Life Regeneration per second</div></div></div><div class="item rare"><img class="ic lg" src="titan/gear-ring-left.png" alt=""><div>
     <div class="slotname">Ring (left)</div><h3>Beast Gyre</h3><div class="base">Sapphire Ring · rare</div>
-    <ul><li class="key">+23% to Cold Resistance</li><li class="key">8% increased Rarity of Items found</li><li class="key">+109 to maximum Life</li><li class="">+31 to maximum Mana</li><li class="">Gain 18 Mana per enemy killed</li><li class="">+27 to Intelligence</li><li class="">Leech 7.63% of Physical Attack Damage as Life</li></ul>
+    <ul><li class="key">+23% to Cold Resistance</li><li class="key">8% increased Rarity of Items found</li><li class="key">+109 to maximum Life</li><li class="">+31 to maximum Mana</li><li class="">Gain 18 Mana per enemy killed</li><li class="">+27 to Intelligence</li><li class="key">Leech 7.63% of Physical Attack Damage as Life</li></ul>
     </div></div><div class="item rare"><img class="ic lg" src="titan/gear-ring-right.png" alt=""><div>
-    <div class="slotname">Ring (right)</div><h3>Victory Coil</h3><div class="base">Topaz Ring · rare</div>
-    <ul><li class="key">+27% to Lightning Resistance</li><li class="">Adds 4 to 9 Physical Damage to Attacks</li><li class="">14% increased Chaos Damage</li><li class="">+106 to Accuracy Rating</li><li class="">21% increased Mana Regeneration Rate</li><li class="key">12% increased Rarity of Items found</li><li class="key">+6% to Cold Resistance</li></ul>
+    <div class="slotname">Ring (right)</div><h3>Blight Spiral</h3><div class="base">Sapphire Ring · rare</div>
+    <ul><li class="key">+30% to Cold Resistance</li><li class="key">+40 to maximum Life</li><li class="key">18% increased Rarity of Items found</li><li class="key">Adds 15 to 20 Physical Damage to Attacks</li><li class="key">+37% to Lightning Resistance</li><li class="">+17 to Strength</li><li class="">Gain 29 Life per enemy killed</li></ul>
     </div></div><div class="item rare"><img class="ic lg" src="titan/gear-gloves.png" alt=""><div>
-    <div class="slotname">Gloves</div><h3>Foe Paw</h3><div class="base">Ornate Gauntlets · rare</div>
-    <ul><li class="">Armour: 152</li><li class="">Evasion Rating: 135</li><li class="key">+18% to Cold Resistance (rune)</li><li class="">+68 to Armour</li><li class="">+58 to Evasion Rating</li><li class="">Adds 2 to 7 Physical Damage to Attacks</li><li class="">+92 to maximum Mana</li><li class="key">+12% to Fire Resistance</li><li class="key">+20% to Lightning Resistance</li><li class="key">12% increased Attack Speed</li></ul>
+    <div class="slotname">Gloves</div><h3>Agony Vise</h3><div class="base">Vaal Mitts · rare</div>
+    <ul><li class="">Quality: +20%</li><li class="">Armour: 400</li><li class="key">+154 to maximum Life</li><li class="key">Adds 7 to 13 Physical Damage to Attacks</li><li class="">86% increased Armour</li><li class="">Gain 5 Life per Enemy Hit with Attacks</li><li class="key">Leech 9.89% of Physical Attack Damage as Life</li><li class="key">+29% to Lightning Resistance</li></ul>
     </div></div><div class="item rare"><img class="ic lg" src="titan/gear-boots.png" alt=""><div>
     <div class="slotname">Boots</div><h3>Corruption March</h3><div class="base">Totemic Greaves · rare</div>
-    <ul><li class="">Armour: 389</li><li class="key">+18% to Fire Resistance (rune)</li><li class="key">30% increased Movement Speed</li><li class="">63% increased Armour</li><li class="">6% increased Armour</li><li class="">+12 to Stun Threshold</li><li class="">48% reduced Freeze Duration on you</li><li class="key">+19% to Cold Resistance</li><li class="">30% reduced Attribute Requirements</li></ul>
+    <ul><li class="">Quality: +20%</li><li class="">Armour: 516</li><li class="">18% increased Armour, Evasion and Energy Shield (rune)</li><li class="key">30% increased Movement Speed</li><li class="">63% increased Armour</li><li class="">6% increased Armour</li><li class="">+12 to Stun Threshold</li><li class="">48% reduced Freeze Duration on you</li><li class="key">+19% to Cold Resistance</li><li class="">30% reduced Attribute Requirements</li></ul>
     </div></div><div class="item rare"><img class="ic lg" src="titan/gear-belt.png" alt=""><div>
     <div class="slotname">Belt</div><h3>Pandemonium Harness</h3><div class="base">Wide Belt · rare</div>
     <ul><li class="">27% increased Flask Charges gained</li><li class="">Has 2 Charm Slots</li><li class="">+82 to maximum Mana</li><li class="key">+122 to maximum Life</li><li class="">69 to 107 Physical Thorns damage</li><li class="key">+33% to Lightning Resistance</li><li class="key">+39% to Fire Resistance</li><li class="">28.6 Life Regeneration per second</li></ul>
     </div></div><div class="item magic"><img class="ic lg" src="titan/gear-life-flask.png" alt=""><div>
-    <div class="slotname">Life Flask</div><h3>Abundant Gargantuan Life Flask of the Apprentice</h3><div class="base">Life Flask · magic</div>
-    <ul><li class="">Quality: +10%</li><li class="">Recovers 1226 Life over 5 Seconds</li><li class="">Consumes 8 of 75 Charges on use</li><li class="">57% increased Amount Recovered</li><li class="">16% reduced Charges per use</li></ul>
+    <div class="slotname">Life Flask</div><h3>Simmering Ultimate Life Flask of the Medic</h3><div class="base">Life Flask · magic</div>
+    <ul><li class="">Quality: +20%</li><li class="">Recovers 1104 Life over 3 Seconds</li><li class="">Consumes 10 of 75 Charges on use</li><li class="">20% of Recovery applied Instantly</li><li class="">23% Chance to gain a charge when you kill an enemy</li></ul>
     </div></div><div class="item magic"><img class="ic lg" src="titan/gear-mana-flask.png" alt=""><div>
     <div class="slotname">Mana Flask</div><h3>Compact Gargantuan Mana Flask of the Endless</h3><div class="base">Mana Flask · magic</div>
     <ul><li class="">Quality: +17%</li><li class="">Recovers 325 Mana over 2 Seconds</li><li class="">Consumes 10 of 75 Charges on use</li><li class="">50% increased Amount Recovered</li><li class="">46% increased Charges gained</li></ul>
-    </div></div><div class="item normal"><img class="ic lg" src="titan/gear-charm-1.png" alt=""><div>
-    <div class="slotname">Charm 1</div><h3>Sapphire Charm</h3><div class="base">Charm · normal</div>
-    <ul><li class="">Lasts 4 Seconds</li><li class="">Consumes 20 of 40 Charges on use</li><li class="key">+25% to Cold Resistance</li><li class="">Used when you take Cold damage from a Hit</li></ul>
+    </div></div><div class="item magic"><img class="ic lg" src="titan/gear-charm-1.png" alt=""><div>
+    <div class="slotname">Charm 1</div><h3>Investigator&#x27;s Sapphire Charm of the Foliage</h3><div class="base">Charm · magic</div>
+    <ul><li class="">Lasts 4.60 Seconds</li><li class="">Consumes 20 of 40 Charges on use</li><li class="key">+25% to Cold Resistance</li><li class="">Used when you take Cold damage from a Hit</li><li class="">16% increased Duration</li><li class="">Gains 0.15 Charges per Second</li></ul>
     </div></div><div class="item magic"><img class="ic lg" src="titan/gear-charm-2.png" alt=""><div>
     <div class="slotname">Charm 2</div><h3>Tidebound Thawing Charm of the Apprentice</h3><div class="base">Charm · magic</div>
     <ul><li class="">Lasts 3 Seconds</li><li class="">Consumes 33 of 40 Charges on use</li><li class="">Grants Immunity to Freeze</li><li class="">Used when you become Frozen</li><li class="">Recover 83 Mana when Used</li><li class="">17% reduced Charges per use</li></ul>
+    </div></div><div class="item magic"><img class="ic lg" src="titan/gear-charm-3.png" alt=""><div>
+    <div class="slotname">Charm 3</div><h3>Investigator&#x27;s Silver Charm of the Apprentice</h3><div class="base">Charm · magic</div>
+    <ul><li class="">Lasts 3.50 Seconds</li><li class="">Consumes 17 of 40 Charges on use</li><li class="">Your speed is unaffected by Slows</li><li class="">Used when you are affected by a Slow</li><li class="">16% increased Duration</li><li class="">15% reduced Charges per use</li></ul>
     </div></div></div></section>
 <section id="skills">
 <h2>Skills and sockets</h2>
-<p>Support capacity used · Str 11/30 · Dex 5/8 · Int 5/13</p>
+<p>Support capacity used · Str 12/41 · Dex 6/8 · Int 5/13</p>
 <div class="skill-list"><table>
 <thead><tr><th>Skill</th><th>Key</th><th>Set</th><th>Level</th><th>Filled</th><th>In hideout</th></tr></thead>
 <tbody><tr><th scope="row">Sunder</th><td>LMB</td>
-<td>I</td><td>16</td><td>4/4</td><td>14,798 damage</td></tr><tr><th scope="row">Earthshatter</th><td>E</td>
-<td>I</td><td>17</td><td>4/4</td><td>5,187 DPS</td></tr><tr><th scope="row">Molten Forge</th><td>MMB</td>
-<td>I</td><td>17</td><td>2/2</td><td>6,682 DPS</td></tr><tr><th scope="row">Infernal Cry</th><td>R</td>
+<td>I</td><td>20</td><td>4/5</td><td>31,845 damage</td></tr><tr><th scope="row">Earthshatter</th><td>E</td>
+<td>I</td><td>22</td><td>5/5</td><td>11,879 DPS</td></tr><tr><th scope="row">Molten Forge</th><td>MMB</td>
+<td>I</td><td>20</td><td>2/2</td><td>12,639 DPS</td></tr><tr><th scope="row">Infernal Cry</th><td>R</td>
 <td>I</td><td>17</td><td>3/3</td><td>–</td></tr><tr><th scope="row">Raise Shield</th><td>Q</td>
-<td>I</td><td>17</td><td>0/4</td><td>4,445 damage</td></tr><tr><th scope="row">Herald of Ash</th><td>–</td>
-<td>I</td><td>13</td><td>4/4</td><td>22 damage</td></tr><tr><th scope="row">Magma Barrier</th><td>–</td>
-<td>I</td><td>6</td><td>0/2</td><td>–</td></tr><tr><th scope="row">Mace Strike</th><td>–</td>
-<td>I</td><td>17</td><td>0/4</td><td>10,394 DPS</td></tr><tr><th scope="row">Shroud</th><td>RMB</td>
-<td>II</td><td>8</td><td>3/3</td><td>49 damage</td></tr><tr><th scope="row">Dagger Stab</th><td>–</td>
-<td>II</td><td>17</td><td>1/4</td><td>610 DPS</td></tr></tbody></table></div>
+<td>I</td><td>22</td><td>0/5</td><td>6,154 damage</td></tr><tr><th scope="row">Herald of Ash</th><td>–</td>
+<td>I</td><td>19</td><td>4/4</td><td>64 damage</td></tr><tr><th scope="row">Magma Barrier</th><td>–</td>
+<td>I</td><td>19</td><td>0/2</td><td>–</td></tr><tr><th scope="row">Time of Need</th><td>–</td>
+<td>I</td><td>17</td><td>1/2</td><td>–</td></tr><tr><th scope="row">Mace Strike</th><td>–</td>
+<td>I</td><td>22</td><td>0/5</td><td>20,740 DPS</td></tr><tr><th scope="row">Shroud</th><td>RMB</td>
+<td>II</td><td>10</td><td>3/3</td><td>298 damage</td></tr><tr><th scope="row">Dagger Stab</th><td>–</td>
+<td>II</td><td>22</td><td>1/5</td><td>4,270 DPS</td></tr></tbody></table></div>
 <p class="muted small">Filled sockets count support gems. Open a panel to see each gem.</p>
-<div class="panels"><a href="titan/gems-1.jpg"><img loading="lazy" src="titan/gems-1.jpg" alt="Mace Strike, Dagger Stab, Raise Shield and Sunder"></a><a href="titan/gems-2.jpg"><img loading="lazy" src="titan/gems-2.jpg" alt="Shroud, Earthshatter and Infernal Cry"></a><a href="titan/gems-3.jpg"><img loading="lazy" src="titan/gems-3.jpg" alt="Herald of Ash, Molten Forge and Magma Barrier"></a></div></section>
-<h2 id="tree">Level 76 passive tree</h2>
+<div class="panels"><a href="titan/gems-1.jpg"><img loading="lazy" src="titan/gems-1.jpg" alt="Mace Strike, Dagger Stab, Raise Shield and Sunder"></a><a href="titan/gems-2.jpg"><img loading="lazy" src="titan/gems-2.jpg" alt="Shroud, Earthshatter and Infernal Cry"></a><a href="titan/gems-3.jpg"><img loading="lazy" src="titan/gems-3.jpg" alt="Herald of Ash, Molten Forge, Magma Barrier and Time of Need"></a></div></section>
+<h2 id="tree">Level 90 passive tree</h2>
 <p class="muted small">No unspent passive or ascendancy points. The black area covers game chat.</p>
-<a href="titan/passives-zoomed.jpg"><img class="tree" src="titan/passives-zoomed.jpg" loading="lazy" alt="Titan passive tree and ascendancy with allocated paths in gold"></a>
-<footer>Captured in Path of Exile 2 on 2026-12-19 12:51 Pacific. Game by Grinding Gear Games.</footer>
+<a href="titan/passives-90.jpg"><img class="tree" src="titan/passives-90.jpg" loading="lazy" alt="Titan passive tree and ascendancy with allocated paths in gold"></a>
+<footer>Captured in Path of Exile 2 on 2026-12-21 17:51 Pacific. Game by Grinding Gear Games.</footer>
 </div>
 </body>
 </html>

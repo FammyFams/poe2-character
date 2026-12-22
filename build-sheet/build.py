@@ -256,8 +256,11 @@ def gear_section(me):
     <div class="slotname">{esc(g['slot'])}</div><h3>{esc(g['name'])}</h3><div class="base">{base_line}</div>
     <ul>{rolls}</ul>
     {f'<div class="wiki"><span>{wiki_link(w["page"], "Wiki")}</span> ' + '<br>'.join(wiki) + '</div>' if (wiki and w.get("page")) else ''}</div></div>""")
-    note = ("Weapon set I · Gale Blow and Chernobog’s Pillar. Item rolls include socketed runes."
-            if me is TITAN else "Coloured lines show your rolls. Grey text gives the wiki data for the item or its base type.")
+    if me is TITAN:
+        equipped = {g["slot"]: esc(g["name"]) for g in me["gear"]}
+        note = f'Weapon set I · {equipped["Weapon"]} and {equipped["Shield"]}. Item rolls include socketed runes.'
+    else:
+        note = "Coloured lines show your rolls. Grey text gives the wiki data for the item or its base type."
     return f'<h2>Gear</h2>\n<p class="muted small">{note}</p>\n<div class="gear">{"".join(cards)}</div>'
 
 
@@ -309,8 +312,9 @@ def titan_sections(me):
     for s in me["skills"]:
         rows.append(f"""<tr><th scope="row">{esc(s['skill'])}</th><td>{esc(s['key'] or '–')}</td>
 <td>{esc(s['weapon_set'])}</td><td>{s['level']}</td><td>{esc(s['supports'])}</td><td>{esc(s['metric'] or '–')}</td></tr>""")
+    tree = esc(me["passives"]["image"])
     labels = ["Mace Strike, Dagger Stab, Raise Shield and Sunder",
-              "Shroud, Earthshatter and Infernal Cry", "Herald of Ash, Molten Forge and Magma Barrier"]
+              "Shroud, Earthshatter and Infernal Cry", "Herald of Ash, Molten Forge, Magma Barrier and Time of Need"]
     panels = ''.join(f'<a href="titan/gems-{i}.jpg"><img loading="lazy" src="titan/gems-{i}.jpg" alt="{label}"></a>'
                      for i, label in enumerate(labels, 1))
     return f"""<section id="skills">
@@ -323,7 +327,7 @@ def titan_sections(me):
 <div class="panels">{panels}</div></section>
 <h2 id="tree">Level {me['level']} passive tree</h2>
 <p class="muted small">No unspent passive or ascendancy points. The black area covers game chat.</p>
-<a href="titan/passives-zoomed.jpg"><img class="tree" src="titan/passives-zoomed.jpg" loading="lazy" alt="Titan passive tree and ascendancy with allocated paths in gold"></a>
+<a href="{tree}"><img class="tree" src="{tree}" loading="lazy" alt="Titan passive tree and ascendancy with allocated paths in gold"></a>
 <footer>Captured in Path of Exile 2 on {esc(me['captured'])} Pacific. Game by Grinding Gear Games.</footer>"""
 
 
