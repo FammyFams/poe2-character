@@ -15,17 +15,17 @@
   <img class="portrait" src="stormweaver/portrait.png" alt="Stormweaver portrait">
   <div>
     <h1>sorcsrocsroc</h1>
-    <div class="sub">Level 63 Stormweaver · Endgame / Canal Hideout · <span class="bolt">Ice Nova &amp; Snap</span></div>
-    <div class="sub">Captured 2026-12-28 00:02 Pacific</div>
-    <div class="stats"><div class="stat"><b>1104</b><span>Life</span></div><div class="stat"><b>102</b><span>Energy shield</span></div><div class="stat"><b>908</b><span>Mana</span></div><div class="stat"><b>34</b><span>Strength</span></div><div class="stat"><b>72</b><span>Dexterity</span></div><div class="stat"><b>184</b><span>Intelligence</span></div><div class="stat"><b>3%</b><span>Armour</span></div><div class="stat"><b>2%</b><span>Evasion</span></div><div class="stat"><b>0%</b><span>Block</span></div><div class="stat"><b>30%</b><span>Item rarity</span></div><div class="stat"><b>160 / 233</b><span>Spirit used</span></div></div>
+    <div class="sub">Level 75 Stormweaver · Endgame / Canal Hideout · <span class="bolt">Ice Nova &amp; Snap</span></div>
+    <div class="sub">Captured 2026-12-28 03:13 Pacific</div>
+    <div class="stats"><div class="stat"><b>1304</b><span>Life</span></div><div class="stat"><b>0</b><span>Energy shield</span></div><div class="stat"><b>2713</b><span>Mana</span></div><div class="stat"><b>18</b><span>Strength</span></div><div class="stat"><b>54</b><span>Dexterity</span></div><div class="stat"><b>222</b><span>Intelligence</span></div><div class="stat"><b>0%</b><span>Armour</span></div><div class="stat"><b>0%</b><span>Evasion</span></div><div class="stat"><b>0%</b><span>Block</span></div><div class="stat"><b>0%</b><span>Item rarity</span></div><div class="stat"><b>160 / 170</b><span>Spirit used</span></div></div>
   </div>
 </header>
 <h2>Resistances</h2>
 <div class="card"><div class="res" id="res"></div></div>
-<p class="muted small">To reach 75%, fire needs 67 more points, cold needs 80 and lightning needs 78.</p>
-<p><b>Recent deaths</b> · 56 on December 27. The last was in The Cisterns at 11:29 PM Pacific.</p>
+<p class="muted small">Before the cap, fire is 88%, cold is 93% and lightning is 85%. Chaos needs 62 more points to reach 75%. All damage is taken from mana before life.</p>
+<p><b>Recent deaths</b> · 18 on December 28 by 3:13 AM Pacific. The last was at 2:52 AM.</p>
 <script>
-  const RES = [["Fire", 8], ["Cold", -5], ["Lightning", -3], ["Chaos", 12]], CAP = 75, LO = -25, HI = 100;
+  const RES = [["Fire", 75], ["Cold", 75], ["Lightning", 75], ["Chaos", 13]], CAP = 75, LO = -25, HI = 100;
   const COL = {Fire: "#ff8a4c", Cold: "#7fc8ff", Lightning: "#49d9ff", Chaos: "#c47cff"};
   const pos = v => ((v - LO) / (HI - LO)) * 100;
   const box = document.getElementById("res");
@@ -49,69 +49,70 @@
 </script>
 
 <section id="gear"><h2>Gear</h2>
-<p class="muted small">Weapon set I · Rune Bane, a two-handed staff. Item rolls include socketed runes.</p>
+<p class="muted small">Weapon set I · Vortex Spire, a two-handed staff. Item rolls include socketed runes.</p>
 <div class="gear"><div class="item rare"><img class="ic lg" src="stormweaver/gear-weapon.png" alt=""><div>
-    <div class="slotname">Weapon</div><h3>Rune Bane</h3><div class="base">Paralysing Staff · rare</div>
-    <ul><li class="">Quality: +20%</li><li class="key">50% increased Spell Damage (rune)</li><li class="key">+1 to Level of all Spell Skills (rune)</li><li class="">Grants Skill: Level 14 Enervating Nova (Max Level 18)</li><li class="key">86% more Spell Damage</li><li class="key">Gain 54% of Damage as Extra Cold Damage</li><li class="key">+3 to Level of all Spell Skills</li><li class="">Gain 30 Mana per enemy killed</li><li class="">+24 to Intelligence</li><li class="">76% increased chance to Shock</li></ul>
+    <div class="slotname">Weapon</div><h3>Vortex Spire</h3><div class="base">Gelid Staff · rare</div>
+    <ul><li class="">Quality: +6%</li><li class="">Can have 1 additional Crafted Modifier (rune)</li><li class="key">+1 to Level of all Spell Skills (rune)</li><li class="">Grants Skill: Level 17 Freezing Shards (Max Level 18)</li><li class="key">+5 to Level of all Cold Spell Skills</li><li class="key">Gain 35% of Damage as Extra Fire Damage</li><li class="key">78% more Spell Damage</li><li class="key">86% increased Mana Regeneration Rate</li><li class="">Gain 52 Life per enemy killed</li><li class="key">Gain 14% of Elemental Damage as Extra Cold Damage</li><li class="key">35% increased Cast Speed</li><li class="">Sanctified</li><li class="">Fractured Item</li></ul>
     </div></div><div class="item rare"><img class="ic lg" src="stormweaver/gear-helmet.png" alt=""><div>
-    <div class="slotname">Helmet</div><h3>Pain Corona</h3><div class="base">Vermeil Circlet · rare</div>
-    <ul><li class="">Energy Shield: 103</li><li class="">21% increased Energy Shield</li><li class="key">+20 to maximum Mana</li><li class="key">+123 to maximum Mana</li><li class="">30% increased Energy Shield</li><li class="key">+32 to maximum Life</li><li class="">16% increased Energy Shield Recharge Rate</li><li class="key">+20% to Lightning Resistance</li><li class="key">13% increased Rarity of Items found</li></ul>
-    </div></div><div class="item unique"><img class="ic lg" src="stormweaver/gear-body.png" alt=""><div>
-    <div class="slotname">Body Armour</div><h3>Enfolding Dawn</h3><div class="base">Pilgrim Vestments · unique</div>
-    <ul><li class="">Armour: 42</li><li class="">Energy Shield: 27</li><li class="key">+18% to Fire Resistance (rune)</li><li class="key">+18% to Cold Resistance (rune)</li><li class="">68% increased Armour and Energy Shield</li><li class="key">+100 to Spirit</li><li class="key">+19% to all Elemental Resistances</li><li class="">Gain no inherent bonus from Intelligence</li></ul>
-    <div class="wiki"><span><a class="wl" href="https://www.poe2wiki.net/wiki/Enfolding_Dawn">Wiki</a></span> Base: Pilgrim Vestments (25 armour; 16 energy shield)<br>(50-100)% increased Armour and Energy Shield<br>+100 to Spirit<br>+(5-15)% to all Elemental Resistances<br>Gain no inherent bonus from Intelligence</div></div></div><div class="item rare"><img class="ic lg" src="stormweaver/gear-amulet.png" alt=""><div>
+    <div class="slotname">Helmet</div><h3>Phoenix Glance</h3><div class="base">Skycrown Tiara · rare</div>
+    <ul><li class="">Quality: +20%</li><li class="">Energy Shield: 283</li><li class="">18% increased Armour, Evasion and Energy Shield (rune)</li><li class="">27% increased Energy Shield</li><li class="key">+30 to maximum Life</li><li class="">76% increased Energy Shield</li><li class="">41% increased Energy Shield</li><li class="key">+37 to maximum Mana</li><li class="key">+40% to Cold Resistance</li><li class="key">+13% to Fire and Chaos Resistances</li><li class="key">+22% to Lightning Resistance</li><li class="">Fractured Item</li></ul>
+    </div></div><div class="item rare"><img class="ic lg" src="stormweaver/gear-body.png" alt=""><div>
+    <div class="slotname">Body Armour</div><h3>Miracle Salvation</h3><div class="base">Vile Robe · rare</div>
+    <ul><li class="">Quality: +20%</li><li class="">Energy Shield: 542</li><li class="">36% increased Armour, Evasion and Energy Shield (rune)</li><li class="key">+37 to Spirit</li><li class="">96% increased Energy Shield</li><li class="">32% increased Energy Shield</li><li class="key">+27 to maximum Life</li><li class="key">+24% to Cold Resistance</li><li class="key">+26% to Lightning Resistance</li><li class="">+7 to Intelligence</li></ul>
+    </div></div><div class="item rare"><img class="ic lg" src="stormweaver/gear-amulet.png" alt=""><div>
     <div class="slotname">Amulet</div><h3>Rift Scarab</h3><div class="base">Lunar Amulet · rare</div>
     <ul><li class="key">Allocates Cold Coat</li><li class="key">+23 to maximum Energy Shield</li><li class="key">+33 to Spirit</li><li class="">26% increased Evasion Rating</li><li class="">+45 to Accuracy Rating</li><li class="key">+13% to Fire Resistance</li><li class="key">+2 to Level of all Spell Skills</li><li class="">1.1 Life Regeneration per second</li></ul>
     </div></div><div class="item rare"><img class="ic lg" src="stormweaver/gear-ring-left.png" alt=""><div>
-    <div class="slotname">Ring (left)</div><h3>Plague Circle</h3><div class="base">Amethyst Ring · rare</div>
-    <ul><li class="key">+12% to Chaos Resistance</li><li class="">+29 to Accuracy Rating</li><li class="">+40 to Evasion Rating</li><li class="">+16 to Dexterity</li><li class="">+9 to all Attributes</li></ul>
-    </div></div><div class="item rare"><img class="ic lg" src="stormweaver/gear-ring-right.png" alt=""><div>
-    <div class="slotname">Ring (right)</div><h3>Entropy Spiral</h3><div class="base">Lazuli Ring · rare</div>
-    <ul><li class="key">+22 to maximum Mana</li><li class="key">14% increased Cold Damage</li><li class="">+15 to Dexterity</li><li class="">+7 to all Attributes</li><li class="">+5 to Intelligence</li></ul>
-    <div class="wiki"><span><a class="wl" href="https://www.poe2wiki.net/wiki/Lazuli_Ring">Wiki</a></span> Implicit: +(20-30) to maximum Mana</div></div></div><div class="item rare"><img class="ic lg" src="stormweaver/gear-gloves.png" alt=""><div>
+    <div class="slotname">Ring (left)</div><h3>Corpse Whorl</h3><div class="base">Iron Ring · rare</div>
+    <ul><li class="">Adds 1 to 4 Physical Damage to Attacks</li><li class="key">+168 to maximum Mana</li><li class="">+324 to Accuracy Rating</li><li class="key">36% increased Cold Damage</li><li class="key">+33% to Fire Resistance</li><li class="key">+39% to Cold Resistance</li><li class="">+33 to Intelligence</li></ul>
+    <div class="wiki"><span><a class="wl" href="https://www.poe2wiki.net/wiki/Iron_Ring">Wiki</a></span> Implicit: Adds 1 to 4 Physical Damage to Attacks</div></div></div><div class="item rare"><img class="ic lg" src="stormweaver/gear-ring-right.png" alt=""><div>
+    <div class="slotname">Ring (right)</div><h3>Cataclysm Whorl</h3><div class="base">Topaz Ring · rare</div>
+    <ul><li class="key">+22% to Lightning Resistance</li><li class="key">35% increased Cold Damage</li><li class="key">+179 to maximum Mana</li><li class="">Adds 6 to 8 Physical Damage to Attacks</li><li class="key">+26% to Fire Resistance</li><li class="">+29 to Dexterity</li><li class="key">+27% to Lightning Resistance</li></ul>
+    </div></div><div class="item rare"><img class="ic lg" src="stormweaver/gear-gloves.png" alt=""><div>
     <div class="slotname">Gloves</div><h3>Woe Grip</h3><div class="base">Adorned Gloves · rare</div>
-    <ul><li class="">Energy Shield: 106</li><li class="key">+41 to maximum Energy Shield</li><li class="key">+101 to maximum Mana</li><li class="">26% increased Energy Shield</li><li class="key">+24 to maximum Life</li><li class="">25% reduced Attribute Requirements</li><li class="">+5 to Dexterity</li></ul>
+    <ul><li class="">Quality: +20%</li><li class="">Energy Shield: 127</li><li class="key">+18% to Lightning Resistance (rune)</li><li class="key">+41 to maximum Energy Shield</li><li class="key">+101 to maximum Mana</li><li class="">26% increased Energy Shield</li><li class="key">+24 to maximum Life</li><li class="">25% reduced Attribute Requirements</li><li class="">+5 to Dexterity</li><li class="key">+12% to Lightning Resistance</li></ul>
     </div></div><div class="item rare"><img class="ic lg" src="stormweaver/gear-boots.png" alt=""><div>
-    <div class="slotname">Boots</div><h3>Glyph Urge</h3><div class="base">Studded Sandals · rare</div>
-    <ul><li class="">Energy Shield: 58</li><li class="key">20% increased Movement Speed</li><li class="key">+138 to maximum Life</li><li class="">+9 to Intelligence</li><li class="">+7 to Stun Threshold</li><li class="key">17% increased Rarity of Items found</li></ul>
+    <div class="slotname">Boots</div><h3>Demon Hoof</h3><div class="base">Bound Sandals · rare</div>
+    <ul><li class="">Quality: +20%</li><li class="">Energy Shield: 167</li><li class="">18% increased Armour, Evasion and Energy Shield (rune)</li><li class="key">30% increased Movement Speed</li><li class="key">+137 to maximum Life</li><li class="">87% increased Energy Shield</li><li class="">+27 to Intelligence</li><li class="key">+45% to Fire Resistance</li><li class="key">+32% to Cold Resistance</li></ul>
     </div></div><div class="item unique"><img class="ic lg" src="stormweaver/gear-belt.png" alt=""><div>
     <div class="slotname">Belt</div><h3>Headhunter</h3><div class="base">Heavy Belt · unique</div>
     <ul><li class="">22% increased Stun Threshold</li><li class="">Has 1 Charm Slot</li><li class="key">+52 to maximum Life</li><li class="">+11 to Strength</li><li class="">+13 to Dexterity</li><li class="key">When you kill a Rare monster, you gain its Modifiers for 60 seconds</li></ul>
     </div></div><div class="item magic"><img class="ic lg" src="stormweaver/gear-life-flask.png" alt=""><div>
-    <div class="slotname">Life Flask</div><h3>Substantial Gargantuan Life Flask of the Practitioner</h3><div class="base">Life Flask · magic</div>
-    <ul><li class="">Quality: +5%</li><li class="">Recovers 1230 Life over 5 Seconds</li><li class="">Consumes 8 of 75 Charges on use</li><li class="">65% increased Amount Recovered</li><li class="">18% reduced Charges per use</li></ul>
+    <div class="slotname">Life Flask</div><h3>Abundant Ultimate Life Flask of the Mixologist</h3><div class="base">Life Flask · magic</div>
+    <ul><li class="">Recovers 1463 Life over 3 Seconds</li><li class="">Consumes 7 of 75 Charges on use</li><li class="">59% increased Amount Recovered</li><li class="">21% reduced Charges per use</li></ul>
     </div></div><div class="item unique"><img class="ic lg" src="stormweaver/gear-mana-flask.png" alt=""><div>
     <div class="slotname">Mana Flask</div><h3>Lavianga&#x27;s Spirits</h3><div class="base">Gargantuan Mana Flask · unique</div>
     <ul><li class="">Recovers 50 Mana every 2 Seconds</li><li class="">Consumes 10 of 75 Charges on use</li><li class="">This Flask cannot be Used but applies its Effect constantly</li><li class="">73% reduced Amount Recovered</li></ul>
-    </div></div><div class="item normal"><img class="ic lg" src="stormweaver/gear-charm-1.png" alt=""><div>
-    <div class="slotname">Charm 1</div><h3>Sapphire Charm</h3><div class="base">Charm · normal</div>
-    <ul><li class="">Lasts 4 Seconds</li><li class="">Consumes 20 of 40 Charges on use</li><li class="key">+25% to Cold Resistance</li><li class="">Used when you take Cold damage from a Hit</li></ul>
+    </div></div><div class="item unique"><img class="ic lg" src="stormweaver/gear-charm-1.png" alt=""><div>
+    <div class="slotname">Charm 1</div><h3>The Fall of the Axe</h3><div class="base">Silver Charm · unique</div>
+    <ul><li class="">Lasts 3 Seconds</li><li class="">Consumes 20 of 40 Charges on use</li><li class="">Your speed is unaffected by Slows</li><li class="">Used when you are affected by a Slow</li><li class="">Grants Onslaught during effect</li></ul>
     </div></div><div class="item magic"><img class="ic lg" src="stormweaver/gear-charm-2.png" alt=""><div>
     <div class="slotname">Charm 2</div><h3>Tidebound Thawing Charm</h3><div class="base">Charm · magic</div>
     <ul><li class="">Lasts 3 Seconds</li><li class="">Consumes 40 of 40 Charges on use</li><li class="">Grants Immunity to Freeze</li><li class="">Used when you become Frozen</li><li class="">Recover 85 Mana when Used</li></ul>
     </div></div></div></section>
 <section id="skills">
 <h2>Skills and sockets</h2>
-<p>Support capacity used · Str 3/6 · Dex 3/14 · Int 16/36</p>
+<p>Support capacity used · Str 3/3 · Dex 3/10 · Int 22/44</p>
 <div class="skill-list"><table>
 <thead><tr><th>Skill</th><th>Key</th><th>Set</th><th>Level</th><th>Filled</th><th>In hideout</th></tr></thead>
 <tbody><tr><th scope="row">Ice Nova</th><td>LMB</td>
-<td>I</td><td>21</td><td>5/5</td><td>5,909 DPS</td></tr><tr><th scope="row">Frost Wall</th><td>MMB</td>
-<td>I</td><td>20</td><td>3/4</td><td>4,201 damage</td></tr><tr><th scope="row">Frost Bomb</th><td>E</td>
-<td>I</td><td>20</td><td>3/4</td><td>5,792 damage</td></tr><tr><th scope="row">Snap</th><td>Q</td>
-<td>I</td><td>20</td><td>3/4</td><td>6,036 damage</td></tr><tr><th scope="row">Enervating Nova</th><td>R</td>
-<td>I</td><td>20</td><td>0/4</td><td>2,894 DPS</td></tr><tr><th scope="row">Cast on Elemental Ailment</th><td>–</td>
+<td>I</td><td>25</td><td>5/5</td><td>11,821 DPS</td></tr><tr><th scope="row">Frost Wall</th><td>MMB</td>
+<td>I</td><td>25</td><td>4/4</td><td>8,503 damage</td></tr><tr><th scope="row">Frost Bomb</th><td>E</td>
+<td>I</td><td>25</td><td>3/4</td><td>10,976 damage</td></tr><tr><th scope="row">Snap</th><td>Q</td>
+<td>I</td><td>26</td><td>4/4</td><td>12,576 damage</td></tr><tr><th scope="row">Elemental Weakness</th><td>R</td>
+<td>I</td><td>26</td><td>4/4</td><td>–</td></tr><tr><th scope="row">Freezing Shards</th><td>T</td>
+<td>I</td><td>26</td><td>0/4</td><td>3,805 DPS</td></tr><tr><th scope="row">Cast on Elemental Ailment</th><td>–</td>
 <td>I</td><td>15</td><td>5/5</td><td>–</td></tr><tr><th scope="row">Siphon Elements</th><td>–</td>
 <td>I</td><td>14</td><td>2/2</td><td>–</td></tr><tr><th scope="row">Mana Remnants</th><td>–</td>
-<td>I</td><td>12</td><td>1/2</td><td>–</td></tr><tr><th scope="row">Shroud</th><td>RMB</td>
-<td>II</td><td>12</td><td>2/2</td><td>8 damage</td></tr><tr><th scope="row">Dagger Stab</th><td>–</td>
-<td>II</td><td>14</td><td>0/3</td><td>58 DPS</td></tr></tbody></table></div>
+<td>I</td><td>15</td><td>1/2</td><td>–</td></tr><tr><th scope="row">Shroud</th><td>RMB</td>
+<td>II</td><td>12</td><td>2/2</td><td>17 damage</td></tr><tr><th scope="row">Dagger Stab</th><td>–</td>
+<td>II</td><td>17</td><td>0/4</td><td>135 DPS</td></tr></tbody></table></div>
 <p class="muted small">Filled sockets count support gems, except on Cast on Elemental Ailment. It holds two skills, Snap and Comet, and three supports: Spell Cascade, Boundless Energy II and Efficiency II. Open a panel to see each gem.</p>
-<div class="panels"><a href="stormweaver/gems-1.jpg"><img loading="lazy" src="stormweaver/gems-1.jpg" alt="Dagger Stab, Enervating Nova, Shroud and Ice Nova"></a><a href="stormweaver/gems-2.jpg"><img loading="lazy" src="stormweaver/gems-2.jpg" alt="Frost Wall, Frost Bomb and Snap"></a><a href="stormweaver/gems-3.jpg"><img loading="lazy" src="stormweaver/gems-3.jpg" alt="Siphon Elements, Mana Remnants and Cast on Elemental Ailment"></a></div></section>
-<h2 id="tree">Level 63 passive tree</h2>
-<p class="muted small">No unspent passive or ascendancy points. Eldritch Battery turns energy shield into mana and doubles mana costs. Joined from three screenshots.</p>
-<a href="stormweaver/passives-63.jpg"><img class="tree narrow" src="stormweaver/passives-63.jpg" loading="lazy" alt="Stormweaver passive tree and ascendancy with allocated paths in gold"></a>
-<footer>Captured in Path of Exile 2 on 2026-12-28 00:02 Pacific. Game by Grinding Gear Games.</footer>
+<div class="panels"><a href="stormweaver/gems-1.jpg"><img loading="lazy" src="stormweaver/gems-1.jpg" alt="Dagger Stab, Freezing Shards, Shroud and Ice Nova"></a><a href="stormweaver/gems-2.jpg"><img loading="lazy" src="stormweaver/gems-2.jpg" alt="Frost Wall, Frost Bomb and Snap"></a><a href="stormweaver/gems-3.jpg"><img loading="lazy" src="stormweaver/gems-3.jpg" alt="Siphon Elements, Mana Remnants, Cast on Elemental Ailment and Elemental Weakness"></a></div></section>
+<h2 id="tree">Level 75 passive tree</h2>
+<p class="muted small">No unspent passive or ascendancy points. Eldritch Battery turns energy shield into mana and doubles mana costs. Mind Over Matter takes all damage from mana before life. Joined from three screenshots.</p>
+<a href="stormweaver/passives-75.jpg"><img class="tree" src="stormweaver/passives-75.jpg" loading="lazy" alt="Stormweaver passive tree and ascendancy with allocated paths in gold"></a>
+<footer>Captured in Path of Exile 2 on 2026-12-28 03:13 Pacific. Game by Grinding Gear Games.</footer>
 </div>
 </body>
 </html>
