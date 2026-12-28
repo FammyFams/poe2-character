@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sorcsrocsroc | Ice Nova &amp; Snap Stormweaver</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<nav aria-label="Build sheet"><a href="../">Fammerman’s PoE2</a><a href="#gear">Gear</a><a href="#skills">Skills</a><a href="#tree">Tree</a></nav>
+<nav class="characters" aria-label="Characters"><a href="stormweaver.html" aria-current="page">Stormweaver · sorcsrocsroc</a><a href="index.html">Deadeye · Fammerman</a><a href="titan.html">Titan · urmomsixsevendabdab</a></nav>
+<header>
+  <img class="portrait" src="stormweaver/portrait.png" alt="Stormweaver portrait">
+  <div>
+    <h1>sorcsrocsroc</h1>
+    <div class="sub">Level 58 Stormweaver · Act 5 / Canal Hideout · <span class="bolt">Ice Nova &amp; Snap</span></div>
+    <div class="sub">Captured 2026-12-27 20:05 Pacific</div>
+    <div class="stats"><div class="stat"><b>872</b><span>Life</span></div><div class="stat"><b>455</b><span>Energy shield</span></div><div class="stat"><b>427</b><span>Mana</span></div><div class="stat"><b>34</b><span>Strength</span></div><div class="stat"><b>67</b><span>Dexterity</span></div><div class="stat"><b>154</b><span>Intelligence</span></div><div class="stat"><b>6%</b><span>Armour</span></div><div class="stat"><b>4%</b><span>Evasion</span></div><div class="stat"><b>0%</b><span>Block</span></div><div class="stat"><b>26%</b><span>Item rarity</span></div><div class="stat"><b>160 / 193</b><span>Spirit used</span></div></div>
+  </div>
+</header>
+<h2>Resistances</h2>
+<div class="card"><div class="res" id="res"></div></div>
+<p class="muted small">To reach 75%, fire needs 1 more point, cold needs 7 and lightning needs 10.</p>
+<p><b>Recent deaths</b> · 38 on December 27 by 8:05 PM Pacific. The last was in Noble Terraces at 7:27 PM.</p>
+<script>
+  const RES = [["Fire", 74], ["Cold", 68], ["Lightning", 65], ["Chaos", 12]], CAP = 75, LO = -25, HI = 100;
+  const COL = {Fire: "#ff8a4c", Cold: "#7fc8ff", Lightning: "#49d9ff", Chaos: "#c47cff"};
+  const pos = v => ((v - LO) / (HI - LO)) * 100;
+  const box = document.getElementById("res");
+  RES.forEach(([name, v], i) => {
+    const a = Math.min(pos(0), pos(v)), b = Math.max(pos(0), pos(v));
+    const row = document.createElement("div");
+    row.className = "res-row";
+    row.innerHTML = `<div class="lbl">${name}</div>
+      <div class="track">
+        <div class="fill" style="left:${a}%;width:${b - a}%;background:${v < 0 ? "var(--red)" : COL[name]}"></div>
+        <div class="zero" style="left:${pos(0)}%"></div>
+        <div class="cap" style="left:${pos(CAP)}%">${i === 0 ? '<span class="cap-lbl">' + CAP + '% cap</span>' : ""}</div>
+      </div>
+      <div class="val ${v < 0 ? "neg" : ""}">${v}%</div>`;
+    box.appendChild(row);
+  });
+  const sc = document.createElement("div");
+  sc.className = "scale";
+  sc.innerHTML = `<div></div><div>${[-25, 0, 25, 50, 75, 100].map(v => `<span style="left:${pos(v)}%">${v}%</span>`).join("")}</div><div></div>`;
+  box.appendChild(sc);
+</script>
+
+<section id="gear"><h2>Gear</h2>
+<p class="muted small">Weapon set I · Behemoth Mast, a two-handed staff. Item rolls include socketed runes.</p>
+<div class="gear"><div class="item rare"><img class="ic lg" src="stormweaver/gear-weapon.png" alt=""><div>
+    <div class="slotname">Weapon</div><h3>Behemoth Mast</h3><div class="base">Reaping Staff · rare</div>
+    <ul><li class="">Grants Skill: Level 14 Reap (Max Level 17)</li><li class="key">+3 to Level of all Spell Skills</li><li class="key">Gain 54% of Damage as Extra Cold Damage</li><li class="key">51% more Spell Damage</li><li class="">Gain 11 Mana per enemy killed</li><li class="">+23 to Intelligence</li><li class="">18% increased Mana Regeneration Rate</li><li class="">15% increased Light Radius</li></ul>
+    </div></div><div class="item rare"><img class="ic lg" src="stormweaver/gear-helmet.png" alt=""><div>
+    <div class="slotname">Helmet</div><h3>Pain Corona</h3><div class="base">Vermeil Circlet · rare</div>
+    <ul><li class="">Energy Shield: 103</li><li class="">21% increased Energy Shield</li><li class="key">+20 to maximum Mana</li><li class="key">+123 to maximum Mana</li><li class="">30% increased Energy Shield</li><li class="key">+32 to maximum Life</li><li class="">16% increased Energy Shield Recharge Rate</li><li class="key">+20% to Lightning Resistance</li><li class="key">13% increased Rarity of Items found</li></ul>
+    </div></div><div class="item unique"><img class="ic lg" src="stormweaver/gear-body.png" alt=""><div>
+    <div class="slotname">Body Armour</div><h3>Enfolding Dawn</h3><div class="base">Pilgrim Vestments · unique</div>
+    <ul><li class="">Armour: 42</li><li class="">Energy Shield: 27</li><li class="key">+18% to Fire Resistance (rune)</li><li class="key">+18% to Cold Resistance (rune)</li><li class="">68% increased Armour and Energy Shield</li><li class="key">+100 to Spirit</li><li class="key">+19% to all Elemental Resistances</li><li class="">Gain no inherent bonus from Intelligence</li></ul>
+    <div class="wiki"><span><a class="wl" href="https://www.poe2wiki.net/wiki/Enfolding_Dawn">Wiki</a></span> Base: Pilgrim Vestments (25 armour; 16 energy shield)<br>(50-100)% increased Armour and Energy Shield<br>+100 to Spirit<br>+(5-15)% to all Elemental Resistances<br>Gain no inherent bonus from Intelligence</div></div></div><div class="item rare"><img class="ic lg" src="stormweaver/gear-amulet.png" alt=""><div>
+    <div class="slotname">Amulet</div><h3>Rift Scarab</h3><div class="base">Lunar Amulet · rare</div>
+    <ul><li class="key">Allocates Cold Coat</li><li class="key">+23 to maximum Energy Shield</li><li class="key">+33 to Spirit</li><li class="">26% increased Evasion Rating</li><li class="">+45 to Accuracy Rating</li><li class="key">+13% to Fire Resistance</li><li class="key">+2 to Level of all Spell Skills</li><li class="">1.1 Life Regeneration per second</li></ul>
+    </div></div><div class="item rare"><img class="ic lg" src="stormweaver/gear-ring-left.png" alt=""><div>
+    <div class="slotname">Ring (left)</div><h3>Plague Circle</h3><div class="base">Amethyst Ring · rare</div>
+    <ul><li class="key">+12% to Chaos Resistance</li><li class="">+29 to Accuracy Rating</li><li class="">+40 to Evasion Rating</li><li class="">+16 to Dexterity</li><li class="">+9 to all Attributes</li></ul>
+    </div></div><div class="item rare"><img class="ic lg" src="stormweaver/gear-ring-right.png" alt=""><div>
+    <div class="slotname">Ring (right)</div><h3>Entropy Spiral</h3><div class="base">Lazuli Ring · rare</div>
+    <ul><li class="key">+22 to maximum Mana</li><li class="key">14% increased Cold Damage</li><li class="">+15 to Dexterity</li><li class="">+7 to all Attributes</li><li class="">+5 to Intelligence</li></ul>
+    <div class="wiki"><span><a class="wl" href="https://www.poe2wiki.net/wiki/Lazuli_Ring">Wiki</a></span> Implicit: +(20-30) to maximum Mana</div></div></div><div class="item rare"><img class="ic lg" src="stormweaver/gear-gloves.png" alt=""><div>
+    <div class="slotname">Gloves</div><h3>Entropy Grip</h3><div class="base">Stitched Gloves · rare</div>
+    <ul><li class="">Energy Shield: 47</li><li class="">Adds 5 to 7 Fire damage to Attacks</li><li class="key">+29 to maximum Energy Shield</li><li class="">Adds 2 to 6 Physical Damage to Attacks</li><li class="">Gain 5 Life per enemy killed</li><li class="key">+11% to Fire Resistance</li><li class="">+1 to Level of all Melee Skills</li></ul>
+    <div class="wiki"><span><a class="wl" href="https://www.poe2wiki.net/wiki/Stitched_Gloves">Wiki</a></span> 18 energy shield<br>Requires level 16, 22 Int</div></div></div><div class="item rare"><img class="ic lg" src="stormweaver/gear-boots.png" alt=""><div>
+    <div class="slotname">Boots</div><h3>Gloom Span</h3><div class="base">Braced Sabatons · rare</div>
+    <ul><li class="">Armour: 48</li><li class="">Evasion Rating: 41</li><li class="key">+10% to Fire Resistance (rune)</li><li class="key">20% increased Movement Speed</li><li class="">18% increased Armour and Evasion</li><li class="key">+34 to maximum Life</li><li class="key">+18% to Cold Resistance</li><li class="key">13% increased Rarity of Items found</li><li class="key">+13% to Lightning Resistance</li><li class="">Fractured Item</li></ul>
+    </div></div><div class="item unique"><img class="ic lg" src="stormweaver/gear-belt.png" alt=""><div>
+    <div class="slotname">Belt</div><h3>Headhunter</h3><div class="base">Heavy Belt · unique</div>
+    <ul><li class="">22% increased Stun Threshold</li><li class="">Has 1 Charm Slot</li><li class="key">+52 to maximum Life</li><li class="">+11 to Strength</li><li class="">+13 to Dexterity</li><li class="key">When you kill a Rare monster, you gain its Modifiers for 60 seconds</li></ul>
+    </div></div><div class="item magic"><img class="ic lg" src="stormweaver/gear-life-flask.png" alt=""><div>
+    <div class="slotname">Life Flask</div><h3>Substantial Gargantuan Life Flask of the Practitioner</h3><div class="base">Life Flask · magic</div>
+    <ul><li class="">Quality: +5%</li><li class="">Recovers 1230 Life over 5 Seconds</li><li class="">Consumes 8 of 75 Charges on use</li><li class="">65% increased Amount Recovered</li><li class="">18% reduced Charges per use</li></ul>
+    </div></div><div class="item magic"><img class="ic lg" src="stormweaver/gear-mana-flask.png" alt=""><div>
+    <div class="slotname">Mana Flask</div><h3>Simmering Colossal Mana Flask of the Endless</h3><div class="base">Mana Flask · magic</div>
+    <ul><li class="">Recovers 165 Mana over 2.50 Seconds</li><li class="">Consumes 10 of 75 Charges on use</li><li class="">20% of Recovery applied Instantly</li><li class="">46% increased Charges gained</li></ul>
+    </div></div><div class="item normal"><img class="ic lg" src="stormweaver/gear-charm-1.png" alt=""><div>
+    <div class="slotname">Charm 1</div><h3>Sapphire Charm</h3><div class="base">Charm · normal</div>
+    <ul><li class="">Lasts 4 Seconds</li><li class="">Consumes 20 of 40 Charges on use</li><li class="key">+25% to Cold Resistance</li><li class="">Used when you take Cold damage from a Hit</li></ul>
+    </div></div><div class="item magic"><img class="ic lg" src="stormweaver/gear-charm-2.png" alt=""><div>
+    <div class="slotname">Charm 2</div><h3>Tidebound Thawing Charm</h3><div class="base">Charm · magic</div>
+    <ul><li class="">Lasts 3 Seconds</li><li class="">Consumes 40 of 40 Charges on use</li><li class="">Grants Immunity to Freeze</li><li class="">Used when you become Frozen</li><li class="">Recover 85 Mana when Used</li></ul>
+    </div></div></div></section>
+<section id="skills">
+<h2>Skills and sockets</h2>
+<p>Support capacity used · Str 3/6 · Dex 3/13 · Int 16/30</p>
+<div class="skill-list"><table>
+<thead><tr><th>Skill</th><th>Key</th><th>Set</th><th>Level</th><th>Filled</th><th>In hideout</th></tr></thead>
+<tbody><tr><th scope="row">Ice Nova</th><td>LMB</td>
+<td>I</td><td>19</td><td>5/5</td><td>3,239 DPS</td></tr><tr><th scope="row">Frost Wall</th><td>MMB</td>
+<td>I</td><td>19</td><td>3/4</td><td>2,621 damage</td></tr><tr><th scope="row">Frost Bomb</th><td>E</td>
+<td>I</td><td>19</td><td>3/4</td><td>3,550 damage</td></tr><tr><th scope="row">Snap</th><td>Q</td>
+<td>I</td><td>19</td><td>3/4</td><td>3,601 damage</td></tr><tr><th scope="row">Reap</th><td>R</td>
+<td>I</td><td>19</td><td>0/4</td><td>4,425 DPS</td></tr><tr><th scope="row">Cast on Elemental Ailment</th><td>–</td>
+<td>I</td><td>15</td><td>5/5</td><td>–</td></tr><tr><th scope="row">Siphon Elements</th><td>–</td>
+<td>I</td><td>14</td><td>2/2</td><td>–</td></tr><tr><th scope="row">Mana Remnants</th><td>–</td>
+<td>I</td><td>12</td><td>1/2</td><td>–</td></tr><tr><th scope="row">Shroud</th><td>RMB</td>
+<td>II</td><td>13</td><td>2/2</td><td>21 damage</td></tr><tr><th scope="row">Dagger Stab</th><td>–</td>
+<td>II</td><td>15</td><td>0/3</td><td>147 DPS</td></tr></tbody></table></div>
+<p class="muted small">Filled sockets count support gems, except on Cast on Elemental Ailment. It holds two skills, Snap and Comet, and three supports: Spell Cascade, Boundless Energy II and Efficiency II. Open a panel to see each gem.</p>
+<div class="panels"><a href="stormweaver/gems-1.jpg"><img loading="lazy" src="stormweaver/gems-1.jpg" alt="Dagger Stab, Reap, Shroud and Ice Nova"></a><a href="stormweaver/gems-2.jpg"><img loading="lazy" src="stormweaver/gems-2.jpg" alt="Frost Wall, Frost Bomb and Snap"></a><a href="stormweaver/gems-3.jpg"><img loading="lazy" src="stormweaver/gems-3.jpg" alt="Siphon Elements, Mana Remnants and Cast on Elemental Ailment"></a></div></section>
+<h2 id="tree">Level 58 passive tree</h2>
+<p class="muted small">No unspent passive or ascendancy points. Joined from three screenshots.</p>
+<a href="stormweaver/passives-58.jpg"><img class="tree narrow" src="stormweaver/passives-58.jpg" loading="lazy" alt="Stormweaver passive tree and ascendancy with allocated paths in gold"></a>
+<footer>Captured in Path of Exile 2 on 2026-12-27 20:05 Pacific. Game by Grinding Gear Games.</footer>
+</div>
+</body>
+</html>

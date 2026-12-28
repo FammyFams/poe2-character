@@ -72,7 +72,7 @@ const tiles = [
 <style>
   .tiles {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     grid-auto-rows: 1fr;
     gap: 1px;
     background: var(--control);
@@ -80,6 +80,9 @@ const tiles = [
     border-radius: var(--radius);
     overflow: hidden;
   }
+  /* three builds on the first row, the two market pages on the second */
+  .tiles a { grid-column: span 2; }
+  .tiles a:nth-child(n + 4) { grid-column: span 3; }
   .tiles a {
     display: flex;
     flex-direction: column;
@@ -98,7 +101,11 @@ const tiles = [
   h2 { margin: 0 0 6px; font-size: clamp(24px, 2vw, 28px); line-height: 1.2; font-weight: 600; letter-spacing: -.01em; }
   strong { margin-top: auto; padding-top: 32px; font-weight: 500; }
   time { margin-top: 4px; color: var(--muted); font-size: 14px; }
-  @media (max-width: 1000px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 1000px) {
+    .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tiles a, .tiles a:nth-child(n + 4) { grid-column: auto; }
+    .tiles a:last-child { grid-column: 1 / -1; }
+  }
   @media (max-width: 760px) {
     .tiles { grid-template-columns: 1fr; }
     .tiles a { min-height: 160px; padding: 18px 20px; }

@@ -55,6 +55,7 @@ rmSync(join(data, 'reports.json'), { force: true });
 
 const readJson = (file) => JSON.parse(readFileSync(file, 'utf8').replace(/^\uFEFF/, ''));
 const builds = [
+  { file: 'stormweaver/character.json', path: 'build-sheet/stormweaver.html' },
   { file: 'titan/character.json', path: 'build-sheet/titan.html' },
   { file: 'character.json', path: 'build-sheet/' },
 ].map(({ file, path }) => {

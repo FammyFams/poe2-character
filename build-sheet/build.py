@@ -1,4 +1,4 @@
-"""Build index.html and titan.html from the two character.json snapshots and local wiki data.
+"""Build the character sheets from their character.json snapshots and local wiki data.
 
     python build.py
 """
@@ -18,7 +18,8 @@ PASSIVES = load("passives.json")
 SOURCES = load("sources.json")
 DEADEYE = load("character.json", HERE)
 TITAN = load("titan/character.json", HERE)
-SHEETS = [("index.html", DEADEYE), ("titan.html", TITAN)]
+STORMWEAVER = load("stormweaver/character.json", HERE)
+SHEETS = [("stormweaver.html", STORMWEAVER), ("index.html", DEADEYE), ("titan.html", TITAN)]
 esc = html.escape
 
 
@@ -123,7 +124,7 @@ def header(me):
     stats = "".join(f'<div class="stat"><b>{v}</b><span>{esc(k)}</span></div>' for k, v in me["stats"].items())
     sp = me["spirit"]
     stats += f'<div class="stat"><b>{sp["used"]} / {sp["total"]}</b><span>Spirit used</span></div>'
-    portrait = (f'<img class="portrait" src="{esc(me["portrait"])}" alt="Titan portrait">'
+    portrait = (f'<img class="portrait" src="{esc(me["portrait"])}" alt="{esc(me["ascendancy"])} portrait">'
                 if "portrait" in me else img(PASSIVES['extra_icons'].get('deadeye'), 'portrait', 'Deadeye portrait'))
     return f"""<header>
   {portrait}
@@ -256,7 +257,9 @@ def gear_section(me):
     <div class="slotname">{esc(g['slot'])}</div><h3>{esc(g['name'])}</h3><div class="base">{base_line}</div>
     <ul>{rolls}</ul>
     {f'<div class="wiki"><span>{wiki_link(w["page"], "Wiki")}</span> ' + '<br>'.join(wiki) + '</div>' if (wiki and w.get("page")) else ''}</div></div>""")
-    if me is TITAN:
+    if "gear_note" in me:
+        note = esc(me["gear_note"])
+    elif me is TITAN:
         equipped = {g["slot"]: esc(g["name"]) for g in me["gear"]}
         note = f'Weapon set I · {equipped["Weapon"]} and {equipped["Shield"]}. Item rolls include socketed runes.'
     else:
@@ -307,7 +310,8 @@ def footer():
 </footer>"""
 
 
-def titan_sections(me):
+def panel_sections(me):
+    """Skills table, gem panels and tree for sheets captured as panel screenshots (Titan and Stormweaver)."""
     rows = []
     for s in me["skills"]:
         rows.append(f"""<tr><th scope="row">{esc(s['skill'])}</th><td>{esc(s['key'] or '–')}</td>
@@ -315,19 +319,23 @@ def titan_sections(me):
     tree = esc(me["passives"]["image"])
     labels = ["Mace Strike, Dagger Stab, Raise Shield and Sunder",
               "Shroud, Earthshatter and Infernal Cry", "Herald of Ash, Molten Forge, Magma Barrier and Time of Need"]
-    panels = ''.join(f'<a href="titan/gems-{i}.jpg"><img loading="lazy" src="titan/gems-{i}.jpg" alt="{label}"></a>'
-                     for i, label in enumerate(labels, 1))
+    shots = me.get("panels") or [{"image": f"titan/gems-{i}.jpg", "label": label} for i, label in enumerate(labels, 1)]
+    panels = ''.join(f'<a href="{esc(p["image"])}"><img loading="lazy" src="{esc(p["image"])}" alt="{esc(p["label"])}"></a>'
+                     for p in shots)
+    skills_note = me.get("skills_note", "Filled sockets count support gems. Open a panel to see each gem.")
+    tree_note = me["passives"].get("note", "No unspent passive or ascendancy points. The black area covers game chat.")
+    tree_class = "tree narrow" if me["passives"].get("narrow") else "tree"
     return f"""<section id="skills">
 <h2>Skills and sockets</h2>
 <p>Support capacity used · {esc(me['capacity'])}</p>
 <div class="skill-list"><table>
 <thead><tr><th>Skill</th><th>Key</th><th>Set</th><th>Level</th><th>Filled</th><th>In hideout</th></tr></thead>
 <tbody>{''.join(rows)}</tbody></table></div>
-<p class="muted small">Filled sockets count support gems. Open a panel to see each gem.</p>
+<p class="muted small">{esc(skills_note)}</p>
 <div class="panels">{panels}</div></section>
 <h2 id="tree">Level {me['level']} passive tree</h2>
-<p class="muted small">No unspent passive or ascendancy points. The black area covers game chat.</p>
-<a href="{tree}"><img class="tree" src="{tree}" loading="lazy" alt="Titan passive tree and ascendancy with allocated paths in gold"></a>
+<p class="muted small">{esc(tree_note)}</p>
+<a href="{tree}"><img class="{tree_class}" src="{tree}" loading="lazy" alt="{esc(me['ascendancy'])} passive tree and ascendancy with allocated paths in gold"></a>
 <footer>Captured in Path of Exile 2 on {esc(me['captured'])} Pacific. Game by Grinding Gear Games.</footer>"""
 
 
@@ -361,7 +369,7 @@ def deadeye_sections():
 def main():
     for path, me in SHEETS:
         plan = upgrades_section() if me is DEADEYE else ""
-        details = deadeye_sections() if me is DEADEYE else titan_sections(me)
+        details = deadeye_sections() if me is DEADEYE else panel_sections(me)
         page = f"""<!DOCTYPE html>
 <html lang="en">
 <head>

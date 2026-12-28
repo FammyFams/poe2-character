@@ -1,0 +1,618 @@
+{
+  "name": "sorcsrocsroc",
+  "level": 58,
+  "ascendancy": "Stormweaver",
+  "act": "Act 5 / Canal Hideout",
+  "captured": "2026-12-27 20:05",
+  "portrait": "stormweaver/portrait.png",
+  "build": "Ice Nova & Snap",
+  "stats": {
+    "Life": 872,
+    "Energy shield": 455,
+    "Mana": 427,
+    "Strength": 34,
+    "Dexterity": 67,
+    "Intelligence": 154,
+    "Armour": "6%",
+    "Evasion": "4%",
+    "Block": "0%",
+    "Item rarity": "26%"
+  },
+  "spirit": {
+    "used": 160,
+    "total": 193
+  },
+  "resistances": [
+    [
+      "Fire",
+      74
+    ],
+    [
+      "Cold",
+      68
+    ],
+    [
+      "Lightning",
+      65
+    ],
+    [
+      "Chaos",
+      12
+    ]
+  ],
+  "res_cap": 75,
+  "resistance_note": "To reach 75%, fire needs 1 more point, cold needs 7 and lightning needs 10.",
+  "deaths": "38 on December 27 by 8:05 PM Pacific. The last was in Noble Terraces at 7:27 PM.",
+  "capacity": "Str 3/6 · Dex 3/13 · Int 16/30",
+  "skills": [
+    {
+      "skill": "Ice Nova",
+      "level": 19,
+      "weapon_set": "I",
+      "supports": "5/5",
+      "metric": "3,239 DPS",
+      "key": "LMB"
+    },
+    {
+      "skill": "Frost Wall",
+      "level": 19,
+      "weapon_set": "I",
+      "supports": "3/4",
+      "metric": "2,621 damage",
+      "key": "MMB"
+    },
+    {
+      "skill": "Frost Bomb",
+      "level": 19,
+      "weapon_set": "I",
+      "supports": "3/4",
+      "metric": "3,550 damage",
+      "key": "E"
+    },
+    {
+      "skill": "Snap",
+      "level": 19,
+      "weapon_set": "I",
+      "supports": "3/4",
+      "metric": "3,601 damage",
+      "key": "Q"
+    },
+    {
+      "skill": "Reap",
+      "level": 19,
+      "weapon_set": "I",
+      "supports": "0/4",
+      "metric": "4,425 DPS",
+      "key": "R"
+    },
+    {
+      "skill": "Cast on Elemental Ailment",
+      "level": 15,
+      "weapon_set": "I",
+      "supports": "5/5",
+      "metric": null,
+      "key": null
+    },
+    {
+      "skill": "Siphon Elements",
+      "level": 14,
+      "weapon_set": "I",
+      "supports": "2/2",
+      "metric": null,
+      "key": null
+    },
+    {
+      "skill": "Mana Remnants",
+      "level": 12,
+      "weapon_set": "I",
+      "supports": "1/2",
+      "metric": null,
+      "key": null
+    },
+    {
+      "skill": "Shroud",
+      "level": 13,
+      "weapon_set": "II",
+      "supports": "2/2",
+      "metric": "21 damage",
+      "key": "RMB"
+    },
+    {
+      "skill": "Dagger Stab",
+      "level": 15,
+      "weapon_set": "II",
+      "supports": "0/3",
+      "metric": "147 DPS",
+      "key": null
+    }
+  ],
+  "skills_note": "Filled sockets count support gems, except on Cast on Elemental Ailment. It holds two skills, Snap and Comet, and three supports: Spell Cascade, Boundless Energy II and Efficiency II. Open a panel to see each gem.",
+  "panels": [
+    {
+      "image": "stormweaver/gems-1.jpg",
+      "label": "Dagger Stab, Reap, Shroud and Ice Nova"
+    },
+    {
+      "image": "stormweaver/gems-2.jpg",
+      "label": "Frost Wall, Frost Bomb and Snap"
+    },
+    {
+      "image": "stormweaver/gems-3.jpg",
+      "label": "Siphon Elements, Mana Remnants and Cast on Elemental Ailment"
+    }
+  ],
+  "gear_note": "Weapon set I · Behemoth Mast, a two-handed staff. Item rolls include socketed runes.",
+  "gear": [
+    {
+      "slot": "Weapon",
+      "name": "Behemoth Mast",
+      "rarity": "rare",
+      "base": "Reaping Staff",
+      "wiki": "Reaping Staff",
+      "image": "stormweaver/gear-weapon.png",
+      "rolls": [
+        [
+          "Grants Skill: Level 14 Reap (Max Level 17)",
+          ""
+        ],
+        [
+          "+3 to Level of all Spell Skills",
+          "key"
+        ],
+        [
+          "Gain 54% of Damage as Extra Cold Damage",
+          "key"
+        ],
+        [
+          "51% more Spell Damage",
+          "key"
+        ],
+        [
+          "Gain 11 Mana per enemy killed",
+          ""
+        ],
+        [
+          "+23 to Intelligence",
+          ""
+        ],
+        [
+          "18% increased Mana Regeneration Rate",
+          ""
+        ],
+        [
+          "15% increased Light Radius",
+          ""
+        ]
+      ]
+    },
+    {
+      "slot": "Helmet",
+      "name": "Pain Corona",
+      "rarity": "rare",
+      "base": "Vermeil Circlet",
+      "wiki": "Vermeil Circlet",
+      "image": "stormweaver/gear-helmet.png",
+      "rolls": [
+        [
+          "Energy Shield: 103",
+          ""
+        ],
+        [
+          "21% increased Energy Shield",
+          ""
+        ],
+        [
+          "+20 to maximum Mana",
+          "key"
+        ],
+        [
+          "+123 to maximum Mana",
+          "key"
+        ],
+        [
+          "30% increased Energy Shield",
+          ""
+        ],
+        [
+          "+32 to maximum Life",
+          "key"
+        ],
+        [
+          "16% increased Energy Shield Recharge Rate",
+          ""
+        ],
+        [
+          "+20% to Lightning Resistance",
+          "key"
+        ],
+        [
+          "13% increased Rarity of Items found",
+          "key"
+        ]
+      ]
+    },
+    {
+      "slot": "Body Armour",
+      "name": "Enfolding Dawn",
+      "rarity": "unique",
+      "base": "Pilgrim Vestments",
+      "wiki": "Enfolding Dawn",
+      "image": "stormweaver/gear-body.png",
+      "rolls": [
+        [
+          "Armour: 42",
+          ""
+        ],
+        [
+          "Energy Shield: 27",
+          ""
+        ],
+        [
+          "+18% to Fire Resistance (rune)",
+          "key"
+        ],
+        [
+          "+18% to Cold Resistance (rune)",
+          "key"
+        ],
+        [
+          "68% increased Armour and Energy Shield",
+          ""
+        ],
+        [
+          "+100 to Spirit",
+          "key"
+        ],
+        [
+          "+19% to all Elemental Resistances",
+          "key"
+        ],
+        [
+          "Gain no inherent bonus from Intelligence",
+          ""
+        ]
+      ]
+    },
+    {
+      "slot": "Amulet",
+      "name": "Rift Scarab",
+      "rarity": "rare",
+      "base": "Lunar Amulet",
+      "wiki": "Lunar Amulet",
+      "image": "stormweaver/gear-amulet.png",
+      "rolls": [
+        [
+          "Allocates Cold Coat",
+          "key"
+        ],
+        [
+          "+23 to maximum Energy Shield",
+          "key"
+        ],
+        [
+          "+33 to Spirit",
+          "key"
+        ],
+        [
+          "26% increased Evasion Rating",
+          ""
+        ],
+        [
+          "+45 to Accuracy Rating",
+          ""
+        ],
+        [
+          "+13% to Fire Resistance",
+          "key"
+        ],
+        [
+          "+2 to Level of all Spell Skills",
+          "key"
+        ],
+        [
+          "1.1 Life Regeneration per second",
+          ""
+        ]
+      ]
+    },
+    {
+      "slot": "Ring (left)",
+      "name": "Plague Circle",
+      "rarity": "rare",
+      "base": "Amethyst Ring",
+      "wiki": "Amethyst Ring",
+      "image": "stormweaver/gear-ring-left.png",
+      "rolls": [
+        [
+          "+12% to Chaos Resistance",
+          "key"
+        ],
+        [
+          "+29 to Accuracy Rating",
+          ""
+        ],
+        [
+          "+40 to Evasion Rating",
+          ""
+        ],
+        [
+          "+16 to Dexterity",
+          ""
+        ],
+        [
+          "+9 to all Attributes",
+          ""
+        ]
+      ]
+    },
+    {
+      "slot": "Ring (right)",
+      "name": "Entropy Spiral",
+      "rarity": "rare",
+      "base": "Lazuli Ring",
+      "wiki": "Lazuli Ring",
+      "image": "stormweaver/gear-ring-right.png",
+      "rolls": [
+        [
+          "+22 to maximum Mana",
+          "key"
+        ],
+        [
+          "14% increased Cold Damage",
+          "key"
+        ],
+        [
+          "+15 to Dexterity",
+          ""
+        ],
+        [
+          "+7 to all Attributes",
+          ""
+        ],
+        [
+          "+5 to Intelligence",
+          ""
+        ]
+      ]
+    },
+    {
+      "slot": "Gloves",
+      "name": "Entropy Grip",
+      "rarity": "rare",
+      "base": "Stitched Gloves",
+      "wiki": "Stitched Gloves",
+      "image": "stormweaver/gear-gloves.png",
+      "rolls": [
+        [
+          "Energy Shield: 47",
+          ""
+        ],
+        [
+          "Adds 5 to 7 Fire damage to Attacks",
+          ""
+        ],
+        [
+          "+29 to maximum Energy Shield",
+          "key"
+        ],
+        [
+          "Adds 2 to 6 Physical Damage to Attacks",
+          ""
+        ],
+        [
+          "Gain 5 Life per enemy killed",
+          ""
+        ],
+        [
+          "+11% to Fire Resistance",
+          "key"
+        ],
+        [
+          "+1 to Level of all Melee Skills",
+          ""
+        ]
+      ]
+    },
+    {
+      "slot": "Boots",
+      "name": "Gloom Span",
+      "rarity": "rare",
+      "base": "Braced Sabatons",
+      "wiki": "Braced Sabatons",
+      "image": "stormweaver/gear-boots.png",
+      "rolls": [
+        [
+          "Armour: 48",
+          ""
+        ],
+        [
+          "Evasion Rating: 41",
+          ""
+        ],
+        [
+          "+10% to Fire Resistance (rune)",
+          "key"
+        ],
+        [
+          "20% increased Movement Speed",
+          "key"
+        ],
+        [
+          "18% increased Armour and Evasion",
+          ""
+        ],
+        [
+          "+34 to maximum Life",
+          "key"
+        ],
+        [
+          "+18% to Cold Resistance",
+          "key"
+        ],
+        [
+          "13% increased Rarity of Items found",
+          "key"
+        ],
+        [
+          "+13% to Lightning Resistance",
+          "key"
+        ],
+        [
+          "Fractured Item",
+          ""
+        ]
+      ]
+    },
+    {
+      "slot": "Belt",
+      "name": "Headhunter",
+      "rarity": "unique",
+      "base": "Heavy Belt",
+      "wiki": "Headhunter",
+      "image": "stormweaver/gear-belt.png",
+      "rolls": [
+        [
+          "22% increased Stun Threshold",
+          ""
+        ],
+        [
+          "Has 1 Charm Slot",
+          ""
+        ],
+        [
+          "+52 to maximum Life",
+          "key"
+        ],
+        [
+          "+11 to Strength",
+          ""
+        ],
+        [
+          "+13 to Dexterity",
+          ""
+        ],
+        [
+          "When you kill a Rare monster, you gain its Modifiers for 60 seconds",
+          "key"
+        ]
+      ]
+    },
+    {
+      "slot": "Life Flask",
+      "name": "Substantial Gargantuan Life Flask of the Practitioner",
+      "rarity": "magic",
+      "base": "Life Flask",
+      "wiki": "Life Flask",
+      "image": "stormweaver/gear-life-flask.png",
+      "rolls": [
+        [
+          "Quality: +5%",
+          ""
+        ],
+        [
+          "Recovers 1230 Life over 5 Seconds",
+          ""
+        ],
+        [
+          "Consumes 8 of 75 Charges on use",
+          ""
+        ],
+        [
+          "65% increased Amount Recovered",
+          ""
+        ],
+        [
+          "18% reduced Charges per use",
+          ""
+        ]
+      ]
+    },
+    {
+      "slot": "Mana Flask",
+      "name": "Simmering Colossal Mana Flask of the Endless",
+      "rarity": "magic",
+      "base": "Mana Flask",
+      "wiki": "Mana Flask",
+      "image": "stormweaver/gear-mana-flask.png",
+      "rolls": [
+        [
+          "Recovers 165 Mana over 2.50 Seconds",
+          ""
+        ],
+        [
+          "Consumes 10 of 75 Charges on use",
+          ""
+        ],
+        [
+          "20% of Recovery applied Instantly",
+          ""
+        ],
+        [
+          "46% increased Charges gained",
+          ""
+        ]
+      ]
+    },
+    {
+      "slot": "Charm 1",
+      "name": "Sapphire Charm",
+      "rarity": "normal",
+      "base": "Charm",
+      "wiki": "Charm",
+      "image": "stormweaver/gear-charm-1.png",
+      "rolls": [
+        [
+          "Lasts 4 Seconds",
+          ""
+        ],
+        [
+          "Consumes 20 of 40 Charges on use",
+          ""
+        ],
+        [
+          "+25% to Cold Resistance",
+          "key"
+        ],
+        [
+          "Used when you take Cold damage from a Hit",
+          ""
+        ]
+      ]
+    },
+    {
+      "slot": "Charm 2",
+      "name": "Tidebound Thawing Charm",
+      "rarity": "magic",
+      "base": "Charm",
+      "wiki": "Charm",
+      "image": "stormweaver/gear-charm-2.png",
+      "rolls": [
+        [
+          "Lasts 3 Seconds",
+          ""
+        ],
+        [
+          "Consumes 40 of 40 Charges on use",
+          ""
+        ],
+        [
+          "Grants Immunity to Freeze",
+          ""
+        ],
+        [
+          "Used when you become Frozen",
+          ""
+        ],
+        [
+          "Recover 85 Mana when Used",
+          ""
+        ]
+      ]
+    }
+  ],
+  "passives": {
+    "image": "stormweaver/passives-58.jpg",
+    "note": "No unspent passive or ascendancy points. Joined from three screenshots.",
+    "narrow": true
+  }
+}
