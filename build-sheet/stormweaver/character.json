@@ -1,39 +1,39 @@
 {
   "name": "sorcsrocsroc",
-  "level": 58,
+  "level": 63,
   "ascendancy": "Stormweaver",
-  "act": "Act 5 / Canal Hideout",
-  "captured": "2026-12-27 20:05",
+  "act": "Endgame / Canal Hideout",
+  "captured": "2026-12-28 00:02",
   "portrait": "stormweaver/portrait.png",
   "build": "Ice Nova & Snap",
   "stats": {
-    "Life": 872,
-    "Energy shield": 455,
-    "Mana": 427,
+    "Life": 1104,
+    "Energy shield": 102,
+    "Mana": 908,
     "Strength": 34,
-    "Dexterity": 67,
-    "Intelligence": 154,
-    "Armour": "6%",
-    "Evasion": "4%",
+    "Dexterity": 72,
+    "Intelligence": 184,
+    "Armour": "3%",
+    "Evasion": "2%",
     "Block": "0%",
-    "Item rarity": "26%"
+    "Item rarity": "30%"
   },
   "spirit": {
     "used": 160,
-    "total": 193
+    "total": 233
   },
   "resistances": [
     [
       "Fire",
-      74
+      8
     ],
     [
       "Cold",
-      68
+      -5
     ],
     [
       "Lightning",
-      65
+      -3
     ],
     [
       "Chaos",
@@ -41,48 +41,48 @@
     ]
   ],
   "res_cap": 75,
-  "resistance_note": "To reach 75%, fire needs 1 more point, cold needs 7 and lightning needs 10.",
-  "deaths": "38 on December 27 by 8:05 PM Pacific. The last was in Noble Terraces at 7:27 PM.",
-  "capacity": "Str 3/6 · Dex 3/13 · Int 16/30",
+  "resistance_note": "To reach 75%, fire needs 67 more points, cold needs 80 and lightning needs 78.",
+  "deaths": "56 on December 27. The last was in The Cisterns at 11:29 PM Pacific.",
+  "capacity": "Str 3/6 · Dex 3/14 · Int 16/36",
   "skills": [
     {
       "skill": "Ice Nova",
-      "level": 19,
+      "level": 21,
       "weapon_set": "I",
       "supports": "5/5",
-      "metric": "3,239 DPS",
+      "metric": "5,909 DPS",
       "key": "LMB"
     },
     {
       "skill": "Frost Wall",
-      "level": 19,
+      "level": 20,
       "weapon_set": "I",
       "supports": "3/4",
-      "metric": "2,621 damage",
+      "metric": "4,201 damage",
       "key": "MMB"
     },
     {
       "skill": "Frost Bomb",
-      "level": 19,
+      "level": 20,
       "weapon_set": "I",
       "supports": "3/4",
-      "metric": "3,550 damage",
+      "metric": "5,792 damage",
       "key": "E"
     },
     {
       "skill": "Snap",
-      "level": 19,
+      "level": 20,
       "weapon_set": "I",
       "supports": "3/4",
-      "metric": "3,601 damage",
+      "metric": "6,036 damage",
       "key": "Q"
     },
     {
-      "skill": "Reap",
-      "level": 19,
+      "skill": "Enervating Nova",
+      "level": 20,
       "weapon_set": "I",
       "supports": "0/4",
-      "metric": "4,425 DPS",
+      "metric": "2,894 DPS",
       "key": "R"
     },
     {
@@ -111,18 +111,18 @@
     },
     {
       "skill": "Shroud",
-      "level": 13,
+      "level": 12,
       "weapon_set": "II",
       "supports": "2/2",
-      "metric": "21 damage",
+      "metric": "8 damage",
       "key": "RMB"
     },
     {
       "skill": "Dagger Stab",
-      "level": 15,
+      "level": 14,
       "weapon_set": "II",
       "supports": "0/3",
-      "metric": "147 DPS",
+      "metric": "58 DPS",
       "key": null
     }
   ],
@@ -130,7 +130,7 @@
   "panels": [
     {
       "image": "stormweaver/gems-1.jpg",
-      "label": "Dagger Stab, Reap, Shroud and Ice Nova"
+      "label": "Dagger Stab, Enervating Nova, Shroud and Ice Nova"
     },
     {
       "image": "stormweaver/gems-2.jpg",
@@ -141,22 +141,34 @@
       "label": "Siphon Elements, Mana Remnants and Cast on Elemental Ailment"
     }
   ],
-  "gear_note": "Weapon set I · Behemoth Mast, a two-handed staff. Item rolls include socketed runes.",
+  "gear_note": "Weapon set I · Rune Bane, a two-handed staff. Item rolls include socketed runes.",
   "gear": [
     {
       "slot": "Weapon",
-      "name": "Behemoth Mast",
+      "name": "Rune Bane",
       "rarity": "rare",
-      "base": "Reaping Staff",
-      "wiki": "Reaping Staff",
+      "base": "Paralysing Staff",
+      "wiki": "Paralysing Staff",
       "image": "stormweaver/gear-weapon.png",
       "rolls": [
         [
-          "Grants Skill: Level 14 Reap (Max Level 17)",
+          "Quality: +20%",
           ""
         ],
         [
-          "+3 to Level of all Spell Skills",
+          "50% increased Spell Damage (rune)",
+          "key"
+        ],
+        [
+          "+1 to Level of all Spell Skills (rune)",
+          "key"
+        ],
+        [
+          "Grants Skill: Level 14 Enervating Nova (Max Level 18)",
+          ""
+        ],
+        [
+          "86% more Spell Damage",
           "key"
         ],
         [
@@ -164,23 +176,19 @@
           "key"
         ],
         [
-          "51% more Spell Damage",
+          "+3 to Level of all Spell Skills",
           "key"
         ],
         [
-          "Gain 11 Mana per enemy killed",
+          "Gain 30 Mana per enemy killed",
           ""
         ],
         [
-          "+23 to Intelligence",
+          "+24 to Intelligence",
           ""
         ],
         [
-          "18% increased Mana Regeneration Rate",
-          ""
-        ],
-        [
-          "15% increased Light Radius",
+          "76% increased chance to Shock",
           ""
         ]
       ]
@@ -377,89 +385,73 @@
     },
     {
       "slot": "Gloves",
-      "name": "Entropy Grip",
+      "name": "Woe Grip",
       "rarity": "rare",
-      "base": "Stitched Gloves",
-      "wiki": "Stitched Gloves",
+      "base": "Adorned Gloves",
+      "wiki": "Adorned Gloves",
       "image": "stormweaver/gear-gloves.png",
       "rolls": [
         [
-          "Energy Shield: 47",
+          "Energy Shield: 106",
           ""
         ],
         [
-          "Adds 5 to 7 Fire damage to Attacks",
-          ""
-        ],
-        [
-          "+29 to maximum Energy Shield",
+          "+41 to maximum Energy Shield",
           "key"
         ],
         [
-          "Adds 2 to 6 Physical Damage to Attacks",
-          ""
-        ],
-        [
-          "Gain 5 Life per enemy killed",
-          ""
-        ],
-        [
-          "+11% to Fire Resistance",
+          "+101 to maximum Mana",
           "key"
         ],
         [
-          "+1 to Level of all Melee Skills",
+          "26% increased Energy Shield",
+          ""
+        ],
+        [
+          "+24 to maximum Life",
+          "key"
+        ],
+        [
+          "25% reduced Attribute Requirements",
+          ""
+        ],
+        [
+          "+5 to Dexterity",
           ""
         ]
       ]
     },
     {
       "slot": "Boots",
-      "name": "Gloom Span",
+      "name": "Glyph Urge",
       "rarity": "rare",
-      "base": "Braced Sabatons",
-      "wiki": "Braced Sabatons",
+      "base": "Studded Sandals",
+      "wiki": "Studded Sandals",
       "image": "stormweaver/gear-boots.png",
       "rolls": [
         [
-          "Armour: 48",
+          "Energy Shield: 58",
           ""
-        ],
-        [
-          "Evasion Rating: 41",
-          ""
-        ],
-        [
-          "+10% to Fire Resistance (rune)",
-          "key"
         ],
         [
           "20% increased Movement Speed",
           "key"
         ],
         [
-          "18% increased Armour and Evasion",
+          "+138 to maximum Life",
+          "key"
+        ],
+        [
+          "+9 to Intelligence",
           ""
         ],
         [
-          "+34 to maximum Life",
-          "key"
-        ],
-        [
-          "+18% to Cold Resistance",
-          "key"
-        ],
-        [
-          "13% increased Rarity of Items found",
-          "key"
-        ],
-        [
-          "+13% to Lightning Resistance",
-          "key"
-        ],
-        [
-          "Fractured Item",
+          "+7 to Stun Threshold",
           ""
+        ],
+        [
+          "17% increased Rarity of Items found",
+          "key"
         ]
       ]
     },
@@ -529,14 +521,14 @@
     },
     {
       "slot": "Mana Flask",
-      "name": "Simmering Colossal Mana Flask of the Endless",
-      "rarity": "magic",
-      "base": "Mana Flask",
-      "wiki": "Mana Flask",
+      "name": "Lavianga's Spirits",
+      "rarity": "unique",
+      "base": "Gargantuan Mana Flask",
+      "wiki": "Lavianga's Spirits",
       "image": "stormweaver/gear-mana-flask.png",
       "rolls": [
         [
-          "Recovers 165 Mana over 2.50 Seconds",
+          "Recovers 50 Mana every 2 Seconds",
           ""
         ],
         [
@@ -544,11 +536,11 @@
           ""
         ],
         [
-          "20% of Recovery applied Instantly",
+          "This Flask cannot be Used but applies its Effect constantly",
           ""
         ],
         [
-          "46% increased Charges gained",
+          "73% reduced Amount Recovered",
           ""
         ]
       ]
@@ -611,8 +603,8 @@
     }
   ],
   "passives": {
-    "image": "stormweaver/passives-58.jpg",
-    "note": "No unspent passive or ascendancy points. Joined from three screenshots.",
+    "image": "stormweaver/passives-63.jpg",
+    "note": "No unspent passive or ascendancy points. Eldritch Battery turns energy shield into mana and doubles mana costs. Joined from three screenshots.",
     "narrow": true
   }
 }
