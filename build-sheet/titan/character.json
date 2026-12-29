@@ -1,22 +1,22 @@
 {
   "name": "urmomsixsevendabdab",
-  "level": 90,
+  "level": 92,
   "ascendancy": "Titan",
   "act": "Endgame / Canal Hideout",
-  "captured": "2026-12-21 17:51",
+  "captured": "2026-12-29 13:20",
   "portrait": "titan/portrait.png",
   "build": "Sunder & Earthshatter",
   "stats": {
-    "Life": 2349,
+    "Life": "2,370",
     "Energy shield": 0,
-    "Mana": 673,
+    "Mana": 506,
     "Strength": 208,
     "Dexterity": 42,
-    "Intelligence": 69,
-    "Armour": "78%",
+    "Intelligence": 42,
+    "Armour": "88%",
     "Evasion": "0%",
     "Block": "41%",
-    "Item rarity": "54%"
+    "Item rarity": "120%"
   },
   "spirit": {
     "used": 90,
@@ -25,7 +25,7 @@
   "resistances": [
     [
       "Fire",
-      64
+      75
     ],
     [
       "Cold",
@@ -37,20 +37,142 @@
     ],
     [
       "Chaos",
-      49
+      62
     ]
   ],
   "res_cap": 75,
-  "resistance_note": "Fire needs 11 more points to reach 75%. Cold is exactly at the cap. Lightning is 89% before the cap.",
-  "deaths": "One on December 21 by 5:51 PM Pacific, in Seepage at 2:10 AM.",
-  "capacity": "Str 12/41 · Dex 6/8 · Int 5/13",
+  "resistance_note": "Before the cap, fire is 82%, cold is 113% and lightning is 84%. Chaos is 13 points below the cap.",
+  "deaths": "Three on December 28 Pacific, at 3:52 AM, 3:29 PM and 4:05 PM. None on December 29 by 1:20 PM.",
+  "capacity": "Str 12/41 · Dex 6/8 · Int 5/8",
+  "changes_since": 90,
+  "changes": [
+    "Level 90 to 92.",
+    "Mageblood replaced Pandemonium Harness. Its legacies add 2,000 armour, 150% increased armour, 30% movement speed and 45% item rarity.",
+    "Physical damage reduction went from 78% to 88%.",
+    "Fire resistance went from 64% to 75%, so all three elements are now capped. Chaos went from 49% to 62%.",
+    "Dire Road replaced Corruption March, Foe Finger replaced Beast Gyre, and Lavianga's Spirits is the new mana flask.",
+    "The armour runes in the helmet and body armour became lightning and fire resistance.",
+    "Sunder went from level 20 to 21, and from 31,845 to 35,628 damage. Earthshatter went from 11,879 to 12,339 DPS.",
+    "Mana fell from 673 to 506 and Intelligence from 69 to 42.",
+    "There are two charms now instead of three. The Sapphire Charm is gone."
+  ],
+  "sheet": [
+    {
+      "title": "Life and mana",
+      "rows": [
+        [
+          "Life",
+          "2,370"
+        ],
+        [
+          "Life recovery",
+          "2.3 per second"
+        ],
+        [
+          "Mana",
+          "506"
+        ],
+        [
+          "Mana regeneration",
+          "20.2 per second"
+        ],
+        [
+          "Mana from flasks",
+          "28.5 per second"
+        ],
+        [
+          "Damage recouped as mana",
+          "11%"
+        ],
+        [
+          "Flask life amount",
+          "+30%"
+        ]
+      ]
+    },
+    {
+      "title": "Defences",
+      "rows": [
+        [
+          "Armour",
+          "24,954"
+        ],
+        [
+          "Physical damage reduction",
+          "88%"
+        ],
+        [
+          "Armour against elements",
+          "3,743"
+        ],
+        [
+          "Elemental hit reduction",
+          "21%"
+        ],
+        [
+          "Armour from gear",
+          "3,749"
+        ],
+        [
+          "Block",
+          "41%, 52% maximum"
+        ],
+        [
+          "Evasion",
+          "7, 0% chance to evade"
+        ],
+        [
+          "Ailment threshold",
+          "1,541"
+        ]
+      ]
+    },
+    {
+      "title": "Rage and charges",
+      "rows": [
+        [
+          "Maximum rage",
+          "30"
+        ],
+        [
+          "Rage loss",
+          "5 per second after 4 s"
+        ],
+        [
+          "Power, frenzy and endurance charges",
+          "3 each"
+        ]
+      ]
+    },
+    {
+      "title": "Speed and loot",
+      "rows": [
+        [
+          "Movement speed",
+          "+52%"
+        ],
+        [
+          "Item rarity from gear rolls",
+          "75%"
+        ],
+        [
+          "Item rarity from Mageblood",
+          "45%"
+        ],
+        [
+          "Charm duration",
+          "+30%"
+        ]
+      ]
+    }
+  ],
   "skills": [
     {
       "skill": "Sunder",
-      "level": 20,
+      "level": 21,
       "weapon_set": "I",
       "supports": "4/5",
-      "metric": "31,845 damage",
+      "metric": "35,628 damage",
       "key": "LMB"
     },
     {
@@ -58,7 +180,7 @@
       "level": 22,
       "weapon_set": "I",
       "supports": "5/5",
-      "metric": "11,879 DPS",
+      "metric": "12,339 DPS",
       "key": "E"
     },
     {
@@ -66,7 +188,7 @@
       "level": 20,
       "weapon_set": "I",
       "supports": "2/2",
-      "metric": "12,639 DPS",
+      "metric": "12,724 DPS",
       "key": "MMB"
     },
     {
@@ -82,7 +204,7 @@
       "level": 22,
       "weapon_set": "I",
       "supports": "0/5",
-      "metric": "6,154 damage",
+      "metric": "6,419 damage",
       "key": "Q"
     },
     {
@@ -90,7 +212,7 @@
       "level": 19,
       "weapon_set": "I",
       "supports": "4/4",
-      "metric": "64 damage",
+      "metric": "66 damage",
       "key": null
     },
     {
@@ -114,7 +236,7 @@
       "level": 22,
       "weapon_set": "I",
       "supports": "0/5",
-      "metric": "20,740 DPS",
+      "metric": "21,525 DPS",
       "key": null
     },
     {
@@ -122,7 +244,7 @@
       "level": 10,
       "weapon_set": "II",
       "supports": "3/3",
-      "metric": "298 damage",
+      "metric": "309 damage",
       "key": "RMB"
     },
     {
@@ -130,10 +252,531 @@
       "level": 22,
       "weapon_set": "II",
       "supports": "1/5",
-      "metric": "4,270 DPS",
+      "metric": "4,487 DPS",
       "key": null
     }
   ],
+  "skill_details": [
+    {
+      "name": "Sunder",
+      "image": "titan/skill-sunder.png",
+      "info": "Level 21 · 20% quality · left mouse",
+      "rows": [
+        [
+          "Average hit",
+          "35,628"
+        ],
+        [
+          "Hit range",
+          "20,837–46,229"
+        ],
+        [
+          "Physical part",
+          "18,206–41,604"
+        ],
+        [
+          "Fire part",
+          "2,631–4,625"
+        ],
+        [
+          "Aftershock chance",
+          "152%"
+        ],
+        [
+          "Attack time",
+          "1.03 s"
+        ],
+        [
+          "Cost",
+          "154 mana and 10 life"
+        ],
+        [
+          "Wave length",
+          "1.2 m"
+        ],
+        [
+          "Critical hits",
+          "5% chance, +125% damage"
+        ],
+        [
+          "Physical stun buildup",
+          "744%"
+        ],
+        [
+          "Leech",
+          "9.89% life, 6.88% mana"
+        ],
+        [
+          "Sundered armour",
+          "25% extra increased physical damage taken"
+        ],
+        [
+          "Supports",
+          "4 of 5"
+        ]
+      ],
+      "supports": [
+        {
+          "name": "Brutality II",
+          "image": "titan/gem-brutality-ii.png",
+          "text": "30% of damage as extra physical, 50% less elemental damage"
+        },
+        {
+          "name": "Rapid Attacks II",
+          "image": "titan/gem-rapid-attacks-ii.png",
+          "text": "20% increased attack speed"
+        },
+        {
+          "name": "Heft",
+          "image": "titan/gem-heft.png",
+          "text": "30% more maximum physical hit damage"
+        },
+        {
+          "name": "Heavy Swing",
+          "image": "titan/gem-heavy-swing.png",
+          "text": "35% more melee physical damage, 10% less attack speed"
+        }
+      ]
+    },
+    {
+      "name": "Earthshatter",
+      "image": "titan/skill-earthshatter.png",
+      "info": "Level 22 · 20% quality · E",
+      "rows": [
+        [
+          "DPS",
+          "12,339"
+        ],
+        [
+          "Average hit",
+          "7,091"
+        ],
+        [
+          "Hit range",
+          "4,250–9,099"
+        ],
+        [
+          "Physical part",
+          "3,091–7,062"
+        ],
+        [
+          "Fire part",
+          "1,159–2,037"
+        ],
+        [
+          "Aftershock chance",
+          "187%"
+        ],
+        [
+          "Attack time",
+          "0.57 s, 1.74 per second"
+        ],
+        [
+          "Cost",
+          "86 mana and 6 life"
+        ],
+        [
+          "Pillars",
+          "10 at once, 9.2 s each"
+        ],
+        [
+          "Per pillar",
+          "6% more damage"
+        ],
+        [
+          "Spike radius",
+          "1.5 m"
+        ],
+        [
+          "Armour break",
+          "418 on hit"
+        ]
+      ],
+      "supports": [
+        {
+          "name": "Rapid Attacks II",
+          "image": "titan/gem-rapid-attacks-ii.png",
+          "text": "20% increased attack speed"
+        },
+        {
+          "name": "Heavy Swing",
+          "image": "titan/gem-heavy-swing.png",
+          "text": "35% more melee physical damage, 10% less attack speed"
+        },
+        {
+          "name": "Aftershock II",
+          "image": "titan/gem-aftershock-ii.png",
+          "text": "35% surpassing chance to cause an aftershock"
+        },
+        {
+          "name": "Magnified Area II",
+          "image": "titan/gem-magnified-area-ii.png",
+          "text": "45% increased area of effect"
+        },
+        {
+          "name": "Heft",
+          "image": "titan/gem-heft.png",
+          "text": "30% more maximum physical hit damage"
+        }
+      ]
+    },
+    {
+      "name": "Molten Forge",
+      "image": "titan/skill-molten-forge.png",
+      "info": "Level 20 · no quality · middle mouse",
+      "rows": [
+        [
+          "DPS",
+          "12,724"
+        ],
+        [
+          "Average hit",
+          "9,495"
+        ],
+        [
+          "Hit range",
+          "6,481–11,393"
+        ],
+        [
+          "Physical part",
+          "4,317–7,589"
+        ],
+        [
+          "Fire part",
+          "2,164–3,804"
+        ],
+        [
+          "Aftershock chance",
+          "152%"
+        ],
+        [
+          "Impact radius",
+          "3.6 m"
+        ],
+        [
+          "Anvil falls after",
+          "1 s"
+        ],
+        [
+          "Rage gained on hit",
+          "5"
+        ],
+        [
+          "Armour break",
+          "418 on hit"
+        ]
+      ],
+      "supports": [
+        {
+          "name": "Magnified Area I",
+          "image": "titan/gem-magnified-area-i.png",
+          "text": "35% increased area of effect"
+        },
+        {
+          "name": "Rage I",
+          "image": "titan/gem-rage-i.png",
+          "text": "3 rage on melee hit"
+        }
+      ]
+    },
+    {
+      "name": "Infernal Cry",
+      "image": "titan/skill-infernal-cry.png",
+      "info": "Level 17 · 20% quality · R",
+      "rows": [
+        [
+          "Empowered attacks",
+          "56% of damage as extra fire"
+        ],
+        [
+          "Enemy power per attack",
+          "10, counts up to 50"
+        ],
+        [
+          "Radius",
+          "4.9 m"
+        ],
+        [
+          "Use time",
+          "0.70 s"
+        ],
+        [
+          "Cooldown",
+          "8 s"
+        ],
+        [
+          "Cost",
+          "137 mana and 9 life"
+        ]
+      ],
+      "supports": [
+        {
+          "name": "Magnified Area II",
+          "image": "titan/gem-magnified-area-ii.png",
+          "text": "45% increased area of effect"
+        },
+        {
+          "name": "Tireless",
+          "image": "titan/gem-tireless.png",
+          "text": "25% chance not to count attacks it empowers"
+        },
+        {
+          "name": "Exposing Cry",
+          "image": "titan/gem-exposing-cry.png",
+          "text": "Applies exposure on hit for 5 seconds"
+        }
+      ]
+    },
+    {
+      "name": "Raise Shield",
+      "image": "titan/skill-raise-shield.png",
+      "info": "Level 22 · Q · from the shield",
+      "rows": [
+        [
+          "Average hit",
+          "6,419"
+        ],
+        [
+          "Hit range",
+          "5,213–7,015"
+        ],
+        [
+          "Physical part",
+          "3,468–4,667"
+        ],
+        [
+          "Fire part",
+          "1,745–2,348"
+        ],
+        [
+          "Attack time",
+          "0.48 s"
+        ],
+        [
+          "Physical stun buildup",
+          "4,342%"
+        ],
+        [
+          "Supports",
+          "0 of 5"
+        ]
+      ],
+      "supports": []
+    },
+    {
+      "name": "Herald of Ash",
+      "image": "titan/skill-herald-of-ash.png",
+      "info": "Level 19 · 20% quality · always on",
+      "rows": [
+        [
+          "Spirit",
+          "30"
+        ],
+        [
+          "Average hit",
+          "66"
+        ],
+        [
+          "Triggers on",
+          "Overkill of 20% of enemy life"
+        ],
+        [
+          "Explosion radius",
+          "1.8 m"
+        ],
+        [
+          "Ignite duration",
+          "5 s"
+        ]
+      ],
+      "supports": [
+        {
+          "name": "Magnified Area II",
+          "image": "titan/gem-magnified-area-ii.png",
+          "text": "45% increased area of effect"
+        },
+        {
+          "name": "Fire Attunement",
+          "image": "titan/gem-fire-attunement.png",
+          "text": "25% of damage as extra fire damage, 50% less cold and lightning damage"
+        },
+        {
+          "name": "Fire Mastery",
+          "image": "titan/gem-fire-mastery.png",
+          "text": "+1 to level of fire skills"
+        },
+        {
+          "name": "Elemental Armament II",
+          "image": "titan/gem-elemental-armament-ii.png",
+          "text": "25% more elemental attack damage"
+        }
+      ]
+    },
+    {
+      "name": "Magma Barrier",
+      "image": "titan/skill-magma-barrier.png",
+      "info": "Level 19 · no quality · always on",
+      "rows": [
+        [
+          "Spirit",
+          "30"
+        ],
+        [
+          "Block chance",
+          "25% increased"
+        ],
+        [
+          "Shield fills in",
+          "4 s"
+        ],
+        [
+          "On a raised block",
+          "Magma Spray and 1 endurance charge"
+        ],
+        [
+          "Supports",
+          "0 of 2"
+        ]
+      ],
+      "supports": []
+    },
+    {
+      "name": "Time of Need",
+      "image": "titan/skill-time-of-need.png",
+      "info": "Level 17 · 20% quality · always on",
+      "rows": [
+        [
+          "Spirit",
+          "30"
+        ],
+        [
+          "Life per blessing",
+          "483"
+        ],
+        [
+          "Time between blessings",
+          "6 s"
+        ],
+        [
+          "Removes",
+          "Curses and elemental ailments"
+        ],
+        [
+          "Supports",
+          "1 of 2"
+        ]
+      ],
+      "supports": [
+        {
+          "name": "Cooldown Recovery II",
+          "image": "titan/gem-cooldown-recovery-ii.png",
+          "text": "40% increased cooldown recovery rate"
+        }
+      ]
+    },
+    {
+      "name": "Mace Strike",
+      "image": "titan/skill-mace-strike.png",
+      "info": "Level 22 · from the mace",
+      "rows": [
+        [
+          "DPS",
+          "21,525"
+        ],
+        [
+          "Supports",
+          "0 of 5"
+        ]
+      ],
+      "supports": []
+    },
+    {
+      "name": "Shroud",
+      "image": "titan/skill-shroud.png",
+      "info": "Level 10 · 20% quality · right mouse · set II",
+      "rows": [
+        [
+          "Average hit",
+          "309"
+        ],
+        [
+          "Attack time",
+          "0.42 s"
+        ],
+        [
+          "Cooldown",
+          "9 s"
+        ],
+        [
+          "Cost",
+          "31 mana and 2 life"
+        ],
+        [
+          "Shades",
+          "3 at once, 6 s each"
+        ],
+        [
+          "Blind radius on uniques",
+          "10.8 m"
+        ]
+      ],
+      "supports": [
+        {
+          "name": "Death Eater",
+          "image": "titan/gem-death-eater.png",
+          "text": "Consumes up to 15 corpses within 5 metres on entering stealth. Recovers 1% of life and mana for each"
+        },
+        {
+          "name": "Rapid Attacks II",
+          "image": "titan/gem-rapid-attacks-ii.png",
+          "text": "20% increased attack speed"
+        },
+        {
+          "name": "Rage III",
+          "image": "titan/gem-rage-iii.png",
+          "text": "5 rage on melee hit, 10% increased attack speed while below maximum rage"
+        }
+      ]
+    },
+    {
+      "name": "Dagger Stab",
+      "image": "titan/skill-dagger-stab.png",
+      "info": "Level 22 · from the dagger · set II",
+      "rows": [
+        [
+          "DPS",
+          "4,487"
+        ],
+        [
+          "Supports",
+          "1 of 5"
+        ]
+      ],
+      "supports": [
+        {
+          "name": "Close Combat II",
+          "image": "titan/gem-close-combat-ii.png",
+          "text": "30% more attack damage within 1 metre, falling to nothing at 3.5 metres"
+        }
+      ]
+    }
+  ],
+  "skills_note": "Filled sockets count support gems. Damage was read in the hideout with no enemy and no warcry active.",
+  "panels": [
+    {
+      "image": "titan/gems-1.jpg",
+      "label": "Mace Strike, Dagger Stab, Raise Shield and Sunder"
+    },
+    {
+      "image": "titan/gems-2.jpg",
+      "label": "Shroud, Earthshatter, Infernal Cry and Herald of Ash"
+    },
+    {
+      "image": "titan/gems-3.jpg",
+      "label": "Molten Forge, Magma Barrier and Time of Need"
+    }
+  ],
+  "gear_note": "Weapon set I is Phoenix Smasher with Chernobog's Pillar. Weapon set II is a dagger with an empty off-hand. Item rolls include socketed runes.",
   "gear": [
     {
       "slot": "Weapon",
@@ -161,7 +804,7 @@
         ],
         [
           "18% increased Physical Damage (rune)",
-          ""
+          "key"
         ],
         [
           "Breaks 246 Armour on Hit",
@@ -169,11 +812,11 @@
         ],
         [
           "Adds 31 to 61 Physical Damage",
-          ""
+          "key"
         ],
         [
           "138% increased Physical Damage",
-          ""
+          "key"
         ],
         [
           "15% reduced Attack Speed",
@@ -181,7 +824,7 @@
         ],
         [
           "37% increased Physical Damage",
-          ""
+          "key"
         ],
         [
           "+92 to Accuracy Rating",
@@ -256,6 +899,64 @@
       ]
     },
     {
+      "slot": "Weapon set II",
+      "name": "Armageddon Stinger",
+      "rarity": "rare",
+      "base": "Engraved Knife",
+      "wiki": "Engraved Knife",
+      "image": "titan/gear-dagger.png",
+      "rolls": [
+        [
+          "Physical Damage: 14-57",
+          "key"
+        ],
+        [
+          "Elemental Damage: 6-10 (fire), 7-13 (cold)",
+          ""
+        ],
+        [
+          "Critical Hit Chance: 21.45%",
+          ""
+        ],
+        [
+          "Attacks per Second: 1.90",
+          ""
+        ],
+        [
+          "Damage of Ambushing Hits with this weapon is Lucky",
+          ""
+        ],
+        [
+          "74% increased Physical Damage",
+          "key"
+        ],
+        [
+          "Adds 6 to 10 Fire Damage",
+          ""
+        ],
+        [
+          "Adds 7 to 13 Cold Damage",
+          ""
+        ],
+        [
+          "43% increased Critical Hit Chance",
+          ""
+        ],
+        [
+          "19% increased Attack Speed",
+          ""
+        ],
+        [
+          "Leeches 5.11% of Physical Damage as Mana",
+          "key"
+        ],
+        [
+          "Fractured Item",
+          ""
+        ]
+      ]
+    },
+    {
       "slot": "Helmet",
       "name": "Entropy Halo",
       "rarity": "rare",
@@ -268,12 +969,12 @@
           ""
         ],
         [
-          "Armour: 1169",
+          "Armour: 1071",
           ""
         ],
         [
-          "18% increased Armour, Evasion and Energy Shield (rune)",
-          ""
+          "+18% to Lightning Resistance (rune)",
+          "key"
         ],
         [
           "16% increased Rarity of Items found",
@@ -314,12 +1015,12 @@
           ""
         ],
         [
-          "Armour: 1589",
+          "Armour: 1435",
           ""
         ],
         [
-          "18% increased Armour, Evasion and Energy Shield (rune)",
-          ""
+          "+18% to Fire Resistance (rune)",
+          "key"
         ],
         [
           "+13% to Chaos Resistance (rune)",
@@ -393,44 +1094,44 @@
         ],
         [
           "11% of Damage taken Recouped as Mana",
-          ""
+          "key"
         ]
       ]
     },
     {
       "slot": "Ring (left)",
-      "name": "Beast Gyre",
+      "name": "Foe Finger",
       "rarity": "rare",
-      "base": "Sapphire Ring",
-      "wiki": "Sapphire Ring",
+      "base": "Prismatic Ring",
+      "wiki": "Prismatic Ring",
       "image": "titan/gear-ring-left.png",
       "rolls": [
         [
-          "+23% to Cold Resistance",
+          "+10% to all Elemental Resistances",
           "key"
         ],
         [
-          "8% increased Rarity of Items found",
+          "12% increased Rarity of Items found",
           "key"
         ],
         [
-          "+109 to maximum Life",
+          "+143 to Accuracy Rating",
+          ""
+        ],
+        [
+          "+67 to maximum Life",
           "key"
         ],
         [
-          "+31 to maximum Mana",
-          ""
+          "17% increased Rarity of Items found",
+          "key"
         ],
         [
-          "Gain 18 Mana per enemy killed",
-          ""
+          "Leech 6.88% of Physical Attack Damage as Mana",
+          "key"
         ],
         [
-          "+27 to Intelligence",
-          ""
-        ],
-        [
-          "Leech 7.63% of Physical Attack Damage as Life",
+          "+34% to Cold Resistance",
           "key"
         ]
       ]
@@ -490,6 +1191,10 @@
           ""
         ],
         [
+          "+13% to Chaos Resistance (rune)",
+          "key"
+        ],
+        [
           "+154 to maximum Life",
           "key"
         ],
@@ -517,34 +1222,26 @@
     },
     {
       "slot": "Boots",
-      "name": "Corruption March",
+      "name": "Dire Road",
       "rarity": "rare",
-      "base": "Totemic Greaves",
-      "wiki": "Totemic Greaves",
+      "base": "Vaal Greaves",
+      "wiki": "Vaal Greaves",
       "image": "titan/gear-boots.png",
       "rolls": [
         [
-          "Quality: +20%",
+          "Armour: 295",
           ""
         ],
         [
-          "Armour: 516",
-          ""
-        ],
-        [
-          "18% increased Armour, Evasion and Energy Shield (rune)",
-          ""
+          "5% increased Movement Speed (rune)",
+          "key"
         ],
         [
           "30% increased Movement Speed",
           "key"
         ],
         [
-          "63% increased Armour",
-          ""
-        ],
-        [
-          "6% increased Armour",
+          "10% increased Armour",
           ""
         ],
         [
@@ -552,57 +1249,57 @@
           ""
         ],
         [
-          "48% reduced Freeze Duration on you",
-          ""
-        ],
-        [
-          "+19% to Cold Resistance",
+          "+159 to maximum Life",
           "key"
         ],
         [
-          "30% reduced Attribute Requirements",
+          "+138 to Stun Threshold",
           ""
+        ],
+        [
+          "+29% to Fire Resistance",
+          "key"
+        ],
+        [
+          "+36% to Cold Resistance",
+          "key"
         ]
       ]
     },
     {
       "slot": "Belt",
-      "name": "Pandemonium Harness",
-      "rarity": "rare",
-      "base": "Wide Belt",
-      "wiki": "Wide Belt",
+      "name": "Mageblood",
+      "rarity": "unique",
+      "base": "Utility Belt",
+      "wiki": "Mageblood",
       "image": "titan/gear-belt.png",
       "rolls": [
         [
-          "27% increased Flask Charges gained",
+          "20% of Flask Recovery applied Instantly",
           ""
         ],
         [
-          "Has 2 Charm Slots",
+          "Has 1 Charm Slot",
           ""
         ],
         [
-          "+82 to maximum Mana",
-          ""
-        ],
-        [
-          "+122 to maximum Life",
+          "Legacy of Quicksilver",
           "key"
         ],
         [
-          "69 to 107 Physical Thorns damage",
-          ""
-        ],
-        [
-          "+33% to Lightning Resistance",
+          "Legacy of Granite",
           "key"
         ],
         [
-          "+39% to Fire Resistance",
+          "Legacy of Gold",
           "key"
         ],
         [
-          "28.6 Life Regeneration per second",
+          "Legacy of Basalt",
+          "key"
+        ],
+        [
+          "All Mage's Legacies have 34% increased effect per duplicate Mage's Legacy you have",
           ""
         ]
       ]
@@ -639,18 +1336,18 @@
     },
     {
       "slot": "Mana Flask",
-      "name": "Compact Gargantuan Mana Flask of the Endless",
-      "rarity": "magic",
-      "base": "Mana Flask",
-      "wiki": "Mana Flask",
+      "name": "Lavianga's Spirits",
+      "rarity": "unique",
+      "base": "Gargantuan Mana Flask",
+      "wiki": "Lavianga's Spirits",
       "image": "titan/gear-mana-flask.png",
       "rolls": [
         [
-          "Quality: +17%",
+          "Quality: +23%",
           ""
         ],
         [
-          "Recovers 325 Mana over 2 Seconds",
+          "Recovers 57 Mana every 2 Seconds",
           ""
         ],
         [
@@ -658,37 +1355,37 @@
           ""
         ],
         [
-          "50% increased Amount Recovered",
-          ""
+          "This Flask cannot be Used but applies its Effect constantly",
+          "key"
         ],
         [
-          "46% increased Charges gained",
+          "75% reduced Amount Recovered",
           ""
         ]
       ]
     },
     {
       "slot": "Charm 1",
-      "name": "Investigator's Sapphire Charm of the Foliage",
+      "name": "Investigator's Silver Charm of the Apprentice",
       "rarity": "magic",
       "base": "Charm",
       "wiki": "Charm",
       "image": "titan/gear-charm-1.png",
       "rolls": [
         [
-          "Lasts 4.60 Seconds",
+          "Lasts 3.50 Seconds",
           ""
         ],
         [
-          "Consumes 20 of 40 Charges on use",
+          "Consumes 17 of 40 Charges on use",
           ""
         ],
         [
-          "+25% to Cold Resistance",
-          "key"
+          "Your speed is unaffected by Slows",
+          ""
         ],
         [
-          "Used when you take Cold damage from a Hit",
+          "Used when you are affected by a Slow",
           ""
         ],
         [
@@ -696,7 +1393,7 @@
           ""
         ],
         [
-          "Gains 0.15 Charges per Second",
+          "15% reduced Charges per use",
           ""
         ]
       ]
@@ -734,43 +1431,195 @@
           ""
         ]
       ]
-    },
-    {
-      "slot": "Charm 3",
-      "name": "Investigator's Silver Charm of the Apprentice",
-      "rarity": "magic",
-      "base": "Charm",
-      "wiki": "Charm",
-      "image": "titan/gear-charm-3.png",
-      "rolls": [
-        [
-          "Lasts 3.50 Seconds",
-          ""
-        ],
-        [
-          "Consumes 17 of 40 Charges on use",
-          ""
-        ],
-        [
-          "Your speed is unaffected by Slows",
-          ""
-        ],
-        [
-          "Used when you are affected by a Slow",
-          ""
-        ],
-        [
-          "16% increased Duration",
-          ""
-        ],
-        [
-          "15% reduced Charges per use",
-          ""
-        ]
-      ]
     }
   ],
   "passives": {
-    "image": "titan/passives-90.jpg"
+    "image": "titan/passives-92.jpg",
+    "note": "No unspent passive or ascendancy points. Each weapon set uses 22 of 22 points. Joined from three screenshots. Honed Blade comes from the amulet.",
+    "groups": [
+      {
+        "title": "Ascendancy",
+        "nodes": [
+          [
+            "Ancestral Empowerment",
+            "Every second slam you use is ancestrally boosted"
+          ],
+          [
+            "Earthbreaker",
+            "35% surpassing chance for slams to cause an aftershock"
+          ],
+          [
+            "Hulking Form",
+            "50% increased effect of small passive skills"
+          ],
+          [
+            "Colossal Capacity",
+            "A chest that adds 20 inventory slots"
+          ]
+        ]
+      },
+      {
+        "title": "Slams, aftershocks and area",
+        "nodes": [
+          [
+            "Split the Earth",
+            "20% surpassing chance for mace slams to cause an aftershock"
+          ],
+          [
+            "Groundbreaking",
+            "15% surpassing aftershock chance, 25% increased jagged ground magnitude"
+          ],
+          [
+            "Behemoth",
+            "10% surpassing aftershock chance, 3% increased maximum life, 8% increased attack area"
+          ],
+          [
+            "Clawed Hammer",
+            "10% surpassing aftershock chance, 15% surpassing chance for an additional fissure"
+          ],
+          [
+            "Impact Force",
+            "5% surpassing aftershock chance, 20% increased stun buildup, 25% increased attack area damage"
+          ],
+          [
+            "Aftershocks",
+            "30% increased aftershock area of effect"
+          ],
+          [
+            "Devastation",
+            "30% surpassing chance to create an additional fissure"
+          ],
+          [
+            "Ruination",
+            "30% surpassing chance for fissures to branch again"
+          ],
+          [
+            "Impact Area",
+            "12% increased attack area, and another 12% increased area if you stunned an enemy recently"
+          ],
+          [
+            "Channelled Heritage",
+            "30% increased area of effect of ancestrally boosted attacks"
+          ]
+        ]
+      },
+      {
+        "title": "Damage and stun",
+        "nodes": [
+          [
+            "Skullcrusher",
+            "20% more damage with maces against heavy stunned enemies"
+          ],
+          [
+            "Smash",
+            "20% increased melee damage, 40% against heavy stunned enemies"
+          ],
+          [
+            "Perfect Opportunity",
+            "30% increased stun buildup, damage is lucky against heavy stunned enemies"
+          ],
+          [
+            "Honourless",
+            "50% increased melee damage against immobilised enemies, 25% increased armour after a melee hit"
+          ],
+          [
+            "Guided Hand",
+            "The next attack after heavy stunning a rare or unique is ancestrally boosted. Boosted attacks deal 30% increased damage"
+          ],
+          [
+            "Pile On",
+            "30% increased effect of fully broken armour"
+          ],
+          [
+            "Burning Strikes",
+            "12% of physical damage as extra fire damage"
+          ],
+          [
+            "Brutal",
+            "16% increased melee damage, 10% increased stun buildup, +10 Strength"
+          ],
+          [
+            "Impair",
+            "25% increased damage with one-handed weapons, 10% chance to maim"
+          ],
+          [
+            "Reaving",
+            "8% increased attack speed with one-handed weapons, +15 Dexterity"
+          ],
+          [
+            "Blood Rush",
+            "6% increased skill speed, 6% of mana costs become life costs"
+          ],
+          [
+            "Honed Blade",
+            "Allocated by the amulet"
+          ]
+        ]
+      },
+      {
+        "title": "Armour, block and Strength",
+        "nodes": [
+          [
+            "Sturdy Metal",
+            "80% increased armour from the body armour"
+          ],
+          [
+            "Made to Last",
+            "30% increased armour, 5% of prevented physical damage recouped as life"
+          ],
+          [
+            "Blade Catcher",
+            "Defends with 200% of armour against critical hits, +15 Strength"
+          ],
+          [
+            "Vigilance",
+            "12% increased block chance, +2% maximum block, 10 life gained on block"
+          ],
+          [
+            "Hefty Unit",
+            "+3 stun threshold per Strength"
+          ],
+          [
+            "Beef",
+            "+25 Strength"
+          ]
+        ]
+      }
+    ],
+    "jewels": [
+      {
+        "name": "Phoenix Joy",
+        "base": "Ruby",
+        "rarity": "rare",
+        "rolls": [
+          "6% increased Area of Effect",
+          "10% increased Damage with Swords",
+          "19% increased Stun Buildup with Maces",
+          "Gain 1 Rage on Melee Hit"
+        ]
+      },
+      {
+        "name": "Soul Stone",
+        "base": "Ruby",
+        "rarity": "rare",
+        "rolls": [
+          "11% increased Attack Damage",
+          "12% increased Armour",
+          "6% Surpassing Chance to create an additional Fissure",
+          "Gain 2 Rage when Hit by an Enemy"
+        ]
+      },
+      {
+        "name": "Chimeric Essence",
+        "base": "Ruby",
+        "rarity": "rare",
+        "rolls": [
+          "4% increased Area of Effect",
+          "Break 10% increased Armour",
+          "Gain 1 Rage on Melee Hit",
+          "Gain 1 Rage when Hit by an Enemy"
+        ]
+      }
+    ]
   }
 }
