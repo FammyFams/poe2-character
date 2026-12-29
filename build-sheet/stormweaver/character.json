@@ -1,26 +1,27 @@
 {
   "name": "sorcsrocsroc",
-  "level": 83,
+  "level": 88,
   "ascendancy": "Stormweaver",
   "act": "Endgame / Canal Hideout",
-  "captured": "2026-12-28 17:02",
+  "captured": "2026-12-29 03:30",
   "portrait": "stormweaver/portrait.png",
   "build": "Ice Nova & Snap",
   "stats": {
-    "Life": "1,330",
-    "Energy shield": "3,782",
-    "Mana": "1,079",
-    "Strength": 28,
+    "Life": "1,391",
+    "Energy shield": "4,176",
+    "Runic Ward": "237",
+    "Mana": "1,085",
+    "Strength": 42,
     "Dexterity": 49,
-    "Intelligence": 212,
-    "Armour": "5%",
+    "Intelligence": 205,
+    "Armour": "7%",
     "Evasion": "0%",
     "Block": "0%",
-    "Item rarity": "0%"
+    "Item rarity": "17%"
   },
   "spirit": {
-    "used": 170,
-    "total": 170
+    "used": 190,
+    "total": 197
   },
   "resistances": [
     [
@@ -41,38 +42,35 @@
     ]
   ],
   "res_cap": 75,
-  "resistance_note": "Before the cap, fire is 76%, cold is 104% and lightning is 76%. Chaos is 62 points below the cap.",
-  "deaths": "37 on December 28 by 5:02 PM Pacific. The last was at 2:52 PM.",
-  "capacity": "Str 3/5 · Dex 3/9 · Int 22/42",
-  "changes_since": 75,
+  "resistance_note": "Before the cap, fire is 84%, cold is 104% and lightning is 105%. Chaos is 62 points below the cap.",
+  "deaths": "13 on December 29 by 3:30 AM Pacific. The last was at 3:09 AM.",
+  "capacity": "Str 3/8 · Dex 2/9 · Int 26/41",
+  "changes_since": 83,
   "changes": [
-    "Level 75 to 83.",
-    "Eldritch Battery and Mind Over Matter are gone. Energy shield went from 0 to 3,782 and mana from 2,713 to 1,079.",
-    "Blueflame Bracers replaced Woe Grip, and Loath Turn replaced Corpse Whorl on the left hand.",
-    "Cast on Elemental Ailment went from level 15 to 21. Frost Wall joined Snap and Comet, with Energy Retention and Uhtred’s Omen as its supports.",
-    "Ice Nova went from 11,821 to 12,679 DPS.",
-    "All 170 Spirit is in use, up from 160.",
-    "Fire, cold and lightning resistance are still capped."
+    "Level 83 to 88.",
+    "Ice Nova went from 12,679 to 18,391 DPS. Its freeze buildup went from 467% to 897%.",
+    "Energy shield went from 3,782 to 4,176 and life from 1,330 to 1,391. Runic Ward is now 237. Mana regeneration fell from 144 to 116.8 per second.",
+    "Foe Beads replaced Rift Scarab, Mind Crown replaced Phoenix Glance, Viper Skin replaced Miracle Salvation and Ambush Span replaced Demon Hoof.",
+    "Explosive Transmutation is new. Freeze replaced Execute III on Ice Nova. Weapon set II is empty, so Shroud and Dagger Stab are gone.",
+    "Cast on Elemental Ailment dropped Frost Wall and Energy Retention for Spell Cascade and Boundless Energy II.",
+    "Refracted Infusion, Climate Change, Echoing Thunder and Echoing Flames are new passives. Constant Gale and Chilled to the Bone are gone.",
+    "Spirit went from 170 to 197, with 190 in use. Fire, cold and lightning resistance are still capped."
   ],
   "sheet": [
     {
-      "title": "Life and energy shield",
+      "title": "Life, energy shield and Ward",
       "rows": [
         [
           "Life",
-          "1,330"
-        ],
-        [
-          "Life regeneration",
-          "1.1 per second"
+          "1,391"
         ],
         [
           "Energy shield",
-          "3,782"
+          "4,176"
         ],
         [
           "Shield recharge",
-          "472.8 per second"
+          "522 per second"
         ],
         [
           "Recharge delay",
@@ -80,7 +78,15 @@
         ],
         [
           "Energy shield from gear",
-          "1,039"
+          "977"
+        ],
+        [
+          "Runic Ward",
+          "237"
+        ],
+        [
+          "Ward recovery",
+          "11.9 per second"
         ]
       ]
     },
@@ -89,15 +95,15 @@
       "rows": [
         [
           "Mana",
-          "1,079"
+          "1,085"
         ],
         [
           "Regeneration",
-          "144 per second"
+          "116.8 per second"
         ],
         [
           "Recovery from flasks",
-          "89.5 per second"
+          "104.5 per second"
         ],
         [
           "Flask mana amount",
@@ -110,19 +116,15 @@
       "rows": [
         [
           "Armour",
-          "199, 5% less physical damage"
+          "275, 7% less physical damage"
         ],
         [
           "Evasion",
-          "11, 0% chance to evade"
+          "9, 0% chance to evade"
         ],
         [
           "Ailment threshold",
-          "665"
-        ],
-        [
-          "Freeze duration on you",
-          "−25%"
+          "696"
         ],
         [
           "Charm charges gained",
@@ -159,39 +161,39 @@
   "skills": [
     {
       "skill": "Ice Nova",
-      "level": 26,
+      "level": 29,
       "weapon_set": "I",
       "supports": "5/5",
-      "metric": "12,679 DPS",
+      "metric": "18,391 DPS",
       "key": "LMB"
     },
     {
       "skill": "Frost Wall",
-      "level": 26,
+      "level": 29,
       "weapon_set": "I",
       "supports": "4/4",
-      "metric": "8,181 damage",
-      "key": "MMB"
+      "metric": "12,122 damage",
+      "key": "RMB"
     },
     {
       "skill": "Frost Bomb",
-      "level": 26,
+      "level": 29,
       "weapon_set": "I",
-      "supports": "3/4",
-      "metric": "10,747 damage",
+      "supports": "4/4",
+      "metric": "11,763 damage",
       "key": "E"
     },
     {
       "skill": "Snap",
-      "level": 27,
+      "level": 30,
       "weapon_set": "I",
       "supports": "4/4",
-      "metric": "12,392 damage",
+      "metric": "14,997 damage",
       "key": "Q"
     },
     {
       "skill": "Elemental Weakness",
-      "level": 27,
+      "level": 30,
       "weapon_set": "I",
       "supports": "4/4",
       "metric": null,
@@ -199,23 +201,31 @@
     },
     {
       "skill": "Freezing Shards",
-      "level": 27,
+      "level": 28,
       "weapon_set": "I",
       "supports": "0/4",
-      "metric": "4,038 DPS",
+      "metric": "4,607 DPS",
       "key": "T"
     },
     {
       "skill": "Cast on Elemental Ailment",
-      "level": 21,
+      "level": 22,
       "weapon_set": "I",
       "supports": "5/5",
       "metric": null,
       "key": null
     },
     {
+      "skill": "Explosive Transmutation",
+      "level": 29,
+      "weapon_set": "I",
+      "supports": "4/4",
+      "metric": null,
+      "key": null
+    },
+    {
       "skill": "Siphon Elements",
-      "level": 18,
+      "level": 20,
       "weapon_set": "I",
       "supports": "2/2",
       "metric": null,
@@ -223,34 +233,18 @@
     },
     {
       "skill": "Mana Remnants",
-      "level": 17,
+      "level": 19,
       "weapon_set": "I",
-      "supports": "2/2",
+      "supports": "1/4",
       "metric": null,
       "key": null
     },
     {
       "skill": "Frostflame",
-      "level": 27,
+      "level": 28,
       "weapon_set": "I",
       "supports": "0/4",
       "metric": null,
-      "key": null
-    },
-    {
-      "skill": "Shroud",
-      "level": 12,
-      "weapon_set": "II",
-      "supports": "2/2",
-      "metric": "20 damage",
-      "key": "RMB"
-    },
-    {
-      "skill": "Dagger Stab",
-      "level": 18,
-      "weapon_set": "II",
-      "supports": "0/4",
-      "metric": "157 DPS",
       "key": null
     }
   ],
@@ -258,27 +252,27 @@
     {
       "name": "Ice Nova",
       "image": "stormweaver/skill-ice-nova.png",
-      "info": "Level 26 · 20% quality · left mouse",
+      "info": "Level 29 · 20% quality · left mouse",
       "rows": [
         [
           "DPS",
-          "12,679"
+          "18,391"
         ],
         [
           "Average hit",
-          "7,329"
+          "11,013"
         ],
         [
           "Cold-infused hit",
-          "26,070"
+          "39,995"
         ],
         [
           "Hit range",
-          "5,156–7,725"
+          "7,746–11,609"
         ],
         [
           "Cold / fire part",
-          "4,300–6,443 / 856–1,282"
+          "6,419–9,621 / 1,327–1,988"
         ],
         [
           "Cold penetration",
@@ -286,11 +280,11 @@
         ],
         [
           "Mana cost",
-          "199"
+          "173"
         ],
         [
           "Cast time",
-          "0.58 s, 1.73 per second"
+          "0.60 s, 1.67 per second"
         ],
         [
           "Radius",
@@ -302,19 +296,19 @@
         ],
         [
           "Ignite",
-          "1,237–1,854 per second for 5 s"
+          "1,549–2,322 per second for 5 s"
         ],
         [
           "Shock",
-          "5–7% chance, 15% magnitude, 8 s"
+          "6–9% chance, 15% magnitude, 8 s"
         ],
         [
           "Chill",
-          "36–50% for 9.6 s"
+          "43–50% for 8 s"
         ],
         [
           "Freeze buildup",
-          "467%"
+          "897%"
         ]
       ],
       "supports": [
@@ -334,9 +328,9 @@
           "text": "35% more damage, 15% less cast speed"
         },
         {
-          "name": "Execute III",
-          "image": "stormweaver/gem-execute-iii.png",
-          "text": "30% more hit damage while you are on low life, and 30% more against enemies on low life"
+          "name": "Freeze",
+          "image": "stormweaver/gem-freeze.png",
+          "text": "50% more freeze buildup"
         },
         {
           "name": "Rapid Casting II",
@@ -348,35 +342,31 @@
     {
       "name": "Snap",
       "image": "stormweaver/skill-snap.png",
-      "info": "Level 27 · 20% quality · Q",
+      "info": "Level 30 · 20% quality · Q",
       "rows": [
         [
           "Panel damage",
-          "12,392"
+          "14,997"
         ],
         [
           "Average cold hit",
-          "34,142"
+          "40,404"
         ],
         [
           "Cold hit range",
-          "23,765–35,638"
+          "28,120–42,179"
         ],
         [
           "Cold / fire part",
-          "19,820–29,722 / 3,945–5,916"
-        ],
-        [
-          "Cold penetration",
-          "53%"
+          "23,304–34,955 / 4,816–7,224"
         ],
         [
           "Mana cost",
-          "239"
+          "227"
         ],
         [
           "Cast time",
-          "0.48 s"
+          "0.42 s"
         ],
         [
           "Radius",
@@ -388,7 +378,7 @@
         ],
         [
           "Chill",
-          "50% for 9.6 s"
+          "50% for 8 s"
         ]
       ],
       "supports": [
@@ -398,9 +388,9 @@
           "text": "Remnants can be collected from 60% further away"
         },
         {
-          "name": "Considered Casting",
-          "image": "stormweaver/gem-considered-casting.png",
-          "text": "35% more damage, 15% less cast speed"
+          "name": "Abundant Remnants II",
+          "image": "stormweaver/gem-abundant-remnants-ii.png",
+          "text": "35% chance to create an additional remnant"
         },
         {
           "name": "Magnified Area II",
@@ -417,31 +407,31 @@
     {
       "name": "Frost Bomb",
       "image": "stormweaver/skill-frost-bomb.png",
-      "info": "Level 26 · 20% quality · E",
+      "info": "Level 29 · 20% quality · E",
       "rows": [
         [
           "Average hit",
-          "10,747"
+          "11,763"
         ],
         [
           "Hit range",
-          "7,480–11,219"
+          "8,187–12,281"
         ],
         [
           "Cold / fire part",
-          "6,238–9,357 / 1,242–1,862"
+          "6,785–10,178 / 1,402–2,103"
         ],
         [
           "Exposure",
-          "30% at first, +2% per pulse, 60% maximum, lasts 4 s"
+          "30% at first, +2% per pulse, 60% maximum"
         ],
         [
           "Mana cost",
-          "316"
+          "231"
         ],
         [
           "Cast time",
-          "0.62 s"
+          "0.64 s"
         ],
         [
           "Cooldown",
@@ -453,11 +443,11 @@
         ],
         [
           "Detonates after",
-          "4 s"
+          "0.8 s"
         ],
         [
           "Radius",
-          "3.9 m"
+          "4 m"
         ],
         [
           "Critical hits",
@@ -465,11 +455,15 @@
         ],
         [
           "Ignite",
-          "1,795–2,693 per second for 5 s"
+          "1,637–2,456 per second for 5 s"
+        ],
+        [
+          "Chill",
+          "16–24%"
         ],
         [
           "Freeze buildup",
-          "106%"
+          "134%"
         ]
       ],
       "supports": [
@@ -487,37 +481,38 @@
           "name": "Overabundance I",
           "image": "stormweaver/gem-overabundance-i.png",
           "text": "+1 to limit, 50% less skill effect duration"
+        },
+        {
+          "name": "Short Fuse II",
+          "image": "stormweaver/gem-short-fuse-ii.png",
+          "text": "80% less time before detonation, 30% less damage"
         }
       ]
     },
     {
       "name": "Frost Wall",
       "image": "stormweaver/skill-frost-wall.png",
-      "info": "Level 26 · 20% quality · middle mouse",
+      "info": "Level 29 · 20% quality · right mouse",
       "rows": [
         [
           "Average hit",
-          "8,182"
+          "12,122"
         ],
         [
           "Hit range",
-          "6,545–9,818"
+          "9,694–14,551"
         ],
         [
           "Cold / fire part",
-          "5,459–8,188 / 1,086–1,630"
-        ],
-        [
-          "Cold penetration",
-          "53%"
+          "8,034–12,059 / 1,660–2,492"
         ],
         [
           "Mana cost",
-          "194"
+          "185"
         ],
         [
           "Cast time",
-          "0.51 s"
+          "0.53 s"
         ],
         [
           "Cooldown",
@@ -529,19 +524,19 @@
         ],
         [
           "Wall",
-          "7 m long for 8 s, crystals have 17,038 life"
+          "7.7 m long for 8 s, crystals have 19,724 life"
         ],
         [
           "Ignite",
-          "1,571–2,356 per second for 5 s"
+          "1,939–2,910 per second for 5 s"
         ],
         [
           "Chill",
-          "25–37% for 9.6 s"
+          "29–44%"
         ],
         [
           "Freeze buildup",
-          "209%"
+          "251%"
         ]
       ],
       "supports": [
@@ -570,7 +565,7 @@
     {
       "name": "Cast on Elemental Ailment",
       "image": "stormweaver/skill-cast-on-elemental-ailment.png",
-      "info": "Level 21 · 20% quality · always on",
+      "info": "Level 22 · 20% quality · always on",
       "rows": [
         [
           "Spirit",
@@ -578,7 +573,7 @@
         ],
         [
           "Maximum energy",
-          "395"
+          "315"
         ],
         [
           "Energy from a freeze",
@@ -590,29 +585,29 @@
         ],
         [
           "Energy gain",
-          "75% increased"
+          "123% increased"
         ]
       ],
       "supports": [
         {
           "name": "Snap",
           "image": "stormweaver/gem-snap-gem.png",
-          "text": "Triggered skill, level 26, 20% quality"
+          "text": "Triggered skill, level 31, 20% quality"
         },
         {
           "name": "Comet",
           "image": "stormweaver/gem-comet.png",
-          "text": "Triggered skill, level 26, 20% quality"
+          "text": "Triggered skill, level 31, 20% quality"
         },
         {
-          "name": "Frost Wall",
-          "image": "stormweaver/gem-frost-wall-gem.png",
-          "text": "Triggered skill, level 26"
+          "name": "Spell Cascade",
+          "image": "stormweaver/gem-spell-cascade.png",
+          "text": "Cascades to either side of the target. 20% less area of effect and 30% less damage"
         },
         {
-          "name": "Energy Retention",
-          "image": "stormweaver/gem-energy-retention.png",
-          "text": "Triggered skills have a 35% chance to refund half of their energy cost"
+          "name": "Boundless Energy II",
+          "image": "stormweaver/gem-boundless-energy-ii.png",
+          "text": "45% increased energy gain"
         },
         {
           "name": "Uhtred's Omen",
@@ -622,29 +617,90 @@
       ]
     },
     {
+      "name": "Explosive Transmutation",
+      "image": "stormweaver/skill-explosive-transmutation.png",
+      "info": "Level 29 · 20% quality · always on",
+      "rows": [
+        [
+          "Spirit",
+          "30"
+        ],
+        [
+          "Triggers on",
+          "Picking up any remnant"
+        ],
+        [
+          "Cost",
+          "47 Ward per explosion"
+        ],
+        [
+          "Cooldown",
+          "0.5 s, 5 uses"
+        ],
+        [
+          "Mana remnant",
+          "520–780 physical"
+        ],
+        [
+          "Cold remnant",
+          "307–460 cold"
+        ],
+        [
+          "Fire remnant",
+          "345–518 fire"
+        ],
+        [
+          "Lightning remnant",
+          "52–979 lightning"
+        ]
+      ],
+      "supports": [
+        {
+          "name": "Magnified Area II",
+          "image": "stormweaver/gem-magnified-area-ii.png",
+          "text": "45% increased area of effect"
+        },
+        {
+          "name": "Spell Cascade",
+          "image": "stormweaver/gem-spell-cascade.png",
+          "text": "Cascades to either side of the target. 20% less area of effect and 30% less damage"
+        },
+        {
+          "name": "Rising Tempest",
+          "image": "stormweaver/gem-rising-tempest.png",
+          "text": "12% more elemental damage for each elemental type of skill used in the past 8 seconds"
+        },
+        {
+          "name": "Efficiency II",
+          "image": "stormweaver/gem-efficiency-ii.png",
+          "text": "40% less cost"
+        }
+      ]
+    },
+    {
       "name": "Elemental Weakness",
       "image": "stormweaver/skill-elemental-weakness.png",
-      "info": "Level 27 · 20% quality · R",
+      "info": "Level 30 · 20% quality · R",
       "rows": [
         [
           "Elemental resistances",
-          "−89%"
+          "−93%"
         ],
         [
           "Mana cost",
-          "394"
+          "289"
         ],
         [
           "Cast time",
-          "0.38 s"
+          "0.40 s"
         ],
         [
           "Radius",
-          "3.9 m"
+          "4 m"
         ],
         [
           "Duration",
-          "9.6 s"
+          "9.8 s"
         ],
         [
           "Cursed ground",
@@ -677,7 +733,7 @@
     {
       "name": "Siphon Elements",
       "image": "stormweaver/skill-siphon-elements.png",
-      "info": "Level 18 · 20% quality · always on",
+      "info": "Level 20 · 20% quality · always on",
       "rows": [
         [
           "Spirit",
@@ -697,7 +753,7 @@
         ],
         [
           "Remnant pickup range",
-          "34% further"
+          "38% further"
         ]
       ],
       "supports": [
@@ -716,15 +772,15 @@
     {
       "name": "Mana Remnants",
       "image": "stormweaver/skill-mana-remnants.png",
-      "info": "Level 17 · always on",
+      "info": "Level 19 · 20% quality · always on",
       "rows": [
         [
           "Spirit",
-          "40 with Clarity I"
+          "30"
         ],
         [
           "Mana per remnant",
-          "231"
+          "311"
         ],
         [
           "On killing an enemy with an ailment",
@@ -737,6 +793,10 @@
         [
           "Remnants last",
           "8 s"
+        ],
+        [
+          "Supports",
+          "1 of 4"
         ]
       ],
       "supports": [
@@ -744,69 +804,17 @@
           "name": "Abundant Remnants II",
           "image": "stormweaver/gem-abundant-remnants-ii.png",
           "text": "35% chance to create an additional remnant"
-        },
-        {
-          "name": "Clarity I",
-          "image": "stormweaver/gem-clarity-i.png",
-          "text": "30% increased mana regeneration rate, reserves 10 Spirit"
-        }
-      ]
-    },
-    {
-      "name": "Shroud",
-      "image": "stormweaver/skill-shroud.png",
-      "info": "Level 12 · right mouse · weapon set II",
-      "rows": [
-        [
-          "Damage",
-          "20"
-        ],
-        [
-          "Mana cost",
-          "25"
-        ],
-        [
-          "Attack time",
-          "0.56 s"
-        ],
-        [
-          "Cooldown",
-          "9 s"
-        ],
-        [
-          "Shade",
-          "683 life"
-        ],
-        [
-          "Blind radius",
-          "2.5 m, uniques 8 m"
-        ]
-      ],
-      "supports": [
-        {
-          "name": "Efficiency II",
-          "image": "stormweaver/gem-efficiency-ii.png",
-          "text": "40% less cost"
-        },
-        {
-          "name": "Rapid Attacks II",
-          "image": "stormweaver/gem-rapid-attacks-ii.png",
-          "text": "20% increased attack speed"
         }
       ]
     },
     {
       "name": "Freezing Shards",
       "image": "stormweaver/skill-freezing-shards.png",
-      "info": "Level 27 · T · from the staff",
+      "info": "Level 28 · T · from the staff",
       "rows": [
         [
           "DPS",
-          "4,038"
-        ],
-        [
-          "Cast time",
-          "0.65 s"
+          "4,607"
         ],
         [
           "Supports",
@@ -818,24 +826,8 @@
     {
       "name": "Frostflame",
       "image": "stormweaver/skill-frostflame.png",
-      "info": "Level 27 · from the gloves",
+      "info": "Level 28 · from the gloves",
       "rows": [
-        [
-          "Supports",
-          "0 of 4"
-        ]
-      ],
-      "supports": []
-    },
-    {
-      "name": "Dagger Stab",
-      "image": "stormweaver/skill-dagger-stab.png",
-      "info": "Level 18 · weapon set II",
-      "rows": [
-        [
-          "DPS",
-          "157"
-        ],
         [
           "Supports",
           "0 of 4"
@@ -844,22 +836,22 @@
       "supports": []
     }
   ],
-  "skills_note": "Filled sockets count support gems, except on Cast on Elemental Ailment. It holds three skills and two supports. Damage was read in the hideout with no enemy.",
+  "skills_note": "Filled sockets count support gems, except on Cast on Elemental Ailment. It holds two skills and three supports. Damage was read in the hideout with no enemy.",
   "panels": [
     {
       "image": "stormweaver/gems-1.jpg",
-      "label": "Dagger Stab, Freezing Shards, Frostflame and Shroud"
+      "label": "Freezing Shards, Frostflame, Ice Nova and Frost Wall"
     },
     {
       "image": "stormweaver/gems-2.jpg",
-      "label": "Ice Nova, Frost Wall, Frost Bomb and Snap"
+      "label": "Frost Bomb, Snap, Siphon Elements and Mana Remnants"
     },
     {
       "image": "stormweaver/gems-3.jpg",
-      "label": "Siphon Elements, Mana Remnants, Cast on Elemental Ailment and Elemental Weakness"
+      "label": "Cast on Elemental Ailment, Explosive Transmutation and Elemental Weakness"
     }
   ],
-  "gear_note": "Weapon set I is the Vortex Spire staff. Shroud uses the dagger in weapon set II. Item rolls include socketed runes.",
+  "gear_note": "Weapon set I is the Vortex Spire staff. Weapon set II is empty. Item rolls include socketed runes.",
   "gear": [
     {
       "slot": "Weapon",
@@ -924,45 +916,11 @@
       ]
     },
     {
-      "slot": "Weapon set II",
-      "name": "Heated Glass Shank of the Pugilist",
-      "rarity": "magic",
-      "base": "Glass Shank",
-      "wiki": "Glass Shank",
-      "image": "stormweaver/gear-weapon-2.png",
-      "rolls": [
-        [
-          "Physical Damage: 4-7",
-          ""
-        ],
-        [
-          "Fire Damage: 1-5",
-          ""
-        ],
-        [
-          "Critical Hit Chance: 15.00%",
-          ""
-        ],
-        [
-          "Attacks per Second: 1.85",
-          ""
-        ],
-        [
-          "Adds 1 to 5 Fire Damage",
-          ""
-        ],
-        [
-          "Causes 24% increased Stun Buildup",
-          ""
-        ]
-      ]
-    },
-    {
       "slot": "Helmet",
-      "name": "Phoenix Glance",
+      "name": "Mind Crown",
       "rarity": "rare",
-      "base": "Skycrown Tiara",
-      "wiki": "Skycrown Tiara",
+      "base": "Runeforged Skycrown Tiara",
+      "wiki": "Runeforged Skycrown Tiara",
       "image": "stormweaver/gear-helmet.png",
       "rolls": [
         [
@@ -970,12 +928,16 @@
           ""
         ],
         [
-          "Energy Shield: 283",
+          "Energy Shield: 249",
           ""
         ],
         [
-          "18% increased Armour, Evasion and Energy Shield (rune)",
-          ""
+          "Runic Ward: 97",
+          "key"
+        ],
+        [
+          "+25 to maximum Runic Ward (rune)",
+          "key"
         ],
         [
           "27% increased Energy Shield",
@@ -1017,7 +979,7 @@
     },
     {
       "slot": "Body Armour",
-      "name": "Miracle Salvation",
+      "name": "Viper Skin",
       "rarity": "rare",
       "base": "Vile Robe",
       "wiki": "Vile Robe",
@@ -1028,81 +990,89 @@
           ""
         ],
         [
-          "Energy Shield: 542",
+          "Energy Shield: 537",
           ""
         ],
         [
-          "36% increased Armour, Evasion and Energy Shield (rune)",
+          "Runic Ward: 60",
+          "key"
+        ],
+        [
+          "+50 to maximum Runic Ward (rune)",
+          "key"
+        ],
+        [
+          "+59 to Spirit",
+          "key"
+        ],
+        [
+          "+92 to maximum Energy Shield",
+          "key"
+        ],
+        [
+          "70% increased Energy Shield",
           ""
         ],
         [
-          "+37 to Spirit",
+          "Gain 7% of maximum Life as Extra maximum Energy Shield",
           "key"
         ],
         [
-          "96% increased Energy Shield",
+          "+297 to Stun Threshold",
           ""
         ],
         [
-          "32% increased Energy Shield",
-          ""
-        ],
-        [
-          "+27 to maximum Life",
+          "+34% to Lightning Resistance",
           "key"
         ],
         [
-          "+24% to Cold Resistance",
-          "key"
-        ],
-        [
-          "+26% to Lightning Resistance",
-          "key"
-        ],
-        [
-          "+7 to Intelligence",
+          "Fractured Item",
           ""
         ]
       ]
     },
     {
       "slot": "Amulet",
-      "name": "Rift Scarab",
+      "name": "Foe Beads",
       "rarity": "rare",
-      "base": "Lunar Amulet",
-      "wiki": "Lunar Amulet",
+      "base": "Amber Amulet",
+      "wiki": "Amber Amulet",
       "image": "stormweaver/gear-amulet.png",
       "rolls": [
         [
-          "Allocates Cold Coat",
+          "Allocates All Natural",
           "key"
         ],
         [
-          "+23 to maximum Energy Shield",
-          "key"
-        ],
-        [
-          "+33 to Spirit",
-          "key"
-        ],
-        [
-          "26% increased Evasion Rating",
+          "+14 to Strength",
           ""
         ],
         [
-          "+45 to Accuracy Rating",
+          "50% increased Armour",
           ""
         ],
         [
-          "+13% to Fire Resistance",
+          "17% increased Rarity of Items found",
           "key"
         ],
         [
-          "+2 to Level of all Spell Skills",
+          "+38 to Spirit",
           "key"
         ],
         [
-          "1.1 Life Regeneration per second",
+          "33% increased Mana Regeneration Rate",
+          "key"
+        ],
+        [
+          "+16% to all Elemental Resistances",
+          "key"
+        ],
+        [
+          "+3 to Level of all Spell Skills",
+          "key"
+        ],
+        [
+          "Fractured Item",
           ""
         ]
       ]
@@ -1115,6 +1085,10 @@
       "wiki": "Topaz Ring",
       "image": "stormweaver/gear-ring-left.png",
       "rolls": [
+        [
+          "Quality (Cold Modifiers): +11%",
+          ""
+        ],
         [
           "+21% to Lightning Resistance",
           "key"
@@ -1204,8 +1178,8 @@
           ""
         ],
         [
-          "20% increased Magnitude of Damaging Ailments you inflict (rune)",
-          ""
+          "8% increased Cast Speed (rune)",
+          "key"
         ],
         [
           "Grants Skill: Level 18 Frostflame",
@@ -1235,10 +1209,10 @@
     },
     {
       "slot": "Boots",
-      "name": "Demon Hoof",
+      "name": "Ambush Span",
       "rarity": "rare",
-      "base": "Bound Sandals",
-      "wiki": "Bound Sandals",
+      "base": "Runeforged Bound Sandals",
+      "wiki": "Runeforged Bound Sandals",
       "image": "stormweaver/gear-boots.png",
       "rolls": [
         [
@@ -1246,12 +1220,16 @@
           ""
         ],
         [
-          "Energy Shield: 167",
+          "Energy Shield: 144",
           ""
         ],
         [
-          "18% increased Armour, Evasion and Energy Shield (rune)",
-          ""
+          "Runic Ward: 80",
+          "key"
+        ],
+        [
+          "+25 to maximum Runic Ward (rune)",
+          "key"
         ],
         [
           "30% increased Movement Speed",
@@ -1322,7 +1300,11 @@
       "image": "stormweaver/gear-life-flask.png",
       "rolls": [
         [
-          "Recovers 1463 Life over 3 Seconds",
+          "Quality: +20%",
+          ""
+        ],
+        [
+          "Recovers 1755 Life over 3 Seconds",
           ""
         ],
         [
@@ -1348,7 +1330,11 @@
       "image": "stormweaver/gear-mana-flask.png",
       "rolls": [
         [
-          "Recovers 50 Mana every 2 Seconds",
+          "Quality: +20%",
+          ""
+        ],
+        [
+          "Recovers 60 Mana every 2 Seconds",
           ""
         ],
         [
@@ -1427,9 +1413,9 @@
     }
   ],
   "passives": {
-    "image": "stormweaver/passives-83.jpg",
+    "image": "stormweaver/passives-88.jpg",
     "narrow": true,
-    "note": "No unspent passive or ascendancy points. Each weapon set uses 22 of 22 points. Joined from three screenshots. Cold Coat comes from the amulet and sits outside the picture.",
+    "note": "No unspent passive or ascendancy points. Each weapon set uses 22 of 22 points. Joined from three screenshots. All Natural comes from the amulet and sits outside the picture.",
     "groups": [
       {
         "title": "Ascendancy",
@@ -1443,8 +1429,8 @@
             "Targets can be affected by two of your shocks at once, 25% less shock magnitude"
           ],
           [
-            "Constant Gale",
-            "You have Arcane Surge"
+            "Refracted Infusion",
+            "Collecting an elemental infusion also gives a different elemental infusion"
           ],
           [
             "Storm's Recollection",
@@ -1476,19 +1462,27 @@
             "30% increased elemental damage if you chilled an enemy recently"
           ],
           [
+            "Echoing Thunder",
+            "30% increased elemental damage if you shocked an enemy recently"
+          ],
+          [
+            "Echoing Flames",
+            "30% increased elemental damage if you ignited an enemy recently"
+          ],
+          [
             "Inescapable Cold",
             "40% increased freeze buildup, 20% increased freeze duration"
           ],
           [
-            "Chilled to the Bone",
-            "20% increased chill duration, 30% increased chill magnitude"
+            "Climate Change",
+            "25% of cold damage as extra fire damage against frozen targets, 20% increased freeze buildup"
           ],
           [
             "Frozen Limit",
             "+1 to maximum cold infusions"
           ],
           [
-            "Cold Coat",
+            "All Natural",
             "Allocated by the amulet"
           ]
         ]
