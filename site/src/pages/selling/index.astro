@@ -1,0 +1,89 @@
+---
+import Site from '../../layouts/Site.astro';
+import data from '../../data/selling.json';
+
+const tz = 'America/Los_Angeles';
+const when = (iso: string) => new Date(iso).toLocaleString('en-US', { timeZone: tz, month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+const stateName: Record<string, string> = { done: 'Done', now: 'Now', next: 'Next' };
+const sold = data.listings.filter((l) => l.state === 'sold');
+const open = data.listings.filter((l) => l.state !== 'sold');
+---
+<Site title="Selling · Fammerman's PoE2" current="selling">
+  <header class="title">
+    <div>
+      <h1>Selling</h1>
+      <p>{data.goal} An AI checks live prices, lists what is worth selling in Ange's shop, and keeps this page up to date.</p>
+    </div>
+    <div class="stamp">Updated <b><time datetime={data.updated}>{when(data.updated)}</time></b><br>1 divine = {Math.round(data.rates.divine)} exalted · 1 chaos = {Math.round(data.rates.chaos)} exalted</div>
+  </header>
+
+  <div class="grid">
+    <div class="c8 col">
+      <section class="card" aria-labelledby="open-h">
+        <div class="ch"><h2 id="open-h">For sale now</h2><span class="meta">Times are Pacific</span></div>
+        <ul class="items">
+          {open.map((l) => (
+            <li>
+              <div><b>{l.item}</b><span class="soft">{l.what}</span></div>
+              <div class="ask"><strong>{l.ask} {l.unit}</strong><time class="muted" datetime={l.at}>Priced {when(l.at)}</time></div>
+              <p class="muted">{l.market}</p>
+            </li>
+          ))}
+        </ul>
+        <p class="note">Similar items are other players' asking prices on the official trade site when each item was priced. They are not finished sales, and they change daily.</p>
+      </section>
+
+      {sold.length > 0 && (
+        <section class="card" aria-labelledby="sold-h">
+          <div class="ch"><h2 id="sold-h">Sold</h2></div>
+          <ul class="items">
+            {sold.map((l) => (
+              <li><div><b>{l.item}</b><span class="soft">{l.what}</span></div><div class="ask"><strong class="pos">{l.ask} {l.unit}</strong></div></li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <section class="card" aria-labelledby="learn-h">
+        <div class="ch"><h2 id="learn-h">What we learned about prices</h2></div>
+        <dl class="lessons">{data.lessons.map((x) => (<div><dt>{x.h}</dt><dd>{x.p}</dd></div>))}</dl>
+      </section>
+    </div>
+
+    <div class="c4 col">
+      <section class="card" aria-labelledby="plan-h">
+        <div class="ch"><h2 id="plan-h">Plan</h2></div>
+        <ol class="plan">{data.plan.map((s) => (<li class={s.state}><span>{stateName[s.state]}</span><p>{s.text}</p></li>))}</ol>
+      </section>
+      <section class="card" aria-labelledby="log-h">
+        <div class="ch"><h2 id="log-h">Log</h2></div>
+        <ul class="log">{data.log.map((e) => (<li><time class="muted" datetime={e.at}>{when(e.at)}</time><p>{e.text}</p></li>))}</ul>
+      </section>
+      <section class="card" aria-labelledby="src-h">
+        <div class="ch"><h2 id="src-h">Sources</h2></div>
+        <ul class="log">{data.sources.map((s) => (<li><a href={s.u}>{s.t}</a></li>))}</ul>
+      </section>
+    </div>
+  </div>
+</Site>
+
+<style>
+  ul, ol, dl { list-style: none; margin: 0; padding: 0; }
+  .items, .plan, .log, .lessons { font-size: 15px; }
+  .items li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 24px; padding: 14px 20px; border-top: 1px solid var(--rule); }
+  .items li > div:first-child { display: flex; flex-direction: column; min-width: 0; overflow-wrap: anywhere; }
+  .items b, .items strong { font-weight: 600; }
+  .items p { grid-column: 1 / -1; margin: 0; font-size: 14px; }
+  .ask { text-align: right; display: flex; flex-direction: column; }
+  .ask time { font-size: 13px; }
+  .plan li, .log li { padding: 12px 20px; border-top: 1px solid var(--rule); }
+  .plan li { display: grid; grid-template-columns: 48px minmax(0, 1fr); }
+  .plan span { color: var(--muted); }
+  .plan .now span, .plan .now p { color: var(--text); font-weight: 600; }
+  .plan .done p { color: var(--muted); }
+  .plan p, .log p { margin: 0; color: var(--soft); }
+  .log time { font-size: 13px; }
+  .lessons > div { padding: 14px 20px; border-top: 1px solid var(--rule); }
+  dt { font-weight: 600; }
+  dd { margin: 2px 0 0; color: var(--soft); max-width: 70ch; }
+</style>

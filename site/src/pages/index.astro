@@ -3,6 +3,7 @@ import Site from '../layouts/Site.astro';
 import meta from '../data/meta.json';
 import { trades, shortName, signed, lastGame, lastTrade } from '../lib/market';
 import timing from '../data/timing.json';
+import selling from '../data/selling.json';
 import ninjaHistory from '../data/ninja-history.json';
 
 // Market timing changes whenever the market data is refreshed (forecasts rebuild from it), not only when the
@@ -27,6 +28,11 @@ const tiles = [
     title: 'Market timing', path: 'timing/', updated: timingUpdated,
     description: 'Price forecasts from three AIs, morning vs night',
     fact: (timing as any).doNow?.[0]?.title || 'No analysis yet',
+  },
+  {
+    title: 'Selling', path: 'selling/', updated: selling.updated,
+    description: 'What is for sale and why it costs that',
+    fact: selling.plan.find((step) => step.state === 'now')?.text || `${selling.listings.length} items listed`,
   },
 ];
 ---
@@ -80,9 +86,8 @@ const tiles = [
     border-radius: var(--radius);
     overflow: hidden;
   }
-  /* three builds on the first row, the two market pages on the second */
+  /* three builds on the first row, the three market pages on the second */
   .tiles a { grid-column: span 2; }
-  .tiles a:nth-child(n + 4) { grid-column: span 3; }
   .tiles a {
     display: flex;
     flex-direction: column;
@@ -103,8 +108,7 @@ const tiles = [
   time { margin-top: 4px; color: var(--muted); font-size: 14px; }
   @media (max-width: 1000px) {
     .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .tiles a, .tiles a:nth-child(n + 4) { grid-column: auto; }
-    .tiles a:last-child { grid-column: 1 / -1; }
+    .tiles a { grid-column: auto; }
   }
   @media (max-width: 760px) {
     .tiles { grid-template-columns: 1fr; }

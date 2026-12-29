@@ -1,0 +1,40 @@
+{
+  "updated": "2026-12-29T04:40:00-08:00",
+  "goal": "Turn a full stash into divines.",
+  "rates": { "divine": 360.7, "chaos": 21.0, "at": "2026-12-29T04:34:00-08:00" },
+  "plan": [
+    { "state": "done", "text": "Clear out gear worth under 5 exalted. It went to the vendor to free up space." },
+    { "state": "now", "text": "Price 87 tablets. They are worth far more than the gear, so they come first." },
+    { "state": "next", "text": "Price the last 33 rare items and jewels, and list the good ones." },
+    { "state": "next", "text": "Test cheap crafts, only where the possible sale beats the cost." },
+    { "state": "next", "text": "Lower the price of anything that hasn't sold." }
+  ],
+  "listings": [
+    { "item": "Onslaught Goad", "what": "Reaping Staff, +3 spell skills, 118% extra damage", "ask": 1, "unit": "divine", "at": "2026-12-29T04:25:00-08:00", "market": "Rechecking: an earlier search found similar staffs at 1 to 5 chaos", "state": "listed" },
+    { "item": "Miracle Salvation", "what": "Vile Robe, 542 energy shield, 37 Spirit", "ask": 9, "unit": "chaos", "at": "2026-12-29T04:31:00-08:00", "market": "Cheapest similar: 8, 10, 10 and 10 chaos", "state": "listed" },
+    { "item": "Sculpted Suffering", "what": "Warpick, corrupted for 8% attack speed", "ask": 8, "unit": "chaos", "at": "2026-12-29T04:32:00-08:00", "market": "Cheapest similar: 3 and 9 chaos, then 1 divine", "state": "listed" },
+    { "item": "Corpse Whorl", "what": "Ring, 168 mana, 36% cold damage, 72% resistances", "ask": 8, "unit": "chaos", "at": "2026-12-29T04:35:00-08:00", "market": "Cheapest similar: 5 and 5 chaos, then 1 divine", "state": "listed" },
+    { "item": "From Nothing", "what": "Jewel for Wildsurge Incantation", "ask": 80, "unit": "exalted", "at": "2026-12-29T04:32:00-08:00", "market": "Cheapest similar: 4 chaos, then nine at 5 chaos", "state": "listed" },
+    { "item": "Rapture Shatter", "what": "Strife Pick, about 418 physical damage per second", "ask": 3, "unit": "chaos", "at": "2026-12-29T04:35:00-08:00", "market": "Cheapest similar: 1, 1, 2, 3 and 4 chaos", "state": "listed" },
+    { "item": "Hand of Wisdom and Action", "what": "Unique gloves, +23 Intelligence", "ask": 50, "unit": "exalted", "at": "2026-12-29T04:19:00-08:00", "market": "Cheapest: three at 2 chaos, then many at 3 chaos", "state": "listed" },
+    { "item": "Mythic Dictate", "what": "Expedition Tablet, 4 modifiers", "ask": 2, "unit": "chaos", "at": "2026-12-29T04:32:00-08:00", "market": "Cheapest similar: 1, 1 and 2 chaos", "state": "listed" },
+    { "item": "Surefooted Sigil", "what": "Unique amulet", "ask": 17, "unit": "exalted", "at": "2026-12-29T04:15:00-08:00", "market": "About 18 exalted on poe.ninja", "state": "listed" },
+    { "item": "Ventor's Gamble, Blackheart, Beira's Anguish", "what": "Three small uniques", "ask": 5, "unit": "exalted each", "at": "2026-12-29T04:24:00-08:00", "market": "Around 5 exalted each", "state": "listed" }
+  ],
+  "lessons": [
+    { "h": "Tablets beat gear", "p": "Even blank Abyss and Ritual Tablets go for over 100 exalted on poe.ninja. Most rare rings and amulets go for 1." },
+    { "h": "One line sets a tablet's price", "p": "Ritual Tablets that give extra Favour rerolls were 9 to 10 divine on December 24. A tablet with four ordinary lines can be worth less than a blank one." },
+    { "h": "Good stats must fit one build", "p": "A rare item with four strong but unrelated stats still sells for about 1 exalted." },
+    { "h": "Check the exact version", "p": "The jewel From Nothing starts at 10 exalted, but the Wildsurge Incantation version starts at 4 chaos. A Runemastered unique can cost a hundred times the plain one." }
+  ],
+  "log": [
+    { "at": "2026-12-29T04:40:00-08:00", "text": "Counted the tablets: 87, including blank Abyss, Ritual and Delirium ones." },
+    { "at": "2026-12-29T04:32:00-08:00", "text": "Repriced the shop from live listings. Several old asking prices were far too high, such as 50 chaos for a mace worth about 8." },
+    { "at": "2026-12-29T04:15:00-08:00", "text": "Started clearing the shop, stash and inventory. Over 100 cheap items went to the vendor." }
+  ],
+  "sources": [
+    { "t": "9SKY tablet guide, December 25, 2026", "u": "https://ninthskygames.com/en/poe2/guides/poe2-tablet-guide" },
+    { "t": "DTG tablet selling guide, December 26, 2026", "u": "https://www.dtgre.com/2026/12/poe-2-which-tablets-worth-selling-best-mods-keep.html" },
+    { "t": "poe.ninja economy", "u": "https://poe.ninja/poe2/economy" }
+  ]
+}
