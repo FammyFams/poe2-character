@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29T05:16:00-08:00",
+  "updated": "2026-12-29T05:55:00-08:00",
   "goal": "Turn a full stash into divines.",
   "rates": {
     "divine": 360.7,
@@ -17,33 +17,69 @@
     },
     {
       "state": "now",
-      "text": "Sell Wombgifts and the last tablets, then price the improved staff."
+      "text": "Sell Wombgifts, the last tablets and the improved staff."
     },
     {
-      "state": "next",
-      "text": "Price the last 33 rare items and jewels, and list the good ones."
+      "state": "now",
+      "text": "Price the last rare items and jewels, and list the good ones."
     },
     {
-      "state": "next",
+      "state": "now",
       "text": "Lower the price of anything that hasn't sold."
     }
   ],
   "listings": [
     {
+      "item": "Onslaught Goad",
+      "what": "Staff, +3 to spell skills, chance for 2 additional projectiles",
+      "ask": 3,
+      "unit": "divine",
+      "at": "2026-12-29T05:19:00-08:00",
+      "market": "Only ten listed: 210 exalted, then 4, 5 and 10 divine",
+      "state": "listed"
+    },
+    {
+      "item": "Damnation Coil",
+      "what": "Ring with life, mana, resistances and attributes",
+      "ask": 9,
+      "unit": "chaos",
+      "at": "2026-12-29T05:32:00-08:00",
+      "market": "Similar rings: 105 to 210 exalted, then 1 divine",
+      "state": "listed"
+    },
+    {
+      "item": "Fulgent Stone",
+      "what": "Rare jewel",
+      "ask": 15,
+      "unit": "chaos",
+      "at": "2026-12-29T05:42:00-08:00",
+      "market": "Three close matches: 1, 5 and 10 divine",
+      "state": "listed"
+    },
+    {
+      "item": "Blight Braid",
+      "what": "Jade Amulet, 45 Spirit, 94 life, 20% cast speed",
+      "ask": 4,
+      "unit": "chaos",
+      "at": "2026-12-29T05:40:00-08:00",
+      "market": "Similar: 1 to 5 chaos",
+      "state": "listed"
+    },
+    {
       "item": "Lavish Wombgift x16",
       "what": "Grows into currency on the Genesis Tree",
-      "ask": 60,
-      "unit": "exalted each",
-      "at": "2026-12-29T05:11:00-08:00",
-      "market": "Ten listings at 3 chaos (63 exalted)",
+      "ask": 2,
+      "unit": "chaos each",
+      "at": "2026-12-29T05:47:00-08:00",
+      "market": "About 3,000 listed at 2 chaos",
       "state": "listed"
     },
     {
       "item": "Revelatory Wombgift",
       "what": "Grows into a Breachstone",
-      "ask": 180,
-      "unit": "exalted",
-      "at": "2026-12-29T05:12:00-08:00",
+      "ask": 8,
+      "unit": "chaos",
+      "at": "2026-12-29T05:47:00-08:00",
       "market": "Ten listings at 9 chaos (189 exalted)",
       "state": "listed"
     },
@@ -54,14 +90,14 @@
       "unit": "exalted each",
       "at": "2026-12-29T05:13:00-08:00",
       "market": "Seven at 5 chaos (105 exalted), then 6",
-      "state": "listed"
+      "state": "sold"
     },
     {
       "item": "Abyss Tablet",
       "what": "Blank",
-      "ask": 140,
-      "unit": "exalted",
-      "at": "2026-12-29T05:13:00-08:00",
+      "ask": 6,
+      "unit": "chaos",
+      "at": "2026-12-29T05:47:00-08:00",
       "market": "Ten listings at 7 chaos (147 exalted)",
       "state": "listed"
     },
@@ -72,14 +108,14 @@
       "unit": "exalted each",
       "at": "2026-12-29T05:10:00-08:00",
       "market": "44 exalted, then seven at 3 chaos (63)",
-      "state": "listed"
+      "state": "sold"
     },
     {
       "item": "Ornate Wombgift x3",
       "what": "Grows into an amulet",
-      "ask": 40,
+      "ask": 29,
       "unit": "exalted each",
-      "at": "2026-12-29T05:12:00-08:00",
+      "at": "2026-12-29T05:50:00-08:00",
       "market": "Ten listings at 2 chaos (42 exalted)",
       "state": "listed"
     },
@@ -234,6 +270,10 @@
       "p": "When many sellers ask the same price, list a little below it. Six Expedition Tablets sat unsold at 80 exalted, then sold within minutes at 40."
     },
     {
+      "h": "Price in chaos, not exalted",
+      "p": "The trade site counts 1 chaos as about 15 exalted, though it trades for 21. A 60 exalted price sorts behind 3 chaos, so buyers never see it."
+    },
+    {
       "h": "Blank tablets can beat rolled ones",
       "p": "A blank Ritual Tablet sells for 5 chaos. One with an ordinary modifier can sell for 1 or 2."
     },
@@ -248,9 +288,21 @@
     {
       "h": "Check the exact version",
       "p": "The jewel From Nothing starts at 10 exalted, but the Wildsurge Incantation version starts at 4 chaos."
+    },
+    {
+      "h": "Exalting plain rares rarely pays",
+      "p": "27 orbs on 17 leftover rares made one item worth a few chaos."
     }
   ],
   "log": [
+    {
+      "at": "2026-12-29T05:55:00-08:00",
+      "text": "About 1,950 exalted and 35 chaos earned so far, about 7.4 divines."
+    },
+    {
+      "at": "2026-12-29T05:47:00-08:00",
+      "text": "Moved the bigger prices from exalted to chaos after finding out how the site sorts them."
+    },
     {
       "at": "2026-12-29T05:14:00-08:00",
       "text": "786 exalted and 35 chaos earned so far, about 4.2 divines."
