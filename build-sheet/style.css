@@ -250,3 +250,19 @@ summary { cursor: pointer; color: var(--cyan); font-size: 17px; }
 @media (max-width: 370px) {
   .guide nav:first-child a:first-child { flex-basis: 100%; }
 }
+
+/* detailed character sheet: stat lists, skill cards and notables */
+.changes { margin: 0; padding-left: 20px; max-width: 80ch; }
+.changes li { padding: 2px 0; }
+.grid3 { column-gap: 28px; }
+.facts h3 { font-size: 17px; margin-bottom: 6px; }
+.facts dl, .card dl { margin: 0; font-size: 14px; }
+.facts dl > div, .card dl > div { display: flex; justify-content: space-between; gap: 16px; padding: 4px 0; border-top: 1px solid var(--line); }
+.facts dt, .card dt { color: var(--muted); }
+.facts dd, .card dd { margin: 0; text-align: right; overflow-wrap: anywhere; }
+#tree ~ .grid3 .facts dl > div { display: block; }
+#tree ~ .grid3 .facts dt { color: var(--text); font-weight: 600; }
+#tree ~ .grid3 .facts dd { text-align: left; color: var(--muted); }
+#tree ~ .gear .item { grid-template-columns: minmax(0, 1fr); }
+.sup { border-top-color: var(--line); }
+.sup img.ic.sm { padding: 0; }

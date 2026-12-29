@@ -20,6 +20,7 @@
     <div class="stats"><div class="stat"><b>2349</b><span>Life</span></div><div class="stat"><b>0</b><span>Energy shield</span></div><div class="stat"><b>673</b><span>Mana</span></div><div class="stat"><b>208</b><span>Strength</span></div><div class="stat"><b>42</b><span>Dexterity</span></div><div class="stat"><b>69</b><span>Intelligence</span></div><div class="stat"><b>78%</b><span>Armour</span></div><div class="stat"><b>0%</b><span>Evasion</span></div><div class="stat"><b>41%</b><span>Block</span></div><div class="stat"><b>54%</b><span>Item rarity</span></div><div class="stat"><b>90 / 100</b><span>Spirit used</span></div></div>
   </div>
 </header>
+
 <h2>Resistances</h2>
 <div class="card"><div class="res" id="res"></div></div>
 <p class="muted small">Fire needs 11 more points to reach 75%. Cold is exactly at the cap. Lightning is 89% before the cap.</p>
@@ -47,6 +48,7 @@
   sc.innerHTML = `<div></div><div>${[-25, 0, 25, 50, 75, 100].map(v => `<span style="left:${pos(v)}%">${v}%</span>`).join("")}</div><div></div>`;
   box.appendChild(sc);
 </script>
+
 
 <section id="gear"><h2>Gear</h2>
 <p class="muted small">Weapon set I · Phoenix Smasher and Chernobog&#x27;s Pillar. Item rolls include socketed runes.</p>
@@ -114,10 +116,12 @@
 <td>II</td><td>10</td><td>3/3</td><td>298 damage</td></tr><tr><th scope="row">Dagger Stab</th><td>–</td>
 <td>II</td><td>22</td><td>1/5</td><td>4,270 DPS</td></tr></tbody></table></div>
 <p class="muted small">Filled sockets count support gems. Open a panel to see each gem.</p>
-<div class="panels"><a href="titan/gems-1.jpg"><img loading="lazy" src="titan/gems-1.jpg" alt="Mace Strike, Dagger Stab, Raise Shield and Sunder"></a><a href="titan/gems-2.jpg"><img loading="lazy" src="titan/gems-2.jpg" alt="Shroud, Earthshatter and Infernal Cry"></a><a href="titan/gems-3.jpg"><img loading="lazy" src="titan/gems-3.jpg" alt="Herald of Ash, Molten Forge, Magma Barrier and Time of Need"></a></div></section>
+<div class="panels"><a href="titan/gems-1.jpg"><img loading="lazy" src="titan/gems-1.jpg" alt="Mace Strike, Dagger Stab, Raise Shield and Sunder"></a><a href="titan/gems-2.jpg"><img loading="lazy" src="titan/gems-2.jpg" alt="Shroud, Earthshatter and Infernal Cry"></a><a href="titan/gems-3.jpg"><img loading="lazy" src="titan/gems-3.jpg" alt="Herald of Ash, Molten Forge, Magma Barrier and Time of Need"></a></div>
+</section>
 <h2 id="tree">Level 90 passive tree</h2>
 <p class="muted small">No unspent passive or ascendancy points. The black area covers game chat.</p>
 <a href="titan/passives-90.jpg"><img class="tree" src="titan/passives-90.jpg" loading="lazy" alt="Titan passive tree and ascendancy with allocated paths in gold"></a>
+
 <footer>Captured in Path of Exile 2 on 2026-12-21 17:51 Pacific. Game by Grinding Gear Games.</footer>
 </div>
 </body>

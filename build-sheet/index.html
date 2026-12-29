@@ -20,6 +20,7 @@
     <div class="stats"><div class="stat"><b>1830</b><span>Life</span></div><div class="stat"><b>0</b><span>Energy shield</span></div><div class="stat"><b>627</b><span>Mana</span></div><div class="stat"><b>68</b><span>Strength</span></div><div class="stat"><b>192</b><span>Dexterity</span></div><div class="stat"><b>61</b><span>Intelligence</span></div><div class="stat"><b>20%</b><span>Armour</span></div><div class="stat"><b>41%</b><span>Evasion</span></div><div class="stat"><b>0%</b><span>Block</span></div><div class="stat"><b>about 73%</b><span>Item rarity</span></div><div class="stat"><b>136 / 145</b><span>Spirit used</span></div></div>
   </div>
 </header>
+
 <h2>Resistances</h2>
 <div class="card"><div class="res" id="res"></div></div>
 <p class="muted small">Uncapped totals are 90% fire, 88% cold and 81% lightning (0% chaos). Armageddon Ward (+132 life, +45 Spirit, two iron runes) and Demon Road (+146 life, Greater Desert Rune for fire) took life from 1,516 to 1,830, armour from 2% to 20% and evasion from 30% to 41%.</p>
@@ -47,6 +48,7 @@
   sc.innerHTML = `<div></div><div>${[-25, 0, 25, 50, 75, 100].map(v => `<span style="left:${pos(v)}%">${v}%</span>`).join("")}</div><div></div>`;
   box.appendChild(sc);
 </script>
+
 <h2>Upgrade next</h2>
 <ol class="up"><li><div class="icons"><img class="ic" src="equipped/gear-body.png" alt=""></div><div><div class="t">Swap Attrition for Projected Mirage?</div><div class="d">Spirit is 136/145. Projected Mirage added about 1,720 DPS at level 73; Attrition only helps against rares and bosses the longer the fight lasts. Herald of Thunder, Attrition and Wind Dancer each reserve 30 Spirit before supports.</div></div></li><li><div class="icons"><img class="ic" src="equipped/gear-weapon.png" alt=""></div><div><div class="t">Fill Carrion Arch&#x27;s second rune socket</div><div class="d">One socket holds a Storm rune (adds 2 to 60 lightning). A second Greater Storm Rune adds more lightning, which Electrifying Nature boosts. Four Blacksmith&#x27;s Whetstones take it from 16% to 20% quality.</div></div></li><li><div class="icons"><img class="ic" src="equipped/gear-quiver.png" alt=""></div><div><div class="t">Quiver with +1 to all projectile skills</div><div class="d">Storm Impaler (Sacral Quiver, about 10 chaos): 3–53 lightning, +1 projectile levels, 14% attack speed. Behemoth Spire is already decent, so this is a small gain.</div></div></li><li><div class="icons"><img class="ic" src="equipped/gear-gloves.png" alt=""></div><div><div class="t">Get off 0% chaos resistance</div><div class="d">A chaos resistance rune or gear with chaos resistance is the last open resistance.</div></div></li></ol>
 <section id="gear"><h2>Gear</h2>

@@ -4,6 +4,8 @@
 """
 import html, json, os, re
 
+from details import changes_section, passive_section, sheet_section, skill_cards
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "..", "wiki-data")
 ICON_DIR = "../wiki-data/icons/"
@@ -332,10 +334,12 @@ def panel_sections(me):
 <thead><tr><th>Skill</th><th>Key</th><th>Set</th><th>Level</th><th>Filled</th><th>In hideout</th></tr></thead>
 <tbody>{''.join(rows)}</tbody></table></div>
 <p class="muted small">{esc(skills_note)}</p>
-<div class="panels">{panels}</div></section>
+<div class="panels">{panels}</div>
+{skill_cards(me)}</section>
 <h2 id="tree">Level {me['level']} passive tree</h2>
 <p class="muted small">{esc(tree_note)}</p>
 <a href="{tree}"><img class="{tree_class}" src="{tree}" loading="lazy" alt="{esc(me['ascendancy'])} passive tree and ascendancy with allocated paths in gold"></a>
+{passive_section(me)}
 <footer>Captured in Path of Exile 2 on {esc(me['captured'])} Pacific. Game by Grinding Gear Games.</footer>"""
 
 
@@ -383,7 +387,9 @@ def main():
 <div class="wrap">
 {navigation(me)}
 {header(me)}
+{changes_section(me)}
 {resist_section(me)}
+{sheet_section(me)}
 {plan}
 <section id="gear">{gear_section(me)}</section>
 {details}
