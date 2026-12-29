@@ -1,40 +1,297 @@
 {
-  "updated": "2026-12-29T04:40:00-08:00",
+  "updated": "2026-12-29T05:16:00-08:00",
   "goal": "Turn a full stash into divines.",
-  "rates": { "divine": 360.7, "chaos": 21.0, "at": "2026-12-29T04:34:00-08:00" },
+  "rates": {
+    "divine": 360.7,
+    "chaos": 21.0,
+    "at": "2026-12-29T04:34:00-08:00"
+  },
   "plan": [
-    { "state": "done", "text": "Clear out gear worth under 5 exalted. It went to the vendor to free up space." },
-    { "state": "now", "text": "Price 87 tablets. They are worth far more than the gear, so they come first." },
-    { "state": "next", "text": "Price the last 33 rare items and jewels, and list the good ones." },
-    { "state": "next", "text": "Test cheap crafts, only where the possible sale beats the cost." },
-    { "state": "next", "text": "Lower the price of anything that hasn't sold." }
+    {
+      "state": "done",
+      "text": "Clear out gear worth under 5 exalted. It went to the vendor to free up space."
+    },
+    {
+      "state": "done",
+      "text": "List the best tablets just under the market. Most sold within 10 minutes."
+    },
+    {
+      "state": "now",
+      "text": "Sell Wombgifts and the last tablets, then price the improved staff."
+    },
+    {
+      "state": "next",
+      "text": "Price the last 33 rare items and jewels, and list the good ones."
+    },
+    {
+      "state": "next",
+      "text": "Lower the price of anything that hasn't sold."
+    }
   ],
   "listings": [
-    { "item": "Onslaught Goad", "what": "Reaping Staff, +3 spell skills, 118% extra damage", "ask": 1, "unit": "divine", "at": "2026-12-29T04:25:00-08:00", "market": "Rechecking: an earlier search found similar staffs at 1 to 5 chaos", "state": "listed" },
-    { "item": "Miracle Salvation", "what": "Vile Robe, 542 energy shield, 37 Spirit", "ask": 9, "unit": "chaos", "at": "2026-12-29T04:31:00-08:00", "market": "Cheapest similar: 8, 10, 10 and 10 chaos", "state": "listed" },
-    { "item": "Sculpted Suffering", "what": "Warpick, corrupted for 8% attack speed", "ask": 8, "unit": "chaos", "at": "2026-12-29T04:32:00-08:00", "market": "Cheapest similar: 3 and 9 chaos, then 1 divine", "state": "listed" },
-    { "item": "Corpse Whorl", "what": "Ring, 168 mana, 36% cold damage, 72% resistances", "ask": 8, "unit": "chaos", "at": "2026-12-29T04:35:00-08:00", "market": "Cheapest similar: 5 and 5 chaos, then 1 divine", "state": "listed" },
-    { "item": "From Nothing", "what": "Jewel for Wildsurge Incantation", "ask": 80, "unit": "exalted", "at": "2026-12-29T04:32:00-08:00", "market": "Cheapest similar: 4 chaos, then nine at 5 chaos", "state": "listed" },
-    { "item": "Rapture Shatter", "what": "Strife Pick, about 418 physical damage per second", "ask": 3, "unit": "chaos", "at": "2026-12-29T04:35:00-08:00", "market": "Cheapest similar: 1, 1, 2, 3 and 4 chaos", "state": "listed" },
-    { "item": "Hand of Wisdom and Action", "what": "Unique gloves, +23 Intelligence", "ask": 50, "unit": "exalted", "at": "2026-12-29T04:19:00-08:00", "market": "Cheapest: three at 2 chaos, then many at 3 chaos", "state": "listed" },
-    { "item": "Mythic Dictate", "what": "Expedition Tablet, 4 modifiers", "ask": 2, "unit": "chaos", "at": "2026-12-29T04:32:00-08:00", "market": "Cheapest similar: 1, 1 and 2 chaos", "state": "listed" },
-    { "item": "Surefooted Sigil", "what": "Unique amulet", "ask": 17, "unit": "exalted", "at": "2026-12-29T04:15:00-08:00", "market": "About 18 exalted on poe.ninja", "state": "listed" },
-    { "item": "Ventor's Gamble, Blackheart, Beira's Anguish", "what": "Three small uniques", "ask": 5, "unit": "exalted each", "at": "2026-12-29T04:24:00-08:00", "market": "Around 5 exalted each", "state": "listed" }
+    {
+      "item": "Lavish Wombgift x16",
+      "what": "Grows into currency on the Genesis Tree",
+      "ask": 60,
+      "unit": "exalted each",
+      "at": "2026-12-29T05:11:00-08:00",
+      "market": "Ten listings at 3 chaos (63 exalted)",
+      "state": "listed"
+    },
+    {
+      "item": "Revelatory Wombgift",
+      "what": "Grows into a Breachstone",
+      "ask": 180,
+      "unit": "exalted",
+      "at": "2026-12-29T05:12:00-08:00",
+      "market": "Ten listings at 9 chaos (189 exalted)",
+      "state": "listed"
+    },
+    {
+      "item": "Ritual Tablet x4",
+      "what": "Blank",
+      "ask": 100,
+      "unit": "exalted each",
+      "at": "2026-12-29T05:13:00-08:00",
+      "market": "Seven at 5 chaos (105 exalted), then 6",
+      "state": "listed"
+    },
+    {
+      "item": "Abyss Tablet",
+      "what": "Blank",
+      "ask": 140,
+      "unit": "exalted",
+      "at": "2026-12-29T05:13:00-08:00",
+      "market": "Ten listings at 7 chaos (147 exalted)",
+      "state": "listed"
+    },
+    {
+      "item": "Irradiated Tablet x4",
+      "what": "Blank",
+      "ask": 60,
+      "unit": "exalted each",
+      "at": "2026-12-29T05:10:00-08:00",
+      "market": "44 exalted, then seven at 3 chaos (63)",
+      "state": "listed"
+    },
+    {
+      "item": "Ornate Wombgift x3",
+      "what": "Grows into an amulet",
+      "ask": 40,
+      "unit": "exalted each",
+      "at": "2026-12-29T05:12:00-08:00",
+      "market": "Ten listings at 2 chaos (42 exalted)",
+      "state": "listed"
+    },
+    {
+      "item": "Miracle Salvation",
+      "what": "Vile Robe, 542 energy shield, 37 Spirit",
+      "ask": 8,
+      "unit": "chaos",
+      "at": "2026-12-29T04:49:00-08:00",
+      "market": "Cheapest similar: 8, 10, 10 and 10 chaos",
+      "state": "listed"
+    },
+    {
+      "item": "Sculpted Suffering",
+      "what": "Warpick, corrupted for 8% attack speed",
+      "ask": 6,
+      "unit": "chaos",
+      "at": "2026-12-29T04:49:00-08:00",
+      "market": "Cheapest similar: 3 and 9 chaos, then 1 divine",
+      "state": "listed"
+    },
+    {
+      "item": "Corpse Whorl",
+      "what": "Ring, 168 mana, 36% cold damage, 72% resistances",
+      "ask": 5,
+      "unit": "chaos",
+      "at": "2026-12-29T04:49:00-08:00",
+      "market": "Cheapest similar: 5 and 5 chaos, then 1 divine",
+      "state": "listed"
+    },
+    {
+      "item": "Rapture Shatter",
+      "what": "Strife Pick, about 418 physical damage per second",
+      "ask": 2,
+      "unit": "chaos",
+      "at": "2026-12-29T04:49:00-08:00",
+      "market": "Cheapest similar: 1, 1, 2, 3 and 4 chaos",
+      "state": "listed"
+    },
+    {
+      "item": "Mythic Dictate",
+      "what": "Expedition Tablet, 4 modifiers",
+      "ask": 1,
+      "unit": "chaos",
+      "at": "2026-12-29T04:49:00-08:00",
+      "market": "Cheapest similar: 1, 1 and 2 chaos",
+      "state": "listed"
+    },
+    {
+      "item": "Unforeseen Consequences",
+      "what": "Unique Abyss Tablet",
+      "ask": 23,
+      "unit": "chaos",
+      "at": "2026-12-29T04:51:00-08:00",
+      "market": "22, 24, 24, 26 and 27 chaos",
+      "state": "sold"
+    },
+    {
+      "item": "Challenger's Abyss Tablet",
+      "what": "15% monster effectiveness",
+      "ask": 6,
+      "unit": "chaos",
+      "at": "2026-12-29T04:53:00-08:00",
+      "market": "5, 6 and 6 chaos, then 7",
+      "state": "sold"
+    },
+    {
+      "item": "From Nothing",
+      "what": "Jewel for Wildsurge Incantation",
+      "ask": 4,
+      "unit": "chaos",
+      "at": "2026-12-29T04:49:00-08:00",
+      "market": "4 chaos, then nine at 5",
+      "state": "sold"
+    },
+    {
+      "item": "Hand of Wisdom and Action",
+      "what": "Unique gloves, +23 Intelligence",
+      "ask": 2,
+      "unit": "chaos",
+      "at": "2026-12-29T04:49:00-08:00",
+      "market": "Three at 2 chaos, then many at 3",
+      "state": "sold"
+    },
+    {
+      "item": "Expedition Tablet x6",
+      "what": "Blank",
+      "ask": 40,
+      "unit": "exalted each",
+      "at": "2026-12-29T05:04:00-08:00",
+      "market": "Eight at 2 chaos (42 exalted)",
+      "state": "sold"
+    },
+    {
+      "item": "Breach Tablet x5",
+      "what": "Blank",
+      "ask": 40,
+      "unit": "exalted each",
+      "at": "2026-12-29T04:53:00-08:00",
+      "market": "Ten at 2 chaos (42 exalted)",
+      "state": "sold"
+    },
+    {
+      "item": "Freedom of Faith x2",
+      "what": "Unique Ritual Tablet",
+      "ask": 95,
+      "unit": "exalted each",
+      "at": "2026-12-29T04:51:00-08:00",
+      "market": "63 and 63, then about 100",
+      "state": "sold"
+    },
+    {
+      "item": "Delirium Tablet",
+      "what": "Blank",
+      "ask": 80,
+      "unit": "exalted",
+      "at": "2026-12-29T04:51:00-08:00",
+      "market": "63 to 84, then 105",
+      "state": "sold"
+    },
+    {
+      "item": "Temple Tablet x6",
+      "what": "Blank",
+      "ask": 9,
+      "unit": "exalted each",
+      "at": "2026-12-29T04:54:00-08:00",
+      "market": "10 exalted",
+      "state": "sold"
+    },
+    {
+      "item": "Surefooted Sigil",
+      "what": "Unique amulet",
+      "ask": 17,
+      "unit": "exalted",
+      "at": "2026-12-29T04:15:00-08:00",
+      "market": "About 18 exalted on poe.ninja",
+      "state": "sold"
+    },
+    {
+      "item": "Beira's Anguish",
+      "what": "Unique charm",
+      "ask": 5,
+      "unit": "exalted",
+      "at": "2026-12-29T04:24:00-08:00",
+      "market": "Around 5 exalted",
+      "state": "sold"
+    }
   ],
   "lessons": [
-    { "h": "Tablets beat gear", "p": "Even blank Abyss and Ritual Tablets go for over 100 exalted on poe.ninja. Most rare rings and amulets go for 1." },
-    { "h": "One line sets a tablet's price", "p": "Ritual Tablets that give extra Favour rerolls were 9 to 10 divine on December 24. A tablet with four ordinary lines can be worth less than a blank one." },
-    { "h": "Good stats must fit one build", "p": "A rare item with four strong but unrelated stats still sells for about 1 exalted." },
-    { "h": "Check the exact version", "p": "The jewel From Nothing starts at 10 exalted, but the Wildsurge Incantation version starts at 4 chaos. A Runemastered unique can cost a hundred times the plain one." }
+    {
+      "h": "Price just under the wall",
+      "p": "When many sellers ask the same price, list a little below it. Six Expedition Tablets sat unsold at 80 exalted, then sold within minutes at 40."
+    },
+    {
+      "h": "Blank tablets can beat rolled ones",
+      "p": "A blank Ritual Tablet sells for 5 chaos. One with an ordinary modifier can sell for 1 or 2."
+    },
+    {
+      "h": "One line sets a tablet's price",
+      "p": "Blue Ritual Tablets that allow extra Favour rerolls are listed at about 200 chaos."
+    },
+    {
+      "h": "Fill an open slot with a bone",
+      "p": "A Preserved Jawbone costs a few exalted and offers three modifiers. With an open slot, it can't remove anything. Ours added a chance for spells to fire 2 additional projectiles."
+    },
+    {
+      "h": "Check the exact version",
+      "p": "The jewel From Nothing starts at 10 exalted, but the Wildsurge Incantation version starts at 4 chaos."
+    }
   ],
   "log": [
-    { "at": "2026-12-29T04:40:00-08:00", "text": "Counted the tablets: 87, including blank Abyss, Ritual and Delirium ones." },
-    { "at": "2026-12-29T04:32:00-08:00", "text": "Repriced the shop from live listings. Several old asking prices were far too high, such as 50 chaos for a mace worth about 8." },
-    { "at": "2026-12-29T04:15:00-08:00", "text": "Started clearing the shop, stash and inventory. Over 100 cheap items went to the vendor." }
+    {
+      "at": "2026-12-29T05:14:00-08:00",
+      "text": "786 exalted and 35 chaos earned so far, about 4.2 divines."
+    },
+    {
+      "at": "2026-12-29T05:08:00-08:00",
+      "text": "Found 16 Lavish Wombgifts in the stash, worth 3 chaos each. There wasn't enough Hiveblood to grow them, so they're for sale."
+    },
+    {
+      "at": "2026-12-29T05:01:00-08:00",
+      "text": "Improved the staff Onslaught Goad with a Preserved Jawbone at the Well of Souls."
+    },
+    {
+      "at": "2026-12-29T04:56:00-08:00",
+      "text": "First chaos sale: Hand of Wisdom and Action for 2 chaos."
+    },
+    {
+      "at": "2026-12-29T04:40:00-08:00",
+      "text": "Counted the tablets: 87, including blank Abyss, Ritual and Delirium ones."
+    },
+    {
+      "at": "2026-12-29T04:32:00-08:00",
+      "text": "Repriced the shop from live listings. Several old asking prices were far too high, such as 50 chaos for a mace worth about 8."
+    },
+    {
+      "at": "2026-12-29T04:15:00-08:00",
+      "text": "Started clearing the shop, stash and inventory. Over 100 cheap items went to the vendor."
+    }
   ],
   "sources": [
-    { "t": "9SKY tablet guide, December 25, 2026", "u": "https://ninthskygames.com/en/poe2/guides/poe2-tablet-guide" },
-    { "t": "DTG tablet selling guide, December 26, 2026", "u": "https://www.dtgre.com/2026/12/poe-2-which-tablets-worth-selling-best-mods-keep.html" },
-    { "t": "poe.ninja economy", "u": "https://poe.ninja/poe2/economy" }
+    {
+      "t": "9SKY tablet guide, December 25, 2026",
+      "u": "https://ninthskygames.com/en/poe2/guides/poe2-tablet-guide"
+    },
+    {
+      "t": "DTG tablet selling guide, December 26, 2026",
+      "u": "https://www.dtgre.com/2026/12/poe-2-which-tablets-worth-selling-best-mods-keep.html"
+    },
+    {
+      "t": "poe.ninja economy",
+      "u": "https://poe.ninja/poe2/economy"
+    }
   ]
 }
