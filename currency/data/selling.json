@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-29T22:20:00-08:00",
+  "updated": "2026-12-30T09:40:00-08:00",
   "goal": "Turn a full stash into divines.",
   "rates": {
-    "divine": 379,
-    "chaos": 24.6,
-    "at": "2026-12-29T20:00:00-08:00"
+    "divine": 347,
+    "chaos": 22.8,
+    "at": "2026-12-30T07:52:00-08:00"
   },
   "plan": [
     {
@@ -34,6 +34,42 @@
   ],
   "listings": [
     {
+      "item": "Armageddon Grip",
+      "what": "Topaz Ring, 139 life, 23% all resistances, 25% lightning and chaos",
+      "ask": 14,
+      "unit": "divine",
+      "at": "2026-12-30T08:04:00-08:00",
+      "market": "Similar rings ask 13 to 30 divine",
+      "state": "listed"
+    },
+    {
+      "item": "Soul Turn",
+      "what": "Pearl Ring, 106 life, 18% all resistances, 41% cold, 28% chaos",
+      "ask": 12,
+      "unit": "divine",
+      "at": "2026-12-30T07:44:00-08:00",
+      "market": "The two closest ask 14 and 40 divine",
+      "state": "listed"
+    },
+    {
+      "item": "Phoenix Finger",
+      "what": "Ruby Ring, 21% all resistances, 53% lightning, 35% chaos",
+      "ask": 12,
+      "unit": "divine",
+      "at": "2026-12-30T08:05:00-08:00",
+      "market": "Similar rings ask 8 to 15 divine",
+      "state": "listed"
+    },
+    {
+      "item": "Horror Grasp",
+      "what": "Ruby Ring, 117% total elemental and 32% chaos resistance",
+      "ask": 6,
+      "unit": "divine",
+      "at": "2026-12-30T07:55:00-08:00",
+      "market": "Similar rings ask 8 to 15 divine",
+      "state": "sold"
+    },
+    {
       "item": "Onslaught Goad",
       "what": "Staff, +3 to spell skills, chance for 2 additional projectiles",
       "ask": 7,
@@ -49,7 +85,7 @@
       "unit": "exalted",
       "at": "2026-12-29T12:09:00-08:00",
       "market": "1, 3, then seven at 5 exalted",
-      "state": "listed"
+      "state": "sold"
     },
     {
       "item": "Fulgent Stone",
@@ -76,7 +112,7 @@
       "unit": "exalted",
       "at": "2026-12-29T12:14:00-08:00",
       "market": "Cheapest similar: 3 and 9 chaos, then 1 divine",
-      "state": "listed"
+      "state": "sold"
     },
     {
       "item": "Corpse Whorl",
@@ -306,6 +342,14 @@
   ],
   "lessons": [
     {
+      "h": "Life rings sell, mana rings wait",
+      "p": "Six of the seven crafted rings with life from December 29 sold, for 10 to 12 divines each. None of six mana rings sold in the first three hours."
+    },
+    {
+      "h": "Exchange fees eat gold",
+      "p": "Flipping alloys on the Currency Exchange costs about 2,000 gold each. Trading divines for exalted costs far more gold than trading them for chaos."
+    },
+    {
       "h": "Price just under the wall",
       "p": "When many sellers ask the same price, list a little below it. Six Expedition Tablets sat unsold at 80 exalted, then sold within minutes at 40."
     },
@@ -343,6 +387,10 @@
     }
   ],
   "log": [
+    {
+      "at": "2026-12-30T09:40:00-08:00",
+      "text": "Overnight: six more crafted pieces sold for 5 to 12 divines each, and one ring bought for 1 divine sold for 40 chaos. Resold 133 Sovereign Alloys for 29 divines, about 5 or 6 more than they cost. 21 rings crafted tonight are still in the shop at 2 to 14 divines."
+    },
     {
       "at": "2026-12-29T22:20:00-08:00",
       "text": "Two crafted rings and a belt sold for 11, 10 and 8 divines, within about 4 hours. Made five more rings: four kept their life line. Four are listed at 5 to 12 divines."
