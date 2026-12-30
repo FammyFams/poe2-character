@@ -77,7 +77,13 @@ def prepare(data,tab):
     print('Preview saved to', OUT/'moves.json')
     return items,targets,steps
 
-def verify_board(frame,tab,board):
+def verify_board(frame,tab,board,game=None):
+    # The client can draw a pickup or placement late. Look again briefly, then judge.
+    for _ in range(6 if game else 0):
+        if header(frame)==tab and all(occupied(frame,p)==(p in board) for p in range(144*tab,144*(tab+1))):
+            break
+        time.sleep(.15)
+        frame=game.panel()
     check(header(frame)==tab,'Wrong tab')
     for p in range(144*tab,144*(tab+1)):
         check(occupied(frame,p)==(p in board),'Unexpected contents at '+address(p))
@@ -103,9 +109,9 @@ def merge_stacks(game, data, moves, result):
         game.carry = True
         game.click(center(s))
         del board[s]
-        verify_board(game.panel(), a, board)
+        verify_board(game.panel(), a, board, game)
         if a != b:
-            verify_board(game.panel(b), b, board)
+            verify_board(game.panel(b), b, board, game)
         game.click(center(d))
         # When a stack overflows, return the remainder to its original cell.
         # Some clients may already have returned it. Never click a filled cell.
@@ -119,15 +125,15 @@ def merge_stacks(game, data, moves, result):
                 verify_board(frame, a, board)
                 game.click(center(s))
                 frame = game.panel()
-            verify_board(frame, a, updated)
+            verify_board(frame, a, updated, game)
         else:
-            verify_board(frame, b, updated)
+            verify_board(frame, b, updated, game)
         board = updated
         if move.left:
             inspect(s)
         inspect(d)
         if a != b and not move.left:
-            verify_board(game.panel(a), a, board)
+            verify_board(game.panel(a), a, board, game)
         game.carry = False
         with (OUT/'progress.txt').open('a', encoding='utf-8') as log:
             log.write('Merge %s -> %s (%d units, %d left, %d combined)\n' %
@@ -162,6 +168,11 @@ def execute(game,items,steps):
         game.carry=True
         game.click(center(s,it['w'],it['h']))
         f=game.panel()
+        for _ in range(6):
+            if all(not occupied(f,p) for p in src):
+                break
+            time.sleep(.15)
+            f=game.panel()
         check(header(f)==a and all(not occupied(f,p) for p in src),'Pickup not confirmed')
         for x in src:
             del board[x]
@@ -173,7 +184,7 @@ def execute(game,items,steps):
         f=game.panel()
         for x in dst:
             board[x]=i
-        verify_board(f,b,board)
+        verify_board(f,b,board,game)
         game.carry=False
         active_tab=b
         with (OUT/'progress.txt').open('a',encoding='utf-8') as log:
