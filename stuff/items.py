@@ -12,6 +12,9 @@ SMALL = {'rings','amulets','charms','jewels','socketables','runes','soul cores',
          'currency','uncut skill gems','uncut spirit gems','uncut support gems',
          'skill gems','support gems','omens','essences','abyssal eyes','grafts','wombgifts','tablet','omen','augment','trial coins','inscribed ultimatum','expedition logbook','vault keys','pinnacle keys'}
 
+# Items whose class is normally one cell but that take more.
+BIG = {'origin cradle':(2,2), 'head of the king':(2,1)}
+
 def describe(text):
     head=text.split('--------')[0].strip().splitlines()
     if len(head)<3 or not head[0].startswith('Item Class: ') or not head[1].startswith('Rarity: '):
@@ -27,6 +30,8 @@ def group(cls,name,w,h):
         return 1,'Jewellery'
     if cls in ('wombgifts','trial coins','inscribed ultimatum'):
         return 5,cls.title()
+    if cls in ('pinnacle keys','map fragments'):
+        return 3,cls.title()
     if cls=='charms':
         return 3,'Charms'
     if w*h>1 or cls=='belts':
@@ -73,7 +78,9 @@ def identify(cells):
         if pos in seen:
             continue
         cls,name,rarity=describe(text)
-        if cls in SMALL or 'Stack Size:' in text or 'gem' in cls:
+        if name.lower() in BIG:
+            w,h=BIG[name.lower()]
+        elif cls in SMALL or 'Stack Size:' in text or 'gem' in cls:
             w,h=1,1
         elif cls in SIZE:
             w,h=SIZE[cls]
