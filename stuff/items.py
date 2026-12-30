@@ -95,7 +95,7 @@ def identify(cells):
             while pos%144//12+h<12 and cells.get(pos+h*12)==text:
                 h+=1
             if w*h>1 and not any(t in cls for t in ('shield','sceptre','sword','axe','mace',
-                   'staff','stave','spear','buckler','relic','dagger','claw','flail','trap','talisman','focus')):
+                   'staff','stave','spear','buckler','relic','dagger','claw','flail','trap','talisman','focus','targe')):
                 raise ValueError('Check adjacent identical items at %d: %s (%s)' % (pos,name,cls))
         tile=area(pos,w,h)
         if seen & tile or any(cells.get(i)!=text for i in tile):
