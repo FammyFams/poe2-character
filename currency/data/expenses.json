@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T20:56:00-08:00",
+ "updated": "2026-12-29T22:20:00-08:00",
  "perDivine": {
   "divine": 1,
   "chaos": 15.4,
@@ -185,6 +185,114 @@
    "total": 3,
    "unit": "chaos",
    "note": "+1 to all spell skills on Golem Cry"
+  },
+  {
+   "date": "2026-12-29",
+   "session": "Evening",
+   "item": "Foe Spiral (ring)",
+   "qty": 1,
+   "total": 2,
+   "unit": "divine",
+   "note": "Base for the alloy craft"
+  },
+  {
+   "date": "2026-12-29",
+   "session": "Evening",
+   "item": "Mind Grip (ring)",
+   "qty": 1,
+   "total": 4,
+   "unit": "divine",
+   "note": "Base for the alloy craft"
+  },
+  {
+   "date": "2026-12-29",
+   "session": "Evening",
+   "item": "Horror Grip (ring)",
+   "qty": 1,
+   "total": 3,
+   "unit": "divine",
+   "note": "Base for the alloy craft"
+  },
+  {
+   "date": "2026-12-29",
+   "session": "Evening",
+   "item": "Skull Turn (ring)",
+   "qty": 1,
+   "total": 5,
+   "unit": "divine",
+   "note": "Base for the alloy craft"
+  },
+  {
+   "date": "2026-12-29",
+   "session": "Evening",
+   "item": "Honour Twirl (ring)",
+   "qty": 1,
+   "total": 5,
+   "unit": "divine",
+   "note": "Base for the alloy craft"
+  },
+  {
+   "date": "2026-12-29",
+   "session": "Evening",
+   "item": "Omen of Sinistral Crystallisation",
+   "qty": 5,
+   "total": 15,
+   "unit": "chaos",
+   "note": "One per ring"
+  },
+  {
+   "date": "2026-12-29",
+   "session": "Evening",
+   "item": "Sovereign Alloy",
+   "qty": 5,
+   "total": 17,
+   "unit": "chaos",
+   "note": "One per ring"
+  },
+  {
+   "date": "2026-12-29",
+   "session": "Evening",
+   "item": "Torment Spire (staff)",
+   "qty": 1,
+   "total": 2,
+   "unit": "divine",
+   "note": "Base for the staff craft"
+  },
+  {
+   "date": "2026-12-29",
+   "session": "Evening",
+   "item": "Kraken Bane (staff)",
+   "qty": 1,
+   "total": 2,
+   "unit": "divine",
+   "note": "Base for the staff craft"
+  },
+  {
+   "date": "2026-12-29",
+   "session": "Evening",
+   "item": "Omen of Dextral Crystallisation",
+   "qty": 2,
+   "total": 10,
+   "unit": "chaos",
+   "note": "One per staff"
+  },
+  {
+   "date": "2026-12-29",
+   "session": "Evening",
+   "item": "Transcendent Alloy",
+   "qty": 2,
+   "total": 8,
+   "unit": "chaos",
+   "note": "One per staff"
+  },
+  {
+   "date": "2026-12-29",
+   "session": "Evening",
+   "item": "Exalted Orbs on the two staffs",
+   "qty": 2,
+   "total": 2,
+   "unit": "exalted",
+   "note": "From the stash"
   }
  ],
  "sales": [
@@ -583,6 +691,42 @@
    "total": 4,
    "unit": "exalted",
    "note": ""
+  },
+  {
+   "date": "2026-12-29",
+   "session": "Evening",
+   "item": "Sol Grasp (ring)",
+   "qty": 1,
+   "total": 11,
+   "unit": "divine",
+   "note": "Sold about 3 hours after listing"
+  },
+  {
+   "date": "2026-12-29",
+   "session": "Evening",
+   "item": "Mind Circle (ring)",
+   "qty": 1,
+   "total": 10,
+   "unit": "divine",
+   "note": "Sold within about 4 hours"
+  },
+  {
+   "date": "2026-12-29",
+   "session": "Evening",
+   "item": "Domination Girdle (belt)",
+   "qty": 1,
+   "total": 8,
+   "unit": "divine",
+   "note": "Sold about 3 hours after listing"
+  },
+  {
+   "date": "2026-12-29",
+   "session": "Evening",
+   "item": "Carnage Heart (amulet)",
+   "qty": 1,
+   "total": 5,
+   "unit": "exalted",
+   "note": ""
   }
  ],
  "unsold": [
@@ -594,29 +738,8 @@
    "status": "Listed"
   },
   {
-   "item": "Sol Grasp (ring)",
-   "ask": 11,
-   "unit": "divine",
-   "cost": 3.3896,
-   "status": "Listed"
-  },
-  {
    "item": "Grim Turn (ring)",
    "ask": 11,
-   "unit": "divine",
-   "cost": 2.3896,
-   "status": "Listed"
-  },
-  {
-   "item": "Mind Circle (ring)",
-   "ask": 10,
-   "unit": "divine",
-   "cost": 3.3896,
-   "status": "Listed"
-  },
-  {
-   "item": "Domination Girdle (belt)",
-   "ask": 8,
    "unit": "divine",
    "cost": 2.3896,
    "status": "Listed"
@@ -641,6 +764,55 @@
    "unit": "chaos",
    "cost": 0.9091,
    "status": "Listed"
+  },
+  {
+   "item": "Skull Turn (ring)",
+   "ask": 12,
+   "unit": "divine",
+   "cost": 5.4156,
+   "status": "Listed"
+  },
+  {
+   "item": "Honour Twirl (ring)",
+   "ask": 12,
+   "unit": "divine",
+   "cost": 5.4156,
+   "status": "Not listed yet"
+  },
+  {
+   "item": "Horror Grip (ring)",
+   "ask": 10,
+   "unit": "divine",
+   "cost": 3.4156,
+   "status": "Listed"
+  },
+  {
+   "item": "Mind Grip (ring)",
+   "ask": 7,
+   "unit": "divine",
+   "cost": 4.4156,
+   "status": "Listed"
+  },
+  {
+   "item": "Foe Spiral (ring)",
+   "ask": 5,
+   "unit": "divine",
+   "cost": 2.4156,
+   "status": "Listed. The craft removed its life line"
+  },
+  {
+   "item": "Kraken Bane (staff)",
+   "ask": 20,
+   "unit": "divine",
+   "cost": 2.5871,
+   "status": "Not listed yet, planned price"
+  },
+  {
+   "item": "Torment Spire (staff)",
+   "ask": 6,
+   "unit": "divine",
+   "cost": 2.5871,
+   "status": "Not listed yet, planned price"
   }
  ]
 }

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29T20:56:00-08:00",
+  "updated": "2026-12-29T22:20:00-08:00",
   "goal": "Turn a full stash into divines.",
   "rates": {
     "divine": 379,
@@ -343,6 +343,10 @@
     }
   ],
   "log": [
+    {
+      "at": "2026-12-29T22:20:00-08:00",
+      "text": "Two crafted rings and a belt sold for 11, 10 and 8 divines, within about 4 hours. Made five more rings: four kept their life line. Four are listed at 5 to 12 divines."
+    },
     {
       "at": "2026-12-29T20:56:00-08:00",
       "text": "Finished the ice staff and listed it for 40 divines. The last open line missed critical damage, even after one reroll. The two cheapest similar staffs ask 44 and 45."
