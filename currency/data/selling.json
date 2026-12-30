@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-30T11:05:00-08:00",
+  "updated": "2026-12-30T15:32:00-08:00",
   "goal": "Turn a full stash into divines.",
   "rates": {
-    "divine": 347,
-    "chaos": 22.8,
-    "at": "2026-12-30T07:52:00-08:00"
+    "divine": 345,
+    "chaos": 21.8,
+    "at": "2026-12-30T14:43:00-08:00"
   },
   "plan": [
     {
@@ -34,13 +34,112 @@
   ],
   "listings": [
     {
+      "item": "Maelström Twirl",
+      "what": "Sapphire Ring, 142% total elemental and 30% chaos resistance, 34% chaos damage",
+      "ask": 25,
+      "unit": "divine",
+      "at": "2026-12-30T14:57:00-08:00",
+      "market": "Only 7 similar rings for sale, from 30 divine",
+      "state": "listed"
+    },
+    {
+      "item": "Doom Twirl",
+      "what": "Sapphire Ring, 141% total elemental and 30% chaos resistance",
+      "ask": 16,
+      "unit": "divine",
+      "at": "2026-12-30T14:57:00-08:00",
+      "market": "Similar rings ask 14, then 23 divine and up",
+      "state": "listed"
+    },
+    {
+      "item": "Viper Whorl",
+      "what": "Amethyst Ring, 128% total elemental and 31% chaos resistance",
+      "ask": 9,
+      "unit": "divine",
+      "at": "2026-12-30T15:01:00-08:00",
+      "market": "Similar rings ask 9 to 13 divine",
+      "state": "listed"
+    },
+    {
+      "item": "Foe Whorl",
+      "what": "Sapphire Ring, 126% total elemental and 33% chaos resistance, 168 mana",
+      "ask": 10,
+      "unit": "divine",
+      "at": "2026-12-30T15:02:00-08:00",
+      "market": "Similar rings ask 9 to 14 divine",
+      "state": "listed"
+    },
+    {
+      "item": "Brimstone Eye",
+      "what": "Amethyst Ring, 120% total elemental and 27% chaos resistance, 31% lightning damage, 107 mana",
+      "ask": 7,
+      "unit": "divine",
+      "at": "2026-12-30T15:23:00-08:00",
+      "market": "Similar rings ask 6 to 10 divine",
+      "state": "listed"
+    },
+    {
+      "item": "Viper Band",
+      "what": "Prismatic Ring, 108% total elemental and 29% chaos resistance, 19% item rarity, 123 mana",
+      "ask": 16,
+      "unit": "divine",
+      "at": "2026-12-30T15:23:00-08:00",
+      "market": "Similar rings ask 18 to 25 divine",
+      "state": "listed"
+    },
+    {
+      "item": "Onslaught Coil",
+      "what": "Ruby Ring, 131% total elemental and 30% chaos resistance, 32% chaos and 32% cold damage",
+      "ask": 24,
+      "unit": "divine",
+      "at": "2026-12-30T15:24:00-08:00",
+      "market": "Similar rings ask 18 to 30 divine",
+      "state": "listed"
+    },
+    {
+      "item": "Rage Spiral",
+      "what": "Amethyst Ring, 124% total elemental and 31% chaos resistance",
+      "ask": 9,
+      "unit": "divine",
+      "at": "2026-12-30T15:24:00-08:00",
+      "market": "Similar rings ask 9 to 13 divine",
+      "state": "listed"
+    },
+    {
+      "item": "Elevated Irradiated Tablet of Spirits",
+      "what": "Tablet, 15% experience and 89% chance for Azmeri Spirits",
+      "ask": 19,
+      "unit": "exalted",
+      "at": "2026-12-30T15:25:00-08:00",
+      "market": "Seven similar tablets ask 20 exalted",
+      "state": "listed"
+    },
+    {
+      "item": "Expedition Tablet of Treasure",
+      "what": "Tablet, 2 buried strongboxes, all 10 uses left",
+      "ask": 15,
+      "unit": "exalted",
+      "at": "2026-12-30T15:27:00-08:00",
+      "market": "Partly used ones ask 9 to 15 exalted",
+      "state": "listed"
+    },
+    {
+      "item": "Exceptional Infernal Crossbow",
+      "what": "White base with 28% quality",
+      "ask": 15,
+      "unit": "exalted",
+      "at": "2026-12-30T15:29:00-08:00",
+      "market": "9 and 10 exalted, then five at 1 chaos",
+      "state": "listed"
+    },
+    {
       "item": "Brood Hold",
       "what": "Ruby Ring, 122% total elemental and 34% chaos resistance",
       "ask": 8,
       "unit": "divine",
       "at": "2026-12-30T11:04:00-08:00",
       "market": "Similar rings ask 9 to 15 divine",
-      "state": "listed"
+      "state": "sold"
     },
     {
       "item": "Damnation Knot",
@@ -106,15 +205,6 @@
       "state": "sold"
     },
     {
-      "item": "Fulgent Stone",
-      "what": "Rare jewel",
-      "ask": 5,
-      "unit": "exalted",
-      "at": "2026-12-29T12:14:00-08:00",
-      "market": "Similar jewels start at 1 exalted",
-      "state": "listed"
-    },
-    {
       "item": "Blight Braid",
       "what": "Jade Amulet, 45 Spirit, 94 life, 20% cast speed",
       "ask": 5,
@@ -133,15 +223,6 @@
       "state": "sold"
     },
     {
-      "item": "Corpse Whorl",
-      "what": "Ring, 168 mana, 36% cold damage, 72% resistances",
-      "ask": 5,
-      "unit": "exalted",
-      "at": "2026-12-29T12:14:00-08:00",
-      "market": "Cheapest similar: 5 and 5 chaos, then 1 divine",
-      "state": "listed"
-    },
-    {
       "item": "Rapture Shatter",
       "what": "Strife Pick, about 418 physical damage per second",
       "ask": 4,
@@ -158,15 +239,6 @@
       "at": "2026-12-29T12:13:00-08:00",
       "market": "Cheapest similar: 1, 1 and 2 chaos",
       "state": "sold"
-    },
-    {
-      "item": "Behemoth Glimmer",
-      "what": "Rare jewel",
-      "ask": 9,
-      "unit": "exalted",
-      "at": "2026-12-29T12:13:00-08:00",
-      "market": "Four close matches: 5 and 10 chaos, 1 and 2 divine",
-      "state": "listed"
     },
     {
       "item": "Damnation Coil",
@@ -405,6 +477,10 @@
     }
   ],
   "log": [
+    {
+      "at": "2026-12-30T15:32:00-08:00",
+      "text": "Eleven more items sold for 27 divines and 53 chaos, including rings at 9, 8 and 5 divines. Made eight more resistance rings for about 18 divines, now listed at 7 to 25. Everything worth 10 exalted or less went to the vendor, including 22 old shop listings."
+    },
     {
       "at": "2026-12-30T09:40:00-08:00",
       "text": "Overnight: six more crafted pieces sold for 5 to 12 divines each, and one ring bought for 1 divine sold for 40 chaos. Resold 133 Sovereign Alloys for 29 divines, about 5 or 6 more than they cost. 21 rings crafted tonight are still in the shop at 2 to 14 divines."
