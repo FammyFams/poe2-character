@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T09:40:00-08:00",
+  "updated": "2026-12-30T11:05:00-08:00",
   "goal": "Turn a full stash into divines.",
   "rates": {
     "divine": 347,
@@ -34,13 +34,31 @@
   ],
   "listings": [
     {
+      "item": "Brood Hold",
+      "what": "Ruby Ring, 122% total elemental and 34% chaos resistance",
+      "ask": 8,
+      "unit": "divine",
+      "at": "2026-12-30T11:04:00-08:00",
+      "market": "Similar rings ask 9 to 15 divine",
+      "state": "listed"
+    },
+    {
+      "item": "Damnation Knot",
+      "what": "Ruby Ring, 133% total elemental and 28% chaos resistance, 105 mana",
+      "ask": 7,
+      "unit": "divine",
+      "at": "2026-12-30T11:04:00-08:00",
+      "market": "Similar rings ask 6 to 14 divine",
+      "state": "listed"
+    },
+    {
       "item": "Armageddon Grip",
       "what": "Topaz Ring, 139 life, 23% all resistances, 25% lightning and chaos",
       "ask": 14,
       "unit": "divine",
       "at": "2026-12-30T08:04:00-08:00",
       "market": "Similar rings ask 13 to 30 divine",
-      "state": "listed"
+      "state": "sold"
     },
     {
       "item": "Soul Turn",
@@ -58,7 +76,7 @@
       "unit": "divine",
       "at": "2026-12-30T08:05:00-08:00",
       "market": "Similar rings ask 8 to 15 divine",
-      "state": "listed"
+      "state": "sold"
     },
     {
       "item": "Horror Grasp",

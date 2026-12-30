@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T09:40:00-08:00",
+ "updated": "2026-12-30T11:05:00-08:00",
  "perDivine": {
   "divine": 1,
   "chaos": 15.4,
@@ -553,7 +553,7 @@
    "qty": 14,
    "total": 739,
    "unit": "exalted",
-   "note": "To resell for divines. 17 of the 152 went into rings"
+   "note": "To resell for divines. 19 of the 152 went into rings"
   },
   {
    "date": "2026-12-30",
@@ -562,7 +562,7 @@
    "qty": 15,
    "total": 833,
    "unit": "exalted",
-   "note": "To resell for divines. 17 of the 152 went into rings"
+   "note": "To resell for divines. 19 of the 152 went into rings"
   },
   {
    "date": "2026-12-30",
@@ -571,7 +571,7 @@
    "qty": 27,
    "total": 1470,
    "unit": "exalted",
-   "note": "To resell for divines. 17 of the 152 went into rings"
+   "note": "To resell for divines. 19 of the 152 went into rings"
   },
   {
    "date": "2026-12-30",
@@ -580,7 +580,7 @@
    "qty": 24,
    "total": 54,
    "unit": "chaos",
-   "note": "To resell for divines. 17 of the 152 went into rings"
+   "note": "To resell for divines. 19 of the 152 went into rings"
   },
   {
    "date": "2026-12-30",
@@ -589,7 +589,7 @@
    "qty": 39,
    "total": 117,
    "unit": "chaos",
-   "note": "To resell for divines. 17 of the 152 went into rings"
+   "note": "To resell for divines. 19 of the 152 went into rings"
   },
   {
    "date": "2026-12-30",
@@ -598,7 +598,7 @@
    "qty": 28,
    "total": 84,
    "unit": "chaos",
-   "note": "To resell for divines. 17 of the 152 went into rings"
+   "note": "To resell for divines. 19 of the 152 went into rings"
   },
   {
    "date": "2026-12-30",
@@ -607,7 +607,34 @@
    "qty": 5,
    "total": 1,
    "unit": "divine",
-   "note": "To resell for divines. 17 of the 152 went into rings"
+   "note": "To resell for divines. 19 of the 152 went into rings"
+  },
+  {
+   "date": "2026-12-30",
+   "session": "Morning",
+   "item": "Brood Hold (ring)",
+   "qty": 1,
+   "total": 1,
+   "unit": "divine",
+   "note": "Alloy craft for resistances, 2 Exalted Orbs first"
+  },
+  {
+   "date": "2026-12-30",
+   "session": "Morning",
+   "item": "Damnation Knot (ring)",
+   "qty": 1,
+   "total": 1,
+   "unit": "divine",
+   "note": "Alloy craft for resistances"
+  },
+  {
+   "date": "2026-12-30",
+   "session": "Morning",
+   "item": "Exalted Orbs used on Brood Hold",
+   "qty": 2,
+   "total": 2,
+   "unit": "exalted",
+   "note": "From the stash"
   }
  ],
  "sales": [
@@ -1258,9 +1285,86 @@
    "total": 4,
    "unit": "exalted",
    "note": ""
+  },
+  {
+   "date": "2026-12-30",
+   "session": "Morning",
+   "item": "Armageddon Grip (ring)",
+   "qty": 1,
+   "total": 14,
+   "unit": "divine",
+   "note": ""
+  },
+  {
+   "date": "2026-12-30",
+   "session": "Morning",
+   "item": "Phoenix Finger (ring)",
+   "qty": 1,
+   "total": 12,
+   "unit": "divine",
+   "note": ""
+  },
+  {
+   "date": "2026-12-30",
+   "session": "Morning",
+   "item": "Maelström Knuckle (ring)",
+   "qty": 1,
+   "total": 9,
+   "unit": "divine",
+   "note": ""
+  },
+  {
+   "date": "2026-12-30",
+   "session": "Morning",
+   "item": "Miracle Eye (ring)",
+   "qty": 1,
+   "total": 7,
+   "unit": "divine",
+   "note": ""
+  },
+  {
+   "date": "2026-12-30",
+   "session": "Morning",
+   "item": "Miracle Knot (ring)",
+   "qty": 1,
+   "total": 5,
+   "unit": "divine",
+   "note": ""
+  },
+  {
+   "date": "2026-12-30",
+   "session": "Morning",
+   "item": "Maelström Eye (ring)",
+   "qty": 1,
+   "total": 5,
+   "unit": "divine",
+   "note": ""
+  },
+  {
+   "date": "2026-12-30",
+   "session": "Morning",
+   "item": "Vortex Spire (staff)",
+   "qty": 1,
+   "total": 2,
+   "unit": "divine",
+   "note": ""
   }
  ],
  "unsold": [
+  {
+   "item": "Brood Hold (ring)",
+   "ask": 8,
+   "unit": "divine",
+   "cost": 1.18,
+   "status": "Listed. Alloy craft"
+  },
+  {
+   "item": "Damnation Knot (ring)",
+   "ask": 7,
+   "unit": "divine",
+   "cost": 1.18,
+   "status": "Listed. Alloy craft"
+  },
   {
    "item": "Golem Cry (staff)",
    "ask": 40,
@@ -1304,21 +1408,7 @@
    "status": "Listed"
   },
   {
-   "item": "Armageddon Grip (ring)",
-   "ask": 14,
-   "unit": "divine",
-   "cost": 3.18,
-   "status": "Listed. Alloy craft"
-  },
-  {
    "item": "Soul Turn (ring)",
-   "ask": 12,
-   "unit": "divine",
-   "cost": 3.18,
-   "status": "Listed. Alloy craft"
-  },
-  {
-   "item": "Phoenix Finger (ring)",
    "ask": 12,
    "unit": "divine",
    "cost": 3.18,
@@ -1332,24 +1422,10 @@
    "status": "Listed. Alloy craft"
   },
   {
-   "item": "Maelström Knuckle (ring)",
-   "ask": 9,
-   "unit": "divine",
-   "cost": 3.18,
-   "status": "Listed. Alloy craft"
-  },
-  {
    "item": "Plague Knot (ring)",
    "ask": 8,
    "unit": "divine",
    "cost": 1.18,
-   "status": "Listed. Alloy craft"
-  },
-  {
-   "item": "Miracle Eye (ring)",
-   "ask": 7,
-   "unit": "divine",
-   "cost": 4.18,
    "status": "Listed. Alloy craft"
   },
   {
@@ -1368,20 +1444,6 @@
   },
   {
    "item": "Rune Knuckle (ring)",
-   "ask": 5,
-   "unit": "divine",
-   "cost": 1.18,
-   "status": "Listed. Alloy craft"
-  },
-  {
-   "item": "Miracle Knot (ring)",
-   "ask": 5,
-   "unit": "divine",
-   "cost": 1.18,
-   "status": "Listed. Alloy craft"
-  },
-  {
-   "item": "Maelström Eye (ring)",
    "ask": 5,
    "unit": "divine",
    "cost": 1.18,
