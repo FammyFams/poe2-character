@@ -8,7 +8,7 @@ import tempfile
 from unittest.mock import patch
 
 from stack_plan import plan_stacks
-from stacking import Merge, apply_merge, consolidate, inventory, stack_info
+from stacking import Merge, apply_merge, consolidate, inventory, stack_info, without_prices
 
 
 def item(n, limit=10, name='Essence of Haste', extra=''):
@@ -100,6 +100,21 @@ class StackTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 apply_merge(data, Merge(0,476,32,22,300))
 
+    def test_converting_types_merge_only_below_a_full_stack(self):
+        def splinters(counts):
+            return {i*7: item(n, 300, 'Breach Splinter',
+                              'Combine 300 Splinters to create a Revelatory Wombgift.')
+                    for i, n in enumerate(counts)}
+        data = splinters([96, 33, 70, 22, 1])
+        board, merges = consolidate(data)
+        self.assertEqual([stack_info(t)[1] for t in board.values()], [222])
+        self.assertEqual(inventory(board), inventory(data))
+        self.assertEqual(consolidate(board), (board, []))
+        for counts in ([200, 100], [200, 150], [300, 1], [299, 1]):
+            data = splinters(counts)
+            self.assertEqual(consolidate(data), (data, []))
+        self.assertEqual(len(consolidate(splinters([298, 1]))[0]), 1)
+
     def test_malformed(self):
         for bad in ['2/1', '0/10', '1,1/20', '5/?', 'two', '2/10\nStack Size: 1/2']:
             with self.assertRaises(ValueError):
@@ -176,6 +191,12 @@ class MergeExecutionTests(unittest.TestCase):
             self.assertEqual(fake.slots,end)
             self.assertIsNone(fake.held)
             self.assertFalse(fake.carry)
+
+    def test_price_note_can_disappear(self):
+        ring='Item Class: Rings\nRarity: Normal\nEmerald Ring\n--------\nItem Level: 26'
+        priced={5: ring+'\n--------\nNote: ~price 1 exalted'}
+        self.assertEqual(without_prices(priced),{5: ring})
+        self.assertEqual(without_prices({5: ring, 6: item(3)}),{5: ring, 6: item(3)})
 
     def test_return_excess_across_tabs(self):
         self.simulate({1:item(3), 155:item(4), 570:item(8)})

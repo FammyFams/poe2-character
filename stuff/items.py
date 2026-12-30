@@ -10,7 +10,7 @@ SIZE = {
 SMALL = {'rings','amulets','charms','jewels','socketables','runes','soul cores',
          'idols','augments','waystones','map fragments','stackable currency',
          'currency','uncut skill gems','uncut spirit gems','uncut support gems',
-         'skill gems','support gems','omens','essences','abyssal eyes','grafts','wombgifts','tablet','omen','augment','trial coins','inscribed ultimatum','expedition logbook'}
+         'skill gems','support gems','omens','essences','abyssal eyes','grafts','wombgifts','tablet','omen','augment','trial coins','inscribed ultimatum','expedition logbook','vault keys','pinnacle keys'}
 
 def describe(text):
     head=text.split('--------')[0].strip().splitlines()
@@ -26,20 +26,20 @@ def group(cls,name,w,h):
     if cls in ('rings','amulets','trinkets'):
         return 1,'Jewellery'
     if cls in ('wombgifts','trial coins','inscribed ultimatum'):
-        return 2,cls.title()
+        return 5,cls.title()
     if cls=='charms':
         return 3,'Charms'
     if w*h>1 or cls=='belts':
         return 1,'Equipment'
     if 'jewel' in cls:
-        return 3,'Jewels'
+        return 4,'Jewels'
     if 'rune' in cls or re.search(r'\brune\b',n):
         return 3,'Runes'
     if 'soul core' in n or 'soul core' in cls:
         return 3,'Soul cores'
     if 'idol' in n or cls in ('socketables','augments','idols'):
         return 3,'Other augments'
-    if cls=='tablet': return 3,'Tablets'
+    if cls=='tablet': return 4,'Tablets'
     if cls=='omen': return 2,'Omens'
     if 'splinter' in n: return 3,'Map Fragments'
     if any(t in n for t in ('crest of','saga','flux','alloy','verisium',' iron',' gold',' hide','thread')):
@@ -61,7 +61,7 @@ def group(cls,name,w,h):
 
 def area(pos,w,h):
     row,col=divmod(pos%144,12)
-    if not (0<=pos<576 and 1<=w<=4 and 1<=h<=4 and row+h<=12 and col+w<=12):
+    if not (0<=pos<864 and 1<=w<=4 and 1<=h<=4 and row+h<=12 and col+w<=12):
         raise ValueError('Invalid placement at %s' % pos)
     return {pos+dy*12+dx for dy in range(h) for dx in range(w)}
 
@@ -77,6 +77,9 @@ def identify(cells):
             w,h=1,1
         elif cls in SIZE:
             w,h=SIZE[cls]
+            # Some staves are one cell wide and some foci three tall.
+            if cls in ('staves','quarterstaves') and cells.get(pos+1)!=text: w=1
+            if cls=='foci' and cells.get(pos+24)==text: h=3
         else:
             # Variable-size shields, weapons and relics. Only accept one solid footprint.
             w=h=1

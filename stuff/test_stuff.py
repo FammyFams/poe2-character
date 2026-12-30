@@ -14,26 +14,33 @@ class StuffTests(unittest.TestCase):
         self.assertEqual(len(identify(data)),4)
 
     def test_grouping(self):
-        cases=[('Augment','Greater Mind Rune',3),('Jewels','Vicious Ruby of Raging',3),
+        cases=[('Augment','Greater Mind Rune',3),('Jewels','Vicious Ruby of Raging',4),
                ('Charms','Sapphire Charm',3),('Rings','Pearl Ring',1),
                ('Stackable Currency','Essence of the Breach',2),
-               ('Tablet','Expedition Tablet of Verisium',3),('Omen',"Uhtred's Saga",2)]
+               ('Tablet','Expedition Tablet of Verisium',4),('Omen',"Uhtred's Saga",2)]
         for kind,name,tab in cases:
             self.assertEqual(identify({0:sample(kind,name)})[0]['tab'],tab)
 
     def test_dump_tab(self):
-        for count in (142,432,445):
+        for count in (142,720,733):
             items=identify({i:sample('Jewels','Ruby') for i in range(count)})
             targets,steps=plan(items,reserve_first=True)
             replay(items,targets,steps)
-            overflow=max(0,count-432)
+            overflow=max(0,count-720)
             self.assertEqual({p for p in targets.values() if p<144},set(range(144-overflow,144)))
             after=identify({p:items[i]['text'] for i,p in targets.items()})
             self.assertEqual(plan(after,reserve_first=True)[1],[])
 
+    def test_thin_staff_and_tall_focus(self):
+        staff,focus=sample('Staves','Thin Staff'),sample('Foci','Tall Focus')
+        data={p:staff for p in (0,12,24,36)}
+        data.update({p:focus for p in (2,3,14,15,26,27)})
+        found=identify(data)
+        self.assertEqual({p:(i['w'],i['h']) for p,i in found.items()},{0:(1,4),2:(2,3)})
+
     def test_dump_groups(self):
         for cls in ('Trial Coins','Inscribed Ultimatum','Wombgifts'):
-            self.assertEqual(identify({0:sample(cls,'Example')})[0]['tab'],2)
+            self.assertEqual(identify({0:sample(cls,'Example')})[0]['tab'],5)
 
     def test_partial_gear_fails(self):
         with self.assertRaises(ValueError):

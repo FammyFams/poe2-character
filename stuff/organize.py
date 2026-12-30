@@ -5,9 +5,9 @@ import json
 from pathlib import Path
 import time
 
-from game import Game, clipboard, occupied, header, check, screen, center
+from game import TABS, Game, clipboard, occupied, header, check, screen, center
 from items import identify, describe
-from stacking import apply_merge, consolidate, inventory
+from stacking import apply_merge, consolidate, inventory, without_prices
 from arrange import cells, schedule, switches, occupied_map
 
 OUT=Path(__file__).resolve().parent/'local'
@@ -38,7 +38,7 @@ def scan_slots(game, tab):
 
 def scan(game,name='scan.json'):
     cells={}
-    for tab in range(4):
+    for tab in range(TABS):
         slots = scan_slots(game, tab)
         print('Stuff',tab+1,'-',len(slots),'occupied cells',flush=True)
         for i,pos in enumerate(slots):
@@ -56,9 +56,9 @@ def load_scan(name='scan.json'):
 
 def summary(cells):
     items=identify(cells)
-    print(len(items),'items;',576-len(cells),'free cells')
+    print(len(items),'items;',144*TABS-len(cells),'free cells')
     print("1 Dump tab (overflow only)")
-    for t in range(1,4):
+    for t in range(1,TABS):
         print(t+1,Counter(i['family'] for i in items.values() if i['tab']==t))
     return items
 
@@ -71,7 +71,7 @@ def prepare(data,tab):
     targets,raw=plan(items,reserve_first=True)
     steps=schedule(items,targets,raw,tab)
     print(len(steps),'moves. Tab switches:',switches(raw,tab),'->',switches(steps,tab))
-    print('Free by tab:',[144-sum(x//144==t for x in occupied_map(items,targets)) for t in range(4)])
+    print('Free by tab:',[144-sum(x//144==t for x in occupied_map(items,targets)) for t in range(TABS)])
     save('moves.json',[[address(s),address(d),items[i]['name']] for i,s,d in steps])
     save('targets.json',targets)
     print('Preview saved to', OUT/'moves.json')
@@ -190,7 +190,7 @@ def main():
         merged, _ = preview_merges(load_scan())
         prepare(merged,0)
         return
-    print('PoE2 automation risks account penalties. Open Stuff 1 2 3 4, empty cursor, clear search.')
+    print('PoE2 automation risks account penalties. Open Stuff 1 to 6, empty cursor, clear search.')
     print('Mouse and Ctrl+C in 5 seconds. Hold F12 or move mouse to stop.',flush=True)
     time.sleep(5)
     game=Game()
@@ -209,10 +209,14 @@ def main():
                 if steps:
                     execute(game, items, steps)
                     wanted = expected(items, targets)
-                print('Verifying contents of all four tabs...')
+                print('Verifying contents of all six tabs...')
                 after = scan(game, 'after.json')
-                check(inventory(after) == inventory(data), 'Item totals differ. Review the scans.')
-                check(after == wanted, 'Final item text differs. Review before rerunning.')
+                plain, target = without_prices(after), without_prices(wanted)
+                check(inventory(plain) == inventory(without_prices(data)), 'Item totals differ. Review the scans.')
+                check(plain == target, 'Final item text differs. Review before rerunning.')
+                for pos, item in identify(wanted).items():
+                    if after[pos] != wanted[pos]:
+                        print('Price note changed on %s at %s.' % (item['name'],address(pos)))
                 print('Verified all quantities and item positions.')
             elif mode in ('stack','sort'):
                 print('Nothing to change.')

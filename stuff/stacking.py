@@ -14,6 +14,9 @@ _NUMBER = r"(?:[1-9][0-9]{0,2}(?:,[0-9]{3})+|[1-9][0-9]*)"
 _SIZE = re.compile(r"^Stack Size: (" + _NUMBER + ")/(" + _NUMBER + r")$", re.M)
 
 
+_PRICE = re.compile(r"\n--------\nNote: ~[^\n]*\Z")
+
+
 class Merge(NamedTuple):
     source: int
     dest: int
@@ -52,6 +55,11 @@ def with_count(text, count):
     return result
 
 
+def without_prices(data):
+    """Drop trade price notes. The game can clear one when it moves an item."""
+    return {slot: _PRICE.sub('', text) for slot, text in data.items()}
+
+
 def inventory(data):
     """Count each piece of gear once and each stack by its actual units."""
     totals = Counter()
@@ -82,10 +90,11 @@ def apply_merge(board, move):
     s, d, units, left, total = move
     if s == d or s not in board or d not in board:
         raise ValueError('Invalid merge slots')
-    if not can_merge(board[s]) or not can_merge(board[d]):
-        raise ValueError("Unsafe stack type")
     src = stack_info(board[s])
     dst = stack_info(board[d])
+    # Types that may convert at a full stack are safe only while below it.
+    if (not can_merge(board[s]) or not can_merge(board[d])) and (not dst or total >= dst[2]):
+        raise ValueError("Unsafe stack type")
     if not src or not dst or src[0] != dst[0] or src[2] != dst[2]:
         raise ValueError('Items do not match exactly')
     if (src[1] >= src[2] or units <= 0 or units != min(src[1], dst[2] - dst[1])
@@ -100,11 +109,16 @@ def apply_merge(board, move):
 
 def consolidate(data):
     items = identify(data)
-    stacks = {}
+    found = {}
+    sums = Counter()
     for slot, item in items.items():
         info = stack_info(item['text'])
-        if info and info[2] > 1 and item['w'] == item['h'] == 1 and can_merge(item['text']):
-            stacks[slot] = info
+        if info and info[2] > 1 and item['w'] == item['h'] == 1:
+            found[slot] = info
+            sums[info[0], info[2]] += info[1]
+    # Other types merge only if everything found together stays below a full stack.
+    stacks = {slot: info for slot, info in found.items()
+              if can_merge(data[slot]) or sums[info[0], info[2]] < info[2]}
 
     board = dict(data)
     merges = []
@@ -119,7 +133,8 @@ def consolidate(data):
     partial = set()
     for text in board.values():
         info = stack_info(text)
-        if info and info[1] < info[2] and can_merge(text):
+        if info and info[1] < info[2] and (
+                can_merge(text) or sums[info[0], info[2]] < info[2]):
             if info[0] in partial:
                 raise ValueError('Incomplete consolidation')
             partial.add(info[0])

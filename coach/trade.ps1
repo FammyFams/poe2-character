@@ -149,7 +149,7 @@ function Get-Query($q) {
   if ($q.minEv)    { $ef.ev  = @{ min = [int]$q.minEv } }
   if ($q.minDps)   { $ef.dps = @{ min = [int]$q.minDps } }
   if ($ef.Count)   { $qf.equipment_filters = @{ filters = $ef } }
-  if ($q.maxPrice) { $qf.trade_filters = @{ filters = @{ price = @{ max = $q.maxPrice; option = 'exalted' } } } }
+  if ($q.maxPrice) { $qf.trade_filters = @{ filters = @{ price = @{ max = $q.maxPrice } } } }
   $status = if ($q.status) { $q.status } else { 'online' }
   $query = @{ status = @{ option = $status }; stats = @(@{ type = 'and'; filters = $filters }); filters = $qf }
   if ($q.type) { $query.type = $q.type }

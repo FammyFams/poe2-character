@@ -21,13 +21,19 @@ k.GlobalLock.argtypes = k.GlobalUnlock.argtypes = k.GlobalFree.argtypes = [ptr]
 u.SetClipboardData.argtypes = [w.UINT, ptr]
 W, H = 660, 800
 PARK = (12, 42)
+TABS = 6
+# The numbered tabs are centred above the grid, 60 pixels apart.
+FIRST = 332-30*(TABS-1)
 STUFF = [8375186227200, 7537667605440, 837518624608, 837518673456, 4327384080432,
          4327656906864, 837995774432, 837927617504, 837927618432, 837927618304,
          837994726912, 837994726912, 838053906224, 838523667440]
 DIGITS = [[96,112,64,64,64,64,64,64,64,64,64,0],
           [504,408,392,384,384,192,192,96,48,504,1016,0],
           [496,784,768,768,384,448,768,768,768,768,256,192],
-          [384,384,448,416,416,400,400,408,2040,256,256,256]]
+          [384,384,448,416,416,400,400,408,2040,256,256,256],
+          [992,240,48,48,240,896,768,768,768,768,256,192],
+          [32,48,48,984,1848,1560,1560,1560,1584,560,480,0]]
+stuff_x = 133
 
 def check(ok, why):
     if not ok:
@@ -64,15 +70,24 @@ def glyph(frame,x,y,width,height):
 def mismatch(a,b):
     return sum(bin(x^y).count('1') for x,y in zip(a,b))
 
+def stuff_open(frame):
+    # The folder label shifts when other stash tabs are added or removed.
+    global stuff_x
+    for x in [stuff_x]+list(range(60,300)):
+        if mismatch(glyph(frame,x,102,46,14),STUFF)<35:
+            stuff_x = x
+            return True
+    return False
+
 def header(frame):
-    check(mismatch(glyph(frame,85,102,46,14),STUFF)<35, 'Open Stuff at default UI scale')
-    tabs = [i for i in range(4) if red(frame,228+60*i,157)>65]
+    check(stuff_open(frame), 'Open Stuff at default UI scale')
+    tabs = [i for i in range(TABS) if red(frame,FIRST-14+60*i,157)>65]
     check(len(tabs)==1,'Cannot identify selected tab')
     for i,ref in enumerate(DIGITS):
         # Selected number can shift slightly when its tab rises.
-        errors = [min(mismatch(glyph(frame,236+60*i+d,140,14,12),target)
+        errors = [min(mismatch(glyph(frame,FIRST-6+60*i+d,140,14,12),target)
                       for d in (-1,0,1)) for target in DIGITS]
-        check(errors[i]<=13 and errors[i]==min(errors), 'Expected Stuff tabs 1 2 3 4, left to right')
+        check(errors[i]<=13 and errors[i]==min(errors), 'Expected Stuff tabs 1 to %d, left to right' % TABS)
     return tabs[0]
 
 def occupied(frame,slot):
@@ -129,7 +144,7 @@ class Game:
         f=screen()
         selected=header(f)
         if tab is not None and selected!=tab:
-            self.click((242+tab*60,146))
+            self.click((FIRST+tab*60,146))
             self.move(PARK,.121)
             f=screen()
             check(header(f)==tab, 'Tab switch failed')

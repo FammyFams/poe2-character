@@ -1,16 +1,16 @@
 """Offline Path of Exile 2 stash organizer planner (Python 3.8 stdlib).
 
-Four 12x12 stash tabs indexed 0..575 in row-major order per tab:
+Six 12x12 stash tabs indexed 0..863 in row-major order per tab:
     pos = tab * 144 + row * 12 + col
 """
 
 import heapq
 from typing import Any, Dict, List, Optional, Sequence, Set, Tuple
 
-TABS = 4
+TABS = 6
 TAB_DIM = 12
 TAB_SIZE = TAB_DIM * TAB_DIM  # 144
-TOTAL_SLOTS = TABS * TAB_SIZE  # 576
+TOTAL_SLOTS = TABS * TAB_SIZE  # 864
 MAX_ITEM_DIM = 4
 
 TAB_ORDERS = tuple(tuple((t + d) % TABS for d in range(TABS)) for t in range(TABS))
@@ -131,6 +131,8 @@ def _validate_items(items: Dict[int, Dict[str, Any]]) -> None:
 def _pack_targets(items: Dict[int, Dict[str, Any]], reserve_first: bool = False) -> Dict[int, int]:
     def order(pref):
         tabs = TAB_ORDERS[pref]
+        if reserve_first and pref == 1:
+            tabs = (1, 5, 4, 3, 2)  # Extra gear goes to tab 6 first.
         return tuple(t for t in tabs if t != 0) + (0,) if reserve_first else tabs
 
     def rank(i):
@@ -194,7 +196,7 @@ def _pack_targets(items: Dict[int, Dict[str, Any]], reserve_first: bool = False)
                 break
         if not placed:
             raise ValueError(
-                "Cannot pack item ID {} ({}x{}) into 4 tabs".format(item_id, w, h)
+                "Cannot pack item ID {} ({}x{}) into {} tabs".format(item_id, w, h, TABS)
             )
 
     return targets
@@ -585,8 +587,11 @@ def plan(
     """Plan deterministic sorted stash packing and collision-free move steps.
 
     Args:
-        items: Dict mapping original top-left position ID (0..575) to
-            {'w': 1..4, 'h': 1..4, 'tab': 0..3, 'key': tuple sort key}.
+        items: Dict mapping original top-left position ID (0..863) to
+            {'w': 1..4, 'h': 1..4, 'tab': 0..5, 'key': tuple sort key}.
+
+        reserve_first: For classified Stuff items, use stable category rows
+            with tab 1 reserved for loot and bottom-up overflow.
 
     Returns:
         (targets, steps):
@@ -600,7 +605,11 @@ def plan(
         return {}, []
     if reserve_first and any(spec["tab"] == 0 for spec in items.values()):
         raise ValueError("Reserved tab cannot be a preferred destination")
-    targets = _pack_targets(items, reserve_first)
+    if reserve_first and all('family' in spec for spec in items.values()):
+        from category_rows import pack_rows
+        targets = pack_rows(items, _pack_targets)
+    else:
+        targets = _pack_targets(items, reserve_first)
     steps = _plan_moves(items, targets)
     return targets, steps
 

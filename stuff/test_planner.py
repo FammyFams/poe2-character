@@ -11,7 +11,7 @@ def rect_cells(pos, w, h):
     """Return tuple of cells occupied by (pos, w, h) or raise AssertionError."""
     if not (isinstance(pos, int) and not isinstance(pos, bool)):
         raise AssertionError("Position must be int, got {!r}".format(pos))
-    if not (0 <= pos < 576):
+    if not (0 <= pos < 864):
         raise AssertionError("Position out of range: {}".format(pos))
     tab, rem = divmod(pos, 144)
     row, col = divmod(rem, 12)
@@ -48,7 +48,7 @@ def simulate_plan(testcase, items, targets, steps):
 
     # Initialize board state from original positions.
     cur = {item_id: item_id for item_id in items}
-    grid = [None] * 576
+    grid = [None] * 864
     for item_id, spec in items.items():
         for c in rect_cells(item_id, spec["w"], spec["h"]):
             testcase.assertIsNone(grid[c], "Initial overlap at cell {}".format(c))
@@ -124,12 +124,12 @@ def simulate_moves(testcase, before, after, pairs):
 
 
 def place_random_items(rng, specs):
-    """Place a list of (w, h, tab, key) specs randomly on the 4x12x12 board."""
+    """Place a list of (w, h, tab, key) specs randomly on the 6x12x12 board."""
     occupied = set()
     items = {}
     for w, h, tab, key in specs:
         candidates = []
-        for t in range(4):
+        for t in range(6):
             base = t * 144
             for r in range(12 - h + 1):
                 for c in range(12 - w + 1):
@@ -189,7 +189,7 @@ class TestPlan(unittest.TestCase):
 
     def test_142_singles_scattered_across_all_tabs(self):
         rng = random.Random(101)
-        chosen = rng.sample(range(576), 142)
+        chosen = rng.sample(range(864), 142)
         items = {
             pos: {"w": 1, "h": 1, "tab": 0, "key": (idx % 20, idx)}
             for idx, pos in enumerate(chosen)
@@ -211,12 +211,12 @@ class TestPlan(unittest.TestCase):
         for pos in range(144):
             self.assertEqual(targets[pos], 143 - pos)
 
-    def test_575_singles_single_free_slot_total(self):
-        """Extreme tight case: 575 1x1 items across 4 tabs, only 1 free cell."""
+    def test_863_singles_single_free_slot_total(self):
+        """Extreme tight case: 863 1x1 items across 6 tabs, only 1 free cell."""
         rng = random.Random(2026)
-        positions = list(range(576))
+        positions = list(range(864))
         rng.shuffle(positions)
-        used = positions[:575]
+        used = positions[:863]
         items = {}
         for idx, pos in enumerate(used):
             items[pos] = {
@@ -288,17 +288,17 @@ class TestPlan(unittest.TestCase):
         # Remaining 6 overflow items from tab 0 fill 284..287 (tab 1) and 288..289 (tab 2).
         self.assertEqual([targets[144 + k] for k in range(6)], [284, 285, 286, 287, 288, 289])
 
-    def test_tab3_overflow_wraps_to_tab0_idempotently(self):
+    def test_tab5_overflow_wraps_to_tab0_idempotently(self):
         """Tab 3 overflowing into Tab 0 must remain idempotent."""
         items = {}
         for i in range(150):
-            items[i] = {"w": 1, "h": 1, "tab": 3, "key": (0,)}  # identical keys!
+            items[i] = {"w": 1, "h": 1, "tab": 5, "key": (0,)}  # identical keys!
         targets, steps = planner.plan(items)
         simulate_plan(self, items, targets, steps)
         check_idempotent(self, items, targets)
-        tab3_count = sum(1 for tgt in targets.values() if tgt // 144 == 3)
+        tab5_count = sum(1 for tgt in targets.values() if tgt // 144 == 5)
         tab0_count = sum(1 for tgt in targets.values() if tgt // 144 == 0)
-        self.assertEqual(tab3_count, 144)
+        self.assertEqual(tab5_count, 144)
         self.assertEqual(tab0_count, 6)
 
     def test_self_overlapping_rectangle_shifts(self):
@@ -356,9 +356,9 @@ class TestPlan(unittest.TestCase):
         items[0] = {"w": 2, "h": 2, "tab": 0, "key": (1,)}  # wants (0,2) -> pos 2
         items[2] = {"w": 2, "h": 2, "tab": 0, "key": (0,)}  # wants (0,0) -> pos 0
 
-        # Fill rest of all 4 tabs with 1x1 items EXCEPT 6 scattered 1x1 holes (no 2x2 empty).
-        holes = {143, 287, 431, 575, 560, 545}
-        for pos in range(576):
+        # Fill rest of all 6 tabs with 1x1 items EXCEPT 6 scattered 1x1 holes (no 2x2 empty).
+        holes = {143, 287, 431, 863, 560, 545}
+        for pos in range(864):
             if pos in (0, 1, 12, 13, 2, 3, 14, 15) or pos in holes:
                 continue
             tab = pos // 144
@@ -396,7 +396,7 @@ class TestPlan(unittest.TestCase):
         check_idempotent(self, items_mixed, t_m)
 
     def test_dense_mixed_size_random_stashes(self):
-        """Dense (~430/576 cells) mixed-size stashes pack, simulate, and stay idempotent."""
+        """Dense (~430/864 cells) mixed-size stashes pack, simulate, and stay idempotent."""
         shapes = [(1, 1), (1, 1), (1, 2), (2, 1), (2, 2), (2, 3), (2, 4), (1, 3), (3, 2)]
         for seed in (3000, 3001, 3002):
             rng = random.Random(seed)
@@ -419,7 +419,7 @@ class TestPlan(unittest.TestCase):
     def test_dead_board_24_unplaced_2x2_rejects_quickly(self):
         """Four scattered 1x1 holes with all items of area >= 2 cannot make any legal move."""
         items = {}
-        for tab in range(4):
+        for tab in range(6):
             base = tab * 144
             for r in (0, 2, 4, 6):
                 for c in (0, 2, 4, 6, 8, 10):
@@ -441,14 +441,14 @@ class TestPlan(unittest.TestCase):
         with self.assertRaises(ValueError):
             planner.plan(items)
 
-    def test_blocked_576_singles_raises_value_error(self):
-        """All 576 cells occupied: already sorted succeeds; needing a swap raises ValueError."""
+    def test_blocked_864_singles_raises_value_error(self):
+        """All 864 cells occupied: already sorted succeeds; needing a swap raises ValueError."""
         sorted_items = {
             pos: {"w": 1, "h": 1, "tab": pos // 144, "key": (pos % 144,)}
-            for pos in range(576)
+            for pos in range(864)
         }
         targets, steps = planner.plan(sorted_items)
-        self.assertEqual(targets, {pos: pos for pos in range(576)})
+        self.assertEqual(targets, {pos: pos for pos in range(864)})
         self.assertEqual(steps, [])
 
         swapped_items = copy.deepcopy(sorted_items)
@@ -460,13 +460,13 @@ class TestPlan(unittest.TestCase):
             planner.plan(swapped_items)
 
     def test_blocked_2x2_with_only_one_free_cell_raises_value_error(self):
-        """575 occupied cells (1 free cell) and two 2x2 items need to swap -> impossible."""
+        """863 occupied cells (1 free cell) and two 2x2 items need to swap -> impossible."""
         items = {
             0: {"w": 2, "h": 2, "tab": 0, "key": (1,)},
             2: {"w": 2, "h": 2, "tab": 0, "key": (0,)},
         }
-        for pos in range(576):
-            if pos in (0, 1, 12, 13, 2, 3, 14, 15, 575):
+        for pos in range(864):
+            if pos in (0, 1, 12, 13, 2, 3, 14, 15, 863):
                 continue
             items[pos] = {"w": 1, "h": 1, "tab": pos // 144, "key": (10, pos)}
         with self.assertRaises(ValueError):
@@ -481,12 +481,12 @@ class TestPlan(unittest.TestCase):
         # Wait: 4 cells in one 2x2 block WOULD allow moving!
         # Instead, put 142 2x2 blocks + two 1x2 blocks offset so no 2x2 is empty,
         # OR simply fill 143 2x2 blocks (572 cells) and put two 1x1s? No, 1x1s can move.
-        # Put 71 2x4 blocks (568 cells) + two 2x2 blocks (8 cells) = 576 -> remove one 2x2 = 4 free,
+        # Put 71 2x4 blocks (568 cells) + two 2x2 blocks (8 cells) = 864 -> remove one 2x2 = 4 free,
         # wait if only 2x4 items need to swap and total free = 4 < 8, impossible!
         items[0] = {"w": 2, "h": 4, "tab": 0, "key": (1,)}
         items[2] = {"w": 2, "h": 4, "tab": 0, "key": (0,)}
-        # Fill remaining 2x4 blocks across all 4 tabs except leave 4 cells empty (one 2x2 hole at 550)
-        for tab in range(4):
+        # Fill remaining 2x4 blocks across all 6 tabs except leave 4 cells empty (one 2x2 hole at 550)
+        for tab in range(6):
             base = tab * 144
             for r in (0, 4, 8):
                 for c in (0, 2, 4, 6, 8, 10):
@@ -504,7 +504,7 @@ class TestPlan(unittest.TestCase):
     def test_invalid_inputs_raise_value_error(self):
         # Out-of-bounds position
         with self.assertRaises(ValueError):
-            planner.plan({576: {"w": 1, "h": 1, "tab": 0, "key": (0,)}})
+            planner.plan({864: {"w": 1, "h": 1, "tab": 0, "key": (0,)}})
         with self.assertRaises(ValueError):
             planner.plan({-1: {"w": 1, "h": 1, "tab": 0, "key": (0,)}})
         # Bool ID
@@ -530,7 +530,7 @@ class TestPlan(unittest.TestCase):
         with self.assertRaises(ValueError):
             planner.plan({0: {"w": 1, "h": 0, "tab": 0, "key": (0,)}})
         with self.assertRaises(ValueError):
-            planner.plan({0: {"w": 1, "h": 1, "tab": 4, "key": (0,)}})
+            planner.plan({0: {"w": 1, "h": 1, "tab": 6, "key": (0,)}})
         # Missing field
         with self.assertRaises(ValueError):
             planner.plan({0: {"w": 1, "h": 1, "tab": 0}})
