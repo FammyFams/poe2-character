@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29T20:15:00-08:00",
+  "updated": "2026-12-29T20:56:00-08:00",
   "goal": "Turn a full stash into divines.",
   "rates": {
     "divine": 379,
@@ -343,6 +343,10 @@
     }
   ],
   "log": [
+    {
+      "at": "2026-12-29T20:56:00-08:00",
+      "text": "Finished the ice staff and listed it for 40 divines. The last open line missed critical damage, even after one reroll. The two cheapest similar staffs ask 44 and 45."
+    },
     {
       "at": "2026-12-29T20:15:00-08:00",
       "text": "Made two ice staffs. One got 75% spell critical hit chance from its first Exalted Orb; similar staffs ask 33 divines or more. The unique helmet The Vertex sold for 114 chaos."

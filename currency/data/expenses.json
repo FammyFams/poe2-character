@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T20:15:00-08:00",
+ "updated": "2026-12-29T20:56:00-08:00",
  "perDivine": {
   "divine": 1,
   "chaos": 15.4,
@@ -176,6 +176,15 @@
    "total": 1,
    "unit": "exalted",
    "note": "Added 75% spell critical hit chance"
+  },
+  {
+   "date": "2026-12-29",
+   "session": "Evening",
+   "item": "Hedgewitch Assandra's Rune of Wisdom",
+   "qty": 1,
+   "total": 3,
+   "unit": "chaos",
+   "note": "+1 to all spell skills on Golem Cry"
   }
  ],
  "sales": [
@@ -579,10 +588,10 @@
  "unsold": [
   {
    "item": "Golem Cry (staff)",
-   "ask": 35,
+   "ask": 40,
    "unit": "divine",
-   "cost": 0.8468,
-   "status": "Not listed yet. 35 is the suggested price"
+   "cost": 1.0416,
+   "status": "Listed"
   },
   {
    "item": "Sol Grasp (ring)",
