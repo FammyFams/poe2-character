@@ -1,12 +1,24 @@
 ---
 import Site from '../../layouts/Site.astro';
 import data from '../../data/selling.json';
+import money from '../../data/expenses.json';
 
 const tz = 'America/Los_Angeles';
 const when = (iso: string) => new Date(iso).toLocaleString('en-US', { timeZone: tz, month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
 const stateName: Record<string, string> = { done: 'Done', now: 'Now', next: 'Next' };
 const sold = data.listings.filter((l) => l.state === 'sold');
 const open = data.listings.filter((l) => l.state !== 'sold');
+
+const per: Record<string, number> = money.perDivine;
+const div = (n: number) => (n < 0 ? '−' : '') + Math.abs(n).toFixed(2);
+const inDiv = (r: { total: number; unit: string }) => r.total / per[r.unit];
+const sum = (rows: { total: number; unit: string }[]) => rows.reduce((t, r) => t + inDiv(r), 0);
+const earned = sum(money.sales), spent = sum(money.expenses);
+const asking = money.unsold.reduce((t, r) => t + r.ask / per[r.unit], 0);
+const books = [
+  { id: 'spent', name: 'Expenses', total: spent, rows: money.expenses },
+  { id: 'earned', name: 'Sales', total: earned, rows: money.sales },
+];
 ---
 <Site title="Selling · Fammerman's PoE2" current="selling">
   <header class="title">
@@ -17,7 +29,34 @@ const open = data.listings.filter((l) => l.state !== 'sold');
     <div class="stamp">Updated <b><time datetime={data.updated}>{when(data.updated)}</time></b><br>1 divine = {Math.round(data.rates.divine)} exalted · 1 chaos = {Math.round(data.rates.chaos)} exalted</div>
   </header>
 
-  <div class="grid">
+  <section class="card report" aria-labelledby="report-h">
+    <div class="ch"><h2 id="report-h">Expense report</h2><span class="meta">In divines, {when(money.updated)}. 1 divine = {per.chaos} chaos or {per.exalted} exalted</span></div>
+    <dl class="sums">
+      <div><dt>Sold</dt><dd>{div(earned)}</dd></div>
+      <div><dt>Spent</dt><dd>{div(spent)}</dd></div>
+      <div><dt>Net so far</dt><dd class={earned < spent ? 'neg' : 'pos'}>{div(earned - spent)}</dd></div>
+      <div><dt>Crafted, not sold yet</dt><dd>{div(asking)}</dd><small>At asking prices</small></div>
+    </dl>
+    {books.map((b) => (
+      <details>
+        <summary>{b.name}<span class="muted">{b.rows.length} rows</span><b>{div(b.total)}</b></summary>
+        <div class="tw"><table>
+          <thead><tr><th>Item</th><th class="n">Amount</th><th class="n">Divines</th></tr></thead>
+          <tbody>{b.rows.map((r) => (<tr><td class="wrap">{r.qty > 1 ? `${r.qty} × ` : ''}{r.item}<span class="muted">{[r.session, r.note].filter(Boolean).join('. ')}</span></td><td class="n">{r.total} {r.unit}</td><td class="n">{div(inDiv(r))}</td></tr>))}</tbody>
+        </table></div>
+      </details>
+    ))}
+    <details>
+      <summary>Crafted, not sold yet<span class="muted">{money.unsold.length} rows</span><b>{div(asking)}</b></summary>
+      <div class="tw"><table>
+        <thead><tr><th>Item</th><th class="n">Asking</th><th class="n">Cost</th><th class="n">Profit if sold</th></tr></thead>
+        <tbody>{money.unsold.map((r) => (<tr><td class="wrap">{r.item}<span class="muted">{r.status}</span></td><td class="n">{r.ask} {r.unit}</td><td class="n">{div(r.cost)}</td><td class="n">{div(r.ask / per[r.unit] - r.cost)}</td></tr>))}</tbody>
+      </table></div>
+    </details>
+    <p class="note">Leaves out gold, items kept for the characters and other items still in the shop. A few material costs are estimates, marked in the rows.</p>
+  </section>
+
+  <div class="grid row2">
     <div class="c8 col">
       <section class="card" aria-labelledby="open-h">
         <div class="ch"><h2 id="open-h">For sale now</h2><span class="meta">Times are Pacific</span></div>
@@ -85,5 +124,20 @@ const open = data.listings.filter((l) => l.state !== 'sold');
   .log time { font-size: 13px; }
   .lessons > div { padding: 14px 20px; border-top: 1px solid var(--rule); }
   dt { font-weight: 600; }
+  .sums { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--rule); }
+  .sums > div { padding: 14px 20px 16px; }
+  .sums dt { font-weight: 400; color: var(--muted); }
+  .sums dd { font-size: 24px; line-height: 1.3; font-weight: 600; color: var(--text); }
+  .sums dd.neg { color: var(--negative); } .sums dd.pos { color: var(--pos-ink); }
+  .sums small { color: var(--muted); font-size: 12px; }
+  .report summary { display: flex; align-items: baseline; gap: 12px; padding: 12px 20px; font-size: 15px; cursor: pointer; border-top: 1px solid var(--rule); }
+  .report summary:hover { background: var(--hover); }
+  .report summary::before { content: '+'; width: 10px; color: var(--accent); }
+  .report details[open] summary::before { content: '−'; }
+  .report summary b { margin-left: auto; font-weight: 600; }
+  .report summary .muted { font-size: 13px; }
+  .report td.wrap { white-space: normal; padding-block: 8px; }
+  .report td.wrap .muted { display: block; font-size: 12px; }
+  @media (max-width: 640px) { .sums { grid-template-columns: repeat(2, minmax(0, 1fr)); } .report td, .report th { padding-inline: 8px; } }
   dd { margin: 2px 0 0; color: var(--soft); max-width: 70ch; }
 </style>

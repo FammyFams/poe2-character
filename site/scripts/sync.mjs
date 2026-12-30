@@ -29,7 +29,7 @@ const strategies = join(repo, 'currency', 'strategies');
 for (const file of readdirSync(strategies)) {
   if (file.endsWith('.md')) cpSync(join(strategies, file), join(data, file));
 }
-for (const f of ['readings.json', 'static.json', 'history.json', 'selling.json']) {
+for (const f of ['readings.json', 'static.json', 'history.json', 'selling.json', 'expenses.json']) {
   const from = join(repo, 'currency', 'data', f);
   if (existsSync(from)) cpSync(from, join(data, f));
   else if (f === 'readings.json') writeFileSync(join(data, f), '[]');

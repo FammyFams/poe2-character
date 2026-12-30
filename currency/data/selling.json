@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-29T12:38:00-08:00",
+  "updated": "2026-12-29T20:15:00-08:00",
   "goal": "Turn a full stash into divines.",
   "rates": {
-    "divine": 360.7,
-    "chaos": 21.0,
-    "at": "2026-12-29T04:34:00-08:00"
+    "divine": 379,
+    "chaos": 24.6,
+    "at": "2026-12-29T20:00:00-08:00"
   },
   "plan": [
     {
@@ -67,7 +67,7 @@
       "unit": "exalted",
       "at": "2026-12-29T12:12:00-08:00",
       "market": "Similar: 1 to 21 exalted",
-      "state": "listed"
+      "state": "sold"
     },
     {
       "item": "Sculpted Suffering",
@@ -94,7 +94,7 @@
       "unit": "exalted",
       "at": "2026-12-29T12:14:00-08:00",
       "market": "Cheapest similar: 1, 1, 2, 3 and 4 chaos",
-      "state": "listed"
+      "state": "sold"
     },
     {
       "item": "Mythic Dictate",
@@ -103,7 +103,7 @@
       "unit": "exalted",
       "at": "2026-12-29T12:13:00-08:00",
       "market": "Cheapest similar: 1, 1 and 2 chaos",
-      "state": "listed"
+      "state": "sold"
     },
     {
       "item": "Behemoth Glimmer",
@@ -343,6 +343,10 @@
     }
   ],
   "log": [
+    {
+      "at": "2026-12-29T20:15:00-08:00",
+      "text": "Made two ice staffs. One got 75% spell critical hit chance from its first Exalted Orb; similar staffs ask 33 divines or more. The unique helmet The Vertex sold for 114 chaos."
+    },
     {
       "at": "2026-12-29T12:35:00-08:00",
       "text": "All 87 tablets are sold or listed. Nothing sold between 10:57 and 12:34, so 24 slow items went down to 4 to 9 exalted and the staff to 7 chaos."
