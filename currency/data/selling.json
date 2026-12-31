@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T03:40:00-08:00",
+  "updated": "2026-12-31T10:13:00-08:00",
   "goal": "Turn a full stash into divines.",
   "rates": {
     "divine": 318,
@@ -13,7 +13,7 @@
     },
     {
       "state": "done",
-      "text": "Craft 21 resistance rings and 5 staffs overnight."
+      "text": "Craft 23 resistance rings and 5 staffs overnight."
     },
     {
       "state": "now",
@@ -28,10 +28,10 @@
     {
       "item": "Hypnotic Chant",
       "what": "Staff, +5 cold spell levels, 49% extra cold damage, 72% more spell damage, 92% spell crit, 40% cast speed",
-      "ask": 52,
+      "ask": 39,
       "unit": "divine",
       "at": "2026-12-31T02:15:00-08:00",
-      "market": "Similar staffs ask 60 to 110 divine",
+      "market": "Similar staffs ask 32, 40, 50 and up",
       "state": "listed"
     },
     {
@@ -55,7 +55,7 @@
     {
       "item": "Winter's Sanctified Staff",
       "what": "Blue staff, +5 cold spell levels, 79% spell crit",
-      "ask": 10,
+      "ask": 8,
       "unit": "divine",
       "at": "2026-12-31T02:46:00-08:00",
       "market": "Blue cold staffs like it ask 12 to 25 divine",
@@ -68,6 +68,24 @@
       "unit": "divine",
       "at": "2026-12-31T02:13:00-08:00",
       "market": "Similar staffs ask 15 to 45 divine",
+      "state": "sold"
+    },
+    {
+      "item": "Storm Eye",
+      "what": "Sapphire Ring, 122% total elemental and 27% chaos resistance",
+      "ask": 7,
+      "unit": "divine",
+      "at": "2026-12-31T04:29:00-08:00",
+      "market": "Similar rings ask 9 to 14 divine",
+      "state": "listed"
+    },
+    {
+      "item": "Hate Coil",
+      "what": "Sapphire Ring, 117% total elemental and 32% chaos resistance",
+      "ask": 8,
+      "unit": "divine",
+      "at": "2026-12-31T04:20:00-08:00",
+      "market": "Similar rings ask 9 to 14 divine",
       "state": "listed"
     },
     {
@@ -82,7 +100,7 @@
     {
       "item": "Soul Coil",
       "what": "Prismatic Ring, 131% total elemental and 30% chaos resistance",
-      "ask": 10,
+      "ask": 8,
       "unit": "divine",
       "at": "2026-12-31T03:28:00-08:00",
       "market": "Similar rings ask 9 to 14 divine",
@@ -100,7 +118,7 @@
     {
       "item": "Chimeric Twirl",
       "what": "Sapphire Ring, 123% total elemental and 29% chaos resistance, 24% chaos damage",
-      "ask": 8,
+      "ask": 7,
       "unit": "divine",
       "at": "2026-12-31T03:28:00-08:00",
       "market": "Similar rings ask 9 to 14 divine",
@@ -122,16 +140,16 @@
       "unit": "divine",
       "at": "2026-12-31T03:28:00-08:00",
       "market": "Similar rings ask 9 to 14 divine",
-      "state": "listed"
+      "state": "sold"
     },
     {
       "item": "Victory Nail",
       "what": "Sapphire Ring, 133% total elemental and 30% chaos resistance, 77 life, 14% rarity",
-      "ask": 18,
+      "ask": 14,
       "unit": "divine",
       "at": "2026-12-31T03:29:00-08:00",
       "market": "Similar rings with life ask 22 to 60 divine",
-      "state": "listed"
+      "state": "sold"
     },
     {
       "item": "Carrion Grasp",
@@ -158,7 +176,7 @@
       "unit": "divine",
       "at": "2026-12-31T03:16:00-08:00",
       "market": "Similar rings ask 9 to 14 divine",
-      "state": "listed"
+      "state": "sold"
     },
     {
       "item": "Oblivion Whorl",
@@ -167,7 +185,7 @@
       "unit": "divine",
       "at": "2026-12-31T03:16:00-08:00",
       "market": "Similar rings ask 9 to 14 divine",
-      "state": "listed"
+      "state": "sold"
     },
     {
       "item": "Oblivion Eye",
@@ -176,7 +194,7 @@
       "unit": "divine",
       "at": "2026-12-31T03:16:00-08:00",
       "market": "Similar rings ask 9 to 14 divine",
-      "state": "listed"
+      "state": "sold"
     },
     {
       "item": "Mind Spiral",
@@ -194,7 +212,7 @@
       "unit": "divine",
       "at": "2026-12-31T02:57:00-08:00",
       "market": "Similar rings ask 9 to 14 divine",
-      "state": "listed"
+      "state": "sold"
     },
     {
       "item": "Skull Knot",
@@ -203,7 +221,7 @@
       "unit": "divine",
       "at": "2026-12-31T02:57:00-08:00",
       "market": "Similar rings ask 9 to 14 divine",
-      "state": "listed"
+      "state": "sold"
     },
     {
       "item": "Sorrow Loop",
@@ -212,7 +230,7 @@
       "unit": "divine",
       "at": "2026-12-31T02:42:00-08:00",
       "market": "Similar rings ask 9 to 14 divine",
-      "state": "listed"
+      "state": "sold"
     },
     {
       "item": "Damnation Coil",
@@ -230,12 +248,12 @@
       "unit": "divine",
       "at": "2026-12-31T02:42:00-08:00",
       "market": "Similar rings ask 9 to 14 divine",
-      "state": "listed"
+      "state": "sold"
     },
     {
       "item": "Victory Turn",
       "what": "Ruby Ring, 133% total elemental and 29% chaos resistance",
-      "ask": 10,
+      "ask": 8,
       "unit": "divine",
       "at": "2026-12-31T02:13:00-08:00",
       "market": "Similar rings ask 9 to 14 divine",
@@ -244,7 +262,7 @@
     {
       "item": "Damnation Whorl",
       "what": "Prismatic Ring, 136% total elemental and 32% chaos resistance",
-      "ask": 12,
+      "ask": 10,
       "unit": "divine",
       "at": "2026-12-31T02:12:00-08:00",
       "market": "Similar rings ask 9 to 14 divine",
@@ -266,7 +284,7 @@
       "unit": "divine",
       "at": "2026-12-30T19:31:00-08:00",
       "market": "Similar staffs ask 28, 70, 77 and 90 divine",
-      "state": "listed"
+      "state": "sold"
     },
     {
       "item": "Vortex Cry",
@@ -293,7 +311,7 @@
       "unit": "divine",
       "at": "2026-12-30T17:53:00-08:00",
       "market": "Similar rings ask 6 to 10 divine",
-      "state": "listed"
+      "state": "sold"
     },
     {
       "item": "Horror Nail",
@@ -307,7 +325,7 @@
     {
       "item": "Maelström Twirl",
       "what": "Sapphire Ring, 142% total elemental and 30% chaos resistance, 34% chaos damage",
-      "ask": 14,
+      "ask": 11,
       "unit": "divine",
       "at": "2026-12-30T17:50:00-08:00",
       "market": "Only 7 similar rings for sale, from 30 divine",
@@ -320,7 +338,7 @@
       "unit": "divine",
       "at": "2026-12-30T17:50:00-08:00",
       "market": "Similar rings ask 14, then 23 divine and up",
-      "state": "listed"
+      "state": "sold"
     },
     {
       "item": "Viper Whorl",
@@ -338,7 +356,7 @@
       "unit": "divine",
       "at": "2026-12-30T17:50:00-08:00",
       "market": "Similar rings ask 9 to 14 divine",
-      "state": "listed"
+      "state": "sold"
     },
     {
       "item": "Brimstone Eye",
@@ -347,7 +365,7 @@
       "unit": "divine",
       "at": "2026-12-30T17:50:00-08:00",
       "market": "Similar rings ask 6 to 10 divine",
-      "state": "listed"
+      "state": "sold"
     },
     {
       "item": "Viper Band",
@@ -704,7 +722,7 @@
   "lessons": [
     {
       "h": "Rings beat staffs",
-      "p": "Rings made from 1 to 3 divine bases sell for 7 to 13, some within 15 minutes. Staffs cost twice the gold and wait longer."
+      "p": "Rings made from 1 to 3 divine bases sell for 7 to 13, some within 15 minutes. Staffs take about twice the gold and wait longer, though two sold for 24 each this morning."
     },
     {
       "h": "Sell junk to Oswald",
@@ -712,7 +730,11 @@
     },
     {
       "h": "Breath of Aldur turns fire staffs cold",
-      "p": "A blue fire staff costs 1 divine and the same staff in cold is listed at 12 or more. The rune costs under 10 exalted. Still a test until one sells."
+      "p": "A blue fire staff costs 1 divine and the same staff in cold is listed at 8 or more. The rune costs under 10 exalted. Golem Cry sold for 24 after the change."
+    },
+    {
+      "h": "Reread every price after listing",
+      "p": "Hypnotic Chant sat at 520 instead of 52 for seven hours because of a leftover digit. The script now clears the box fully."
     },
     {
       "h": "Life rings sell, mana rings wait",
@@ -761,8 +783,8 @@
   ],
   "log": [
     {
-      "at": "2026-12-31T03:40:00-08:00",
-      "text": "Night session: crafted 21 rings and 5 staffs, listed the big stash items, and sold 108 leftovers for about 230,000 gold. 18 items sold since the evening."
+      "at": "2026-12-31T10:13:00-08:00",
+      "text": "Night session: crafted 23 rings and 5 staffs, listed the big stash items, and sold 108 leftovers for about 230,000 gold. 40 items sold since the evening, led by Spirit Charm at 70 divine. In the morning, prices came down on the items that were above the market."
     },
     {
       "at": "2026-12-31T01:10:00-08:00",

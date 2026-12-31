@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T03:40:00-08:00",
+ "updated": "2026-12-31T10:13:00-08:00",
  "perDivine": {
   "divine": 1,
   "chaos": 15.4,
@@ -1047,6 +1047,24 @@
    "item": "Entropy Whorl (ring)",
    "qty": 1,
    "total": 13,
+   "unit": "chaos",
+   "note": "Alloy craft for resistances"
+  },
+  {
+   "date": "2026-12-31",
+   "session": "Night",
+   "item": "Hate Coil (ring)",
+   "qty": 1,
+   "total": 15,
+   "unit": "chaos",
+   "note": "Alloy craft for resistances"
+  },
+  {
+   "date": "2026-12-31",
+   "session": "Night",
+   "item": "Storm Eye (ring)",
+   "qty": 1,
+   "total": 10,
    "unit": "chaos",
    "note": "Alloy craft for resistances"
   },
@@ -2203,6 +2221,204 @@
    "total": 7,
    "unit": "divine",
    "note": ""
+  },
+  {
+   "date": "2026-12-31",
+   "session": "Night",
+   "item": "Phoenix Finger (ring)",
+   "qty": 1,
+   "total": 11,
+   "unit": "divine",
+   "note": ""
+  },
+  {
+   "date": "2026-12-31",
+   "session": "Night",
+   "item": "Doom Twirl (ring)",
+   "qty": 1,
+   "total": 11,
+   "unit": "divine",
+   "note": ""
+  },
+  {
+   "date": "2026-12-31",
+   "session": "Night",
+   "item": "Oblivion Whorl (ring)",
+   "qty": 1,
+   "total": 8,
+   "unit": "divine",
+   "note": ""
+  },
+  {
+   "date": "2026-12-31",
+   "session": "Night",
+   "item": "Oblivion Eye (ring)",
+   "qty": 1,
+   "total": 8,
+   "unit": "divine",
+   "note": ""
+  },
+  {
+   "date": "2026-12-31",
+   "session": "Night",
+   "item": "Miracle Turn (ring)",
+   "qty": 1,
+   "total": 7,
+   "unit": "divine",
+   "note": ""
+  },
+  {
+   "date": "2026-12-31",
+   "session": "Night",
+   "item": "Vortex Eye (ring)",
+   "qty": 1,
+   "total": 3,
+   "unit": "divine",
+   "note": ""
+  },
+  {
+   "date": "2026-12-31",
+   "session": "Night",
+   "item": "Dread Eye (ring)",
+   "qty": 1,
+   "total": 4,
+   "unit": "divine",
+   "note": ""
+  },
+  {
+   "date": "2026-12-31",
+   "session": "Night",
+   "item": "Spirit Charm (amulet)",
+   "qty": 1,
+   "total": 70,
+   "unit": "divine",
+   "note": ""
+  },
+  {
+   "date": "2026-12-31",
+   "session": "Night",
+   "item": "Golem Cry (staff)",
+   "qty": 1,
+   "total": 24,
+   "unit": "divine",
+   "note": ""
+  },
+  {
+   "date": "2026-12-31",
+   "session": "Night",
+   "item": "Woe Eye (ring)",
+   "qty": 1,
+   "total": 8,
+   "unit": "divine",
+   "note": ""
+  },
+  {
+   "date": "2026-12-31",
+   "session": "Night",
+   "item": "Agony Hold (ring)",
+   "qty": 1,
+   "total": 12,
+   "unit": "divine",
+   "note": ""
+  },
+  {
+   "date": "2026-12-31",
+   "session": "Night",
+   "item": "Sorrow Loop (ring)",
+   "qty": 1,
+   "total": 9,
+   "unit": "divine",
+   "note": ""
+  },
+  {
+   "date": "2026-12-31",
+   "session": "Night",
+   "item": "Brimstone Eye (ring)",
+   "qty": 1,
+   "total": 4,
+   "unit": "divine",
+   "note": ""
+  },
+  {
+   "date": "2026-12-31",
+   "session": "Night",
+   "item": "Skull Knot (ring)",
+   "qty": 1,
+   "total": 10,
+   "unit": "divine",
+   "note": ""
+  },
+  {
+   "date": "2026-12-31",
+   "session": "Night",
+   "item": "Chimeric Beam (staff)",
+   "qty": 1,
+   "total": 24,
+   "unit": "divine",
+   "note": ""
+  },
+  {
+   "date": "2026-12-31",
+   "session": "Night",
+   "item": "Foe Whorl (ring)",
+   "qty": 1,
+   "total": 8,
+   "unit": "divine",
+   "note": ""
+  },
+  {
+   "date": "2026-12-31",
+   "session": "Night",
+   "item": "Challenger's Irradiated Tablet",
+   "qty": 1,
+   "total": 1,
+   "unit": "chaos",
+   "note": ""
+  },
+  {
+   "date": "2026-12-31",
+   "session": "Night",
+   "item": "Byrnabas (belt)",
+   "qty": 1,
+   "total": 1,
+   "unit": "chaos",
+   "note": ""
+  },
+  {
+   "date": "2026-12-31",
+   "session": "Night",
+   "item": "Blackflame (ring)",
+   "qty": 1,
+   "total": 2,
+   "unit": "chaos",
+   "note": ""
+  },
+  {
+   "date": "2026-12-31",
+   "session": "Night",
+   "item": "Planar Liturgy (tablet)",
+   "qty": 1,
+   "total": 15,
+   "unit": "exalted",
+   "note": ""
+  },
+  {
+   "date": "2026-12-31",
+   "session": "Night",
+   "item": "Irradiated Tablet of the Exile",
+   "qty": 1,
+   "total": 15,
+   "unit": "exalted",
+   "note": ""
+  },
+  {
+   "date": "2026-12-31",
+   "session": "Night",
+   "item": "Victory Nail (ring)",
+   "qty": 1,
+   "total": 14,
+   "unit": "divine",
+   "note": ""
   }
  ],
  "unsold": [
@@ -2211,6 +2427,13 @@
    "ask": 7,
    "unit": "divine",
    "cost": 2.3896,
+   "status": "Listed"
+  },
+  {
+   "item": "Apocalypse Pole (staff)",
+   "ask": 27,
+   "unit": "chaos",
+   "cost": 0.9091,
    "status": "Listed"
   },
   {
@@ -2228,13 +2451,6 @@
    "status": "Listed. Alloy craft"
   },
   {
-   "item": "Vortex Eye (ring)",
-   "ask": 3,
-   "unit": "divine",
-   "cost": 1.02,
-   "status": "Listed. Mana craft"
-  },
-  {
    "item": "Demon Band (ring)",
    "ask": 2,
    "unit": "divine",
@@ -2250,37 +2466,9 @@
   },
   {
    "item": "Maelström Twirl (ring)",
-   "ask": 14,
-   "unit": "divine",
-   "cost": 1.21,
-   "status": "Listed. Alloy craft"
-  },
-  {
-   "item": "Doom Twirl (ring)",
    "ask": 11,
    "unit": "divine",
-   "cost": 2.21,
-   "status": "Listed. Alloy craft"
-  },
-  {
-   "item": "Foe Whorl (ring)",
-   "ask": 8,
-   "unit": "divine",
-   "cost": 2.21,
-   "status": "Listed. Alloy craft"
-  },
-  {
-   "item": "Brimstone Eye (ring)",
-   "ask": 4,
-   "unit": "divine",
-   "cost": 2.21,
-   "status": "Listed. Alloy craft"
-  },
-  {
-   "item": "Dread Eye (ring)",
-   "ask": 4,
-   "unit": "divine",
-   "cost": 2.17,
+   "cost": 1.21,
    "status": "Listed. Alloy craft"
   },
   {
@@ -2291,50 +2479,15 @@
    "status": "Listed. Crit staff craft. Also used an omen from the stash worth about 2.8 divine"
   },
   {
-   "item": "Chimeric Beam (staff)",
-   "ask": 24,
-   "unit": "divine",
-   "cost": 4.19,
-   "status": "Listed. Fire crit staff craft"
-  },
-  {
    "item": "Damnation Whorl (ring)",
-   "ask": 12,
+   "ask": 10,
    "unit": "divine",
    "cost": 2.17,
    "status": "Listed. Alloy craft"
   },
   {
    "item": "Victory Turn (ring)",
-   "ask": 10,
-   "unit": "divine",
-   "cost": 3.17,
-   "status": "Listed. Alloy craft"
-  },
-  {
-   "item": "Phoenix Finger (ring)",
-   "ask": 11,
-   "unit": "divine",
-   "cost": 2.17,
-   "status": "Listed. Alloy craft"
-  },
-  {
-   "item": "Sorrow Loop (ring)",
-   "ask": 9,
-   "unit": "divine",
-   "cost": 2.17,
-   "status": "Listed. Alloy craft"
-  },
-  {
-   "item": "Skull Knot (ring)",
-   "ask": 10,
-   "unit": "divine",
-   "cost": 2.17,
-   "status": "Listed. Alloy craft"
-  },
-  {
-   "item": "Agony Hold (ring)",
-   "ask": 12,
+   "ask": 8,
    "unit": "divine",
    "cost": 3.17,
    "status": "Listed. Alloy craft"
@@ -2347,43 +2500,8 @@
    "status": "Listed. Alloy craft"
   },
   {
-   "item": "Oblivion Eye (ring)",
-   "ask": 8,
-   "unit": "divine",
-   "cost": 1.17,
-   "status": "Listed. Alloy craft"
-  },
-  {
-   "item": "Oblivion Whorl (ring)",
-   "ask": 8,
-   "unit": "divine",
-   "cost": 1.17,
-   "status": "Listed. Alloy craft"
-  },
-  {
-   "item": "Miracle Turn (ring)",
-   "ask": 7,
-   "unit": "divine",
-   "cost": 1.17,
-   "status": "Listed. Alloy craft"
-  },
-  {
    "item": "Gale Band (ring)",
    "ask": 5,
-   "unit": "divine",
-   "cost": 1.17,
-   "status": "Listed. Alloy craft"
-  },
-  {
-   "item": "Victory Nail (ring)",
-   "ask": 18,
-   "unit": "divine",
-   "cost": 2.17,
-   "status": "Listed. Alloy craft"
-  },
-  {
-   "item": "Woe Eye (ring)",
-   "ask": 8,
    "unit": "divine",
    "cost": 1.17,
    "status": "Listed. Alloy craft"
@@ -2397,7 +2515,7 @@
   },
   {
    "item": "Chimeric Twirl (ring)",
-   "ask": 8,
+   "ask": 7,
    "unit": "divine",
    "cost": 2.17,
    "status": "Listed. Alloy craft"
@@ -2411,7 +2529,7 @@
   },
   {
    "item": "Soul Coil (ring)",
-   "ask": 10,
+   "ask": 8,
    "unit": "divine",
    "cost": 2.17,
    "status": "Listed. Alloy craft"
@@ -2424,15 +2542,22 @@
    "status": "Listed. Alloy craft"
   },
   {
-   "item": "Golem Cry (staff)",
-   "ask": 24,
+   "item": "Hate Coil (ring)",
+   "ask": 8,
    "unit": "divine",
-   "cost": 1.07,
-   "status": "Listed"
+   "cost": 1.14,
+   "status": "Listed. Alloy craft"
+  },
+  {
+   "item": "Storm Eye (ring)",
+   "ask": 7,
+   "unit": "divine",
+   "cost": 0.82,
+   "status": "Listed. Alloy craft"
   },
   {
    "item": "Winter's Sanctified Staff (staff)",
-   "ask": 10,
+   "ask": 8,
    "unit": "divine",
    "cost": 1.02,
    "status": "Listed. Fire staff turned cold"
@@ -2453,7 +2578,7 @@
   },
   {
    "item": "Hypnotic Chant (staff)",
-   "ask": 52,
+   "ask": 39,
    "unit": "divine",
    "cost": 4.9,
    "status": "Listed. Crit staff craft"
