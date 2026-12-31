@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T10:13:00-08:00",
+  "updated": "2026-12-31T12:59:00-08:00",
   "goal": "Turn a full stash into divines.",
   "rates": {
     "divine": 318,
@@ -86,7 +86,7 @@
       "unit": "divine",
       "at": "2026-12-31T04:20:00-08:00",
       "market": "Similar rings ask 9 to 14 divine",
-      "state": "listed"
+      "state": "sold"
     },
     {
       "item": "Entropy Whorl",
@@ -104,7 +104,7 @@
       "unit": "divine",
       "at": "2026-12-31T03:28:00-08:00",
       "market": "Similar rings ask 9 to 14 divine",
-      "state": "listed"
+      "state": "sold"
     },
     {
       "item": "Brood Gyre",
@@ -329,7 +329,7 @@
       "unit": "divine",
       "at": "2026-12-30T17:50:00-08:00",
       "market": "Only 7 similar rings for sale, from 30 divine",
-      "state": "listed"
+      "state": "sold"
     },
     {
       "item": "Doom Twirl",
@@ -783,8 +783,8 @@
   ],
   "log": [
     {
-      "at": "2026-12-31T10:13:00-08:00",
-      "text": "Night session: crafted 23 rings and 5 staffs, listed the big stash items, and sold 108 leftovers for about 230,000 gold. 40 items sold since the evening, led by Spirit Charm at 70 divine. In the morning, prices came down on the items that were above the market."
+      "at": "2026-12-31T12:59:00-08:00",
+      "text": "Night session: crafted 23 rings and 5 staffs, listed the big stash items, and sold 108 leftovers for about 230,000 gold. 43 items sold since the evening, led by Spirit Charm at 70 divine. In the morning, prices came down on the items that were above the market."
     },
     {
       "at": "2026-12-31T01:10:00-08:00",
