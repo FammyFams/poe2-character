@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T15:32:00-08:00",
+ "updated": "2026-12-30T16:02:00-08:00",
  "perDivine": {
   "divine": 1,
   "chaos": 15.4,
@@ -1537,16 +1537,45 @@
    "total": 7,
    "unit": "chaos",
    "note": ""
+  },
+  {
+   "date": "2026-12-30",
+   "session": "Afternoon",
+   "item": "Sorrow Turn (ring)",
+   "qty": 1,
+   "total": 3,
+   "unit": "divine",
+   "note": ""
+  },
+  {
+   "date": "2026-12-30",
+   "session": "Afternoon",
+   "item": "Expedition Tablet of Treasure",
+   "qty": 1,
+   "total": 15,
+   "unit": "exalted",
+   "note": ""
+  },
+  {
+   "date": "2026-12-30",
+   "session": "Afternoon",
+   "item": "Damnation Knot (ring)",
+   "qty": 1,
+   "total": 7,
+   "unit": "divine",
+   "note": ""
+  },
+  {
+   "date": "2026-12-30",
+   "session": "Afternoon",
+   "item": "Elevated Irradiated Tablet of Spirits",
+   "qty": 1,
+   "total": 19,
+   "unit": "exalted",
+   "note": ""
   }
  ],
  "unsold": [
-  {
-   "item": "Damnation Knot (ring)",
-   "ask": 7,
-   "unit": "divine",
-   "cost": 1.18,
-   "status": "Listed. Alloy craft"
-  },
   {
    "item": "Golem Cry (staff)",
    "ask": 40,
@@ -1657,13 +1686,6 @@
    "ask": 4,
    "unit": "divine",
    "cost": 1.02,
-   "status": "Listed. Mana craft"
-  },
-  {
-   "item": "Sorrow Turn (ring)",
-   "ask": 3,
-   "unit": "divine",
-   "cost": 0.08,
    "status": "Listed. Mana craft"
   },
   {

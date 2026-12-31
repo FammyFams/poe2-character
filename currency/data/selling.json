@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T15:32:00-08:00",
+  "updated": "2026-12-30T16:02:00-08:00",
   "goal": "Turn a full stash into divines.",
   "rates": {
     "divine": 345,
@@ -112,7 +112,7 @@
       "unit": "exalted",
       "at": "2026-12-30T15:25:00-08:00",
       "market": "Seven similar tablets ask 20 exalted",
-      "state": "listed"
+      "state": "sold"
     },
     {
       "item": "Expedition Tablet of Treasure",
@@ -121,7 +121,7 @@
       "unit": "exalted",
       "at": "2026-12-30T15:27:00-08:00",
       "market": "Partly used ones ask 9 to 15 exalted",
-      "state": "listed"
+      "state": "sold"
     },
     {
       "item": "Exceptional Infernal Crossbow",
@@ -148,7 +148,7 @@
       "unit": "divine",
       "at": "2026-12-30T11:04:00-08:00",
       "market": "Similar rings ask 6 to 14 divine",
-      "state": "listed"
+      "state": "sold"
     },
     {
       "item": "Armageddon Grip",
@@ -477,6 +477,10 @@
     }
   ],
   "log": [
+    {
+      "at": "2026-12-30T16:02:00-08:00",
+      "text": "Four more sold for 10 divines and 34 exalted: two rings at 7 and 3 divines, and two tablets. Both of this morning's rings are now sold, for 15 divines against a cost of about 2.4."
+    },
     {
       "at": "2026-12-30T15:32:00-08:00",
       "text": "Eleven more items sold for 27 divines and 53 chaos, including rings at 9, 8 and 5 divines. Made eight more resistance rings for about 18 divines, now listed at 7 to 25. Everything worth 10 exalted or less went to the vendor, including 22 old shop listings."
