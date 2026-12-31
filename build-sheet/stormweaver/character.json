@@ -3,7 +3,7 @@
   "level": 90,
   "ascendancy": "Stormweaver",
   "act": "Endgame / Canal Hideout",
-  "captured": "2026-12-30 16:12",
+  "captured": "2026-12-31 00:43",
   "portrait": "stormweaver/portrait.png",
   "build": "Ice Nova",
   "stats": {
@@ -42,16 +42,16 @@
   ],
   "res_cap": 75,
   "resistance_note": "Before the cap, fire is 75%, cold is 84% and lightning is 77%. Chaos is 19 points below the cap.",
-  "deaths": "22 on December 29 and 3 on December 30 by 4:12 PM Pacific.",
-  "capacity": "Str 4/8 · Dex 4/4 · Int 23/31",
-  "changes_since": 89,
+  "deaths": "22 on December 29, 8 on December 30 and 4 on December 31 by 12:43 AM Pacific.",
+  "capacity": "Str 3/8 · Dex 3/4 · Int 20/31",
+  "changes_since": "90 (December 30 scan)",
   "changes": [
-    "Level 89 to 90.",
-    "Archon of the Blizzard and two small elemental damage passives replaced two small energy shield passives.",
-    "Ice Nova went from 30,614 to 31,384 DPS, a cold-infused hit from 57,178 to 58,614. These numbers leave out the Archon buff.",
-    "Energy shield went from 5,074 to 4,704. It recharges 764 per second after 2.55 seconds, instead of 824 after 2.68.",
-    "Life went from 1,284 to 1,296 and mana from 782 to 786.",
-    "Gear, gems and jewels are the same."
+    "The Prism of Belief jewel (+2 to level of all Ice Nova skills) replaced Entropy Essence.",
+    "Ice Nova went from level 30 to 32 and from 31,384 to 38,868 DPS. A cold-infused hit went from 58,614 to 74,475.",
+    "Losing Entropy Essence lowered cold penetration from 53% to 45%. Frost Wall and Frost Bomb do about 2% less damage.",
+    "Ice Nova costs 226 mana, up from 189.",
+    "Spark was taken out. Its skill slot is empty.",
+    "Gear, passives, life and energy shield are the same."
   ],
   "sheet": [
     {
@@ -150,10 +150,10 @@
   "skills": [
     {
       "skill": "Ice Nova",
-      "level": 30,
+      "level": 32,
       "weapon_set": "I",
       "supports": "5/5",
-      "metric": "31,384 DPS",
+      "metric": "38,868 DPS",
       "key": "LMB"
     },
     {
@@ -161,7 +161,7 @@
       "level": 29,
       "weapon_set": "I",
       "supports": "4/4",
-      "metric": "14,953 damage",
+      "metric": "14,679 damage",
       "key": "Q"
     },
     {
@@ -169,7 +169,7 @@
       "level": 29,
       "weapon_set": "I",
       "supports": "4/4",
-      "metric": "15,187 damage",
+      "metric": "14,908 damage",
       "key": "E"
     },
     {
@@ -221,14 +221,6 @@
       "key": null
     },
     {
-      "skill": "Spark",
-      "level": 23,
-      "weapon_set": "I",
-      "supports": "5/5",
-      "metric": "7,106 DPS",
-      "key": "RMB"
-    },
-    {
       "skill": "Unleash",
       "level": 23,
       "weapon_set": "I",
@@ -249,27 +241,27 @@
     {
       "name": "Ice Nova",
       "image": "stormweaver/skill-ice-nova.png",
-      "info": "Level 30 · 20% quality · left mouse",
+      "info": "Level 32 · 20% quality · left mouse",
       "rows": [
         [
           "DPS",
-          "31,384"
+          "38,868"
         ],
         [
           "Average hit",
-          "16,012"
+          "20,035"
         ],
         [
           "Cold-infused hit",
-          "58,614"
+          "74,475"
         ],
         [
           "Hit range",
-          "10,769–16,179, all cold"
+          "13,492–20,226, all cold"
         ],
         [
           "Cold penetration",
-          "53%"
+          "45%"
         ],
         [
           "More damage against chilled enemies",
@@ -277,11 +269,11 @@
         ],
         [
           "Mana cost",
-          "189"
+          "226"
         ],
         [
           "Cast time",
-          "0.51 s, 1.96 per second"
+          "0.51 s, 1.94 per second"
         ],
         [
           "Radius",
@@ -293,11 +285,11 @@
         ],
         [
           "Ignite",
-          "2,154–3,236 per second for 5 s"
+          "2,698–4,045 per second for 5 s"
         ],
         [
           "Shock",
-          "9–14% chance, 15% magnitude, 8 s"
+          "11–15% chance, 15% magnitude, 8 s"
         ],
         [
           "Chill",
@@ -305,7 +297,7 @@
         ],
         [
           "Freeze buildup",
-          "523%"
+          "529%"
         ]
       ],
       "supports": [
@@ -343,15 +335,15 @@
       "rows": [
         [
           "Average hit",
-          "15,187"
+          "14,908"
         ],
         [
           "Hit range",
-          "10,091–15,136, all cold"
+          "9,905–14,858, all cold"
         ],
         [
           "Cold penetration",
-          "53%"
+          "45%"
         ],
         [
           "Exposure",
@@ -363,7 +355,7 @@
         ],
         [
           "Cast time",
-          "0.54 s"
+          "0.55 s"
         ],
         [
           "Cooldown",
@@ -412,15 +404,15 @@
       "rows": [
         [
           "Average hit",
-          "14,953"
+          "14,679"
         ],
         [
           "Hit range",
-          "11,958–17,949, all cold"
+          "11,739–17,619, all cold"
         ],
         [
           "Cold penetration",
-          "53%"
+          "45%"
         ],
         [
           "Mana cost",
@@ -444,15 +436,15 @@
         ],
         [
           "Ignite",
-          "2,392–3,590 per second for 5 s"
+          "2,348–3,524 per second for 5 s"
         ],
         [
           "Shock",
-          "9–15% chance"
+          "9–14% chance"
         ],
         [
           "Chill",
-          "38–50%"
+          "35–50%"
         ],
         [
           "Freeze buildup",
@@ -497,7 +489,7 @@
         ],
         [
           "Cast time",
-          "0.33 s"
+          "0.34 s"
         ],
         [
           "Radius",
@@ -711,71 +703,6 @@
       ]
     },
     {
-      "name": "Spark",
-      "image": "stormweaver/skill-spark.png",
-      "info": "Level 23 · 20% quality · right mouse",
-      "rows": [
-        [
-          "DPS",
-          "7,106"
-        ],
-        [
-          "Average hit",
-          "2,159"
-        ],
-        [
-          "Cold-infused DPS",
-          "20,514"
-        ],
-        [
-          "Cold-infused hit",
-          "10,684"
-        ],
-        [
-          "Projectiles",
-          "10, infused 17 in a circle"
-        ],
-        [
-          "Cold penetration",
-          "83%"
-        ],
-        [
-          "Mana cost",
-          "75"
-        ],
-        [
-          "Cast time",
-          "0.3 s, infused 0.52 s"
-        ],
-        [
-          "Duration",
-          "2.7 s"
-        ]
-      ],
-      "supports": [
-        {
-          "name": "Cold Attunement",
-          "image": "stormweaver/gem-cold-attunement.png",
-          "text": "Gains 25% of damage as extra cold damage. 50% less fire and lightning damage"
-        },
-        {
-          "name": "Rapid Casting II",
-          "image": "stormweaver/gem-rapid-casting-ii.png",
-          "text": "20% increased cast speed"
-        },
-        {
-          "name": "Elemental Penetration",
-          "image": "stormweaver/gem-elemental-penetration.png",
-          "text": "Hits penetrate 30% of enemy elemental resistances"
-        },
-        {
-          "name": "Prolonged Duration II",
-          "image": "stormweaver/gem-prolonged-duration-ii.png",
-          "text": "35% more skill effect duration"
-        }
-      ]
-    },
-    {
       "name": "Unleash",
       "image": "stormweaver/skill-unleash.png",
       "info": "Level 23 · from the staff",
@@ -808,11 +735,11 @@
     },
     {
       "image": "stormweaver/gems-2.jpg",
-      "label": "Spark, Frost Wall, Frost Bomb and Siphon Elements"
+      "label": "Frost Wall, Frost Bomb, Siphon Elements and Mana Remnants"
     },
     {
       "image": "stormweaver/gems-3.jpg",
-      "label": "Mana Remnants, Cast on Elemental Ailment, Convalescence and Elemental Weakness"
+      "label": "Cast on Elemental Ailment, Convalescence and Elemental Weakness"
     }
   ],
   "gear_note": "Weapon set I is the Kraken Bane staff. Weapon set II is Vengeance Mast, a cheap Chiming Staff worn for Sigil of Power. Item rolls include socketed runes. Ring rolls are shown before their catalyst quality.",
@@ -1367,7 +1294,7 @@
   "passives": {
     "image": "stormweaver/passives-90.jpg",
     "narrow": true,
-    "note": "No unspent passive or ascendancy points. Each weapon set uses 22 of 22 points. Joined from three screenshots. All Natural comes from the amulet and sits outside the picture. All four jewel sockets are filled. Spark also has a fifth support that was not read.",
+    "note": "No unspent passive or ascendancy points. Each weapon set uses 22 of 22 points. Joined from three screenshots. All Natural comes from the amulet and sits outside the picture. All four jewel sockets are filled.",
     "groups": [
       {
         "title": "Ascendancy",
@@ -1543,14 +1470,11 @@
         ]
       },
       {
-        "name": "Entropy Essence",
-        "base": "Sapphire",
-        "rarity": "rare",
+        "name": "Prism of Belief",
+        "base": "Diamond",
+        "rarity": "unique",
         "rolls": [
-          "Damage Penetrates 8% Cold Resistance",
-          "12% increased Spell Damage",
-          "Shades have 10% increased maximum Life",
-          "2% increased Cast Speed"
+          "+2 to Level of all Ice Nova Skills"
         ]
       }
     ]
