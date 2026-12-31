@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T18:27:00-08:00",
+  "updated": "2026-12-30T19:11:00-08:00",
   "goal": "Turn a full stash into divines.",
   "rates": {
     "divine": 345,
@@ -33,6 +33,15 @@
     }
   ],
   "listings": [
+    {
+      "item": "Vortex Cry",
+      "what": "Staff, +5 cold spell levels, 46% extra chaos damage, 71% more spell damage, 82% spell crit",
+      "ask": 9,
+      "unit": "divine",
+      "at": "2026-12-30T19:02:00-08:00",
+      "market": "Similar staffs ask 10, 10, 11 and 15 divine",
+      "state": "listed"
+    },
     {
       "item": "Spirit Grip",
       "what": "Ring, 127% total elemental and 30% chaos resistance",
@@ -504,6 +513,10 @@
     }
   ],
   "log": [
+    {
+      "at": "2026-12-30T19:11:00-08:00",
+      "text": "Gale Coil sold for 12 chaos. Finished the crit staff Vortex Cry and listed it at 9 divine."
+    },
     {
       "at": "2026-12-30T18:27:00-08:00",
       "text": "Five more sold for 19 divines, 10 chaos and 22 exalted. The best was Horror Nail, a ring made this evening for about 5 divines and sold for 14 within half an hour. Made two more rings, now listed at 8 and 5, and lowered 23 older rings to match the market."
