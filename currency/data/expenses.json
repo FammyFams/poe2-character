@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T19:11:00-08:00",
+ "updated": "2026-12-31T01:10:00-08:00",
  "perDivine": {
   "divine": 1,
   "chaos": 15.4,
@@ -779,6 +779,87 @@
    "total": 60,
    "unit": "exalted",
    "note": "For Vortex Cry"
+  },
+  {
+   "date": "2026-12-30",
+   "session": "Evening",
+   "item": "Chimeric Beam, staff, +5 fire and 79% spell crit",
+   "qty": 1,
+   "total": 2,
+   "unit": "divine",
+   "note": "Finished with the parts below"
+  },
+  {
+   "date": "2026-12-30",
+   "session": "Evening",
+   "item": "Astrid's Creativity",
+   "qty": 1,
+   "total": 24,
+   "unit": "chaos",
+   "note": "For Chimeric Beam"
+  },
+  {
+   "date": "2026-12-30",
+   "session": "Evening",
+   "item": "Transcendent Alloy",
+   "qty": 1,
+   "total": 90,
+   "unit": "exalted",
+   "note": "For Chimeric Beam"
+  },
+  {
+   "date": "2026-12-30",
+   "session": "Evening",
+   "item": "Omen of Dextral Crystallisation",
+   "qty": 1,
+   "total": 6,
+   "unit": "chaos",
+   "note": "For Chimeric Beam"
+  },
+  {
+   "date": "2026-12-30",
+   "session": "Evening",
+   "item": "Ashen Staff, blue, +5 fire and 92% spell crit",
+   "qty": 1,
+   "total": 2,
+   "unit": "divine",
+   "note": "Crafted into Hypnotic Chant. Not listed yet"
+  },
+  {
+   "date": "2026-12-30",
+   "session": "Evening",
+   "item": "Breath of Aldur and a bone",
+   "qty": 1,
+   "total": 11,
+   "unit": "exalted",
+   "note": "For Hypnotic Chant"
+  },
+  {
+   "date": "2026-12-30",
+   "session": "Evening",
+   "item": "Astrid's Creativity",
+   "qty": 1,
+   "total": 2,
+   "unit": "divine",
+   "note": "For Hypnotic Chant"
+  },
+  {
+   "date": "2026-12-30",
+   "session": "Evening",
+   "item": "Transcendent Alloy",
+   "qty": 1,
+   "total": 6,
+   "unit": "chaos",
+   "note": "For Hypnotic Chant"
+  },
+  {
+   "date": "2026-12-30",
+   "session": "Evening",
+   "item": "Omen of Dextral Crystallisation",
+   "qty": 1,
+   "total": 6,
+   "unit": "chaos",
+   "note": "Bought for Hypnotic Chant"
   }
  ],
  "sales": [
@@ -1681,6 +1762,15 @@
    "total": 12,
    "unit": "chaos",
    "note": ""
+  },
+  {
+   "date": "2026-12-30",
+   "session": "Evening",
+   "item": "Loath Turn (ring)",
+   "qty": 1,
+   "total": 4,
+   "unit": "chaos",
+   "note": ""
   }
  ],
  "unsold": [
@@ -1858,6 +1948,13 @@
    "unit": "divine",
    "cost": 2.16,
    "status": "Listed. Crit staff craft. Also used an omen from the stash worth about 2.8 divine"
+  },
+  {
+   "item": "Chimeric Beam (staff)",
+   "ask": 45,
+   "unit": "divine",
+   "cost": 4.19,
+   "status": "Listed. Fire crit staff craft"
   }
  ]
 }

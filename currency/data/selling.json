@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T19:11:00-08:00",
+  "updated": "2026-12-31T01:10:00-08:00",
   "goal": "Turn a full stash into divines.",
   "rates": {
     "divine": 345,
@@ -9,30 +9,31 @@
   "plan": [
     {
       "state": "done",
-      "text": "Clear out gear worth under 5 exalted. It went to the vendor to free up space."
+      "text": "Clear the old stash: tablets, Wombgifts, jewels and leftover rares."
     },
     {
       "state": "done",
-      "text": "List the best tablets just under the market. Most sold within 10 minutes."
+      "text": "Craft resistance rings. 14 of the first 29 sold, and rings that kept their life sold best."
     },
     {
       "state": "done",
-      "text": "Sell the Wombgifts and the last good tablets."
-    },
-    {
-      "state": "done",
-      "text": "Price the last rare items and jewels, and list the good ones."
-    },
-    {
-      "state": "done",
-      "text": "Lower the price of anything that hasn't sold."
+      "text": "Finish three crit staffs: Vortex Cry, Chimeric Beam and Hypnotic Chant. None had sold at the last check on December 30."
     },
     {
       "state": "now",
-      "text": "Leave the last rares in the shop. It keeps selling while offline."
+      "text": "Wait for the listed rings and staffs to sell before making more."
     }
   ],
   "listings": [
+    {
+      "item": "Chimeric Beam",
+      "what": "Staff, +5 fire spell levels, 46% extra fire damage, 71% more spell damage, 79% spell crit, 47% cast speed",
+      "ask": 45,
+      "unit": "divine",
+      "at": "2026-12-30T19:31:00-08:00",
+      "market": "Similar staffs ask 28, 70, 77 and 90 divine",
+      "state": "listed"
+    },
     {
       "item": "Vortex Cry",
       "what": "Staff, +5 cold spell levels, 46% extra chaos damage, 71% more spell damage, 82% spell crit",
@@ -513,6 +514,10 @@
     }
   ],
   "log": [
+    {
+      "at": "2026-12-31T01:10:00-08:00",
+      "text": "Loath Turn, a ring, sold for 4 chaos. Finished two more crit staffs: Chimeric Beam is listed at 45 divine, and Hypnotic Chant still needs a price."
+    },
     {
       "at": "2026-12-30T19:11:00-08:00",
       "text": "Gale Coil sold for 12 chaos. Finished the crit staff Vortex Cry and listed it at 9 divine."
