@@ -1,15 +1,15 @@
 {
   "name": "sorcsrocsroc",
-  "level": 89,
+  "level": 90,
   "ascendancy": "Stormweaver",
   "act": "Endgame / Canal Hideout",
-  "captured": "2026-12-30 07:01",
+  "captured": "2026-12-30 16:12",
   "portrait": "stormweaver/portrait.png",
   "build": "Ice Nova",
   "stats": {
-    "Life": "1,284",
-    "Energy shield": "5,074",
-    "Mana": "782",
+    "Life": "1,296",
+    "Energy shield": "4,704",
+    "Mana": "786",
     "Strength": 42,
     "Dexterity": 20,
     "Intelligence": 157,
@@ -42,18 +42,16 @@
   ],
   "res_cap": 75,
   "resistance_note": "Before the cap, fire is 75%, cold is 84% and lightning is 77%. Chaos is 19 points below the cap.",
-  "deaths": "22 on December 29 and 1 on December 30 by 7:01 AM Pacific.",
+  "deaths": "22 on December 29 and 3 on December 30 by 4:12 PM Pacific.",
   "capacity": "Str 4/8 · Dex 4/4 · Int 23/31",
-  "changes_since": 88,
+  "changes_since": 89,
   "changes": [
-    "Level 88 to 89.",
-    "Ice Nova went from 18,391 to 30,614 DPS, a cold-infused hit from 39,995 to 57,178.",
-    "Energy shield went from 4,176 to 5,074. It now recharges 824 per second after 2.68 seconds. Early on December 30 it was 526 per second after 3.54 seconds.",
-    "Item rarity went from 17% to 151%.",
-    "Chaos resistance went from 13% to 56%.",
-    "New gear: Kraken Bane staff, Chimeric Star helmet, Viper Skin robe, Spirit League boots, two-socket Blueflame Bracers, and the rings Carrion Turn and Damnation Knuckle with cold catalysts.",
-    "Convalescence replaced Explosive Transmutation, and a second staff gives Sigil of Power.",
-    "Life fell from 1,391 to 1,284 and mana from 1,085 to 782."
+    "Level 89 to 90.",
+    "Archon of the Blizzard and two small elemental damage passives replaced two small energy shield passives.",
+    "Ice Nova went from 30,614 to 31,384 DPS, a cold-infused hit from 57,178 to 58,614. These numbers leave out the Archon buff.",
+    "Energy shield went from 5,074 to 4,704. It recharges 764 per second after 2.55 seconds, instead of 824 after 2.68.",
+    "Life went from 1,284 to 1,296 and mana from 782 to 786.",
+    "Gear, gems and jewels are the same."
   ],
   "sheet": [
     {
@@ -61,19 +59,19 @@
       "rows": [
         [
           "Life",
-          "1,284"
+          "1,296"
         ],
         [
           "Energy shield",
-          "5,074"
+          "4,704"
         ],
         [
           "Shield recharge",
-          "824 per second"
+          "764 per second"
         ],
         [
           "Recharge delay",
-          "2.68 s"
+          "2.55 s"
         ],
         [
           "Energy shield from gear",
@@ -86,11 +84,11 @@
       "rows": [
         [
           "Mana",
-          "782"
+          "786"
         ],
         [
           "Regeneration",
-          "71.3 per second"
+          "71.7 per second"
         ],
         [
           "Recovery from flasks",
@@ -115,7 +113,7 @@
         ],
         [
           "Ailment threshold",
-          "642"
+          "648"
         ],
         [
           "Charm charges gained",
@@ -155,7 +153,7 @@
       "level": 30,
       "weapon_set": "I",
       "supports": "5/5",
-      "metric": "30,614 DPS",
+      "metric": "31,384 DPS",
       "key": "LMB"
     },
     {
@@ -163,7 +161,7 @@
       "level": 29,
       "weapon_set": "I",
       "supports": "4/4",
-      "metric": "14,587 damage",
+      "metric": "14,953 damage",
       "key": "Q"
     },
     {
@@ -171,7 +169,7 @@
       "level": 29,
       "weapon_set": "I",
       "supports": "4/4",
-      "metric": "14,815 damage",
+      "metric": "15,187 damage",
       "key": "E"
     },
     {
@@ -227,7 +225,7 @@
       "level": 23,
       "weapon_set": "I",
       "supports": "5/5",
-      "metric": "6,878 DPS",
+      "metric": "7,106 DPS",
       "key": "RMB"
     },
     {
@@ -255,19 +253,19 @@
       "rows": [
         [
           "DPS",
-          "30,614"
+          "31,384"
         ],
         [
           "Average hit",
-          "15,619"
+          "16,012"
         ],
         [
           "Cold-infused hit",
-          "57,178"
+          "58,614"
         ],
         [
           "Hit range",
-          "10,505–15,782, all cold"
+          "10,769–16,179, all cold"
         ],
         [
           "Cold penetration",
@@ -295,11 +293,11 @@
         ],
         [
           "Ignite",
-          "2,101–3,156 per second for 5 s"
+          "2,154–3,236 per second for 5 s"
         ],
         [
           "Shock",
-          "9–12% chance, 15% magnitude, 8 s"
+          "9–14% chance, 15% magnitude, 8 s"
         ],
         [
           "Chill",
@@ -345,11 +343,11 @@
       "rows": [
         [
           "Average hit",
-          "14,815"
+          "15,187"
         ],
         [
           "Hit range",
-          "9,843–14,765, all cold"
+          "10,091–15,136, all cold"
         ],
         [
           "Cold penetration",
@@ -414,11 +412,11 @@
       "rows": [
         [
           "Average hit",
-          "14,587"
+          "14,953"
         ],
         [
           "Hit range",
-          "11,665–17,509, all cold"
+          "11,958–17,949, all cold"
         ],
         [
           "Cold penetration",
@@ -446,11 +444,11 @@
         ],
         [
           "Ignite",
-          "2,333–3,501 per second for 5 s"
+          "2,392–3,590 per second for 5 s"
         ],
         [
           "Shock",
-          "9–14% chance"
+          "9–15% chance"
         ],
         [
           "Chill",
@@ -719,19 +717,19 @@
       "rows": [
         [
           "DPS",
-          "6,878"
+          "7,106"
         ],
         [
           "Average hit",
-          "2,090"
+          "2,159"
         ],
         [
           "Cold-infused DPS",
-          "19,923"
+          "20,514"
         ],
         [
           "Cold-infused hit",
-          "10,376"
+          "10,684"
         ],
         [
           "Projectiles",
@@ -1367,7 +1365,7 @@
     }
   ],
   "passives": {
-    "image": "stormweaver/passives-89.jpg",
+    "image": "stormweaver/passives-90.jpg",
     "narrow": true,
     "note": "No unspent passive or ascendancy points. Each weapon set uses 22 of 22 points. Joined from three screenshots. All Natural comes from the amulet and sits outside the picture. All four jewel sockets are filled. Spark also has a fifth support that was not read.",
     "groups": [
@@ -1471,6 +1469,10 @@
           [
             "Stripped Defences",
             "Exposure lowers resistances by an additional 5%"
+          ],
+          [
+            "Archon of the Blizzard",
+            "Gain Elemental Archon when energy shield recharge begins. For 10 seconds, spells deal 25% more elemental damage with 100% more freeze buildup and shock chance"
           ]
         ]
       },
