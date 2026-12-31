@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T16:02:00-08:00",
+  "updated": "2026-12-30T18:27:00-08:00",
   "goal": "Turn a full stash into divines.",
   "rates": {
     "divine": 345,
@@ -34,74 +34,101 @@
   ],
   "listings": [
     {
+      "item": "Spirit Grip",
+      "what": "Ring, 127% total elemental and 30% chaos resistance",
+      "ask": 8,
+      "unit": "divine",
+      "at": "2026-12-30T17:53:00-08:00",
+      "market": "Similar rings ask 8 to 12 divine",
+      "state": "listed"
+    },
+    {
+      "item": "Dread Eye",
+      "what": "Ring, 117% total elemental and 28% chaos resistance",
+      "ask": 5,
+      "unit": "divine",
+      "at": "2026-12-30T17:53:00-08:00",
+      "market": "Similar rings ask 6 to 10 divine",
+      "state": "listed"
+    },
+    {
+      "item": "Horror Nail",
+      "what": "Ring, 96 life, 118% total elemental and 32% chaos resistance",
+      "ask": 14,
+      "unit": "divine",
+      "at": "2026-12-30T17:53:00-08:00",
+      "market": "Similar rings ask 10, 15 and 20 divine",
+      "state": "sold"
+    },
+    {
       "item": "Maelström Twirl",
       "what": "Sapphire Ring, 142% total elemental and 30% chaos resistance, 34% chaos damage",
-      "ask": 25,
+      "ask": 19,
       "unit": "divine",
-      "at": "2026-12-30T14:57:00-08:00",
+      "at": "2026-12-30T17:50:00-08:00",
       "market": "Only 7 similar rings for sale, from 30 divine",
       "state": "listed"
     },
     {
       "item": "Doom Twirl",
       "what": "Sapphire Ring, 141% total elemental and 30% chaos resistance",
-      "ask": 16,
+      "ask": 13,
       "unit": "divine",
-      "at": "2026-12-30T14:57:00-08:00",
+      "at": "2026-12-30T17:50:00-08:00",
       "market": "Similar rings ask 14, then 23 divine and up",
       "state": "listed"
     },
     {
       "item": "Viper Whorl",
       "what": "Amethyst Ring, 128% total elemental and 31% chaos resistance",
-      "ask": 9,
+      "ask": 8,
       "unit": "divine",
-      "at": "2026-12-30T15:01:00-08:00",
+      "at": "2026-12-30T17:50:00-08:00",
       "market": "Similar rings ask 9 to 13 divine",
       "state": "listed"
     },
     {
       "item": "Foe Whorl",
       "what": "Sapphire Ring, 126% total elemental and 33% chaos resistance, 168 mana",
-      "ask": 10,
+      "ask": 9,
       "unit": "divine",
-      "at": "2026-12-30T15:02:00-08:00",
+      "at": "2026-12-30T17:50:00-08:00",
       "market": "Similar rings ask 9 to 14 divine",
       "state": "listed"
     },
     {
       "item": "Brimstone Eye",
       "what": "Amethyst Ring, 120% total elemental and 27% chaos resistance, 31% lightning damage, 107 mana",
-      "ask": 7,
+      "ask": 5,
       "unit": "divine",
-      "at": "2026-12-30T15:23:00-08:00",
+      "at": "2026-12-30T17:50:00-08:00",
       "market": "Similar rings ask 6 to 10 divine",
       "state": "listed"
     },
     {
       "item": "Viper Band",
       "what": "Prismatic Ring, 108% total elemental and 29% chaos resistance, 19% item rarity, 123 mana",
-      "ask": 16,
+      "ask": 10,
       "unit": "divine",
-      "at": "2026-12-30T15:23:00-08:00",
+      "at": "2026-12-30T17:50:00-08:00",
       "market": "Similar rings ask 18 to 25 divine",
       "state": "listed"
     },
     {
       "item": "Onslaught Coil",
       "what": "Ruby Ring, 131% total elemental and 30% chaos resistance, 32% chaos and 32% cold damage",
-      "ask": 24,
+      "ask": 13,
       "unit": "divine",
-      "at": "2026-12-30T15:24:00-08:00",
+      "at": "2026-12-30T17:50:00-08:00",
       "market": "Similar rings ask 18 to 30 divine",
       "state": "listed"
     },
     {
       "item": "Rage Spiral",
       "what": "Amethyst Ring, 124% total elemental and 31% chaos resistance",
-      "ask": 9,
+      "ask": 7,
       "unit": "divine",
-      "at": "2026-12-30T15:24:00-08:00",
+      "at": "2026-12-30T17:50:00-08:00",
       "market": "Similar rings ask 9 to 13 divine",
       "state": "listed"
     },
@@ -162,9 +189,9 @@
     {
       "item": "Soul Turn",
       "what": "Pearl Ring, 106 life, 18% all resistances, 41% cold, 28% chaos",
-      "ask": 12,
+      "ask": 9,
       "unit": "divine",
-      "at": "2026-12-30T07:44:00-08:00",
+      "at": "2026-12-30T17:50:00-08:00",
       "market": "The two closest ask 14 and 40 divine",
       "state": "listed"
     },
@@ -477,6 +504,10 @@
     }
   ],
   "log": [
+    {
+      "at": "2026-12-30T18:27:00-08:00",
+      "text": "Five more sold for 19 divines, 10 chaos and 22 exalted. The best was Horror Nail, a ring made this evening for about 5 divines and sold for 14 within half an hour. Made two more rings, now listed at 8 and 5, and lowered 23 older rings to match the market."
+    },
     {
       "at": "2026-12-30T16:02:00-08:00",
       "text": "Four more sold for 10 divines and 34 exalted: two rings at 7 and 3 divines, and two tablets. Both of this morning's rings are now sold, for 15 divines against a cost of about 2.4."

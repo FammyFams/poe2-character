@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T16:02:00-08:00",
+ "updated": "2026-12-30T18:27:00-08:00",
  "perDivine": {
   "divine": 1,
   "chaos": 15.4,
@@ -725,6 +725,51 @@
    "total": 12,
    "unit": "exalted",
    "note": "From the stash. None of the six rolled well enough to sell"
+  },
+  {
+   "date": "2026-12-30",
+   "session": "Evening",
+   "item": "Spirit Grip (ring)",
+   "qty": 1,
+   "total": 1,
+   "unit": "divine",
+   "note": "Alloy craft for resistances"
+  },
+  {
+   "date": "2026-12-30",
+   "session": "Evening",
+   "item": "Dread Eye (ring)",
+   "qty": 1,
+   "total": 2,
+   "unit": "divine",
+   "note": "Alloy craft for resistances"
+  },
+  {
+   "date": "2026-12-30",
+   "session": "Evening",
+   "item": "Horror Nail (ring)",
+   "qty": 1,
+   "total": 5,
+   "unit": "divine",
+   "note": "Alloy craft for resistances"
+  },
+  {
+   "date": "2026-12-30",
+   "session": "Evening",
+   "item": "Sanctified Staff, blue, +5 cold and 82% spell crit",
+   "qty": 1,
+   "total": 2,
+   "unit": "divine",
+   "note": "Base for a crit staff. Not crafted yet"
+  },
+  {
+   "date": "2026-12-30",
+   "session": "Evening",
+   "item": "Sovereign Alloy",
+   "qty": 3,
+   "total": 8,
+   "unit": "chaos",
+   "note": "One for each ring made this evening"
   }
  ],
  "sales": [
@@ -1573,6 +1618,51 @@
    "total": 19,
    "unit": "exalted",
    "note": ""
+  },
+  {
+   "date": "2026-12-30",
+   "session": "Evening",
+   "item": "Phoenix Hold (ring)",
+   "qty": 1,
+   "total": 8,
+   "unit": "chaos",
+   "note": ""
+  },
+  {
+   "date": "2026-12-30",
+   "session": "Evening",
+   "item": "Beast Road (boots)",
+   "qty": 1,
+   "total": 2,
+   "unit": "chaos",
+   "note": ""
+  },
+  {
+   "date": "2026-12-30",
+   "session": "Evening",
+   "item": "Breeding Overseer Tablet of Hoards",
+   "qty": 1,
+   "total": 22,
+   "unit": "exalted",
+   "note": ""
+  },
+  {
+   "date": "2026-12-30",
+   "session": "Evening",
+   "item": "Woe Grasp (ring)",
+   "qty": 1,
+   "total": 5,
+   "unit": "divine",
+   "note": ""
+  },
+  {
+   "date": "2026-12-30",
+   "session": "Evening",
+   "item": "Horror Nail (ring)",
+   "qty": 1,
+   "total": 14,
+   "unit": "divine",
+   "note": ""
   }
  ],
  "unsold": [
@@ -1599,149 +1689,156 @@
   },
   {
    "item": "Mind Grip (ring)",
-   "ask": 7,
+   "ask": 5,
    "unit": "divine",
    "cost": 4.4156,
    "status": "Listed"
   },
   {
    "item": "Foe Spiral (ring)",
-   "ask": 5,
+   "ask": 2,
    "unit": "divine",
    "cost": 2.4156,
    "status": "Listed. The craft removed its life line"
   },
   {
    "item": "Soul Turn (ring)",
-   "ask": 12,
+   "ask": 9,
    "unit": "divine",
    "cost": 3.18,
    "status": "Listed. Alloy craft"
   },
   {
    "item": "Plague Knot (ring)",
-   "ask": 8,
+   "ask": 1,
    "unit": "divine",
    "cost": 1.18,
    "status": "Listed. Alloy craft"
   },
   {
    "item": "Cataclysm Nail (ring)",
-   "ask": 6,
-   "unit": "divine",
+   "ask": 12,
+   "unit": "chaos",
    "cost": 1.18,
    "status": "Listed. Alloy craft"
   },
   {
    "item": "Doom Whorl (ring)",
-   "ask": 5,
+   "ask": 3,
    "unit": "divine",
    "cost": 2.18,
    "status": "Listed. Alloy craft"
   },
   {
    "item": "Morbid Whorl (ring)",
-   "ask": 5,
+   "ask": 1,
    "unit": "divine",
    "cost": 3.18,
    "status": "Listed. Alloy craft"
   },
   {
    "item": "Gale Coil (ring)",
-   "ask": 4,
-   "unit": "divine",
+   "ask": 12,
+   "unit": "chaos",
    "cost": 2.18,
    "status": "Listed. Alloy craft"
   },
   {
    "item": "Vortex Eye (ring)",
-   "ask": 6,
-   "unit": "divine",
-   "cost": 1.02,
-   "status": "Listed. Mana craft"
-  },
-  {
-   "item": "Woe Grasp (ring)",
-   "ask": 5,
+   "ask": 4,
    "unit": "divine",
    "cost": 1.02,
    "status": "Listed. Mana craft"
   },
   {
    "item": "Demon Band (ring)",
-   "ask": 4,
+   "ask": 3,
    "unit": "divine",
    "cost": 0.34,
    "status": "Listed. Mana craft"
   },
   {
    "item": "Rift Eye (ring)",
-   "ask": 4,
+   "ask": 3,
    "unit": "divine",
    "cost": 0.41,
    "status": "Listed. Mana craft"
   },
   {
    "item": "Miracle Turn (ring)",
-   "ask": 4,
+   "ask": 3,
    "unit": "divine",
    "cost": 1.02,
    "status": "Listed. Mana craft"
   },
   {
    "item": "Maelström Twirl (ring)",
-   "ask": 25,
+   "ask": 19,
    "unit": "divine",
    "cost": 1.21,
    "status": "Listed. Alloy craft"
   },
   {
    "item": "Doom Twirl (ring)",
-   "ask": 16,
+   "ask": 13,
    "unit": "divine",
    "cost": 2.21,
    "status": "Listed. Alloy craft"
   },
   {
    "item": "Viper Whorl (ring)",
-   "ask": 9,
+   "ask": 8,
    "unit": "divine",
    "cost": 2.21,
    "status": "Listed. Alloy craft"
   },
   {
    "item": "Foe Whorl (ring)",
-   "ask": 10,
+   "ask": 9,
    "unit": "divine",
    "cost": 2.21,
    "status": "Listed. Alloy craft"
   },
   {
    "item": "Brimstone Eye (ring)",
-   "ask": 7,
+   "ask": 5,
    "unit": "divine",
    "cost": 2.21,
    "status": "Listed. Alloy craft"
   },
   {
    "item": "Viper Band (ring)",
-   "ask": 16,
+   "ask": 10,
    "unit": "divine",
    "cost": 1.21,
    "status": "Listed. Alloy craft"
   },
   {
    "item": "Onslaught Coil (ring)",
-   "ask": 24,
+   "ask": 13,
    "unit": "divine",
    "cost": 3.21,
    "status": "Listed. Alloy craft"
   },
   {
    "item": "Rage Spiral (ring)",
-   "ask": 9,
+   "ask": 7,
    "unit": "divine",
    "cost": 3.21,
+   "status": "Listed. Alloy craft"
+  },
+  {
+   "item": "Spirit Grip (ring)",
+   "ask": 8,
+   "unit": "divine",
+   "cost": 1.17,
+   "status": "Listed. Alloy craft"
+  },
+  {
+   "item": "Dread Eye (ring)",
+   "ask": 5,
+   "unit": "divine",
+   "cost": 2.17,
    "status": "Listed. Alloy craft"
   }
  ]
