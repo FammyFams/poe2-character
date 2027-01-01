@@ -1,18 +1,18 @@
 {
   "name": "sorcsrocsroc",
-  "level": 91,
+  "level": 92,
   "ascendancy": "Stormweaver",
   "act": "Endgame / Canal Hideout",
-  "captured": "2026-12-31 18:11",
+  "captured": "2027-01-01 07:33",
   "portrait": "stormweaver/portrait.png",
   "build": "Ice Nova",
   "stats": {
-    "Life": "1,224",
-    "Energy shield": "4,670",
-    "Mana": "820",
+    "Life": "1,236",
+    "Energy shield": "4,866",
+    "Mana": "879",
     "Strength": 26,
     "Dexterity": 22,
-    "Intelligence": 173,
+    "Intelligence": 202,
     "Armour": "6%",
     "Evasion": "3%",
     "Block": "0%",
@@ -42,17 +42,17 @@
   ],
   "res_cap": 75,
   "resistance_note": "The Mageblood raises the lightning cap to 82%. Before the caps, fire is 75%, cold is 84% and lightning is 164%. Chaos is 19 points below its cap.",
-  "deaths": "22 on December 29, 8 on December 30 and 9 on December 31 by 6:11 PM Pacific.",
-  "capacity": "Str 3/5 · Dex 3/4 · Int 21/34",
-  "changes_since": "90 (December 31, 12:43 AM scan)",
+  "deaths": "22 on December 29, 8 on December 30, 12 on December 31 and 4 on January 1 by 7:33 AM Pacific.",
+  "capacity": "Str 5/5 · Dex 4/4 · Int 27/40",
+  "changes_since": "91 (December 31, 6:11 PM scan)",
   "changes": [
-    "Level 90 to 91, with the Ingenuity passive (+25 Intelligence).",
-    "The Ice Nova gem is now level 21. With bonuses the skill went from level 32 to 34, from 38,868 to 47,817 DPS, and a cold-infused hit from 74,475 to 96,618.",
-    "Mageblood replaced Headhunter. Item rarity went from 151% to 216% and maximum lightning resistance from 75% to 82%.",
-    "Jiquani's Thesis replaced the cast speed rune in the gloves. Energy shield starts recharging after 2,000 mana is spent.",
-    "Atmospheric Mana was added to Mana Remnants, and Convalescence was switched off to free its Spirit.",
-    "Life went from 1,296 to 1,224 and energy shield from 4,704 to 4,670.",
-    "Mana costs on this page now include support gems. The earlier pages showed the cost before supports."
+    "Level 91 to 92, with one more energy shield passive (15% increased maximum energy shield).",
+    "The Behemoth Branch staff replaced Kraken Bane. It has 97% more spell damage and 59% of damage as extra cold damage.",
+    "Ice Nova went from 47,817 to 68,591 DPS, and a cold-infused hit from 96,618 to 137,859.",
+    "Frost Bomb went from 14,908 to 21,191 damage and has a fifth support, Potent Exposure. Frost Wall went from 14,679 to 22,258.",
+    "Frostflame now has four supports, Sigil of Power three, and Mana Remnants a fourth: Remnant Potency.",
+    "Unleash and 57% critical damage are gone. Both came from Kraken Bane. Consecrate comes with the new staff.",
+    "Life went from 1,224 to 1,236, energy shield from 4,670 to 4,866, mana from 820 to 879 and Intelligence from 173 to 202."
   ],
   "sheet": [
     {
@@ -60,15 +60,15 @@
       "rows": [
         [
           "Life",
-          "1,224"
+          "1,236"
         ],
         [
           "Energy shield",
-          "4,670"
+          "4,866"
         ],
         [
           "Shield recharge",
-          "759 per second"
+          "791 per second"
         ],
         [
           "Recharge delay",
@@ -85,11 +85,11 @@
       "rows": [
         [
           "Mana",
-          "820"
+          "879"
         ],
         [
           "Regeneration",
-          "74.8 per second"
+          "80.2 per second"
         ],
         [
           "Recovery from flasks",
@@ -114,7 +114,7 @@
         ],
         [
           "Ailment threshold",
-          "612"
+          "618"
         ],
         [
           "Charm charges gained",
@@ -150,7 +150,7 @@
       "level": 34,
       "weapon_set": "I",
       "supports": "5/5",
-      "metric": "47,817 DPS",
+      "metric": "68,591 DPS",
       "key": "LMB"
     },
     {
@@ -158,15 +158,15 @@
       "level": 29,
       "weapon_set": "I",
       "supports": "4/4",
-      "metric": "14,679 damage",
+      "metric": "22,258 damage",
       "key": "Q"
     },
     {
       "skill": "Frost Bomb",
       "level": 29,
       "weapon_set": "I",
-      "supports": "4/4",
-      "metric": "14,908 damage",
+      "supports": "5/5",
+      "metric": "21,191 damage",
       "key": "E"
     },
     {
@@ -181,7 +181,7 @@
       "skill": "Sigil of Power",
       "level": 22,
       "weapon_set": "II",
-      "supports": "0/4",
+      "supports": "3/4",
       "metric": null,
       "key": "T"
     },
@@ -213,13 +213,13 @@
       "skill": "Mana Remnants",
       "level": 19,
       "weapon_set": "I",
-      "supports": "3/4",
+      "supports": "4/4",
       "metric": null,
       "key": null
     },
     {
-      "skill": "Unleash",
-      "level": 23,
+      "skill": "Consecrate",
+      "level": 11,
       "weapon_set": "I",
       "supports": "0/4",
       "metric": null,
@@ -227,9 +227,9 @@
     },
     {
       "skill": "Frostflame",
-      "level": 28,
+      "level": 29,
       "weapon_set": "I",
-      "supports": "0/4",
+      "supports": "4/4",
       "metric": null,
       "key": null
     }
@@ -242,19 +242,19 @@
       "rows": [
         [
           "DPS",
-          "47,817"
+          "68,591"
         ],
         [
           "Average hit",
-          "25,571"
+          "36,485"
         ],
         [
           "Cold-infused hit",
-          "96,618"
+          "137,859"
         ],
         [
           "Hit range",
-          "17,209–25,825, all cold"
+          "26,053–39,098, mostly cold"
         ],
         [
           "Cold penetration",
@@ -270,7 +270,7 @@
         ],
         [
           "Cast time",
-          "0.54 s, 1.87 per second"
+          "0.53 s, 1.88 per second"
         ],
         [
           "Radius",
@@ -278,15 +278,15 @@
         ],
         [
           "Critical hits",
-          "12% chance, +157% damage"
+          "12% chance, +100% damage"
         ],
         [
           "Ignite",
-          "3,442–5,165 per second for 5 s"
+          "5,078–7,621 per second for 5 s"
         ],
         [
           "Shock",
-          "14–20% chance, 15% magnitude, 8 s"
+          "20–30% chance, 15% magnitude, 8 s"
         ],
         [
           "Chill",
@@ -332,11 +332,11 @@
       "rows": [
         [
           "Average hit",
-          "14,908"
+          "21,191"
         ],
         [
           "Hit range",
-          "9,905–14,858, all cold"
+          "15,002–22,505, mostly cold"
         ],
         [
           "Cold penetration",
@@ -391,6 +391,11 @@
           "name": "Short Fuse II",
           "image": "stormweaver/gem-short-fuse-ii.png",
           "text": "80% less time before detonation, 30% less damage"
+        },
+        {
+          "name": "Potent Exposure",
+          "image": "stormweaver/gem-potent-exposure.png",
+          "text": "30% increased exposure effect"
         }
       ]
     },
@@ -401,11 +406,11 @@
       "rows": [
         [
           "Average hit",
-          "14,679"
+          "22,258"
         ],
         [
           "Hit range",
-          "11,739–17,619, all cold"
+          "17,801–26,716, mostly cold"
         ],
         [
           "Cold penetration",
@@ -433,15 +438,15 @@
         ],
         [
           "Ignite",
-          "2,348–3,524 per second for 5 s"
+          "3,470–5,207 per second for 5 s"
         ],
         [
           "Shock",
-          "9–14% chance"
+          "14–20% chance"
         ],
         [
           "Chill",
-          "35–50%"
+          "50%"
         ],
         [
           "Freeze buildup",
@@ -570,10 +575,26 @@
         ],
         [
           "Supports",
-          "0 of 4"
+          "3 of 4"
         ]
       ],
-      "supports": []
+      "supports": [
+        {
+          "name": "Prolonged Duration II",
+          "image": "stormweaver/gem-prolonged-duration-ii.png",
+          "text": "35% more skill effect duration"
+        },
+        {
+          "name": "Magnified Area II",
+          "image": "stormweaver/gem-magnified-area-ii.png",
+          "text": "45% increased area of effect"
+        },
+        {
+          "name": "Cooldown Recovery II",
+          "image": "stormweaver/gem-cooldown-recovery-ii.png",
+          "text": "40% increased cooldown recovery rate"
+        }
+      ]
     },
     {
       "name": "Cast on Elemental Ailment",
@@ -683,7 +704,7 @@
         ],
         [
           "Supports",
-          "3 of 4"
+          "4 of 4"
         ]
       ],
       "supports": [
@@ -701,13 +722,18 @@
           "name": "Atmospheric Mana",
           "image": "stormweaver/gem-atmospheric-mana.png",
           "text": "After reaching low mana, spells can be cast and triggered without enough mana for a short time. Reserves 30 Spirit"
+        },
+        {
+          "name": "Remnant Potency",
+          "image": "stormweaver/gem-remnant-potency.png",
+          "text": "25% increased remnant effect"
         }
       ]
     },
     {
-      "name": "Unleash",
-      "image": "stormweaver/skill-unleash.png",
-      "info": "Level 23 · from the staff",
+      "name": "Consecrate",
+      "image": "stormweaver/skill-consecrate.png",
+      "info": "Level 11 · from the staff",
       "rows": [
         [
           "Supports",
@@ -719,21 +745,42 @@
     {
       "name": "Frostflame",
       "image": "stormweaver/skill-frostflame.png",
-      "info": "Level 28 · from the gloves",
+      "info": "Level 29 · from the gloves",
       "rows": [
         [
           "Supports",
-          "0 of 4"
+          "4 of 4"
         ]
       ],
-      "supports": []
+      "supports": [
+        {
+          "name": "Cold Attunement",
+          "image": "stormweaver/gem-cold-attunement.png",
+          "text": "Gains 25% of damage as extra cold damage. 50% less fire and lightning damage"
+        },
+        {
+          "name": "Cold Mastery",
+          "image": "stormweaver/gem-cold-mastery.png",
+          "text": "+1 to level of cold skills"
+        },
+        {
+          "name": "Controlled Destruction",
+          "image": "stormweaver/gem-controlled-destruction.png",
+          "text": "30% more hit damage, cannot critically hit"
+        },
+        {
+          "name": "Freeze",
+          "image": "stormweaver/gem-freeze.png",
+          "text": "50% more freeze buildup"
+        }
+      ]
     }
   ],
   "skills_note": "Filled sockets count support gems, except on Cast on Elemental Ailment. It holds two skills and three supports. Damage was read in the hideout with no enemy.",
   "panels": [
     {
       "image": "stormweaver/gems-1.jpg",
-      "label": "Unleash, Sigil of Power, Frostflame and Ice Nova"
+      "label": "Consecrate, Sigil of Power, Frostflame and Ice Nova"
     },
     {
       "image": "stormweaver/gems-2.jpg",
@@ -744,55 +791,71 @@
       "label": "Cast on Elemental Ailment, Convalescence and Elemental Weakness"
     }
   ],
-  "gear_note": "Weapon set I is the Kraken Bane staff. Weapon set II is Vengeance Mast, a cheap Chiming Staff worn for Sigil of Power. Item rolls include socketed runes. Ring rolls are shown before their catalyst quality. Gear rolls give 151% item rarity and the Mageblood the other 65%.",
+  "gear_note": "Weapon set I is the Behemoth Branch staff. Weapon set II is Vengeance Mast, a cheap Chiming Staff worn for Sigil of Power. Item rolls include socketed runes. Ring rolls are shown before their catalyst quality. Gear rolls give 151% item rarity and the Mageblood the other 65%.",
   "gear": [
     {
       "slot": "Weapon",
-      "name": "Kraken Bane",
+      "name": "Behemoth Branch",
       "rarity": "rare",
-      "base": "Roaring Staff",
-      "wiki": "Roaring Staff",
+      "base": "Sanctified Staff",
+      "wiki": "Sanctified Staff",
       "image": "stormweaver/gear-weapon.png",
       "rolls": [
         [
-          "Forged by the Breath of Aldur (rune)",
+          "Quality: +20%",
           ""
+        ],
+        [
+          "Gain 7% of Damage as Extra Damage of all Elements (rune)",
+          ""
+        ],
+        [
+          "60% increased Spell Damage (rune)",
+          "key"
         ],
         [
           "+1 to Level of all Spell Skills (rune)",
           "key"
         ],
         [
-          "Grants Skill: Level 19 Unleash",
+          "Grants Skill: Level 7 Consecrate (Max Level 18)",
           ""
-        ],
-        [
-          "71% more Spell Damage",
-          "key"
         ],
         [
           "+5 to Level of all Cold Spell Skills",
           "key"
         ],
         [
-          "Gain 44% of Damage as Extra Cold Damage",
+          "97% more Spell Damage",
           "key"
         ],
         [
-          "Gain 30 Mana per enemy killed",
+          "Gain 59% of Damage as Extra Cold Damage",
+          "key"
+        ],
+        [
+          "+28 to Intelligence",
           ""
         ],
         [
-          "57% increased Critical Spell Damage Bonus",
+          "20% chance for Spell Skills to fire 2 additional Projectiles",
+          ""
+        ],
+        [
+          "Gain 14% of Elemental Damage as Extra Cold Damage",
           "key"
         ],
         [
-          "Gain 13% of Elemental Damage as Extra Cold Damage",
+          "47% increased Cast Speed",
           "key"
         ],
         [
-          "46% increased Cast Speed",
-          "key"
+          "Corrupted",
+          ""
+        ],
+        [
+          "Fractured Item",
+          ""
         ]
       ]
     },
@@ -1298,7 +1361,7 @@
     }
   ],
   "passives": {
-    "image": "stormweaver/passives-91.jpg",
+    "image": "stormweaver/passives-92.jpg",
     "narrow": true,
     "note": "No unspent passive or ascendancy points. Each weapon set uses 22 of 22 points. Joined from three screenshots. All Natural comes from the amulet and sits outside the picture. All four jewel sockets are filled.",
     "groups": [
