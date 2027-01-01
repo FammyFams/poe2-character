@@ -1,22 +1,22 @@
 {
   "name": "sorcsrocsroc",
-  "level": 90,
+  "level": 91,
   "ascendancy": "Stormweaver",
   "act": "Endgame / Canal Hideout",
-  "captured": "2026-12-31 00:43",
+  "captured": "2026-12-31 18:11",
   "portrait": "stormweaver/portrait.png",
   "build": "Ice Nova",
   "stats": {
-    "Life": "1,296",
-    "Energy shield": "4,704",
-    "Mana": "786",
-    "Strength": 42,
-    "Dexterity": 20,
-    "Intelligence": 157,
+    "Life": "1,224",
+    "Energy shield": "4,670",
+    "Mana": "820",
+    "Strength": 26,
+    "Dexterity": 22,
+    "Intelligence": 173,
     "Armour": "6%",
     "Evasion": "3%",
     "Block": "0%",
-    "Item rarity": "151%"
+    "Item rarity": "216%"
   },
   "spirit": {
     "used": 190,
@@ -33,7 +33,7 @@
     ],
     [
       "Lightning",
-      75
+      82
     ],
     [
       "Chaos",
@@ -41,17 +41,18 @@
     ]
   ],
   "res_cap": 75,
-  "resistance_note": "Before the cap, fire is 75%, cold is 84% and lightning is 77%. Chaos is 19 points below the cap.",
-  "deaths": "22 on December 29, 8 on December 30 and 4 on December 31 by 12:43 AM Pacific.",
-  "capacity": "Str 3/8 · Dex 3/4 · Int 20/31",
-  "changes_since": "90 (December 30 scan)",
+  "resistance_note": "The Mageblood raises the lightning cap to 82%. Before the caps, fire is 75%, cold is 84% and lightning is 164%. Chaos is 19 points below its cap.",
+  "deaths": "22 on December 29, 8 on December 30 and 9 on December 31 by 6:11 PM Pacific.",
+  "capacity": "Str 3/5 · Dex 3/4 · Int 21/34",
+  "changes_since": "90 (December 31, 12:43 AM scan)",
   "changes": [
-    "The Prism of Belief jewel (+2 to level of all Ice Nova skills) replaced Entropy Essence.",
-    "Ice Nova went from level 30 to 32 and from 31,384 to 38,868 DPS. A cold-infused hit went from 58,614 to 74,475.",
-    "Losing Entropy Essence lowered cold penetration from 53% to 45%. Frost Wall and Frost Bomb do about 2% less damage.",
-    "Ice Nova costs 226 mana, up from 189.",
-    "Spark was taken out. Its skill slot is empty.",
-    "Gear, passives, life and energy shield are the same."
+    "Level 90 to 91, with the Ingenuity passive (+25 Intelligence).",
+    "The Ice Nova gem is now level 21. With bonuses the skill went from level 32 to 34, from 38,868 to 47,817 DPS, and a cold-infused hit from 74,475 to 96,618.",
+    "Mageblood replaced Headhunter. Item rarity went from 151% to 216% and maximum lightning resistance from 75% to 82%.",
+    "Jiquani's Thesis replaced the cast speed rune in the gloves. Energy shield starts recharging after 2,000 mana is spent.",
+    "Atmospheric Mana was added to Mana Remnants, and Convalescence was switched off to free its Spirit.",
+    "Life went from 1,296 to 1,224 and energy shield from 4,704 to 4,670.",
+    "Mana costs on this page now include support gems. The earlier pages showed the cost before supports."
   ],
   "sheet": [
     {
@@ -59,15 +60,15 @@
       "rows": [
         [
           "Life",
-          "1,296"
+          "1,224"
         ],
         [
           "Energy shield",
-          "4,704"
+          "4,670"
         ],
         [
           "Shield recharge",
-          "764 per second"
+          "759 per second"
         ],
         [
           "Recharge delay",
@@ -84,11 +85,11 @@
       "rows": [
         [
           "Mana",
-          "786"
+          "820"
         ],
         [
           "Regeneration",
-          "71.7 per second"
+          "74.8 per second"
         ],
         [
           "Recovery from flasks",
@@ -113,15 +114,11 @@
         ],
         [
           "Ailment threshold",
-          "648"
+          "612"
         ],
         [
           "Charm charges gained",
           "+30%"
-        ],
-        [
-          "Movement speed",
-          "+26%"
         ]
       ]
     },
@@ -150,10 +147,10 @@
   "skills": [
     {
       "skill": "Ice Nova",
-      "level": 32,
+      "level": 34,
       "weapon_set": "I",
       "supports": "5/5",
-      "metric": "38,868 DPS",
+      "metric": "47,817 DPS",
       "key": "LMB"
     },
     {
@@ -216,7 +213,7 @@
       "skill": "Mana Remnants",
       "level": 19,
       "weapon_set": "I",
-      "supports": "2/4",
+      "supports": "3/4",
       "metric": null,
       "key": null
     },
@@ -241,23 +238,23 @@
     {
       "name": "Ice Nova",
       "image": "stormweaver/skill-ice-nova.png",
-      "info": "Level 32 · 20% quality · left mouse",
+      "info": "Level 34 · 20% quality · left mouse",
       "rows": [
         [
           "DPS",
-          "38,868"
+          "47,817"
         ],
         [
           "Average hit",
-          "20,035"
+          "25,571"
         ],
         [
           "Cold-infused hit",
-          "74,475"
+          "96,618"
         ],
         [
           "Hit range",
-          "13,492–20,226, all cold"
+          "17,209–25,825, all cold"
         ],
         [
           "Cold penetration",
@@ -269,11 +266,11 @@
         ],
         [
           "Mana cost",
-          "226"
+          "372"
         ],
         [
           "Cast time",
-          "0.51 s, 1.94 per second"
+          "0.54 s, 1.87 per second"
         ],
         [
           "Radius",
@@ -285,11 +282,11 @@
         ],
         [
           "Ignite",
-          "2,698–4,045 per second for 5 s"
+          "3,442–5,165 per second for 5 s"
         ],
         [
           "Shock",
-          "11–15% chance, 15% magnitude, 8 s"
+          "14–20% chance, 15% magnitude, 8 s"
         ],
         [
           "Chill",
@@ -297,7 +294,7 @@
         ],
         [
           "Freeze buildup",
-          "529%"
+          "536%"
         ]
       ],
       "supports": [
@@ -351,11 +348,11 @@
         ],
         [
           "Mana cost",
-          "231"
+          "480"
         ],
         [
           "Cast time",
-          "0.55 s"
+          "0.57 s"
         ],
         [
           "Cooldown",
@@ -416,11 +413,11 @@
         ],
         [
           "Mana cost",
-          "185"
+          "256"
         ],
         [
           "Cast time",
-          "0.45 s"
+          "0.47 s"
         ],
         [
           "Cooldown",
@@ -485,11 +482,11 @@
         ],
         [
           "Mana cost",
-          "289"
+          "449"
         ],
         [
           "Cast time",
-          "0.34 s"
+          "0.35 s"
         ],
         [
           "Radius",
@@ -530,7 +527,7 @@
     {
       "name": "Convalescence",
       "image": "stormweaver/skill-convalescence.png",
-      "info": "Level 22 · F",
+      "info": "Level 22 · F · switched off",
       "rows": [
         [
           "Spirit",
@@ -686,7 +683,7 @@
         ],
         [
           "Supports",
-          "2 of 4"
+          "3 of 4"
         ]
       ],
       "supports": [
@@ -699,6 +696,11 @@
           "name": "Harmonic Remnants II",
           "image": "stormweaver/gem-harmonic-remnants-ii.png",
           "text": "Remnants can be collected from 60% further away"
+        },
+        {
+          "name": "Atmospheric Mana",
+          "image": "stormweaver/gem-atmospheric-mana.png",
+          "text": "After reaching low mana, spells can be cast and triggered without enough mana for a short time. Reserves 30 Spirit"
         }
       ]
     },
@@ -742,7 +744,7 @@
       "label": "Cast on Elemental Ailment, Convalescence and Elemental Weakness"
     }
   ],
-  "gear_note": "Weapon set I is the Kraken Bane staff. Weapon set II is Vengeance Mast, a cheap Chiming Staff worn for Sigil of Power. Item rolls include socketed runes. Ring rolls are shown before their catalyst quality.",
+  "gear_note": "Weapon set I is the Kraken Bane staff. Weapon set II is Vengeance Mast, a cheap Chiming Staff worn for Sigil of Power. Item rolls include socketed runes. Ring rolls are shown before their catalyst quality. Gear rolls give 151% item rarity and the Mageblood the other 65%.",
   "gear": [
     {
       "slot": "Weapon",
@@ -1049,11 +1051,11 @@
           ""
         ],
         [
-          "8% increased Cast Speed (rune)",
+          "+13% to Chaos Resistance (rune)",
           "key"
         ],
         [
-          "+13% to Chaos Resistance (rune)",
+          "Energy Shield Recharge starts after spending a total of 2000 Mana, no more than once every 2 seconds (rune)",
           "key"
         ],
         [
@@ -1134,14 +1136,14 @@
     },
     {
       "slot": "Belt",
-      "name": "Headhunter",
+      "name": "Mageblood",
       "rarity": "unique",
-      "base": "Heavy Belt",
-      "wiki": "Headhunter",
+      "base": "Utility Belt",
+      "wiki": "Mageblood",
       "image": "stormweaver/gear-belt.png",
       "rolls": [
         [
-          "22% increased Stun Threshold",
+          "20% of Flask Recovery applied Instantly",
           ""
         ],
         [
@@ -1149,20 +1151,24 @@
           ""
         ],
         [
-          "+52 to maximum Life",
+          "Legacy of Quicksilver",
           "key"
         ],
         [
-          "+11 to Strength",
-          ""
-        ],
-        [
-          "+13 to Dexterity",
-          ""
-        ],
-        [
-          "When you kill a Rare monster, you gain its Modifiers for 60 seconds",
+          "Legacy of Gold",
           "key"
+        ],
+        [
+          "Legacy of Quicksilver",
+          "key"
+        ],
+        [
+          "Legacy of Topaz",
+          "key"
+        ],
+        [
+          "All Mage's Legacies have 45% increased effect per duplicate Mage's Legacy you have",
+          ""
         ]
       ]
     },
@@ -1292,7 +1298,7 @@
     }
   ],
   "passives": {
-    "image": "stormweaver/passives-90.jpg",
+    "image": "stormweaver/passives-91.jpg",
     "narrow": true,
     "note": "No unspent passive or ascendancy points. Each weapon set uses 22 of 22 points. Joined from three screenshots. All Natural comes from the amulet and sits outside the picture. All four jewel sockets are filled.",
     "groups": [
@@ -1406,6 +1412,10 @@
       {
         "title": "Energy shield and mana",
         "nodes": [
+          [
+            "Ingenuity",
+            "+25 Intelligence"
+          ],
           [
             "Patient Barrier",
             "50% increased maximum energy shield, 20% slower start of recharge"
