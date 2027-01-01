@@ -1,19 +1,19 @@
 {
-  "updated": "2026-12-31T12:59:00-08:00",
+  "updated": "2027-01-01T00:42:00-08:00",
   "goal": "Turn a full stash into divines.",
   "rates": {
-    "divine": 318,
-    "chaos": 19.4,
-    "at": "2026-12-31T01:43:00-08:00"
+    "divine": 331,
+    "chaos": 18.4,
+    "at": "2027-01-01T00:42:00-08:00"
   },
   "plan": [
     {
       "state": "done",
-      "text": "Clear the full stash again: big items listed, 108 leftovers sold for gold."
+      "text": "Sort the stash and sell about 130 junk items for gold."
     },
     {
       "state": "done",
-      "text": "Craft 23 resistance rings and 5 staffs overnight."
+      "text": "Craft 31 resistance rings and one amulet in the evening."
     },
     {
       "state": "now",
@@ -21,10 +21,316 @@
     },
     {
       "state": "next",
-      "text": "Reveal the two parked staffs at the Well of Souls, then add Breath of Aldur."
+      "text": "Buy life ring bases again when the gold is back."
     }
   ],
   "listings": [
+    {
+      "item": "Hate Beam",
+      "what": "Staff, +5 cold spell levels, 73% and 32% more spell damage, 73% spell crit, 30% cast speed",
+      "ask": 30,
+      "unit": "divine",
+      "at": "2026-12-31T14:27:00-08:00",
+      "market": "Similar staffs ask 20 and 35 divine",
+      "state": "listed"
+    },
+    {
+      "item": "Armageddon Gnarl",
+      "what": "Staff, +5 cold spell levels, 74% more spell damage, 47% extra cold damage, 77% spell crit",
+      "ask": 10,
+      "unit": "divine",
+      "at": "2026-12-31T22:00:00-08:00",
+      "market": "Price checked against live listings",
+      "state": "listed"
+    },
+    {
+      "item": "Golem Locket",
+      "what": "Lapis Amulet, +4 to level of all spell skills, 32 Spirit",
+      "ask": 18,
+      "unit": "divine",
+      "at": "2026-12-31T22:13:00-08:00",
+      "market": "Price checked against live listings",
+      "state": "sold"
+    },
+    {
+      "item": "Rapture Loop",
+      "what": "Sapphire Ring, 123% total elemental and 28% chaos resistance, 122 mana, 37% chaos damage",
+      "ask": 7,
+      "unit": "divine",
+      "at": "2026-12-31T22:28:00-08:00",
+      "market": "Price checked against live listings",
+      "state": "listed"
+    },
+    {
+      "item": "Brimstone Coil",
+      "what": "Prismatic Ring, 113% total elemental and 28% chaos resistance",
+      "ask": 5,
+      "unit": "divine",
+      "at": "2026-12-31T22:10:00-08:00",
+      "market": "Price checked against live listings",
+      "state": "sold"
+    },
+    {
+      "item": "Tempest Twirl",
+      "what": "Ruby Ring, 123% total elemental and 34% chaos resistance, 86 life, 24% chaos damage",
+      "ask": 24,
+      "unit": "divine",
+      "at": "2026-12-31T22:10:00-08:00",
+      "market": "Price checked against live listings",
+      "state": "listed"
+    },
+    {
+      "item": "Dread Knuckle",
+      "what": "Ruby Ring, 130% total elemental and 34% chaos resistance, 68 life",
+      "ask": 20,
+      "unit": "divine",
+      "at": "2026-12-31T22:10:00-08:00",
+      "market": "Price checked against live listings",
+      "state": "sold"
+    },
+    {
+      "item": "Oblivion Eye",
+      "what": "Ruby Ring, 125% total elemental and 31% chaos resistance",
+      "ask": 10,
+      "unit": "divine",
+      "at": "2026-12-31T22:09:00-08:00",
+      "market": "Price checked against live listings",
+      "state": "listed"
+    },
+    {
+      "item": "Vengeance Finger",
+      "what": "Ruby Ring, 104% total elemental and 30% chaos resistance, 64 life",
+      "ask": 12,
+      "unit": "divine",
+      "at": "2026-12-31T22:09:00-08:00",
+      "market": "Price checked against live listings",
+      "state": "listed"
+    },
+    {
+      "item": "Blight Grip",
+      "what": "Prismatic Ring, 108% total elemental and 30% chaos resistance, 80 life",
+      "ask": 14,
+      "unit": "divine",
+      "at": "2026-12-31T22:00:00-08:00",
+      "market": "Price checked against live listings",
+      "state": "listed"
+    },
+    {
+      "item": "Victory Spiral",
+      "what": "Sapphire Ring, 124% total elemental and 33% chaos resistance, 100 mana",
+      "ask": 10,
+      "unit": "divine",
+      "at": "2026-12-31T21:59:00-08:00",
+      "market": "Price checked against live listings",
+      "state": "sold"
+    },
+    {
+      "item": "Plague Turn",
+      "what": "Ruby Ring, 114% total elemental and 32% chaos resistance",
+      "ask": 7,
+      "unit": "divine",
+      "at": "2026-12-31T21:59:00-08:00",
+      "market": "Price checked against live listings",
+      "state": "sold"
+    },
+    {
+      "item": "Damnation Spiral",
+      "what": "Prismatic Ring, 107% total elemental and 33% chaos resistance, 62 life",
+      "ask": 14,
+      "unit": "divine",
+      "at": "2026-12-31T21:59:00-08:00",
+      "market": "Price checked against live listings",
+      "state": "sold"
+    },
+    {
+      "item": "Gale Coil",
+      "what": "Sapphire Ring, 131% total elemental and 36% chaos resistance, 70 life",
+      "ask": 22,
+      "unit": "divine",
+      "at": "2026-12-31T21:59:00-08:00",
+      "market": "Price checked against live listings",
+      "state": "listed"
+    },
+    {
+      "item": "Damnation Loop",
+      "what": "Topaz Ring, 115% total elemental and 30% chaos resistance, 79 life, 30% chaos damage",
+      "ask": 16,
+      "unit": "divine",
+      "at": "2026-12-31T21:59:00-08:00",
+      "market": "Price checked against live listings",
+      "state": "listed"
+    },
+    {
+      "item": "Doom Grip",
+      "what": "Topaz Ring, 116% total elemental and 29% chaos resistance, 103 life, 34% chaos damage",
+      "ask": 19,
+      "unit": "divine",
+      "at": "2026-12-31T21:59:00-08:00",
+      "market": "Price checked against live listings",
+      "state": "listed"
+    },
+    {
+      "item": "Bramble Turn",
+      "what": "Sapphire Ring, 126% total elemental and 34% chaos resistance, 30% chaos damage",
+      "ask": 13,
+      "unit": "divine",
+      "at": "2026-12-31T21:58:00-08:00",
+      "market": "Price checked against live listings",
+      "state": "listed"
+    },
+    {
+      "item": "Pain Eye",
+      "what": "Ruby Ring, 118% total elemental and 33% chaos resistance, 90 life, 28% chaos damage",
+      "ask": 17,
+      "unit": "divine",
+      "at": "2026-12-31T21:58:00-08:00",
+      "market": "Price checked against live listings",
+      "state": "listed"
+    },
+    {
+      "item": "Chimeric Eye",
+      "what": "Sapphire Ring, 117% total elemental and 27% chaos resistance",
+      "ask": 4,
+      "unit": "divine",
+      "at": "2026-12-31T21:23:00-08:00",
+      "market": "Price checked against live listings",
+      "state": "listed"
+    },
+    {
+      "item": "Kraken Finger",
+      "what": "Ruby Ring, 115% total elemental and 32% chaos resistance, 31% chaos damage",
+      "ask": 8,
+      "unit": "divine",
+      "at": "2026-12-31T21:22:00-08:00",
+      "market": "Price checked against live listings",
+      "state": "listed"
+    },
+    {
+      "item": "Hate Coil",
+      "what": "Prismatic Ring, 126% total elemental and 30% chaos resistance",
+      "ask": 9,
+      "unit": "divine",
+      "at": "2026-12-31T21:22:00-08:00",
+      "market": "Price checked against live listings",
+      "state": "sold"
+    },
+    {
+      "item": "Glyph Twirl",
+      "what": "Ruby Ring, 110% total elemental and 30% chaos resistance, 71 life",
+      "ask": 12,
+      "unit": "divine",
+      "at": "2026-12-31T21:22:00-08:00",
+      "market": "Price checked against live listings",
+      "state": "listed"
+    },
+    {
+      "item": "Mind Turn",
+      "what": "Prismatic Ring, 118% total elemental and 32% chaos resistance, 74 life",
+      "ask": 14,
+      "unit": "divine",
+      "at": "2026-12-31T21:22:00-08:00",
+      "market": "Price checked against live listings",
+      "state": "listed"
+    },
+    {
+      "item": "Blight Hold",
+      "what": "Topaz Ring, 112% total elemental and 30% chaos resistance, 73 life",
+      "ask": 13,
+      "unit": "divine",
+      "at": "2026-12-31T21:22:00-08:00",
+      "market": "Price checked against live listings",
+      "state": "listed"
+    },
+    {
+      "item": "Skull Circle",
+      "what": "Prismatic Ring, 132% total elemental and 29% chaos resistance, 116 mana, 28% chaos damage",
+      "ask": 11,
+      "unit": "divine",
+      "at": "2026-12-31T21:22:00-08:00",
+      "market": "Price checked against live listings",
+      "state": "sold"
+    },
+    {
+      "item": "Gloom Eye",
+      "what": "Sapphire Ring, 106% total elemental and 29% chaos resistance, 95 mana",
+      "ask": 6,
+      "unit": "divine",
+      "at": "2026-12-31T21:10:00-08:00",
+      "market": "Price checked against live listings",
+      "state": "listed"
+    },
+    {
+      "item": "Demon Knot",
+      "what": "Amethyst Ring, 126% total elemental and 30% chaos resistance, 106 life",
+      "ask": 20,
+      "unit": "divine",
+      "at": "2026-12-31T21:10:00-08:00",
+      "market": "Price checked against live listings",
+      "state": "sold"
+    },
+    {
+      "item": "Dusk Loop",
+      "what": "Topaz Ring, 131% total elemental and 30% chaos resistance",
+      "ask": 11,
+      "unit": "divine",
+      "at": "2026-12-31T21:10:00-08:00",
+      "market": "Price checked against live listings",
+      "state": "listed"
+    },
+    {
+      "item": "Dread Eye",
+      "what": "Sapphire Ring, 109% total elemental and 31% chaos resistance, 80 life",
+      "ask": 13,
+      "unit": "divine",
+      "at": "2026-12-31T21:10:00-08:00",
+      "market": "Price checked against live listings",
+      "state": "sold"
+    },
+    {
+      "item": "Cataclysm Loop",
+      "what": "Prismatic Ring, 118% total elemental and 32% chaos resistance, 68 life",
+      "ask": 13,
+      "unit": "divine",
+      "at": "2026-12-31T20:46:00-08:00",
+      "market": "Price checked against live listings",
+      "state": "sold"
+    },
+    {
+      "item": "Dusk Coil",
+      "what": "Topaz Ring, 127% total elemental and 33% chaos resistance",
+      "ask": 10,
+      "unit": "divine",
+      "at": "2026-12-31T20:46:00-08:00",
+      "market": "Price checked against live listings",
+      "state": "listed"
+    },
+    {
+      "item": "Brood Finger",
+      "what": "Sapphire Ring, 120% total elemental and 29% chaos resistance, 148 mana",
+      "ask": 7,
+      "unit": "divine",
+      "at": "2026-12-31T20:46:00-08:00",
+      "market": "Price checked against live listings",
+      "state": "sold"
+    },
+    {
+      "item": "Dread Twirl",
+      "what": "Ruby Ring, 118% total elemental and 31% chaos resistance, 26% chaos damage",
+      "ask": 8,
+      "unit": "divine",
+      "at": "2026-12-31T20:46:00-08:00",
+      "market": "Price checked against live listings",
+      "state": "listed"
+    },
+    {
+      "item": "Rune Nail",
+      "what": "Sapphire Ring, 115% total elemental and 32% chaos resistance, 91 mana",
+      "ask": 8,
+      "unit": "divine",
+      "at": "2026-12-31T20:46:00-08:00",
+      "market": "Price checked against live listings",
+      "state": "sold"
+    },
     {
       "item": "Hypnotic Chant",
       "what": "Staff, +5 cold spell levels, 49% extra cold damage, 72% more spell damage, 92% spell crit, 40% cast speed",
@@ -32,7 +338,7 @@
       "unit": "divine",
       "at": "2026-12-31T02:15:00-08:00",
       "market": "Similar staffs ask 32, 40, 50 and up",
-      "state": "listed"
+      "state": "sold"
     },
     {
       "item": "Dragon Bane",
@@ -55,7 +361,7 @@
     {
       "item": "Winter's Sanctified Staff",
       "what": "Blue staff, +5 cold spell levels, 79% spell crit",
-      "ask": 8,
+      "ask": 5,
       "unit": "divine",
       "at": "2026-12-31T02:46:00-08:00",
       "market": "Blue cold staffs like it ask 12 to 25 divine",
@@ -73,11 +379,11 @@
     {
       "item": "Storm Eye",
       "what": "Sapphire Ring, 122% total elemental and 27% chaos resistance",
-      "ask": 7,
+      "ask": 5,
       "unit": "divine",
       "at": "2026-12-31T04:29:00-08:00",
       "market": "Similar rings ask 9 to 14 divine",
-      "state": "listed"
+      "state": "sold"
     },
     {
       "item": "Hate Coil",
@@ -91,11 +397,11 @@
     {
       "item": "Entropy Whorl",
       "what": "Topaz Ring, 124% total elemental and 28% chaos resistance",
-      "ask": 8,
+      "ask": 6,
       "unit": "divine",
       "at": "2026-12-31T03:38:00-08:00",
       "market": "Similar rings ask 9 to 14 divine",
-      "state": "listed"
+      "state": "sold"
     },
     {
       "item": "Soul Coil",
@@ -109,16 +415,16 @@
     {
       "item": "Brood Gyre",
       "what": "Ruby Ring, 119% total elemental and 28% chaos resistance",
-      "ask": 6,
+      "ask": 5,
       "unit": "divine",
       "at": "2026-12-31T03:28:00-08:00",
       "market": "Similar rings ask 9 to 14 divine",
-      "state": "listed"
+      "state": "sold"
     },
     {
       "item": "Chimeric Twirl",
       "what": "Sapphire Ring, 123% total elemental and 29% chaos resistance, 24% chaos damage",
-      "ask": 7,
+      "ask": 8,
       "unit": "divine",
       "at": "2026-12-31T03:28:00-08:00",
       "market": "Similar rings ask 9 to 14 divine",
@@ -127,11 +433,11 @@
     {
       "item": "Agony Knuckle",
       "what": "Sapphire Ring, 122% total elemental and 28% chaos resistance",
-      "ask": 7,
+      "ask": 5,
       "unit": "divine",
       "at": "2026-12-31T03:28:00-08:00",
       "market": "Similar rings ask 9 to 14 divine",
-      "state": "listed"
+      "state": "sold"
     },
     {
       "item": "Woe Eye",
@@ -163,7 +469,7 @@
     {
       "item": "Gale Band",
       "what": "Prismatic Ring, 112% total elemental and 29% chaos resistance",
-      "ask": 5,
+      "ask": 4,
       "unit": "divine",
       "at": "2026-12-31T03:16:00-08:00",
       "market": "Similar rings ask 9 to 14 divine",
@@ -203,7 +509,7 @@
       "unit": "divine",
       "at": "2026-12-31T02:57:00-08:00",
       "market": "Similar rings ask 9 to 14 divine",
-      "state": "listed"
+      "state": "sold"
     },
     {
       "item": "Agony Hold",
@@ -253,7 +559,7 @@
     {
       "item": "Victory Turn",
       "what": "Ruby Ring, 133% total elemental and 29% chaos resistance",
-      "ask": 8,
+      "ask": 10,
       "unit": "divine",
       "at": "2026-12-31T02:13:00-08:00",
       "market": "Similar rings ask 9 to 14 divine",
@@ -266,7 +572,7 @@
       "unit": "divine",
       "at": "2026-12-31T02:12:00-08:00",
       "market": "Similar rings ask 9 to 14 divine",
-      "state": "listed"
+      "state": "sold"
     },
     {
       "item": "Fate Knot",
@@ -289,11 +595,11 @@
     {
       "item": "Vortex Cry",
       "what": "Staff, +5 cold spell levels, 46% extra chaos damage, 71% more spell damage, 82% spell crit",
-      "ask": 9,
+      "ask": 4,
       "unit": "divine",
       "at": "2026-12-30T19:02:00-08:00",
       "market": "Similar staffs ask 10, 10, 11 and 15 divine",
-      "state": "listed"
+      "state": "sold"
     },
     {
       "item": "Spirit Grip",
@@ -451,11 +757,11 @@
     {
       "item": "Soul Turn",
       "what": "Pearl Ring, 106 life, 18% all resistances, 41% cold, 28% chaos",
-      "ask": 8,
+      "ask": 12,
       "unit": "divine",
       "at": "2026-12-30T17:50:00-08:00",
       "market": "The two closest ask 14 and 40 divine",
-      "state": "listed"
+      "state": "sold"
     },
     {
       "item": "Phoenix Finger",
@@ -721,6 +1027,14 @@
   ],
   "lessons": [
     {
+      "h": "Buy ring bases with life",
+      "p": "Rings that keep 60 or more life sell for 13 to 20 divine, often within two hours. The craft keeps the life line about two times in three."
+    },
+    {
+      "h": "Get chaos resistance to 30%",
+      "p": "A few chaos catalysts lift a ring from 28 or 29% to 30%, where more buyers search. Soul Turn sat at 8 divine for 20 hours, then sold for 12."
+    },
+    {
       "h": "Rings beat staffs",
       "p": "Rings made from 1 to 3 divine bases sell for 7 to 13, some within 15 minutes. Staffs take about twice the gold and wait longer, though two sold for 24 each this morning."
     },
@@ -782,6 +1096,10 @@
     }
   ],
   "log": [
+    {
+      "at": "2027-01-01T00:42:00-08:00",
+      "text": "Evening session: crafted 31 rings, one amulet and one staff for about 159 divine in materials. 16 items, old and new, sold for 211 divine by 00:40, led by Hypnotic Chant at 39."
+    },
     {
       "at": "2026-12-31T12:59:00-08:00",
       "text": "Night session: crafted 23 rings and 5 staffs, listed the big stash items, and sold 108 leftovers for about 230,000 gold. 43 items sold since the evening, led by Spirit Charm at 70 divine. In the morning, prices came down on the items that were above the market."
