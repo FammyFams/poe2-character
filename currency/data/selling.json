@@ -1,10 +1,10 @@
 {
-  "updated": "2027-01-01T00:42:00-08:00",
+  "updated": "2027-01-01T01:00:00-08:00",
   "goal": "Turn a full stash into divines.",
   "rates": {
     "divine": 331,
     "chaos": 18.4,
-    "at": "2027-01-01T00:42:00-08:00"
+    "at": "2027-01-01T01:00:00-08:00"
   },
   "plan": [
     {
@@ -320,7 +320,7 @@
       "unit": "divine",
       "at": "2026-12-31T20:46:00-08:00",
       "market": "Price checked against live listings",
-      "state": "listed"
+      "state": "sold"
     },
     {
       "item": "Rune Nail",
@@ -1097,8 +1097,8 @@
   ],
   "log": [
     {
-      "at": "2027-01-01T00:42:00-08:00",
-      "text": "Evening session: crafted 31 rings, one amulet and one staff for about 159 divine in materials. 16 items, old and new, sold for 211 divine by 00:40, led by Hypnotic Chant at 39."
+      "at": "2027-01-01T01:00:00-08:00",
+      "text": "Evening session: crafted 31 rings, one amulet and one staff for about 159 divine in materials. 17 items, old and new, sold for 219 divine by 01:00, led by Hypnotic Chant at 39."
     },
     {
       "at": "2026-12-31T12:59:00-08:00",

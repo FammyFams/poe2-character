@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T00:42:00-08:00",
+ "updated": "2027-01-01T01:00:00-08:00",
  "perDivine": {
   "divine": 1,
   "chaos": 15.4,
@@ -3049,6 +3049,15 @@
    "total": 10,
    "unit": "divine",
    "note": ""
+  },
+  {
+   "date": "2026-12-31",
+   "session": "Evening",
+   "item": "Dread Twirl (ring)",
+   "qty": 1,
+   "total": 8,
+   "unit": "divine",
+   "note": ""
   }
  ],
  "unsold": [
@@ -3121,13 +3130,6 @@
    "unit": "divine",
    "cost": 0.21,
    "status": "Listed. Fire staff turned cold"
-  },
-  {
-   "item": "Dread Twirl (ring)",
-   "ask": 8,
-   "unit": "divine",
-   "cost": 1.28,
-   "status": "Listed. Alloy craft"
   },
   {
    "item": "Dusk Coil (ring)",
